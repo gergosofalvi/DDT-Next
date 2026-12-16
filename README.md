@@ -9,6 +9,7 @@
   <img alt="status" src="https://img.shields.io/badge/status-beta-orange">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-blue">
   <img alt="platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey">
+  <a href="https://discord.gg/j4q8JBPYe"><img alt="Discord" src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white"></a>
 </p>
 
 DDT-Next is an independent, cross-platform diagnostic application for vehicle ECUs on the CAN bus.
@@ -192,6 +193,12 @@ before you change anything.
 DDT-Next is not affiliated with, endorsed by or sponsored by any vehicle or adapter manufacturer.
 All product names and trademarks are the property of their owners and are used only to describe
 compatibility.
+
+## Community
+
+Questions, ideas, test reports and bug reports are welcome on the
+[DDT-Next Discord server](https://discord.gg/j4q8JBPYe). Bugs can also be reported as
+[GitHub issues](https://github.com/gergosofalvi/DDT-Next/issues).
 
 ## Credits and licence
 
