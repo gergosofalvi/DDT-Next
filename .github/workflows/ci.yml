@@ -70,8 +70,39 @@ jobs:
             ~/AppData/Local/.cargo-packager
             ~/Library/Caches/.cargo-packager
           key: cargo-packager-${{ runner.os }}-0.11
+      - name: macOS signing setup
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          # Signing is optional: without the secrets the app is built unsigned.
+          if [ -z "$APPLE_SIGNING_IDENTITY" ]; then
+            echo "::warning::APPLE_SIGNING_IDENTITY not set, the macOS app will not be signed"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, re
+          p = "crates/ddt-app/Cargo.toml"
+          s = open(p).read()
+          ident = os.environ["APPLE_SIGNING_IDENTITY"].replace('"', '\\"')
+          s = s.replace("[package.metadata.packager.macos]\n",
+                        '[package.metadata.packager.macos]\nsigning-identity = "%s"\n' % ident, 1)
+          open(p, "w").write(s)
+          PY
+          if [ -n "$APPLE_API_KEY_P8" ]; then
+            printf '%s' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+            echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+          fi
       - name: Build installers
         shell: bash
+        env:
+          # macOS signing and notarization (used by cargo-packager when set)
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
           # downloads (NSIS, AppImage tools) sometimes fail with a 5xx: retry
           pack() {
