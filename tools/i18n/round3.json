@@ -1,0 +1,77 @@
+{
+ "hu": {
+  "do not pair it in the system settings": "ne párosítsd a rendszerbeállításokban",
+  "Searching for Bluetooth LE devices…": "Bluetooth LE eszközök keresése…",
+  "no Bluetooth LE device found": "nem található Bluetooth LE eszköz"
+ },
+ "de": {
+  "do not pair it in the system settings": "nicht in den Systemeinstellungen koppeln",
+  "Searching for Bluetooth LE devices…": "Suche nach Bluetooth-LE-Geräten…",
+  "no Bluetooth LE device found": "kein Bluetooth-LE-Gerät gefunden"
+ },
+ "fr": {
+  "do not pair it in the system settings": "ne l'appairez pas dans les réglages du système",
+  "Searching for Bluetooth LE devices…": "Recherche d'appareils Bluetooth LE…",
+  "no Bluetooth LE device found": "aucun appareil Bluetooth LE trouvé"
+ },
+ "es": {
+  "do not pair it in the system settings": "no lo emparejes en los ajustes del sistema",
+  "Searching for Bluetooth LE devices…": "Buscando dispositivos Bluetooth LE…",
+  "no Bluetooth LE device found": "no se encontró ningún dispositivo Bluetooth LE"
+ },
+ "it": {
+  "do not pair it in the system settings": "non abbinarlo nelle impostazioni di sistema",
+  "Searching for Bluetooth LE devices…": "Ricerca di dispositivi Bluetooth LE…",
+  "no Bluetooth LE device found": "nessun dispositivo Bluetooth LE trovato"
+ },
+ "nl": {
+  "do not pair it in the system settings": "niet koppelen in de systeeminstellingen",
+  "Searching for Bluetooth LE devices…": "Zoeken naar Bluetooth LE-apparaten…",
+  "no Bluetooth LE device found": "geen Bluetooth LE-apparaat gevonden"
+ },
+ "pl": {
+  "do not pair it in the system settings": "nie paruj go w ustawieniach systemu",
+  "Searching for Bluetooth LE devices…": "Wyszukiwanie urządzeń Bluetooth LE…",
+  "no Bluetooth LE device found": "nie znaleziono urządzenia Bluetooth LE"
+ },
+ "pt": {
+  "do not pair it in the system settings": "não o emparelhe nas definições do sistema",
+  "Searching for Bluetooth LE devices…": "A procurar dispositivos Bluetooth LE…",
+  "no Bluetooth LE device found": "nenhum dispositivo Bluetooth LE encontrado"
+ },
+ "ro": {
+  "do not pair it in the system settings": "nu-l împerechea în setările sistemului",
+  "Searching for Bluetooth LE devices…": "Se caută dispozitive Bluetooth LE…",
+  "no Bluetooth LE device found": "nu s-a găsit niciun dispozitiv Bluetooth LE"
+ },
+ "ru": {
+  "do not pair it in the system settings": "не создавайте пару в настройках системы",
+  "Searching for Bluetooth LE devices…": "Поиск устройств Bluetooth LE…",
+  "no Bluetooth LE device found": "устройство Bluetooth LE не найдено"
+ },
+ "sr": {
+  "do not pair it in the system settings": "ne uparuj ga u podešavanjima sistema",
+  "Searching for Bluetooth LE devices…": "Traženje Bluetooth LE uređaja…",
+  "no Bluetooth LE device found": "nije pronađen Bluetooth LE uređaj"
+ },
+ "tr": {
+  "do not pair it in the system settings": "sistem ayarlarında eşleştirme",
+  "Searching for Bluetooth LE devices…": "Bluetooth LE cihazları aranıyor…",
+  "no Bluetooth LE device found": "Bluetooth LE cihazı bulunamadı"
+ },
+ "cs_CZ": {
+  "do not pair it in the system settings": "nepárujte ho v nastavení systému",
+  "Searching for Bluetooth LE devices…": "Hledám zařízení Bluetooth LE…",
+  "no Bluetooth LE device found": "nenalezeno žádné zařízení Bluetooth LE"
+ },
+ "uk_UA": {
+  "do not pair it in the system settings": "не створюйте пару в налаштуваннях системи",
+  "Searching for Bluetooth LE devices…": "Пошук пристроїв Bluetooth LE…",
+  "no Bluetooth LE device found": "пристрій Bluetooth LE не знайдено"
+ },
+ "zh_CN": {
+  "do not pair it in the system settings": "不要在系统设置中配对",
+  "Searching for Bluetooth LE devices…": "正在搜索蓝牙 LE 设备…",
+  "no Bluetooth LE device found": "未找到蓝牙 LE 设备"
+ }
+}

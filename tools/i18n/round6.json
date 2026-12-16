@@ -1,0 +1,77 @@
+{
+ "hu": {
+  "Send to ECU": "Küldés az ECU-nak",
+  "Values to write": "Írandó értékek",
+  "read: {}": "olvasott: {}"
+ },
+ "de": {
+  "Send to ECU": "An Steuergerät senden",
+  "Values to write": "Zu schreibende Werte",
+  "read: {}": "gelesen: {}"
+ },
+ "fr": {
+  "Send to ECU": "Envoyer au calculateur",
+  "Values to write": "Valeurs à écrire",
+  "read: {}": "lu : {}"
+ },
+ "es": {
+  "Send to ECU": "Enviar a la ECU",
+  "Values to write": "Valores a escribir",
+  "read: {}": "leído: {}"
+ },
+ "it": {
+  "Send to ECU": "Invia alla centralina",
+  "Values to write": "Valori da scrivere",
+  "read: {}": "letto: {}"
+ },
+ "nl": {
+  "Send to ECU": "Naar ECU sturen",
+  "Values to write": "Te schrijven waarden",
+  "read: {}": "gelezen: {}"
+ },
+ "pl": {
+  "Send to ECU": "Wyślij do sterownika",
+  "Values to write": "Wartości do zapisu",
+  "read: {}": "odczytano: {}"
+ },
+ "pt": {
+  "Send to ECU": "Enviar para a ECU",
+  "Values to write": "Valores a escrever",
+  "read: {}": "lido: {}"
+ },
+ "ro": {
+  "Send to ECU": "Trimite la calculator",
+  "Values to write": "Valori de scris",
+  "read: {}": "citit: {}"
+ },
+ "ru": {
+  "Send to ECU": "Отправить в ЭБУ",
+  "Values to write": "Значения для записи",
+  "read: {}": "прочитано: {}"
+ },
+ "sr": {
+  "Send to ECU": "Pošalji na ECU",
+  "Values to write": "Vrednosti za upis",
+  "read: {}": "pročitano: {}"
+ },
+ "tr": {
+  "Send to ECU": "ECU'ya gönder",
+  "Values to write": "Yazılacak değerler",
+  "read: {}": "okunan: {}"
+ },
+ "cs_CZ": {
+  "Send to ECU": "Odeslat do ECU",
+  "Values to write": "Hodnoty k zápisu",
+  "read: {}": "přečteno: {}"
+ },
+ "uk_UA": {
+  "Send to ECU": "Надіслати в ЕБК",
+  "Values to write": "Значення для запису",
+  "read: {}": "прочитано: {}"
+ },
+ "zh_CN": {
+  "Send to ECU": "发送到 ECU",
+  "Values to write": "要写入的值",
+  "read: {}": "读取值：{}"
+ }
+}

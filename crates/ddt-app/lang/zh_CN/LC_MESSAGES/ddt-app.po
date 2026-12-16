@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "专家模式 – 允许写入"
+
+msgid "Read only (safe)"
+msgstr "只读（安全）"
+
+msgid "All vehicles"
+msgstr "所有车辆"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Open database…"
+msgstr "打开数据库…"
+
+msgid "Load ECU list…"
+msgstr "加载 ECU 列表…"
+
+msgid "Save ECU list…"
+msgstr "保存 ECU 列表…"
+
+msgid "Open log folder"
+msgstr "打开日志文件夹"
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Connection"
+msgstr "连接"
+
+msgid "Adapter and connection…"
+msgstr "适配器与连接…"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "Scan ECUs"
+msgstr "扫描 ECU"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "VIN CRC calculator"
+msgstr "VIN CRC 计算器"
+
+msgid "Back to read-only mode"
+msgstr "返回只读模式"
+
+msgid "Expert mode (enable writing)…"
+msgstr "专家模式（允许写入）…"
+
+msgid "ECU backup (read-only)…"
+msgstr "ECU 备份（只读）…"
+
+msgid "Open backup folder"
+msgstr "打开备份文件夹"
+
+msgid "Backup browser…"
+msgstr "备份浏览器…"
+
+msgid "Clear log"
+msgstr "清空日志"
+
+msgid "View"
+msgstr "视图"
+
+msgid "Light theme"
+msgstr "浅色主题"
+
+msgid "Dark theme"
+msgstr "深色主题"
+
+msgid "Text size"
+msgstr "文字大小"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Extra large"
+msgstr "特大"
+
+msgid "Hide log"
+msgstr "隐藏日志"
+
+msgid "Show log"
+msgstr "显示日志"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "About DDT-Next"
+msgstr "关于 DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "雷诺 ECU 诊断"
+
+msgid "Close backup"
+msgstr "关闭备份"
+
+msgid "Database"
+msgstr "数据库"
+
+msgid "Open…"
+msgstr "打开…"
+
+msgid "Vehicle"
+msgstr "车辆"
+
+msgid "Vehicle ECUs"
+msgstr "车辆 ECU"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "exact"
+msgstr "精确"
+
+msgid "approximate"
+msgstr "近似"
+
+msgid "added by hand"
+msgstr "手动添加"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "点击“扫描 ECU”查找车辆模块，或用 + 从数据库添加 ECU。"
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "连接适配器（或启动演示模式）以扫描车辆。也可以用 + 从数据库添加 ECU。"
+
+msgid "Search name, group, address, version…"
+msgstr "搜索名称、分组、地址、版本…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "在左侧选择一个 ECU 以打开其界面"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "打开包含 ecu.zip 的文件夹"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "界面、请求和数据定义直接来自 ecu.zip。在连接适配器之前，数值由默认响应模拟。"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Screens"
+msgstr "界面"
+
+msgid "Requests"
+msgstr "请求"
+
+msgid "Data"
+msgstr "数据"
+
+msgid "ECU info"
+msgstr "ECU 信息"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Fit width"
+msgstr "适应宽度"
+
+msgid "Choose a screen from the list"
+msgstr "从列表中选择一个界面"
+
+msgid "Filter requests…"
+msgstr "筛选请求…"
+
+msgid "write"
+msgstr "写入"
+
+msgid "manual"
+msgstr "手动"
+
+msgid "Select a request"
+msgstr "选择一个请求"
+
+msgid "Send to ECU"
+msgstr "发送到 ECU"
+
+msgid "Send (simulated)"
+msgstr "发送（模拟）"
+
+msgid "Values to write"
+msgstr "要写入的值"
+
+msgid "Data in the reply"
+msgstr "响应中的数据"
+
+msgid "read: {}"
+msgstr "读取值：{}"
+
+msgid "Filter data…"
+msgstr "筛选数据…"
+
+msgid "Select a data item"
+msgstr "选择一个数据项"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgid "Search vehicle…"
+msgstr "搜索车辆…"
+
+msgid "Enable expert mode?"
+msgstr "启用专家模式？"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "写入请求和例程也会发送到 ECU。错误的数值可能导致车辆无法使用。只有在完全清楚自己在做什么时才继续。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "VIN 的 CRC-16 (X-25)，即雷诺 ECU 存储在 VIN 之后的值。"
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "ECU backup (read-only)"
+msgstr "ECU 备份（只读）"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "读取并保存每个可读参数，并将每个界面连同读取的数值保存为图片。只发送读取服务（17、18、19、1A、21、22）：不会向车辆写入任何内容。"
+
+msgid "Rust edition, version {}"
+msgstr "Rust 版，版本 {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "基于 DDT4All（Cedric Paille 及贡献者，GPL-3.0）的独立应用，兼容其 ECU 数据库（ecu.zip）。自由软件，不提供任何担保。与任何车辆或适配器制造商无关。"
+
+msgid "Welcome to DDT-Next"
+msgstr "欢迎使用 DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "选择适配器，或在无车的情况下以演示模式启动。"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Profile"
+msgstr "配置"
+
+msgid "Profile name"
+msgstr "配置名称"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Adapter"
+msgstr "适配器"
+
+msgid "Backup browser"
+msgstr "备份浏览器"
+
+msgid "view a saved backup, no car needed"
+msgstr "无需车辆即可查看已保存的备份"
+
+msgid "Port"
+msgstr "端口"
+
+msgid "Speed"
+msgstr "速率"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Checking…"
+msgstr "正在检查…"
+
+msgid "Check connection"
+msgstr "检查连接"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "我自行承担使用本程序的风险。作者不提供任何担保，对任何损坏、伤害或错误操作概不负责。"
+
+msgid "Accept the statement above to continue."
+msgstr "接受上述声明后才能继续。"
+
+msgid "Demo mode"
+msgstr "演示模式"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "打开备份：模块会打开，屏幕显示备份中保存的数值。不向车辆发送任何内容。备份时未得到应答的字段显示为橙色。"
+
+msgid "No backup in this folder yet."
+msgstr "此文件夹中还没有备份。"
+
+msgid "Reading backups…"
+msgstr "正在读取备份…"
+
+msgid "Other folder…"
+msgstr "其他文件夹…"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Quit DDT-Next?"
+msgstr "退出 DDT-Next？"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "车辆已连接，或备份、请求仍在进行。现在退出会断开连接。请等所有请求完成后再退出。"
+
+msgid "Disconnect and quit"
+msgstr "断开并退出"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Backups"
+msgstr "备份"
+
+msgid "Log files"
+msgstr "日志文件"
+
+msgid "default"
+msgstr "默认"
+
+msgid "Change…"
+msgstr "更改…"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "新的日志立即写入新文件夹。已有的备份和日志保留在原处。"
+
+msgid "Loading database…"
+msgstr "正在加载数据库…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "数据库已加载：{} 个 ECU 文件，来自 {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "{} 中没有 ecu.zip"
+
+msgid "Database error: {}"
+msgstr "数据库错误：{}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} 个 ECU 文件，显示 {} 个"
+
+msgid "No database loaded"
+msgstr "未加载数据库"
+
+msgid "All categories"
+msgstr "所有类别"
+
+msgid "Cannot open {}: {}"
+msgstr "无法打开 {}：{}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "已打开 {}：{} 个界面，{} 个请求，{} 个数据"
+
+msgid "OTHER SCREENS"
+msgstr "其他界面"
+
+msgid "This ECU has no screens"
+msgstr "此 ECU 没有界面"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Group"
+msgstr "分组"
+
+msgid "Protocol"
+msgstr "协议"
+
+msgid "Send ID"
+msgstr "发送 ID"
+
+msgid "Receive ID"
+msgstr "接收 ID"
+
+msgid "Baud rate"
+msgstr "波特率"
+
+msgid "Function address"
+msgstr "功能地址"
+
+msgid "Fast init"
+msgstr "快速初始化"
+
+msgid "yes"
+msgstr "是"
+
+msgid "no"
+msgstr "否"
+
+msgid "Byte order"
+msgstr "字节顺序"
+
+msgid "Contents"
+msgstr "内容"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} 个界面，{} 个请求，{} 个数据，{} 个设备"
+
+msgid "Vehicles"
+msgstr "车辆"
+
+msgid "Identifications"
+msgstr "识别信息"
+
+msgid "diag version {}, version {}"
+msgstr "诊断版本 {}，版本 {}"
+
+msgid "no identification in the database"
+msgstr "数据库中没有识别信息"
+
+msgid "Screen “{}”"
+msgstr "屏幕“{}”"
+
+msgid "Request"
+msgstr "请求"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "按钮“{}”：{} 个请求"
+
+msgid "  wait {} ms"
+msgstr "  等待 {} 毫秒"
+
+msgid "  request {} not found"
+msgstr "  未找到请求 {}"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}：无法构建请求：{}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] 已阻止：服务 {} 会写入 ECU（只读模式）"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] 不是有效请求"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] 被安全规则阻止"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}：备份视图，不发送任何内容（数值来自备份）"
+
+msgid "simulated"
+msgstr "模拟"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "适配器驱动暂不支持 {} ECU（此版本仅支持 CAN）"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "此 ECU 没有已知的 CAN 标识符"
+
+msgid "Demo (no car)"
+msgstr "演示（无车）"
+
+msgid "simulated ECUs"
+msgstr "模拟 ECU"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "不要在系统设置中配对"
+
+msgid "pair it first, then pick its port"
+msgstr "先配对，再选择其端口"
+
+msgid "USB serial port"
+msgstr "USB 串口"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "已记住蓝牙 LE 设备：{}（{}）"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "正在搜索蓝牙 LE 设备…"
+
+msgid "{} (last used)"
+msgstr "{}（上次使用）"
+
+msgid "no serial port found"
+msgstr "未找到串口"
+
+msgid "Backup: {}"
+msgstr "备份：{}"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "Demo mode – no adapter connected"
+msgstr "演示模式 – 未连接适配器"
+
+msgid "Connected: {}"
+msgstr "已连接：{}"
+
+msgid "Connecting: {} {}"
+msgstr "正在连接：{} {}"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "profile"
+msgstr "配置"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "CAN 扫描：{} 个地址（{}）"
+
+msgid "Adapter: {}"
+msgstr "适配器：{}"
+
+msgid "Addresses: {}"
+msgstr "地址：{}"
+
+msgid "Scanning…"
+msgstr "正在扫描…"
+
+msgid "no ECU file"
+msgstr "无 ECU 文件"
+
+msgid "Identified ECU"
+msgstr "已识别 ECU"
+
+msgid "Found ECU (not perfect match)"
+msgstr "找到 ECU（非完全匹配）"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "找到 ECU（无匹配的 ECU 文件）"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "扫描完成：{} 个精确，{} 个近似，{} 个无 ECU 文件"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "{} / {} 个地址应答，{} 个无应答，{} 秒"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} 个精确，{} 个近似，{} 个无 ECU 文件"
+
+msgid "No ECU file for this module in the database"
+msgstr "数据库中没有此模块的 ECU 文件"
+
+msgid "Save ECU list"
+msgstr "保存 ECU 列表"
+
+msgid "ECU list saved: {}"
+msgstr "ECU 列表已保存：{}"
+
+msgid "Cannot write {}"
+msgstr "无法写入 {}"
+
+msgid "Load ECU list"
+msgstr "加载 ECU 列表"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "ECU 列表已加载：{} 个 ECU"
+
+msgid "Cannot read {}"
+msgstr "无法读取 {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "演示模式：不会向车辆发送任何内容。数值来自数据库的默认响应。"
+
+msgid "Adapter ready: {}"
+msgstr "适配器就绪：{}"
+
+msgid "Connection failed: {}"
+msgstr "连接失败：{}"
+
+msgid "Connection check: {}"
+msgstr "连接检查：{}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "正在扫描 {}/{}：{} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "未找到蓝牙 LE 设备"
+
+msgid "Disconnected"
+msgstr "已断开"
+
+msgid "Disconnecting before quitting…"
+msgstr "退出前正在断开连接…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} / {} 个参数，{} 个屏幕"
+
+msgid "Cannot open backup {}: {}"
+msgstr "无法打开备份 {}：{}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "此备份的 ECU 文件不在数据库中：{}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "请先加载数据库（ecu.zip）。"
+
+msgid "Backup opened: {}"
+msgstr "已打开备份：{}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – 不向车辆发送任何内容。"
+
+msgid "Folder for backups"
+msgstr "备份文件夹"
+
+msgid "Folder for log files"
+msgstr "日志文件夹"
+
+msgid "Log folder: {}"
+msgstr "日志文件夹：{}"
+
+msgid "Backup folder: {}"
+msgstr "备份文件夹：{}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "已恢复车辆：{}，{} 个 ECU"
+
+msgid "demo write, simulated"
+msgstr "演示写入，模拟"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} 已写入：{}（演示）"
+
+msgid "refused:"
+msgstr "被拒绝："
+
+msgid "Open an ECU first, then start the backup."
+msgstr "请先打开一个 ECU，然后开始备份。"
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "备份前请连接车辆（或启动演示模式）。"
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "ECU 备份（只读）：{} 个读取请求，{} 个跳过"
+
+msgid "Reading {} requests…"
+msgstr "正在读取 {} 个请求…"
+
+msgid "Reading {}/{}: {}"
+msgstr "正在读取 {}/{}：{}"
+
+msgid "values"
+msgstr "个值"
+
+msgid "Backup stopped by the user"
+msgstr "用户已停止备份"
+
+msgid "Saving screens and report…"
+msgstr "正在保存界面和报告…"
+
+msgid "Saving {} screen pictures…"
+msgstr "正在保存 {} 张界面图片…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "界面图片 {}/{}：{}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "备份已保存：{} / {} 个可读参数，{} 个无法保存，{} 个界面 → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "完成：已保存 {} / {} 个参数（{} 个可读，{} 个无法保存），{} 张界面图片。"
+
+msgid "Backup could not be written: {}"
+msgstr "无法写入备份：{}"
+
+msgid "allowed"
+msgstr "允许"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "只读模式下已阻止（写入 ECU）"
+
+msgid "not a valid request"
+msgstr "无效请求"
+
+msgid "Sent bytes"
+msgstr "发送字节"
+
+msgid "Default reply"
+msgstr "默认响应"
+
+msgid "Min. reply bytes"
+msgstr "最小响应字节"
+
+msgid "Safety"
+msgstr "安全"
+
+msgid "Inputs"
+msgstr "输入"
+
+msgid "Denied sessions"
+msgstr "禁止的会话"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "字节 {}，位 {}，{} 位"
+
+msgid "{} bits · {} values"
+msgstr "{} 位 · {} 个值"
+
+msgid "Bits / bytes"
+msgstr "位 / 字节"
+
+msgid "Scaled"
+msgstr "缩放"
+
+msgid "Signed"
+msgstr "有符号"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "公式"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Unit"
+msgstr "单位"
+
+msgid "Comment"
+msgstr "注释"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Used by"
+msgstr "使用者"
+
+msgid "Values"
+msgstr "数值"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next 已启动"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "选择包含 ecu.zip 的文件夹"
+
+msgid "Manual request {}"
+msgstr "手动请求 {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "只读模式：写入请求被阻止。"
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "专家模式已启用：允许写入请求。"
+
+msgid "Choose a backup folder"
+msgstr "选择备份文件夹"
+
+msgid "Profile saved: {}"
+msgstr "配置已保存：{}"
+
+msgid "Connection check: {} {}"
+msgstr "连接检查：{} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "窗口已最小化。退出请用 文件 > 退出。"
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "尚未找到 ecu.zip。请使用“打开…”选择其文件夹。"
+

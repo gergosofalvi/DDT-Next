@@ -1,0 +1,3815 @@
+//! DDT4All desktop client.
+//!
+//! Browses the DDT database (`ecu.zip`): vehicles, ECUs, their screens, requests
+//! and data definitions. Until the adapter layer lands, values are simulated
+//! from each request's default reply, and every request still goes through the
+//! core safety policy, exactly as it will with a real adapter.
+
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod backup;
+mod config;
+mod conn;
+mod demo;
+mod i18n;
+mod journal;
+mod shot;
+
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+
+use conn::{Cmd, Conn, Evt};
+use ddt_core::layout::{parse_color, Field, Layout, Screen};
+use ddt_core::vehicles::VehicleCatalog;
+use ddt_core::IdentMatch;
+use ddt_core::{
+    EcuDatabase, EcuFile, EcuIdent, EcuRequest, Protocol, SafetyMode, SafetyPolicy, SafetyVerdict,
+};
+use ddt_transport::link::{list_serial_ports, PortInfo};
+use ddt_transport::scan::RawIdent;
+use ddt_transport::session::{CanSpeed, SessionError};
+use ddt_transport::{AdapterKind, AdapterProfile};
+use i18n::{tr, trf};
+use journal::Journal;
+use slint::{Color, Image, Model, ModelRc, Rgba8Pixel, SharedPixelBuffer, SharedString, VecModel};
+
+slint::include_modules!();
+
+/// "a · b · c", leaving out empty parts.
+fn join_parts(parts: &[&str]) -> String {
+    parts
+        .iter()
+        .map(|p| p.trim())
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+const UISCALE: f64 = 8.0;
+
+fn ss(s: impl AsRef<str>) -> SharedString {
+    SharedString::from(s.as_ref())
+}
+
+fn proto_name(p: Protocol) -> &'static str {
+    match p {
+        Protocol::Can => "CAN",
+        Protocol::Kwp2000 => "KWP2000",
+        Protocol::Iso8 => "ISO8",
+        Protocol::Doip => "DoIP",
+        Protocol::Unknown => "?",
+    }
+}
+
+fn spaced_hex(s: &str) -> String {
+    let c: String = s.chars().filter(|c| !c.is_whitespace()).collect();
+    c.as_bytes()
+        .chunks(2)
+        .map(|p| String::from_utf8_lossy(p).into_owned())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn color_of(s: &str, fallback: Color) -> (Color, bool) {
+    match parse_color(s) {
+        Some((r, g, b)) => (Color::from_rgb_u8(r, g, b), true),
+        None => (fallback, false),
+    }
+}
+
+fn decode_gif(bytes: &[u8]) -> Option<Image> {
+    let img = image::load_from_memory(bytes).ok()?.to_rgba8();
+    let buf =
+        SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(img.as_raw(), img.width(), img.height());
+    Some(Image::from_rgba8(buf))
+}
+
+/// One ECU file in the list (several identifications can share a file).
+struct EcuEntry {
+    href: String,
+    name: String,
+    group: String,
+    addr: String,
+    protocol: Protocol,
+    idents: Vec<EcuIdent>,
+    /// vehicle project codes (upper case)
+    projects: BTreeSet<String>,
+}
+
+use config::{VehEcu, VehicleState};
+
+/// What a reply from the adapter is for.
+struct Pending {
+    request: String,
+    /// manual request from the Requests tab
+    manual: bool,
+    /// part of an ECU backup
+    backup: bool,
+}
+
+/// A running ECU backup.
+struct BackupRun {
+    plan: backup::Plan,
+    next: usize,
+    results: Vec<backup::ReadResult>,
+    started: chrono::DateTime<chrono::Local>,
+    stop: bool,
+    waiting: bool,
+}
+
+/// What a canvas item refers to.
+enum ItemRef {
+    Label,
+    Display { request: String, data: String },
+    Input { data: String },
+    Button(usize),
+}
+
+struct OpenEcu {
+    entry: usize,
+    file: EcuFile,
+    layout: Layout,
+    /// request name -> decoded values of its (simulated) reply
+    values: HashMap<String, BTreeMap<String, Option<String>>>,
+    screen: Option<usize>,
+    items: Vec<ItemRef>,
+    /// data name -> value typed or picked on the current screen
+    inputs: HashMap<String, String>,
+    request_view: Vec<usize>,
+    data_view: Vec<String>,
+    /// requests the ECU did not answer (negative reply, timeout, bad reply):
+    /// their fields are shown orange
+    failed: HashSet<String>,
+}
+
+impl OpenEcu {
+    /// Remember whether a read got a usable answer.
+    fn mark(&mut self, request: &str, answered: bool) {
+        if answered {
+            self.failed.remove(request);
+        } else {
+            self.failed.insert(request.to_string());
+        }
+    }
+}
+
+struct State {
+    db: Option<Rc<EcuDatabase>>,
+    data_dir: Option<PathBuf>,
+    catalog: VehicleCatalog,
+    vehicle: Option<usize>,
+    entries: Vec<EcuEntry>,
+    open: Option<OpenEcu>,
+    policy: SafetyPolicy,
+    settings: config::Settings,
+    group_filter: Option<String>,
+    vecus: Vec<VehEcu>,
+    /// adapter session is open (demo included)
+    connected: bool,
+    /// the open session is the demo bus
+    demo: bool,
+    profile: AdapterProfile,
+    ports: Vec<PortInfo>,
+    ble_devices: Vec<ddt_transport::ble::BleDevice>,
+    pending: HashMap<u64, Pending>,
+    next_tag: u64,
+    scanning: bool,
+    /// when the scan started and how many addresses it asks
+    scan_started: Option<(std::time::Instant, usize)>,
+    backup: Option<BackupRun>,
+    /// demo ECUs: plausible replies, simulated writes
+    demo_ecu: demo::DemoEcu,
+    /// Backup browser: a saved backup shown on the screens (nothing is sent)
+    backup_view: Option<backup::Loaded>,
+    /// the backups listed in the Backup browser
+    backup_list: Vec<backup::Saved>,
+    /// folder of the last backup
+    backup_dir: Option<PathBuf>,
+    /// newest lines shown in the backup dialog
+    backup_feed: std::collections::VecDeque<String>,
+}
+
+struct App {
+    ui: slint::Weak<AppWindow>,
+    st: RefCell<State>,
+    journal: RefCell<Journal>,
+    conn: Conn,
+}
+
+impl App {
+    fn ui(&self) -> AppWindow {
+        self.ui.upgrade().expect("window alive")
+    }
+
+    /// Name of the open ECU, for the log.
+    fn ecu_label(&self) -> String {
+        let st = self.st.borrow();
+        st.open
+            .as_ref()
+            .map(|o| st.entries[o.entry].name.clone())
+            .unwrap_or_default()
+    }
+
+    fn log(&self, level: i32, text: String) {
+        let ecu = self.ecu_label();
+        self.journal
+            .borrow_mut()
+            .line(level, &ecu, text.trim_start());
+        self.log_changed();
+    }
+
+    /// Start a new block in the log (one user action).
+    fn begin(&self, title: String) {
+        let ecu = self.ecu_label();
+        self.journal.borrow_mut().begin(&ecu, &title);
+        self.log_changed();
+    }
+
+    /// Keep the newest log line in view (after the list has been laid out).
+    fn log_changed(&self) {
+        for ms in [20, 120] {
+            let w = self.ui.clone();
+            slint::Timer::single_shot(std::time::Duration::from_millis(ms), move || {
+                if let Some(ui) = w.upgrade() {
+                    ui.invoke_log_to_end();
+                }
+            });
+        }
+    }
+
+    /// Requests go to the vehicle (not the demo bus, not simulated).
+    fn live(&self) -> bool {
+        let st = self.st.borrow();
+        st.connected && !st.demo
+    }
+
+    // ---------- database ----------
+
+    fn load_database(&self, dir: &Path) {
+        let ui = self.ui();
+        ui.set_db_summary(ss(tr("Loading database…")));
+        match EcuDatabase::load_dir(dir) {
+            Ok(db) if db.numecu > 0 => {
+                let n = db.numecu;
+                {
+                    let mut st = self.st.borrow_mut();
+                    st.db = Some(Rc::new(db));
+                    st.data_dir = Some(dir.to_path_buf());
+                    st.open = None;
+                    st.settings.data_dir = Some(dir.to_path_buf());
+                    st.settings.save();
+                }
+                self.log(
+                    4,
+                    trf(
+                        "Database loaded: {} ECU files from {}",
+                        &[&n, &dir.display()],
+                    ),
+                );
+                self.rebuild_entries();
+                self.apply_vehicle_names(dir);
+            }
+            Ok(_) => {
+                self.log(3, trf("No ecu.zip found in {}", &[&dir.display()]));
+            }
+            Err(e) => self.log(3, trf("Database error: {}", &[&e])),
+        }
+        self.refresh_all();
+    }
+
+    /// The vehicle list comes from the loaded database itself: one entry per
+    /// project code its ECU files name. Nothing about vehicles is built into
+    /// the app. Names appear only when the user's own names list (DDT4All's
+    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip and knows
+    /// at least one of those codes; otherwise only the codes are shown.
+    fn apply_vehicle_names(&self, dir: &Path) {
+        let mut st = self.st.borrow_mut();
+        let keep = st
+            .vehicle
+            .and_then(|i| st.catalog.vehicles.get(i))
+            .map(|v| v.code.clone())
+            .or_else(|| st.settings.last_vehicle.vehicle.clone());
+        let codes: BTreeSet<String> = st
+            .entries
+            .iter()
+            .flat_map(|e| e.projects.iter().cloned())
+            .filter(|c| !c.is_empty())
+            .collect();
+        st.catalog.vehicles = codes
+            .into_iter()
+            .map(|code| ddt_core::vehicles::Vehicle {
+                name: code.clone(),
+                code,
+            })
+            .collect();
+        st.vehicle = keep.and_then(|c| {
+            let c = c.to_uppercase();
+            st.catalog.vehicles.iter().position(|v| v.code == c)
+        });
+        for f in ["vehicles.json", "projects.json", "vehicles/projects.json"] {
+            if let Ok(b) = std::fs::read(dir.join(f)) {
+                if st.catalog.apply_names(&b) > 0 {
+                    break;
+                }
+            }
+        }
+    }
+
+    fn rebuild_entries(&self) {
+        let mut st = self.st.borrow_mut();
+        let Some(db) = st.db.clone() else { return };
+        let mut by_href: BTreeMap<String, EcuEntry> = BTreeMap::new();
+        for t in &db.targets {
+            let group = st
+                .catalog
+                .group_name(&t.addr)
+                .map(str::to_string)
+                .unwrap_or_else(|| t.group.clone());
+            let e = by_href.entry(t.href.clone()).or_insert_with(|| EcuEntry {
+                href: t.href.clone(),
+                name: if t.name.is_empty() {
+                    t.href.trim_end_matches(".json").to_string()
+                } else {
+                    t.name.clone()
+                },
+                group,
+                addr: t.addr.clone(),
+                protocol: t.protocol,
+                idents: Vec::new(),
+                projects: BTreeSet::new(),
+            });
+            e.projects
+                .extend(t.projects.iter().map(|p| p.to_uppercase()));
+            if !t.diagversion.is_empty() && !e.idents.contains(t) {
+                e.idents.push(t.clone());
+            }
+        }
+        let mut entries: Vec<EcuEntry> = by_href.into_values().collect();
+        entries.sort_by(|a, b| {
+            a.group
+                .to_lowercase()
+                .cmp(&b.group.to_lowercase())
+                .then(a.name.cmp(&b.name))
+        });
+        st.entries = entries;
+    }
+
+    // ---------- views ----------
+
+    fn refresh_all(&self) {
+        self.refresh_db_summary();
+        self.refresh_vehicles();
+        self.refresh_ecu_list();
+        self.refresh_open_ecu();
+    }
+
+    fn refresh_db_summary(&self) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        match (&st.db, &st.data_dir) {
+            (Some(db), Some(dir)) => {
+                ui.set_db_loaded(true);
+                ui.set_db_summary(ss(format!(
+                    "{}\n{}",
+                    trf(
+                        "{} ECU files, {} shown",
+                        &[
+                            &db.numecu,
+                            &st.entries
+                                .iter()
+                                .filter(|e| Self::for_vehicle(&st, e))
+                                .count()
+                        ]
+                    ),
+                    dir.display()
+                )));
+            }
+            _ => {
+                ui.set_db_loaded(false);
+                ui.set_db_summary(ss(tr("No database loaded")));
+            }
+        }
+    }
+
+    fn refresh_vehicles(&self) {
+        self.filter_vehicles("");
+        let ui = self.ui();
+        let st = self.st.borrow();
+        ui.set_vehicle_name(ss(match st.vehicle {
+            Some(i) => st.catalog.vehicles[i].name.clone(),
+            None => tr("All vehicles"),
+        }));
+    }
+
+    fn filter_vehicles(&self, q: &str) {
+        let q = q.to_lowercase();
+        let st = self.st.borrow();
+        let rows: Vec<VehicleRow> = st
+            .catalog
+            .vehicles
+            .iter()
+            .enumerate()
+            .filter(|(_, v)| q.is_empty() || v.name.to_lowercase().contains(&q))
+            .map(|(i, v)| VehicleRow {
+                name: ss(&v.name),
+                code: ss(&v.code),
+                index: i as i32,
+            })
+            .collect();
+        self.ui().set_vehicles(ModelRc::new(VecModel::from(rows)));
+    }
+
+    /// The entry belongs to the selected vehicle (or no vehicle is selected).
+    fn for_vehicle(st: &State, e: &EcuEntry) -> bool {
+        match st.vehicle {
+            Some(v) => e
+                .projects
+                .contains(&st.catalog.vehicles[v].code.to_uppercase()),
+            None => true,
+        }
+    }
+
+    fn refresh_ecu_list(&self) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        // categories (ECU groups) of the vehicle, for the filter
+        let groups: BTreeSet<&str> = st
+            .entries
+            .iter()
+            .filter(|e| Self::for_vehicle(&st, e))
+            .map(|e| e.group.as_str())
+            .collect();
+        let mut gl: Vec<SharedString> = vec![ss(tr("All categories"))];
+        gl.extend(groups.iter().map(ss));
+        let gi = st
+            .group_filter
+            .as_deref()
+            .and_then(|g| groups.iter().position(|x| *x == g))
+            .map(|i| i as i32 + 1)
+            .unwrap_or(0);
+        ui.set_groups(ModelRc::new(VecModel::from(gl)));
+        ui.set_group_index(gi);
+        let in_vehicle: BTreeSet<&str> =
+            st.vecus.iter().filter_map(|v| v.href.as_deref()).collect();
+        let q = ui.get_ecu_filter().to_lowercase();
+        let mut rows: Vec<EcuRow> = Vec::new();
+        let mut last_group: Option<&str> = None;
+        let mut header_at = 0usize;
+        for (i, e) in st.entries.iter().enumerate() {
+            if !Self::for_vehicle(&st, e) {
+                continue;
+            }
+            if gi > 0 && st.group_filter.as_deref() != Some(e.group.as_str()) {
+                continue;
+            }
+            let idents = match e.idents.first() {
+                Some(f) => {
+                    let mut s = format!(
+                        "{} {} {}",
+                        f.supplier.trim(),
+                        f.soft.trim(),
+                        f.version.trim()
+                    );
+                    if e.idents.len() > 1 {
+                        s.push_str(&format!("  +{}", e.idents.len() - 1));
+                    }
+                    s
+                }
+                None => String::new(),
+            };
+            if !q.is_empty() {
+                let hay = format!(
+                    "{} {} {} {} {} {}",
+                    e.name,
+                    e.group,
+                    e.addr,
+                    idents,
+                    e.href,
+                    proto_name(e.protocol)
+                )
+                .to_lowercase();
+                if !q.split_whitespace().all(|w| hay.contains(w)) {
+                    continue;
+                }
+            }
+            if last_group != Some(e.group.as_str()) {
+                last_group = Some(e.group.as_str());
+                header_at = rows.len();
+                rows.push(EcuRow {
+                    header: true,
+                    group: ss(&e.group),
+                    count: 0,
+                    index: -1,
+                    ..Default::default()
+                });
+            }
+            rows[header_at].count += 1;
+            rows.push(EcuRow {
+                header: false,
+                name: ss(&e.name),
+                group: ss(&e.group),
+                addr: ss(&e.addr),
+                protocol: ss(proto_name(e.protocol)),
+                idents: ss(idents),
+                count: e.idents.len() as i32,
+                index: i as i32,
+                in_vehicle: in_vehicle.contains(e.href.as_str()),
+            });
+        }
+        ui.set_ecus(ModelRc::new(VecModel::from(rows)));
+        let vrows: Vec<VehicleEcu> = st
+            .vecus
+            .iter()
+            .enumerate()
+            .map(|(i, v)| VehicleEcu {
+                name: ss(&v.name),
+                group: ss(&v.group),
+                addr: ss(&v.addr),
+                detail: ss(&v.detail),
+                status: v.status,
+                index: i as i32,
+                entry: v
+                    .href
+                    .as_deref()
+                    .and_then(|h| st.entries.iter().position(|e| e.href == h))
+                    .map(|x| x as i32)
+                    .unwrap_or(-1),
+            })
+            .collect();
+        ui.set_vehicle_ecus(ModelRc::new(VecModel::from(vrows)));
+        ui.set_selected_ecu(st.open.as_ref().map(|o| o.entry as i32).unwrap_or(-1));
+    }
+
+    // ---------- opening an ECU ----------
+
+    fn open_ecu(&self, index: usize) {
+        let (db, href, name) = {
+            let st = self.st.borrow();
+            let Some(db) = st.db.clone() else { return };
+            let Some(e) = st.entries.get(index) else {
+                return;
+            };
+            (db, e.href.clone(), e.name.clone())
+        };
+        let file = match db.open_ecu_file(&href) {
+            Ok(f) => f,
+            Err(e) => {
+                self.log(3, trf("Cannot open {}: {}", &[&href, &e]));
+                return;
+            }
+        };
+        let layout = db.open_layout(&href).unwrap_or_default();
+        let live = self.live();
+        let mut values = HashMap::new();
+        let mut failed = HashSet::new();
+        let from_backup = self
+            .st
+            .borrow()
+            .backup_view
+            .as_ref()
+            .filter(|b| b.meta.ecu_file == href)
+            .map(|b| (b.values.clone(), b.failed.clone()));
+        // backup browser: the values saved in the backup, nothing else
+        if let Some((v, f)) = from_backup {
+            values = v;
+            failed = f;
+        } else if !live {
+            // demo: plausible values for every read; live: filled by the ECU
+            let st = self.st.borrow();
+            for r in file
+                .requests
+                .iter()
+                .filter(|r| r.sendbyte_dataitems.is_empty())
+            {
+                let reply = st.demo_ecu.reply(&href, &file, r);
+                if let Ok(v) = file.decode_reply(r, &reply) {
+                    values.insert(r.name.clone(), v);
+                }
+            }
+        }
+        self.st.borrow_mut().open = None;
+        self.journal.borrow_mut().begin(
+            &name,
+            &trf(
+                "Opened {}: {} screens, {} requests, {} data",
+                &[
+                    &name,
+                    &layout.screens.len(),
+                    &file.requests.len(),
+                    &file.data.len(),
+                ],
+            ),
+        );
+        self.log_changed();
+        {
+            let mut st = self.st.borrow_mut();
+            st.open = Some(OpenEcu {
+                entry: index,
+                file,
+                layout,
+                values,
+                screen: None,
+                items: Vec::new(),
+                inputs: HashMap::new(),
+                request_view: Vec::new(),
+                data_view: Vec::new(),
+                failed,
+            });
+        }
+        let ui = self.ui();
+        ui.set_selected_request(-1);
+        ui.set_selected_data(-1);
+        ui.set_request_filter(ss(""));
+        ui.set_data_filter(ss(""));
+        ui.set_focus_info(ss(""));
+        // open the first screen, like DDT4All
+        let first = self.st.borrow().open.as_ref().and_then(|o| {
+            o.layout
+                .categories
+                .first()
+                .and_then(|(_, s)| s.first().cloned())
+        });
+        self.refresh_open_ecu();
+        self.refresh_ecu_list();
+        if live {
+            self.select_live_ecu();
+        }
+        if let Some(first) = first {
+            let idx = self
+                .st
+                .borrow()
+                .open
+                .as_ref()
+                .and_then(|o| o.layout.screens.iter().position(|s| s.name == first));
+            if let Some(i) = idx {
+                self.open_screen(i);
+            }
+        }
+    }
+
+    fn refresh_open_ecu(&self) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        let Some(o) = &st.open else {
+            ui.set_ecu_open(false);
+            return;
+        };
+        let e = &st.entries[o.entry];
+        ui.set_ecu_open(true);
+        ui.set_ecu_title(ss(&e.name));
+        let f = &o.file;
+        let obd = f.obd.clone().unwrap_or_default();
+        let mut sub = format!("{}  ·  {} @{}", e.group, proto_name(e.protocol), e.addr);
+        if let (Some(s), Some(r)) = (&obd.send_id, &obd.recv_id) {
+            sub.push_str(&format!("  ·  {s} → {r}"));
+        }
+        sub.push_str(&format!("  ·  {}", e.href));
+        ui.set_ecu_subtitle(ss(sub));
+
+        // navigation: categories and their screens, in file order
+        let mut nav = Vec::new();
+        let mut listed = vec![false; o.layout.screens.len()];
+        for (cat, screens) in &o.layout.categories {
+            nav.push(NavRow {
+                header: true,
+                text: ss(cat.to_uppercase()),
+                screen: -1,
+            });
+            for s in screens {
+                if let Some(i) = o.layout.screens.iter().position(|x| &x.name == s) {
+                    listed[i] = true;
+                    nav.push(NavRow {
+                        header: false,
+                        text: ss(s),
+                        screen: i as i32,
+                    });
+                }
+            }
+        }
+        if listed.iter().any(|l| !l) {
+            nav.push(NavRow {
+                header: true,
+                text: ss(tr("OTHER SCREENS")),
+                screen: -1,
+            });
+            for (i, s) in o.layout.screens.iter().enumerate() {
+                if !listed[i] {
+                    nav.push(NavRow {
+                        header: false,
+                        text: ss(&s.name),
+                        screen: i as i32,
+                    });
+                }
+            }
+        }
+        if o.layout.screens.is_empty() {
+            nav.push(NavRow {
+                header: true,
+                text: ss(tr("This ECU has no screens")),
+                screen: -1,
+            });
+        }
+        ui.set_nav(ModelRc::new(VecModel::from(nav)));
+        ui.set_ecu_info(ModelRc::new(VecModel::from(self.ecu_info_rows(&st, o))));
+        drop(st);
+        self.refresh_requests();
+        self.refresh_data();
+        self.render_screen();
+    }
+
+    fn ecu_info_rows(&self, st: &State, o: &OpenEcu) -> Vec<KeyValue> {
+        let e = &st.entries[o.entry];
+        let f = &o.file;
+        let obd = f.obd.clone().unwrap_or_default();
+        let kv = |k: String, v: String| KeyValue {
+            key: ss(k),
+            value: ss(v),
+        };
+        let mut rows = vec![
+            kv(tr("Name"), e.name.clone()),
+            kv(tr("File"), e.href.clone()),
+            kv(
+                tr("Group"),
+                format!(
+                    "{}{}",
+                    e.group,
+                    st.catalog
+                        .group_long_name(&e.addr)
+                        .map(|l| format!(" – {l}"))
+                        .unwrap_or_default()
+                ),
+            ),
+            kv(tr("Address"), e.addr.clone()),
+            kv(
+                tr("Protocol"),
+                if obd.protocol.is_empty() {
+                    proto_name(e.protocol).to_string()
+                } else {
+                    obd.protocol.clone()
+                },
+            ),
+        ];
+        if let Some(v) = &obd.send_id {
+            rows.push(kv(tr("Send ID"), v.clone()));
+        }
+        if let Some(v) = &obd.recv_id {
+            rows.push(kv(tr("Receive ID"), v.clone()));
+        }
+        if let Some(v) = obd.baudrate {
+            rows.push(kv(tr("Baud rate"), v.to_string()));
+        }
+        if let Some(v) = &obd.funcaddr {
+            rows.push(kv(
+                tr("Function address"),
+                format!("{v} {}", obd.funcname.clone().unwrap_or_default()),
+            ));
+        }
+        if let (Some(a), Some(b)) = (&obd.kw1, &obd.kw2) {
+            rows.push(kv("KW1 / KW2".into(), format!("{a} / {b}")));
+        }
+        if let Some(fi) = obd.fastinit {
+            rows.push(kv(tr("Fast init"), if fi { tr("yes") } else { tr("no") }));
+        }
+        rows.push(kv(
+            tr("Byte order"),
+            if f.endianness.is_empty() {
+                "Big".into()
+            } else {
+                f.endianness.clone()
+            },
+        ));
+        rows.push(kv(
+            tr("Contents"),
+            trf(
+                "{} screens, {} requests, {} data, {} devices",
+                &[
+                    &o.layout.screens.len(),
+                    &f.requests.len(),
+                    &f.data.len(),
+                    &f.devices.len(),
+                ],
+            ),
+        ));
+        let vehicles: Vec<String> = e
+            .idents
+            .first()
+            .map(|i| i.projects.clone())
+            .or_else(|| {
+                st.db.as_ref().and_then(|db| {
+                    db.targets
+                        .iter()
+                        .find(|t| t.href == e.href)
+                        .map(|t| t.projects.clone())
+                })
+            })
+            .unwrap_or_default()
+            .iter()
+            .map(|code| {
+                st.catalog
+                    .vehicles
+                    .iter()
+                    .find(|v| v.code.eq_ignore_ascii_case(code))
+                    .map(|v| v.name.clone())
+                    .unwrap_or_else(|| code.clone())
+            })
+            .collect();
+        rows.push(kv(tr("Vehicles"), vehicles.join(", ")));
+        rows.push(kv(tr("Identifications"), String::new()));
+        for i in &e.idents {
+            rows.push(kv(
+                format!("  {} / {}", i.supplier.trim(), i.soft.trim()),
+                trf("diag version {}, version {}", &[&i.diagversion, &i.version]),
+            ));
+        }
+        if e.idents.is_empty() {
+            rows.push(kv("  —".into(), tr("no identification in the database")));
+        }
+        rows
+    }
+
+    // ---------- screens ----------
+
+    fn open_screen(&self, index: usize) {
+        {
+            let mut st = self.st.borrow_mut();
+            let Some(o) = st.open.as_mut() else { return };
+            if index >= o.layout.screens.len() {
+                return;
+            }
+            o.screen = Some(index);
+            o.inputs.clear();
+        }
+        let live = self.live();
+        let (title, presend, reads): (String, Vec<String>, Vec<String>) = {
+            let st = self.st.borrow();
+            let o = st.open.as_ref().unwrap();
+            let sc = &o.layout.screens[index];
+            let mut reads: Vec<String> = Vec::new();
+            for d in &sc.displays {
+                let manual = o
+                    .file
+                    .request(&d.request)
+                    .map(|r| r.manualsend)
+                    .unwrap_or(true);
+                if !manual && !reads.contains(&d.request) {
+                    reads.push(d.request.clone());
+                }
+            }
+            (
+                sc.name.clone(),
+                sc.presend.iter().map(|p| p.request_name.clone()).collect(),
+                reads,
+            )
+        };
+        self.begin(trf("Screen “{}”", &[&title]));
+        // a backup is only shown: nothing is sent
+        if !self.backup_view_open() {
+            for r in presend {
+                self.simulate_request(&r, &[]);
+            }
+        }
+        if live {
+            for r in reads {
+                self.simulate_request(&r, &[]);
+            }
+        }
+        self.render_screen();
+        self.ui().set_focus_info(ss(""));
+    }
+
+    fn display_value(o: &OpenEcu, field: &Field) -> String {
+        let Some(vals) = o.values.get(&field.request) else {
+            return "—".into();
+        };
+        let v = vals.get(&field.text).cloned().flatten().or_else(|| {
+            vals.iter()
+                .find(|(k, _)| k.eq_ignore_ascii_case(&field.text))
+                .and_then(|(_, v)| v.clone())
+        });
+        v.unwrap_or_else(|| "—".into())
+    }
+
+    fn render_screen(&self) {
+        let ui = self.ui();
+        let mut st = self.st.borrow_mut();
+        let db = st.db.clone();
+        let Some(o) = st.open.as_mut() else { return };
+        let Some(si) = o.screen else {
+            ui.set_current_screen(-1);
+            ui.set_screen_title(ss(""));
+            ui.set_screen_items(ModelRc::new(VecModel::from(Vec::<ScreenItem>::new())));
+            ui.set_screen_w(0.0);
+            ui.set_screen_h(0.0);
+            return;
+        };
+        let (items, refs, w, h, bg) = Self::screen_items(o, db.as_ref(), si, &o.inputs);
+        ui.set_screen_w(w);
+        ui.set_screen_h(h);
+        ui.set_screen_bg(bg);
+        ui.set_screen_title(ss(&o.layout.screens[si].name));
+        ui.set_current_screen(si as i32);
+        ui.set_screen_items(ModelRc::new(VecModel::from(items)));
+        o.items = refs;
+    }
+
+    /// Canvas items of a screen with the values read so far.
+    fn screen_items(
+        o: &OpenEcu,
+        db: Option<&Rc<EcuDatabase>>,
+        si: usize,
+        inputs: &HashMap<String, String>,
+    ) -> (Vec<ScreenItem>, Vec<ItemRef>, f32, f32, Color) {
+        let screen: &Screen = &o.layout.screens[si];
+        let mut items: Vec<ScreenItem> = Vec::new();
+        let mut refs: Vec<ItemRef> = Vec::new();
+        let black = Color::from_rgb_u8(0, 0, 0);
+        let font_px = |f: &ddt_core::layout::Font| f.pixel_size(UISCALE) as f32;
+
+        // value shown per data name (displays feed inputs of the same data, as in DDT4All)
+        let mut shown: HashMap<String, String> = HashMap::new();
+        // orange: the ECU did not answer, or the answer has no value for it
+        let mut missing: HashSet<String> = HashSet::new();
+        for d in &screen.displays {
+            let v = Self::display_value(o, d);
+            if o.failed.contains(&d.request) || (o.values.contains_key(&d.request) && v == "—") {
+                missing.insert(d.text.clone());
+            }
+            shown.insert(d.text.clone(), v);
+        }
+
+        // big labels first so that frames sit behind fields
+        let mut labels: Vec<&ddt_core::layout::Label> = screen.labels.iter().collect();
+        labels.sort_by(|a, b| {
+            (b.bbox.width * b.bbox.height).total_cmp(&(a.bbox.width * a.bbox.height))
+        });
+        for l in labels {
+            let (bg, has_bg) = color_of(&l.color, Color::from_argb_u8(0, 0, 0, 0));
+            let (fg, _) = color_of(&l.fontcolor, black);
+            let mut item = ScreenItem {
+                kind: 0,
+                x: (l.bbox.left / UISCALE) as f32,
+                y: (l.bbox.top / UISCALE) as f32,
+                w: (l.bbox.width / UISCALE) as f32,
+                h: (l.bbox.height / UISCALE) as f32,
+                text: ss(&l.text),
+                bg,
+                fg,
+                has_bg,
+                font_px: font_px(&l.font),
+                bold: l.font.bold,
+                italic: l.font.italic,
+                align: l.alignment.trim().parse().unwrap_or(0),
+                index: refs.len() as i32,
+                ..Default::default()
+            };
+            if let Some(pic) = l.picture() {
+                if let Some(img) = db
+                    .and_then(|db| db.read_graphic(&pic))
+                    .and_then(|b| decode_gif(&b))
+                {
+                    item.kind = 4;
+                    item.picture = img;
+                } else {
+                    item.text = ss("");
+                }
+            }
+            items.push(item);
+            refs.push(ItemRef::Label);
+        }
+        for d in &screen.displays {
+            let (bg, has_bg) = color_of(&d.color, Color::from_rgb_u8(255, 255, 255));
+            let (fg, _) = color_of(&d.fontcolor, black);
+            items.push(ScreenItem {
+                kind: 1,
+                x: (d.rect.left / UISCALE) as f32,
+                y: (d.rect.top / UISCALE) as f32,
+                w: (d.rect.width / UISCALE) as f32,
+                h: (d.rect.height / UISCALE) as f32,
+                text: ss(&d.text),
+                value: ss(shown.get(&d.text).cloned().unwrap_or_default()),
+                caption_w: (d.width / UISCALE) as f32,
+                bg,
+                fg,
+                has_bg,
+                font_px: font_px(&d.font),
+                bold: d.font.bold,
+                index: refs.len() as i32,
+                missing: missing.contains(&d.text),
+                ..Default::default()
+            });
+            refs.push(ItemRef::Display {
+                request: d.request.clone(),
+                data: d.text.clone(),
+            });
+        }
+        for inp in &screen.inputs {
+            let (bg, has_bg) = color_of(&inp.color, Color::from_rgb_u8(255, 255, 255));
+            let (fg, _) = color_of(&inp.fontcolor, black);
+            let mut options: Vec<SharedString> = Vec::new();
+            if let Some(data) = o.file.data.get(&inp.text) {
+                let mut labels: Vec<&str> = data.lists.iter().map(|(_, v)| v.as_str()).collect();
+                labels.sort_unstable();
+                labels.dedup();
+                options = labels.into_iter().map(ss).collect();
+            }
+            let read = shown.get(&inp.text).cloned().filter(|v| v != "—");
+            let typed = inputs.get(&inp.text).cloned();
+            // red: the value that will be written differs from the one read
+            let changed = typed.as_ref().is_some_and(|t| Some(t) != read.as_ref());
+            let value = typed.or(read).unwrap_or_default();
+            items.push(ScreenItem {
+                kind: 2,
+                x: (inp.rect.left / UISCALE) as f32,
+                y: (inp.rect.top / UISCALE) as f32,
+                w: (inp.rect.width / UISCALE) as f32,
+                h: (inp.rect.height / UISCALE) as f32,
+                text: ss(&inp.text),
+                value: ss(value),
+                caption_w: (inp.width / UISCALE) as f32,
+                bg,
+                fg,
+                has_bg,
+                font_px: font_px(&inp.font),
+                options: ModelRc::new(VecModel::from(options)),
+                index: refs.len() as i32,
+                changed,
+                missing: !changed && missing.contains(&inp.text),
+                ..Default::default()
+            });
+            refs.push(ItemRef::Input {
+                data: inp.text.clone(),
+            });
+        }
+        for (bi, b) in screen.buttons.iter().enumerate() {
+            items.push(ScreenItem {
+                kind: 3,
+                x: (b.rect.left / UISCALE) as f32,
+                y: (b.rect.top / UISCALE) as f32,
+                w: (b.rect.width / UISCALE) as f32,
+                h: (b.rect.height / UISCALE) as f32,
+                text: ss(&b.text),
+                font_px: font_px(&b.font),
+                bold: b.font.bold,
+                index: refs.len() as i32,
+                ..Default::default()
+            });
+            refs.push(ItemRef::Button(bi));
+        }
+        let (bg, _) = color_of(&screen.color, Color::from_rgb_u8(255, 255, 255));
+        // some layouts are smaller than their content: grow to fit
+        let maxw = items
+            .iter()
+            .map(|i| i.x + i.w)
+            .fold((screen.width / UISCALE) as f32, f32::max);
+        let maxh = items
+            .iter()
+            .map(|i| i.y + i.h)
+            .fold((screen.height / UISCALE) as f32, f32::max);
+        (items, refs, maxw + 8.0, maxh + 8.0, bg)
+    }
+
+    fn input_changed(&self, index: usize, value: String) {
+        let changed = {
+            let mut st = self.st.borrow_mut();
+            let Some(o) = st.open.as_mut() else { return };
+            let Some(ItemRef::Input { data, .. }) = o.items.get(index) else {
+                return;
+            };
+            let data = data.clone();
+            // what the ECU gave for this parameter on this screen
+            let read = o.screen.and_then(|si| {
+                o.layout.screens[si]
+                    .displays
+                    .iter()
+                    .find(|d| d.text == data)
+                    .map(|d| Self::display_value(o, d))
+                    .filter(|v| v != "—")
+            });
+            o.inputs.insert(data, value.clone());
+            read.as_deref() != Some(value.as_str())
+        };
+        // mark the field red without rebuilding the screen (keeps the cursor)
+        let model = self.ui().get_screen_items();
+        if let Some(mut row) = model.row_data(index) {
+            if row.changed != changed || row.value != value.as_str() {
+                row.changed = changed;
+                row.value = ss(&value);
+                model.set_row_data(index, row);
+            }
+        }
+    }
+
+    fn item_focused(&self, index: usize) {
+        let st = self.st.borrow();
+        let Some(o) = st.open.as_ref() else { return };
+        let Some(ItemRef::Display { request, data }) = o.items.get(index) else {
+            return;
+        };
+        let mut info = format!("{request}  ·  {data}");
+        if let (Some(req), Some(d)) = (o.file.request(request), o.file.data.get(data)) {
+            if let Some(di) = req.dataitems.get(data) {
+                let endian = if di.endian.is_empty() {
+                    o.file.endianness.clone()
+                } else {
+                    di.endian.clone()
+                };
+                info.push_str(&format!(
+                    "\n{} {}   ManualRequest={}   NumBits={}   FirstByte={}   BitOffset={}   Endian={}",
+                    tr("Request"),
+                    spaced_hex(&req.sentbytes),
+                    req.manualsend,
+                    d.bitscount,
+                    di.firstbyte,
+                    di.bitoffset,
+                    if endian.is_empty() { "Big".into() } else { endian }
+                ));
+            }
+            if !d.comment.is_empty() {
+                info.push_str(&format!("\n{}", d.comment.trim()));
+            }
+        }
+        drop(st);
+        self.ui().set_focus_info(ss(info));
+    }
+
+    fn button_clicked(&self, index: usize) {
+        let (steps, messages, name) = {
+            let st = self.st.borrow();
+            let Some(o) = st.open.as_ref() else { return };
+            let Some(ItemRef::Button(bi)) = o.items.get(index) else {
+                return;
+            };
+            let Some(si) = o.screen else { return };
+            let b = &o.layout.screens[si].buttons[*bi];
+            (
+                b.send
+                    .iter()
+                    .map(|s| (s.request_name.clone(), s.delay.clone()))
+                    .collect::<Vec<_>>(),
+                b.messages
+                    .iter()
+                    .filter(|m| !m.trim().is_empty())
+                    .cloned()
+                    .collect::<Vec<_>>(),
+                b.text.clone(),
+            )
+        };
+        self.begin(trf("Button “{}”: {} request(s)", &[&name, &steps.len()]));
+        for m in messages {
+            self.log(0, format!("  ℹ {m}"));
+        }
+        for (req, delay) in steps {
+            // inputs of this screen that belong to the request
+            let inputs: Vec<(String, String)> = {
+                let st = self.st.borrow();
+                let o = st.open.as_ref().unwrap();
+                let si = o.screen.unwrap();
+                o.layout.screens[si]
+                    .inputs
+                    .iter()
+                    .filter(|i| i.request == req)
+                    .filter_map(|i| o.inputs.get(&i.text).map(|v| (i.text.clone(), v.clone())))
+                    .collect()
+            };
+            for (k, v) in &inputs {
+                self.log(journal::INFO, format!("{req}: {k} = {v}"));
+            }
+            if delay.trim() != "0" && !delay.trim().is_empty() {
+                self.log(0, trf("  wait {} ms", &[&delay]));
+                if let Ok(ms) = delay.trim().parse::<u64>() {
+                    if self.live() {
+                        self.conn.send(Cmd::Sleep(ms));
+                    }
+                }
+            }
+            self.simulate_request(&req, &inputs);
+        }
+        self.render_screen();
+    }
+
+    /// Build a request, check it against the safety policy, then "send" it
+    /// to the simulated ECU (its default reply).
+    fn simulate_request(&self, name: &str, inputs: &[(String, String)]) {
+        self.run_request(name, inputs, false)
+    }
+
+    /// Like [`simulate_request`]; `manual` marks a request sent from the
+    /// Requests tab. With an adapter the request goes to the ECU.
+    fn run_request(&self, name: &str, inputs: &[(String, String)], manual: bool) {
+        let outcome = {
+            let st = self.st.borrow();
+            let Some(o) = st.open.as_ref() else { return };
+            let Some(req) = o.file.request(name) else {
+                drop(st);
+                self.log(3, trf("  request {} not found", &[&name]));
+                return;
+            };
+            let pairs: Vec<(&str, &str)> = inputs
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_str()))
+                .collect();
+            let stream = o
+                .file
+                .build_request_stream(req, &pairs)
+                .map(|s| s.join(" "));
+            (
+                stream,
+                st.policy.check(&req.sentbytes),
+                req.replybytes.clone(),
+            )
+        };
+        match outcome {
+            (Err(e), _, _) => self.log(3, trf("  ✗ {}: cannot build request: {}", &[&name, &e])),
+            (Ok(stream), SafetyVerdict::Blocked { service }, _) => self.log(
+                2,
+                trf(
+                    "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)",
+                    &[&name, &stream, &format!("{service:02X}")],
+                ),
+            ),
+            (Ok(stream), SafetyVerdict::Malformed, _) => self.log(
+                3,
+                trf("  ✗ {} [{}] is not a valid request", &[&name, &stream]),
+            ),
+            (Ok(stream), SafetyVerdict::Allowed, _) => {
+                // the policy saw the template; check the final bytes too
+                let verdict = self.st.borrow().policy.check(&stream);
+                if verdict != SafetyVerdict::Allowed {
+                    self.log(
+                        2,
+                        trf(
+                            "  ⛔ {} [{}] blocked by the safety policy",
+                            &[&name, &stream],
+                        ),
+                    );
+                    return;
+                }
+                if self.backup_view_open() {
+                    self.log(
+                        journal::INFO,
+                        trf(
+                            "  {}: backup view, nothing is sent (values come from the backup)",
+                            &[&name],
+                        ),
+                    );
+                    return;
+                }
+                if self.live() {
+                    let Some(bytes) = ddt_transport::parse_hex(&stream) else {
+                        return;
+                    };
+                    let mut st = self.st.borrow_mut();
+                    st.next_tag += 1;
+                    let tag = st.next_tag;
+                    st.pending.insert(
+                        tag,
+                        Pending {
+                            request: name.to_string(),
+                            manual,
+                            backup: false,
+                        },
+                    );
+                    drop(st);
+                    self.conn.send(Cmd::Request { tag, bytes });
+                    return;
+                }
+                let is_write = !SafetyPolicy::is_read_hex(&stream);
+                if is_write && self.demo_session() {
+                    // expert mode in demo: still only simulated
+                    self.demo_write(name, &stream, inputs);
+                    return;
+                }
+                self.log(1, format!("  → {name}  {stream}"));
+                let reply = {
+                    let st = self.st.borrow();
+                    let o = st.open.as_ref().unwrap();
+                    let href = &st.entries[o.entry].href;
+                    o.file
+                        .request(name)
+                        .map(|r| st.demo_ecu.reply(href, &o.file, r))
+                        .unwrap_or_default()
+                };
+                self.log(
+                    4,
+                    format!("  ← {}  ({})", spaced_hex(&reply), tr("simulated")),
+                );
+                let mut st = self.st.borrow_mut();
+                let o = st.open.as_mut().unwrap();
+                if let Some(req) = o.file.request(name) {
+                    if let Ok(v) = o.file.decode_reply(req, &reply) {
+                        o.values.insert(name.to_string(), v);
+                    }
+                }
+            }
+        }
+    }
+
+    // ---------- connection ----------
+
+    /// Select the open ECU on the adapter (`ecu_file.connect_to_hardware`).
+    fn select_live_ecu(&self) {
+        let sel = {
+            let st = self.st.borrow();
+            let Some(o) = st.open.as_ref() else { return };
+            let e = &st.entries[o.entry];
+            let obd = o.file.obd.clone().unwrap_or_default();
+            let proto = obd.protocol.to_uppercase();
+            if !(proto.is_empty() || proto == "CAN") {
+                Err(obd.protocol.clone())
+            } else {
+                let ids = match (&obd.send_id, &obd.recv_id) {
+                    (Some(t), Some(r)) if !t.is_empty() && !r.is_empty() => {
+                        Some((t.clone(), r.clone()))
+                    }
+                    _ => st.catalog.can_ids(&e.addr),
+                };
+                let speed = match obd.baudrate {
+                    Some(250000) => CanSpeed::K250,
+                    Some(10400) => CanSpeed::Auto,
+                    _ => CanSpeed::K500,
+                };
+                Ok((e.name.clone(), ids, speed))
+            }
+        };
+        match sel {
+            Err(p) => self.log(
+                journal::ERROR,
+                trf(
+                    "{} ECUs are not supported by the adapter driver yet (CAN only in this version)",
+                    &[&p],
+                ),
+            ),
+            Ok((_, None, _)) => self.log(
+                journal::ERROR,
+                tr("No CAN identifiers known for this ECU"),
+            ),
+            Ok((label, Some((tx, rx)), speed)) => {
+                self.conn.send(Cmd::Select {
+                    label,
+                    tx,
+                    rx,
+                    speed,
+                });
+                // default diagnostic session, like DDT4All (10 C0)
+                self.send_raw_request("10C0");
+            }
+        }
+    }
+
+    /// Send a request that is not in the ECU file (session start).
+    fn send_raw_request(&self, hex: &str) {
+        let Some(bytes) = ddt_transport::parse_hex(hex) else {
+            return;
+        };
+        let mut st = self.st.borrow_mut();
+        st.next_tag += 1;
+        let tag = st.next_tag;
+        drop(st);
+        self.conn.send(Cmd::Request { tag, bytes });
+    }
+
+    fn profile_from_ui(&self) -> AdapterProfile {
+        let ui = self.ui();
+        let kind = AdapterKind::ALL
+            .get(ui.get_adapter_index().max(0) as usize)
+            .copied()
+            .unwrap_or_default();
+        let st = self.st.borrow();
+        let port = if kind.uses_tcp() {
+            ui.get_wifi_address().to_string()
+        } else if kind.uses_ble() {
+            st.ble_devices
+                .get(ui.get_port_index().max(0) as usize)
+                .map(|d| d.id.clone())
+                .unwrap_or_default()
+        } else {
+            st.ports
+                .get(ui.get_port_index().max(0) as usize)
+                .map(|p| p.path.clone())
+                .unwrap_or_default()
+        };
+        let baud = ui
+            .get_bauds()
+            .row_data(ui.get_baud_index().max(0) as usize)
+            .and_then(|b| b.parse().ok())
+            .unwrap_or(kind.default_baud());
+        AdapterProfile {
+            name: ui.get_profile_name().to_string(),
+            kind,
+            port,
+            baud,
+        }
+    }
+
+    fn refresh_adapters(&self) {
+        let ui = self.ui();
+        let rows: Vec<AdapterOption> = AdapterKind::ALL
+            .iter()
+            .map(|k| AdapterOption {
+                label: ss(if *k == AdapterKind::Demo {
+                    tr("Demo (no car)")
+                } else {
+                    k.label().to_string()
+                }),
+                hint: ss(match k {
+                    AdapterKind::Demo => tr("simulated ECUs"),
+                    AdapterKind::ElmWifi => tr("TCP, 192.168.0.10:35000"),
+                    AdapterKind::VlinkerMc => tr("do not pair it in the system settings"),
+                    AdapterKind::ElmBluetooth => tr("pair it first, then pick its port"),
+                    _ => tr("USB serial port"),
+                }),
+                available: k.available(),
+            })
+            .collect();
+        ui.set_adapters(ModelRc::new(VecModel::from(rows)));
+        let st = self.st.borrow();
+        let names: Vec<SharedString> = st.settings.profiles.iter().map(|p| ss(&p.name)).collect();
+        ui.set_profiles(ModelRc::new(VecModel::from(names)));
+    }
+
+    /// After a successful BLE connection: keep the device for next time.
+    fn remember_ble_device(&self) {
+        let mut st = self.st.borrow_mut();
+        let p = st.profile.clone();
+        if !p.kind.uses_ble() || p.port.is_empty() {
+            return;
+        }
+        let name = st
+            .ble_devices
+            .iter()
+            .find(|d| d.id == p.port)
+            .map(|d| d.name.clone())
+            .unwrap_or_else(|| p.port.clone());
+        let dev = config::BleDevice {
+            id: p.port.clone(),
+            name: name.clone(),
+        };
+        st.settings
+            .ble_devices
+            .insert(p.kind.label().to_string(), dev);
+        st.settings.save();
+        drop(st);
+        self.log(
+            journal::INFO,
+            trf("Bluetooth LE device remembered: {} ({})", &[&name, &p.port]),
+        );
+    }
+
+    fn scan_ble(&self) {
+        let ui = self.ui();
+        ui.set_ports(ModelRc::new(VecModel::from(vec![ss(tr(
+            "Searching for Bluetooth LE devices…",
+        ))])));
+        ui.set_port_index(0);
+        self.st.borrow_mut().ble_devices.clear();
+        self.conn.send(Cmd::BleScan);
+    }
+
+    /// A Bluetooth LE adapter: offer the device that connected last (or the
+    /// profile's), without a new search. Refresh searches again.
+    fn show_ble(&self, kind: AdapterKind) {
+        let known = {
+            let st = self.st.borrow();
+            let saved = st.settings.ble_devices.get(kind.label()).cloned();
+            let want = (st.profile.kind == kind && !st.profile.port.is_empty())
+                .then(|| st.profile.port.clone());
+            match (want, saved) {
+                (Some(id), Some(s)) if s.id == id => Some(s),
+                (Some(id), _) => Some(config::BleDevice {
+                    name: id.clone(),
+                    id,
+                }),
+                (None, s) => s,
+            }
+        };
+        let Some(dev) = known else {
+            self.scan_ble();
+            return;
+        };
+        let ui = self.ui();
+        ui.set_ports(ModelRc::new(VecModel::from(vec![ss(trf(
+            "{} (last used)",
+            &[&dev.name],
+        ))])));
+        ui.set_port_index(0);
+        self.st.borrow_mut().ble_devices = vec![ddt_transport::ble::BleDevice {
+            id: dev.id,
+            name: dev.name,
+            rssi: None,
+        }];
+    }
+
+    fn refresh_ports(&self) {
+        self.refresh_ports_with(false);
+    }
+
+    /// force: search for BLE devices again even if one is remembered.
+    fn refresh_ports_with(&self, force: bool) {
+        let kind = AdapterKind::ALL
+            .get(self.ui().get_adapter_index().max(0) as usize)
+            .copied()
+            .unwrap_or_default();
+        if kind.uses_ble() {
+            if force {
+                self.scan_ble();
+            } else {
+                self.show_ble(kind);
+            }
+            return;
+        }
+        let ports = list_serial_ports();
+        let ui = self.ui();
+        let want = self.st.borrow().profile.port.clone();
+        let rows: Vec<SharedString> = ports
+            .iter()
+            .map(|p| {
+                if p.hint.is_empty() {
+                    ss(&p.path)
+                } else {
+                    ss(format!("{}  ({})", p.path, p.hint))
+                }
+            })
+            .collect();
+        let idx = ports.iter().position(|p| p.path == want).unwrap_or(0);
+        if rows.is_empty() {
+            ui.set_ports(ModelRc::new(VecModel::from(vec![ss(tr(
+                "no serial port found",
+            ))])));
+        } else {
+            ui.set_ports(ModelRc::new(VecModel::from(rows)));
+        }
+        ui.set_port_index(idx as i32);
+        self.st.borrow_mut().ports = ports;
+    }
+
+    /// Put a profile's values into the start dialog.
+    fn show_profile(&self, p: &AdapterProfile) {
+        let ui = self.ui();
+        let ki = AdapterKind::ALL
+            .iter()
+            .position(|k| *k == p.kind)
+            .unwrap_or(0);
+        ui.set_adapter_index(ki as i32);
+        if p.kind.uses_tcp() && !p.port.is_empty() {
+            ui.set_wifi_address(ss(&p.port));
+        }
+        let bi = (0..ui.get_bauds().row_count())
+            .find(|i| {
+                ui.get_bauds()
+                    .row_data(*i)
+                    .map(|b| b.as_str() == p.baud.to_string())
+                    == Some(true)
+            })
+            .unwrap_or(0);
+        ui.set_baud_index(bi as i32);
+        ui.set_profile_name(ss(&p.name));
+        self.st.borrow_mut().profile = p.clone();
+        self.refresh_ports();
+    }
+
+    fn adapter_changed(&self, index: usize) {
+        let kind = AdapterKind::ALL.get(index).copied().unwrap_or_default();
+        let ui = self.ui();
+        let bi = (0..ui.get_bauds().row_count())
+            .find(|i| {
+                ui.get_bauds()
+                    .row_data(*i)
+                    .map(|b| b.as_str() == kind.default_baud().to_string())
+                    == Some(true)
+            })
+            .unwrap_or(0);
+        ui.set_baud_index(bi as i32);
+        ui.set_check_result(ss(""));
+        if kind.uses_serial() {
+            self.refresh_ports();
+        } else if kind.uses_ble() {
+            self.show_ble(kind);
+        }
+    }
+
+    fn update_connection_text(&self) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        ui.set_connected(st.connected);
+        ui.set_demo(st.demo);
+        ui.set_connection_text(ss(if let Some(b) = &st.backup_view {
+            trf(
+                "Backup: {}",
+                &[&join_parts(&[
+                    &b.meta.ecu,
+                    &b.meta.version,
+                    &b.meta.started,
+                ])],
+            )
+        } else if !st.connected {
+            tr("Not connected")
+        } else if st.demo {
+            tr("Demo mode – no adapter connected")
+        } else {
+            trf("Connected: {}", &[&st.profile.kind.label()])
+        }));
+    }
+
+    /// Start (or restart) the session from the start dialog.
+    fn start_session(&self, with_adapter: bool) {
+        let profile = if with_adapter {
+            self.profile_from_ui()
+        } else {
+            AdapterProfile::demo()
+        };
+        {
+            let mut st = self.st.borrow_mut();
+            st.profile = profile.clone();
+            st.demo = !with_adapter;
+            st.connected = false;
+            st.backup_view = None;
+        }
+        self.ui().set_backup_view(false);
+        self.update_connection_text();
+        if with_adapter {
+            self.journal.borrow_mut().begin(
+                "",
+                &trf("Connecting: {} {}", &[&profile.kind.label(), &profile.port]),
+            );
+            self.ui().set_checking(true);
+            self.ui().set_check_result(ss(tr("Connecting…")));
+        } else {
+            self.journal.borrow_mut().begin("", &tr("Demo mode"));
+            self.ui().set_show_start(false);
+        }
+        self.log_changed();
+        self.conn.send(Cmd::Open(profile));
+    }
+
+    fn start_scan(&self) {
+        let targets: Vec<(String, String, String)> = {
+            let st = self.st.borrow();
+            if !st.connected || st.scanning {
+                return;
+            }
+            let mut addrs: BTreeSet<String> = BTreeSet::new();
+            for e in st.entries.iter().filter(|e| Self::for_vehicle(&st, e)) {
+                if e.protocol == Protocol::Can {
+                    addrs.insert(e.addr.to_uppercase());
+                }
+            }
+            addrs
+                .into_iter()
+                .filter_map(|a| st.catalog.can_ids(&a).map(|(t, r)| (a, t, r)))
+                .collect()
+        };
+        let vehicle = self.ui().get_vehicle_name().to_string();
+        let adapter = {
+            let st = self.st.borrow();
+            let p = &st.profile;
+            let name = if p.name.is_empty() {
+                "-".to_string()
+            } else {
+                p.name.clone()
+            };
+            format!("{} {} ({}: {name})", p.kind.label(), p.port, tr("profile"))
+        };
+        {
+            let mut j = self.journal.borrow_mut();
+            j.begin(
+                "",
+                &trf("Scan CAN: {} addresses ({})", &[&targets.len(), &vehicle]),
+            );
+            j.line(journal::INFO, "", &trf("Adapter: {}", &[&adapter]));
+            let list: Vec<String> = targets
+                .iter()
+                .map(|(a, t, r)| format!("{a} ({t}/{r})"))
+                .collect();
+            j.line(
+                journal::INFO,
+                "",
+                &trf("Addresses: {}", &[&list.join(", ")]),
+            );
+        }
+        self.log_changed();
+        {
+            let mut st = self.st.borrow_mut();
+            st.scanning = true;
+            st.scan_started = Some((std::time::Instant::now(), targets.len()));
+        }
+        let ui = self.ui();
+        ui.set_scanning(true);
+        ui.set_scan_progress(0.0);
+        ui.set_scan_status(ss(tr("Scanning…")));
+        self.conn.send(Cmd::Scan(targets));
+    }
+
+    /// Turn scan answers into vehicle ECUs (`check_ecu2`).
+    fn scan_done(&self, found: Vec<RawIdent>) {
+        let db = self.st.borrow().db.clone();
+        let mut exact = 0;
+        let mut approx = 0;
+        let mut unknown = 0;
+        let answered = found.len();
+        for f in found {
+            let group = self
+                .st
+                .borrow()
+                .catalog
+                .group_name(&f.addr)
+                .unwrap_or("?")
+                .to_string();
+            let detail = format!(
+                "{} {} {} v{}",
+                f.supplier.trim(),
+                f.soft.trim(),
+                f.version.trim(),
+                f.diagversion
+            );
+            let m = db.as_ref().and_then(|db| {
+                db.identify(
+                    &f.bus,
+                    &f.addr,
+                    &f.diagversion,
+                    &f.supplier,
+                    &f.soft,
+                    &f.version,
+                )
+            });
+            let (status, name, href) = match m {
+                Some(IdentMatch::Exact(t)) => {
+                    exact += 1;
+                    (0, t.name.clone(), Some(t.href.clone()))
+                }
+                Some(IdentMatch::Approximate(t)) => {
+                    approx += 1;
+                    (1, t.name.clone(), Some(t.href.clone()))
+                }
+                None => {
+                    unknown += 1;
+                    (3, format!("{group} ({})", tr("no ECU file")), None)
+                }
+            };
+            let (lvl, what) = match status {
+                0 => (journal::OK, tr("Identified ECU")),
+                1 => (journal::INFO, tr("Found ECU (not perfect match)")),
+                _ => (journal::ERROR, tr("Found ECU (no relevant ECU file found)")),
+            };
+            self.journal.borrow_mut().line(
+                lvl,
+                &f.addr,
+                &format!(
+                    "{what}: [{group}] {name}  DIAGVERSION [{}] SUPPLIER [{}] SOFT [{}] VERSION [{}]",
+                    f.diagversion,
+                    f.supplier.trim(),
+                    f.soft.trim(),
+                    f.version.trim()
+                ),
+            );
+            let mut st = self.st.borrow_mut();
+            st.vecus.retain(|v| v.addr != f.addr || v.status == 2);
+            st.vecus.push(VehEcu {
+                name,
+                group,
+                addr: f.addr.clone(),
+                detail,
+                status,
+                href,
+            });
+        }
+        let (secs, asked) = self
+            .st
+            .borrow_mut()
+            .scan_started
+            .take()
+            .map(|(t, n)| (t.elapsed().as_secs_f32(), n))
+            .unwrap_or((0.0, answered));
+        let mut j = self.journal.borrow_mut();
+        j.line(
+            journal::OK,
+            "",
+            &trf(
+                "Scan finished: {} exact, {} approximate, {} without ECU file",
+                &[&exact, &approx, &unknown],
+            ),
+        );
+        j.line(
+            journal::INFO,
+            "",
+            &trf(
+                "{} of {} addresses answered, {} silent, {} s",
+                &[
+                    &answered,
+                    &asked,
+                    &asked.saturating_sub(answered),
+                    &format!("{secs:.1}"),
+                ],
+            ),
+        );
+        drop(j);
+        self.log_changed();
+        {
+            let mut st = self.st.borrow_mut();
+            st.scanning = false;
+            st.vecus
+                .sort_by(|a, b| a.group.cmp(&b.group).then(a.addr.cmp(&b.addr)));
+        }
+        let ui = self.ui();
+        ui.set_scanning(false);
+        ui.set_scan_status(ss(trf(
+            "{} exact, {} approximate, {} without ECU file",
+            &[&exact, &approx, &unknown],
+        )));
+        self.refresh_ecu_list();
+        self.persist_vehicle();
+    }
+
+    fn add_to_vehicle(&self, index: usize) {
+        {
+            let mut st = self.st.borrow_mut();
+            let Some(e) = st.entries.get(index) else {
+                return;
+            };
+            if st
+                .vecus
+                .iter()
+                .any(|v| v.href.as_deref() == Some(e.href.as_str()))
+            {
+                return;
+            }
+            let v = VehEcu {
+                name: e.name.clone(),
+                group: e.group.clone(),
+                addr: e.addr.clone(),
+                detail: proto_name(e.protocol).to_string(),
+                status: 2,
+                href: Some(e.href.clone()),
+            };
+            st.vecus.push(v);
+        }
+        self.refresh_ecu_list();
+        self.persist_vehicle();
+    }
+
+    fn vehicle_ecu_selected(&self, index: usize) {
+        let entry = {
+            let st = self.st.borrow();
+            st.vecus
+                .get(index)
+                .and_then(|v| v.href.as_deref())
+                .and_then(|h| st.entries.iter().position(|e| e.href == h))
+        };
+        match entry {
+            Some(e) => self.open_ecu(e),
+            None => self.log(
+                journal::ERROR,
+                tr("No ECU file for this module in the database"),
+            ),
+        }
+    }
+
+    fn save_ecu_list(&self) {
+        let Some(path) = rfd::FileDialog::new()
+            .set_title(tr("Save ECU list"))
+            .set_file_name("mycar.ecus.json")
+            .add_filter("ECU list", &["json", "ecu"])
+            .save_file()
+        else {
+            return;
+        };
+        let list = self.st.borrow().vecus.clone();
+        match serde_json::to_vec_pretty(&list).map(|b| std::fs::write(&path, b)) {
+            Ok(Ok(())) => self.log(journal::OK, trf("ECU list saved: {}", &[&path.display()])),
+            _ => self.log(journal::ERROR, trf("Cannot write {}", &[&path.display()])),
+        }
+    }
+
+    fn load_ecu_list(&self) {
+        let Some(path) = rfd::FileDialog::new()
+            .set_title(tr("Load ECU list"))
+            .add_filter("ECU list", &["json", "ecu"])
+            .pick_file()
+        else {
+            return;
+        };
+        let bytes = std::fs::read(&path).unwrap_or_default();
+        // our format, or DDT4All's .ecu ([[name, ecu file name], ...])
+        let list: Option<Vec<VehEcu>> = serde_json::from_slice(&bytes).ok().or_else(|| {
+            let old: Vec<(String, String)> = serde_json::from_slice(&bytes).ok()?;
+            let st = self.st.borrow();
+            Some(
+                old.into_iter()
+                    .map(|(label, name)| {
+                        let e = st.entries.iter().find(|e| e.name == name);
+                        VehEcu {
+                            name: if name.is_empty() {
+                                label.clone()
+                            } else {
+                                name.clone()
+                            },
+                            group: e.map(|e| e.group.clone()).unwrap_or_default(),
+                            addr: e.map(|e| e.addr.clone()).unwrap_or_default(),
+                            detail: label,
+                            status: 2,
+                            href: e.map(|e| e.href.clone()),
+                        }
+                    })
+                    .collect(),
+            )
+        });
+        match list {
+            Some(l) => {
+                self.log(journal::OK, trf("ECU list loaded: {} ECUs", &[&l.len()]));
+                self.st.borrow_mut().vecus = l;
+                self.ui().set_side_tab(0);
+                self.refresh_ecu_list();
+                self.persist_vehicle();
+            }
+            None => self.log(journal::ERROR, trf("Cannot read {}", &[&path.display()])),
+        }
+    }
+
+    /// Handle what the connection thread reported.
+    fn pump(&self) {
+        while let Ok(ev) = self.conn.rx.try_recv() {
+            match ev {
+                Evt::Opened(Ok(version)) => {
+                    let demo = {
+                        let mut st = self.st.borrow_mut();
+                        st.connected = true;
+                        st.demo
+                    };
+                    self.update_connection_text();
+                    let ui = self.ui();
+                    ui.set_checking(false);
+                    ui.set_check_result(ss(""));
+                    ui.set_show_start(false);
+                    if demo {
+                        self.log(
+                            journal::INFO,
+                            tr("Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."),
+                        );
+                    } else {
+                        self.log(journal::OK, trf("Adapter ready: {}", &[&version]));
+                        self.remember_ble_device();
+                        // re-read the open ECU from the car
+                        let open = self.st.borrow().open.as_ref().map(|o| o.entry);
+                        if let Some(e) = open {
+                            self.open_ecu(e);
+                        }
+                    }
+                    if self.st.borrow().settings.profiles.is_empty() && !demo {
+                        // remember a working connection
+                        let mut p = self.st.borrow().profile.clone();
+                        if p.name.is_empty() {
+                            p.name = p.kind.label().to_string();
+                        }
+                        let mut st = self.st.borrow_mut();
+                        st.settings.profiles.push(p);
+                        st.settings.last_profile = Some(0);
+                        st.settings.save();
+                    }
+                }
+                Evt::Opened(Err(e)) => {
+                    self.st.borrow_mut().connected = false;
+                    self.update_connection_text();
+                    let ui = self.ui();
+                    ui.set_checking(false);
+                    ui.set_check_result(ss(format!("✗ {e}")));
+                    self.log(journal::ERROR, trf("Connection failed: {}", &[&e]));
+                }
+                Evt::Checked { ok, text } => {
+                    let ui = self.ui();
+                    ui.set_checking(false);
+                    ui.set_check_result(ss(if ok {
+                        format!("✓ {text}")
+                    } else {
+                        format!("✗ {text}")
+                    }));
+                    self.log(
+                        if ok { journal::OK } else { journal::ERROR },
+                        trf("Connection check: {}", &[&text]),
+                    );
+                }
+                Evt::Trace(lines) => {
+                    let mut j = self.journal.borrow_mut();
+                    for t in &lines {
+                        j.trace(t);
+                    }
+                    drop(j);
+                    self.log_changed();
+                }
+                Evt::ScanProgress { done, total, addr } => {
+                    let ui = self.ui();
+                    ui.set_scan_progress(if total > 0 {
+                        done as f32 / total as f32
+                    } else {
+                        1.0
+                    });
+                    let group = self
+                        .st
+                        .borrow()
+                        .catalog
+                        .group_name(&addr)
+                        .unwrap_or("")
+                        .to_string();
+                    ui.set_scan_status(ss(trf(
+                        "Scanning {}/{}: {} {}",
+                        &[&done, &total, &addr, &group],
+                    )));
+                    if !addr.is_empty() {
+                        self.journal.borrow_mut().line(
+                            journal::INFO,
+                            &addr,
+                            &trf(
+                                "Scanning {}/{}: {} {}",
+                                &[&(done + 1), &total, &addr, &group],
+                            ),
+                        );
+                        self.log_changed();
+                    }
+                }
+                Evt::ScanDone(found) => self.scan_done(found),
+                Evt::Reply { tag, result } => {
+                    let pending = self.st.borrow_mut().pending.remove(&tag);
+                    let Some(p) = pending else { continue };
+                    if p.backup {
+                        self.backup_reply(&p.request, result);
+                        continue;
+                    }
+                    let blocked = matches!(result, Err(SessionError::Blocked { .. }));
+                    if !blocked {
+                        let mut st = self.st.borrow_mut();
+                        if let Some(o) = st.open.as_mut() {
+                            let answered = matches!(&result, Ok(r) if !r.is_empty() && r.first() != Some(&0x7F));
+                            let mut decoded = false;
+                            if let (true, Some(req), Ok(reply)) =
+                                (answered, o.file.request(&p.request), &result)
+                            {
+                                let hex = ddt_transport::hex_spaced(reply);
+                                if let Ok(v) = o.file.decode_reply(req, &hex) {
+                                    o.values.insert(p.request.clone(), v);
+                                    decoded = true;
+                                }
+                            }
+                            o.mark(&p.request, decoded);
+                        }
+                    }
+                    if !blocked {
+                        self.render_screen();
+                    }
+                    match result {
+                        Ok(reply) if reply.first() != Some(&0x7F) => {
+                            if p.manual {
+                                self.refresh_request_detail();
+                            }
+                        }
+                        Ok(_) => {}
+                        Err(SessionError::Blocked { service }) => self.log(
+                            journal::BLOCKED,
+                            trf(
+                                "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)",
+                                &[&p.request, &"", &format!("{service:02X}")],
+                            ),
+                        ),
+                        Err(e) => self.log(journal::ERROR, format!("{}: {e}", p.request)),
+                    }
+                }
+                Evt::BleDevices(r) => {
+                    let ui = self.ui();
+                    match r {
+                        Ok(list) if !list.is_empty() => {
+                            let want = self.st.borrow().profile.port.clone();
+                            let rows: Vec<SharedString> = list
+                                .iter()
+                                .map(|d| match d.rssi {
+                                    Some(r) => ss(format!("{}  ({r} dBm)", d.name)),
+                                    None => ss(&d.name),
+                                })
+                                .collect();
+                            let idx = list.iter().position(|d| d.id == want).unwrap_or(0);
+                            ui.set_ports(ModelRc::new(VecModel::from(rows)));
+                            ui.set_port_index(idx as i32);
+                            self.st.borrow_mut().ble_devices = list;
+                        }
+                        Ok(_) => {
+                            ui.set_ports(ModelRc::new(VecModel::from(vec![ss(tr(
+                                "no Bluetooth LE device found",
+                            ))])));
+                        }
+                        Err(e) => {
+                            ui.set_ports(ModelRc::new(VecModel::from(vec![ss(&e)])));
+                            self.log(journal::ERROR, e);
+                        }
+                    }
+                }
+                Evt::Closed => {
+                    self.st.borrow_mut().connected = false;
+                    self.update_connection_text();
+                    self.log(journal::INFO, tr("Disconnected"));
+                }
+            }
+        }
+    }
+
+    // ---------- quitting ----------
+
+    /// Something is going on with the vehicle: a live connection, a backup,
+    /// or a request waiting for its answer.
+    fn busy(&self) -> bool {
+        let st = self.st.borrow();
+        (st.connected && !st.demo) || st.backup.is_some() || !st.pending.is_empty()
+    }
+
+    /// File > Exit. With a live session, ask first; then close the adapter
+    /// cleanly before the application ends.
+    fn request_quit(&self, confirmed: bool) {
+        if !confirmed && self.busy() {
+            self.ui().set_show_quit_confirm(true);
+            return;
+        }
+        self.ui().set_show_quit_confirm(false);
+        let live = self.st.borrow().connected;
+        if live {
+            self.conn.send(Cmd::Close);
+            self.log(journal::INFO, tr("Disconnecting before quitting…"));
+            later(600, |_| {
+                let _ = slint::quit_event_loop();
+            });
+        } else {
+            let _ = slint::quit_event_loop();
+        }
+    }
+
+    // ---------- Backup browser ----------
+
+    /// Is the open ECU shown from a backup?
+    fn backup_view_open(&self) -> bool {
+        let st = self.st.borrow();
+        match (&st.backup_view, &st.open) {
+            (Some(b), Some(o)) => st
+                .entries
+                .get(o.entry)
+                .is_some_and(|e| e.href == b.meta.ecu_file),
+            _ => false,
+        }
+    }
+
+    /// Backups are looked up off the UI thread: the folder may sit in a
+    /// cloud-synced Documents folder, where a read can wait for a download
+    /// or for the system's folder access prompt.
+    fn refresh_has_backups(&self) {
+        let root = backup::backup_root();
+        std::thread::spawn(move || {
+            let any = backup::any(&root);
+            let _ = slint::invoke_from_event_loop(move || {
+                with_app(|a| a.ui().set_has_backups(any));
+            });
+        });
+    }
+
+    fn show_backup_browser(&self) {
+        let root = backup::backup_root();
+        let ui = self.ui();
+        ui.set_backup_rows(ModelRc::new(VecModel::from(Vec::<BackupRow>::new())));
+        ui.set_backup_row(-1);
+        ui.set_backup_root(ss(root.display().to_string()));
+        ui.set_backup_loading(true);
+        ui.set_show_backup_browser(true);
+        self.st.borrow_mut().backup_list.clear();
+        std::thread::spawn(move || {
+            let list = backup::list(&root);
+            let _ = slint::invoke_from_event_loop(move || {
+                with_app(|a| a.fill_backup_browser(list));
+            });
+        });
+    }
+
+    fn fill_backup_browser(&self, list: Vec<backup::Saved>) {
+        let rows: Vec<BackupRow> = list
+            .iter()
+            .map(|b| BackupRow {
+                title: ss(join_parts(&[
+                    if b.meta.source == "demo" { "DEMO" } else { "" },
+                    &b.meta.ecu,
+                    &b.meta.version,
+                ])),
+                detail: ss(join_parts(&[
+                    &b.meta.vehicle,
+                    &b.meta.group,
+                    &b.meta.started,
+                ])),
+                counts: ss(trf(
+                    "{} of {} parameters, {} screens",
+                    &[&b.summary.saved, &b.summary.readable, &b.summary.screens],
+                )),
+                folder: ss(b
+                    .folder
+                    .file_name()
+                    .map(|n| n.to_string_lossy().to_string())
+                    .unwrap_or_default()),
+            })
+            .collect();
+        let ui = self.ui();
+        ui.set_backup_rows(ModelRc::new(VecModel::from(rows)));
+        ui.set_backup_row(if list.is_empty() { -1 } else { 0 });
+        ui.set_backup_loading(false);
+        ui.set_has_backups(!list.is_empty());
+        self.st.borrow_mut().backup_list = list;
+    }
+
+    /// Open a backup from the list (index) or from a folder picked by hand.
+    /// The file is read off the UI thread.
+    fn open_backup(&self, folder: PathBuf) {
+        self.ui().set_backup_loading(true);
+        std::thread::spawn(move || {
+            let r = backup::load(&folder);
+            let _ = slint::invoke_from_event_loop(move || {
+                with_app(|a| {
+                    a.ui().set_backup_loading(false);
+                    a.open_backup_loaded(folder, r);
+                });
+            });
+        });
+    }
+
+    fn open_backup_loaded(&self, folder: PathBuf, r: Result<backup::Loaded, String>) {
+        let loaded = match r {
+            Ok(l) => l,
+            Err(e) => {
+                self.log(
+                    journal::ERROR,
+                    trf("Cannot open backup {}: {}", &[&folder.display(), &e]),
+                );
+                return;
+            }
+        };
+        let (entry, has_db) = {
+            let st = self.st.borrow();
+            (
+                st.entries
+                    .iter()
+                    .position(|e| e.href == loaded.meta.ecu_file),
+                st.db.is_some(),
+            )
+        };
+        let Some(entry) = entry else {
+            self.log(
+                journal::ERROR,
+                if has_db {
+                    trf(
+                        "The ECU file of this backup is not in the database: {}",
+                        &[&loaded.meta.ecu_file],
+                    )
+                } else {
+                    tr("Load the database (ecu.zip) first.")
+                },
+            );
+            return;
+        };
+        // the backup is shown without the car: close any connection
+        let was_connected = self.st.borrow().connected;
+        if was_connected {
+            self.conn.send(Cmd::Close);
+        }
+        let meta = loaded.meta.clone();
+        {
+            let mut st = self.st.borrow_mut();
+            st.connected = false;
+            st.demo = false;
+            st.backup_view = Some(loaded);
+        }
+        self.journal
+            .borrow_mut()
+            .begin(&meta.ecu, &trf("Backup opened: {}", &[&folder.display()]));
+        self.log(
+            journal::INFO,
+            trf(
+                "{} – nothing is sent to a vehicle.",
+                &[&join_parts(&[
+                    &meta.vehicle,
+                    &meta.ecu,
+                    &meta.version,
+                    &meta.started,
+                ])],
+            ),
+        );
+        let ui = self.ui();
+        ui.set_backup_view(true);
+        ui.set_show_backup_browser(false);
+        ui.set_show_start(false);
+        self.update_connection_text();
+        self.open_ecu(entry);
+    }
+
+    fn close_backup_view(&self) {
+        self.st.borrow_mut().backup_view = None;
+        self.ui().set_backup_view(false);
+        self.update_connection_text();
+        let open = self.st.borrow().open.as_ref().map(|o| o.entry);
+        if let Some(e) = open {
+            self.open_ecu(e);
+        }
+        self.ui().set_show_start(true);
+    }
+
+    // ---------- Settings: backup and log folders ----------
+
+    fn show_folders(&self) {
+        let ui = self.ui();
+        ui.set_backup_folder(ss(backup::backup_root().display().to_string()));
+        ui.set_log_folder(ss(journal::log_dir().display().to_string()));
+        let st = self.st.borrow();
+        ui.set_backup_folder_default(st.settings.backup_dir.is_none());
+        ui.set_log_folder_default(st.settings.log_dir.is_none());
+    }
+
+    /// which: 0 backups, 1 logs. pick: ask for a folder, else back to the default.
+    fn choose_folder(&self, which: i32, pick: bool) {
+        let chosen = if pick {
+            let current = if which == 0 {
+                backup::backup_root()
+            } else {
+                journal::log_dir()
+            };
+            let title = if which == 0 {
+                tr("Folder for backups")
+            } else {
+                tr("Folder for log files")
+            };
+            match rfd::FileDialog::new()
+                .set_title(title)
+                .set_directory(&current)
+                .pick_folder()
+            {
+                Some(p) => Some(p),
+                None => return,
+            }
+        } else {
+            None
+        };
+        {
+            let mut st = self.st.borrow_mut();
+            if which == 0 {
+                st.settings.backup_dir = chosen;
+            } else {
+                st.settings.log_dir = chosen;
+            }
+            config::set_folders(st.settings.backup_dir.clone(), st.settings.log_dir.clone());
+            st.settings.save();
+        }
+        if which == 1 {
+            let mut j = self.journal.borrow_mut();
+            j.move_to_log_dir();
+            let path = j
+                .path()
+                .map(|p| p.display().to_string())
+                .unwrap_or_default();
+            drop(j);
+            self.ui().set_log_file(ss(&path));
+            self.log(
+                journal::OK,
+                trf("Log folder: {}", &[&journal::log_dir().display()]),
+            );
+        } else {
+            self.log(
+                journal::OK,
+                trf("Backup folder: {}", &[&backup::backup_root().display()]),
+            );
+            self.refresh_has_backups();
+        }
+        self.show_folders();
+    }
+
+    // ---------- vehicle and its ECUs, kept between runs ----------
+
+    fn vehicle_state(&self) -> VehicleState {
+        let st = self.st.borrow();
+        VehicleState {
+            vehicle: st
+                .vehicle
+                .and_then(|i| st.catalog.vehicles.get(i))
+                .map(|v| v.code.clone()),
+            ecus: st.vecus.clone(),
+        }
+    }
+
+    /// Remember the vehicle and its ECUs: for the next start, and with the
+    /// connection profile in use.
+    fn persist_vehicle(&self) {
+        let vs = self.vehicle_state();
+        let mut st = self.st.borrow_mut();
+        let profile = st
+            .settings
+            .last_profile
+            .and_then(|i| st.settings.profiles.get(i))
+            .map(|p| p.name.clone());
+        if let Some(name) = profile {
+            st.settings.profile_vehicles.insert(name, vs.clone());
+        }
+        st.settings.last_vehicle = vs;
+        st.settings.save();
+    }
+
+    /// Put back a saved vehicle and its ECU list.
+    fn apply_vehicle_state(&self, vs: &VehicleState) {
+        {
+            let mut st = self.st.borrow_mut();
+            st.vehicle = vs
+                .vehicle
+                .as_ref()
+                .and_then(|c| st.catalog.vehicles.iter().position(|v| &v.code == c));
+            st.vecus = vs.ecus.clone();
+            st.group_filter = None;
+        }
+        if vs.vehicle.is_some() || !vs.ecus.is_empty() {
+            self.refresh_all();
+            self.log(
+                journal::INFO,
+                trf(
+                    "Vehicle restored: {} with {} ECUs",
+                    &[&self.ui().get_vehicle_name(), &vs.ecus.len()],
+                ),
+            );
+        }
+    }
+
+    // ---------- demo ----------
+
+    /// Demo mode (or no adapter at all): nothing can reach a vehicle.
+    fn demo_session(&self) -> bool {
+        let st = self.st.borrow();
+        st.demo || !st.connected
+    }
+
+    /// A write in demo mode: simulated, remembered, sometimes refused.
+    fn demo_write(&self, name: &str, stream: &str, inputs: &[(String, String)]) {
+        self.log(
+            journal::SENT,
+            format!("  → {name}  {stream}  ({})", tr("demo write, simulated")),
+        );
+        let result = {
+            let mut st = self.st.borrow_mut();
+            let href = st
+                .open
+                .as_ref()
+                .map(|o| st.entries[o.entry].href.clone())
+                .unwrap_or_default();
+            st.demo_ecu.write(&href, stream, inputs)
+        };
+        match result {
+            Ok(reply) => {
+                self.log(journal::OK, format!("  ← {reply}  ({})", tr("simulated")));
+                for (k, v) in inputs {
+                    self.log(journal::OK, trf("  ✓ {} written: {} (demo)", &[k, v]));
+                }
+                // read back what the screen shows
+                let reads: Vec<String> = {
+                    let st = self.st.borrow();
+                    let o = st.open.as_ref().unwrap();
+                    o.file
+                        .requests
+                        .iter()
+                        .filter(|r| r.sendbyte_dataitems.is_empty())
+                        .filter(|r| inputs.iter().any(|(k, _)| r.dataitems.contains_key(k)))
+                        .map(|r| r.name.clone())
+                        .collect()
+                };
+                let mut st = self.st.borrow_mut();
+                let href = st
+                    .open
+                    .as_ref()
+                    .map(|o| st.entries[o.entry].href.clone())
+                    .unwrap_or_default();
+                let mut fresh = Vec::new();
+                if let Some(o) = st.open.as_ref() {
+                    for r in &reads {
+                        if let Some(req) = o.file.request(r) {
+                            let reply = st.demo_ecu.reply(&href, &o.file, req);
+                            if let Ok(v) = o.file.decode_reply(req, &reply) {
+                                fresh.push((r.clone(), v));
+                            }
+                        }
+                    }
+                }
+                if let Some(o) = st.open.as_mut() {
+                    o.values.extend(fresh);
+                }
+            }
+            Err((code, reply)) => self.log(
+                journal::ERROR,
+                format!(
+                    "  ← {reply}  ✗ {} {code:02X} {} ({})",
+                    tr("refused:"),
+                    ddt_transport::nrc::describe(code).unwrap_or(""),
+                    tr("simulated")
+                ),
+            ),
+        }
+    }
+
+    // ---------- ECU backup ----------
+
+    fn start_backup(&self) {
+        let ui = self.ui();
+        let (connected, has_ecu, running) = {
+            let st = self.st.borrow();
+            (st.connected, st.open.is_some(), st.backup.is_some())
+        };
+        if running {
+            ui.set_show_backup(true);
+            return;
+        }
+        if !has_ecu {
+            self.log(
+                journal::ERROR,
+                tr("Open an ECU first, then start the backup."),
+            );
+            return;
+        }
+        if !connected {
+            self.log(
+                journal::ERROR,
+                tr("Connect to the vehicle (or start demo mode) before a backup."),
+            );
+            ui.set_show_start(true);
+            return;
+        }
+        let plan = {
+            let st = self.st.borrow();
+            backup::plan(&st.open.as_ref().unwrap().file)
+        };
+        let n = plan.reads.len();
+        self.begin(trf(
+            "ECU backup (read-only): {} read requests, {} left out",
+            &[&n, &plan.skipped.len()],
+        ));
+        self.st.borrow_mut().backup = Some(BackupRun {
+            plan,
+            next: 0,
+            results: Vec::new(),
+            started: chrono::Local::now(),
+            stop: false,
+            waiting: false,
+        });
+        self.st.borrow_mut().backup_feed.clear();
+        ui.set_backup_report(ss(""));
+        ui.set_backup_path(ss(""));
+        ui.set_backup_progress(0.0);
+        ui.set_backup_running(true);
+        ui.set_backup_status(ss(trf("Reading {} requests…", &[&n])));
+        ui.set_show_backup(true);
+        self.backup_next();
+    }
+
+    /// Send the next read of the backup (demo: answer it at once).
+    fn backup_next(&self) {
+        let live = self.live();
+        let step = {
+            let mut st = self.st.borrow_mut();
+            let Some(b) = st.backup.as_mut() else { return };
+            if b.stop || b.next >= b.plan.reads.len() {
+                None
+            } else {
+                let p = b.plan.reads[b.next].clone();
+                b.next += 1;
+                b.waiting = true;
+                Some((p, b.next, b.plan.reads.len()))
+            }
+        };
+        let Some((p, i, n)) = step else {
+            self.finish_backup();
+            return;
+        };
+        let ui = self.ui();
+        ui.set_backup_progress(i as f32 / n.max(1) as f32 * 0.9);
+        ui.set_backup_status(ss(trf("Reading {}/{}: {}", &[&i, &n, &p.request])));
+        self.backup_feed(format!("→ {}  [{}]", p.request, p.sent));
+        // the plan only holds reads; check each request once more
+        if !backup::allowed(&p.sent) {
+            self.backup_reply(
+                &p.request,
+                Err(SessionError::Blocked {
+                    service: ddt_transport::parse_hex(&p.sent)
+                        .and_then(|b| b.first().copied())
+                        .unwrap_or(0),
+                }),
+            );
+            return;
+        }
+        if live {
+            let Some(bytes) = ddt_transport::parse_hex(&p.sent) else {
+                self.backup_reply(&p.request, Err(SessionError::Malformed));
+                return;
+            };
+            let mut st = self.st.borrow_mut();
+            st.next_tag += 1;
+            let tag = st.next_tag;
+            st.pending.insert(
+                tag,
+                Pending {
+                    request: p.request.clone(),
+                    manual: false,
+                    backup: true,
+                },
+            );
+            drop(st);
+            self.conn.send(Cmd::Request { tag, bytes });
+            return;
+        }
+        // demo: the default reply of the database
+        let reply = {
+            let st = self.st.borrow();
+            st.open
+                .as_ref()
+                .and_then(|o| {
+                    let href = &st.entries[o.entry].href;
+                    o.file
+                        .request(&p.request)
+                        .map(|r| st.demo_ecu.reply(href, &o.file, r))
+                })
+                .unwrap_or_default()
+        };
+        self.log(journal::SENT, format!("  → {}  {}", p.request, p.sent));
+        let bytes = ddt_transport::parse_hex(&reply).unwrap_or_default();
+        self.record_backup(&p.request, Ok(bytes), true);
+        // next one on the next tick, so the window keeps drawing
+        later(15, |a| a.backup_next());
+    }
+
+    /// Show the newest backup lines in the dialog.
+    fn backup_feed(&self, line: String) {
+        let text = {
+            let mut st = self.st.borrow_mut();
+            st.backup_feed.push_back(line);
+            while st.backup_feed.len() > 16 {
+                st.backup_feed.pop_front();
+            }
+            st.backup_feed
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
+        self.ui().set_backup_report(ss(text));
+    }
+
+    /// A reply for the backup came from the adapter.
+    fn backup_reply(&self, request: &str, result: Result<Vec<u8>, SessionError>) {
+        self.record_backup(request, result, false);
+        self.backup_next();
+    }
+
+    fn record_backup(&self, request: &str, result: Result<Vec<u8>, SessionError>, demo: bool) {
+        let mut st = self.st.borrow_mut();
+        let Some(sent) = st.backup.as_ref().and_then(|b| {
+            b.plan
+                .reads
+                .iter()
+                .find(|p| p.request == request)
+                .map(|p| p.sent.clone())
+        }) else {
+            return;
+        };
+        let mut r = backup::ReadResult {
+            request: request.to_string(),
+            sent,
+            reply: None,
+            ok: false,
+            status: String::new(),
+            values: BTreeMap::new(),
+        };
+        let mut line = None;
+        match result {
+            Ok(bytes) if bytes.first() == Some(&0x7F) => {
+                let code = bytes.get(2).copied().unwrap_or(0);
+                r.reply = Some(ddt_transport::hex_spaced(&bytes));
+                r.status = format!(
+                    "NRC {code:02X} {}",
+                    ddt_transport::nrc::describe(code).unwrap_or("")
+                )
+                .trim()
+                .to_string();
+                line = Some((journal::ERROR, format!("  ✗ {request}: {}", r.status)));
+            }
+            Ok(bytes) if bytes.is_empty() => {
+                r.status = "no reply".into();
+                line = Some((journal::ERROR, format!("  ✗ {request}: no reply")));
+            }
+            Ok(bytes) => {
+                let hex = ddt_transport::hex_spaced(&bytes);
+                r.reply = Some(hex.clone());
+                if let Some(o) = st.open.as_mut() {
+                    if let Some(req) = o.file.request(request) {
+                        match o.file.decode_reply(req, &hex) {
+                            Ok(v) => {
+                                r.ok = true;
+                                r.status = "OK".into();
+                                r.values = v.clone();
+                                o.values.insert(request.to_string(), v);
+                            }
+                            Err(e) => r.status = format!("decode: {e}"),
+                        }
+                    }
+                }
+                if demo {
+                    line = Some((journal::OK, format!("  ← {hex}  ({})", tr("simulated"))));
+                }
+            }
+            Err(e) => {
+                r.status = e.to_string();
+                line = Some((journal::ERROR, format!("  ✗ {request}: {e}")));
+            }
+        }
+        if let Some(o) = st.open.as_mut() {
+            o.mark(request, r.ok);
+        }
+        let feed = if r.ok {
+            format!(
+                "   ✓ {} {}",
+                r.values.values().filter(|v| v.is_some()).count(),
+                tr("values")
+            )
+        } else {
+            format!("   ✗ {}", r.status)
+        };
+        if let Some(b) = st.backup.as_mut() {
+            b.results.push(r);
+            b.waiting = false;
+        }
+        drop(st);
+        self.backup_feed(feed);
+        if let Some((lvl, text)) = line {
+            self.log(lvl, text);
+        }
+    }
+
+    fn stop_backup(&self) {
+        if let Some(b) = self.st.borrow_mut().backup.as_mut() {
+            b.stop = true;
+        }
+        self.log(journal::INFO, tr("Backup stopped by the user"));
+        let waiting = self.st.borrow().backup.as_ref().is_some_and(|b| b.waiting);
+        if !waiting {
+            self.finish_backup();
+        }
+    }
+
+    /// Write the files, draw every screen and show the report.
+    fn finish_backup(&self) {
+        let Some(run) = self.st.borrow_mut().backup.take() else {
+            return;
+        };
+        let ui = self.ui();
+        ui.set_backup_progress(0.92);
+        ui.set_backup_status(ss(tr("Saving screens and report…")));
+        let finished = chrono::Local::now();
+        let (meta, folder, mut rep, shots) = {
+            let st = self.st.borrow();
+            let o = st.open.as_ref().unwrap();
+            let e = &st.entries[o.entry];
+            let vehicle = st
+                .vehicle
+                .and_then(|i| st.catalog.vehicles.get(i))
+                .map(|v| v.name.clone())
+                .unwrap_or_default();
+            let group = if e.group.is_empty() {
+                st.catalog.group_name(&e.addr).unwrap_or("").to_string()
+            } else {
+                e.group.clone()
+            };
+            // version: what the scan found for this ECU, else its only identification
+            let version = st
+                .vecus
+                .iter()
+                .find(|v| v.href.as_deref() == Some(e.href.as_str()) && !v.detail.is_empty())
+                .map(|v| v.detail.clone())
+                .or_else(|| match e.idents.as_slice() {
+                    [one] => Some(one.version.clone()),
+                    _ => None,
+                })
+                .unwrap_or_default();
+            let meta = backup::Meta {
+                vehicle: vehicle.clone(),
+                group: group.clone(),
+                ecu: e.name.clone(),
+                version: version.clone(),
+                ecu_file: e.href.clone(),
+                address: e.addr.clone(),
+                protocol: proto_name(e.protocol).to_string(),
+                adapter: if st.demo {
+                    "demo".into()
+                } else {
+                    format!("{} {}", st.profile.kind.label(), st.profile.port)
+                },
+                source: if st.demo {
+                    "demo (database default replies)"
+                } else {
+                    "vehicle"
+                }
+                .into(),
+                started: run.started.format("%Y-%m-%d %H:%M:%S").to_string(),
+                finished: finished.format("%Y-%m-%d %H:%M:%S").to_string(),
+                application: format!("DDT-Next {}", env!("CARGO_PKG_VERSION")),
+            };
+            let mut parts: Vec<&str> = Vec::new();
+            if st.demo {
+                parts.push("DEMO");
+            }
+            parts.extend([
+                vehicle.as_str(),
+                group.as_str(),
+                e.name.as_str(),
+                version.as_str(),
+            ]);
+            let folder = backup::backup_root().join(backup::folder_name(&parts, &run.started));
+            let rep = backup::summarize(&o.file, &run.plan, &run.results);
+            // screen pictures: every screen with the values read
+            let empty = HashMap::new();
+            let title_base = [vehicle.as_str(), e.name.as_str()]
+                .iter()
+                .filter(|s| !s.is_empty())
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(" · ");
+            let when = run.started.format("%Y-%m-%d %H:%M:%S").to_string();
+            let mut shots = Vec::new();
+            let order: Vec<usize> = {
+                // category order, like the navigation
+                let mut v = Vec::new();
+                for (_, names) in &o.layout.categories {
+                    for n in names {
+                        if let Some(i) = o.layout.screens.iter().position(|s| &s.name == n) {
+                            if !v.contains(&i) {
+                                v.push(i);
+                            }
+                        }
+                    }
+                }
+                for i in 0..o.layout.screens.len() {
+                    if !v.contains(&i) {
+                        v.push(i);
+                    }
+                }
+                v
+            };
+            for (n, si) in order.into_iter().enumerate() {
+                let (items, _, w, h, bg) = Self::screen_items(o, st.db.as_ref(), si, &empty);
+                let name = &o.layout.screens[si].name;
+                let title = format!("{title_base} · {name} · {when}");
+                let svg = shot::screen_svg(&items, w, h, bg, &title);
+                shots.push((format!("{:02}_{}", n + 1, backup::clean(name)), svg));
+            }
+            (meta, folder, rep, shots)
+        };
+        let total = shots.len();
+        self.backup_feed(trf("Saving {} screen pictures…", &[&total]));
+        // pictures and files on a worker thread: the window stays responsive
+        let plan = run.plan;
+        let results = run.results;
+        std::thread::spawn(move || {
+            let shots_dir = folder.join("screens");
+            let _ = std::fs::create_dir_all(&shots_dir);
+            for (i, (file, svg)) in shots.into_iter().enumerate() {
+                // the vector picture (sharp at any zoom) and one long PNG
+                let res = std::fs::write(shots_dir.join(format!("{file}.svg")), &svg)
+                    .map_err(|e| e.to_string())
+                    .and_then(|_| shot::svg_to_png(&svg))
+                    .and_then(|png| {
+                        std::fs::write(shots_dir.join(format!("{file}.png")), png)
+                            .map_err(|e| e.to_string())
+                    });
+                match &res {
+                    Ok(()) => rep.summary.screens += 1,
+                    Err(_) => rep.summary.screens_failed += 1,
+                }
+                let _ = slint::invoke_from_event_loop(move || {
+                    with_app(|a| a.backup_picture(i + 1, total, &file, res))
+                });
+            }
+            let res = backup::write_files(&folder, &meta, &rep, &plan, &results)
+                .map_err(|e| e.to_string());
+            let _ = slint::invoke_from_event_loop(move || {
+                with_app(|a| a.backup_written(folder, rep.summary, res))
+            });
+        });
+    }
+
+    fn backup_picture(&self, i: usize, n: usize, file: &str, res: Result<(), String>) {
+        let ui = self.ui();
+        ui.set_backup_progress(0.9 + 0.09 * i as f32 / n.max(1) as f32);
+        ui.set_backup_status(ss(trf("Screen picture {}/{}: {}", &[&i, &n, &file])));
+        match res {
+            Ok(()) => self.backup_feed(format!("🖼 {file}.png")),
+            Err(e) => {
+                self.backup_feed(format!("✗ {file}: {e}"));
+                self.log(journal::ERROR, format!("{file}: {e}"));
+            }
+        }
+    }
+
+    fn backup_written(&self, folder: PathBuf, s: backup::Summary, res: Result<String, String>) {
+        self.refresh_has_backups();
+        let ui = self.ui();
+        match res {
+            Ok(text) => {
+                self.log(
+                    journal::OK,
+                    trf(
+                        "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}",
+                        &[&s.saved, &s.readable, &s.failed, &s.screens, &folder.display()],
+                    ),
+                );
+                ui.set_backup_status(ss(trf(
+                    "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures.",
+                    &[&s.saved, &s.parameters, &s.readable, &s.failed, &s.screens],
+                )));
+                ui.set_backup_report(ss(text));
+                ui.set_backup_path(ss(folder.display().to_string()));
+                self.st.borrow_mut().backup_dir = Some(folder);
+            }
+            Err(e) => {
+                self.log(
+                    journal::ERROR,
+                    trf("Backup could not be written: {}", &[&e]),
+                );
+                ui.set_backup_status(ss(trf("Backup could not be written: {}", &[&e])));
+            }
+        }
+        ui.set_backup_progress(1.0);
+        ui.set_backup_running(false);
+        self.render_screen();
+    }
+
+    fn open_backup_folder(&self) {
+        let dir = {
+            let st = self.st.borrow();
+            st.backup_view
+                .as_ref()
+                .map(|b| b.folder.clone())
+                .or_else(|| st.backup_dir.clone())
+                .unwrap_or_else(backup::backup_root)
+        };
+        let _ = std::fs::create_dir_all(&dir);
+        open_path(&dir);
+    }
+
+    // ---------- requests tab ----------
+
+    fn refresh_requests(&self) {
+        let ui = self.ui();
+        let q = ui.get_request_filter().to_lowercase();
+        let mut st = self.st.borrow_mut();
+        let Some(o) = st.open.as_mut() else { return };
+        let mut view = Vec::new();
+        let mut rows = Vec::new();
+        for (i, r) in o.file.requests.iter().enumerate() {
+            if !q.is_empty()
+                && !r.name.to_lowercase().contains(&q)
+                && !r.sentbytes.to_lowercase().contains(&q)
+            {
+                continue;
+            }
+            rows.push(RequestRow {
+                name: ss(&r.name),
+                sent: ss(spaced_hex(&r.sentbytes)),
+                reply: ss(spaced_hex(&r.replybytes)),
+                manual: r.manualsend,
+                inputs: r.sendbyte_dataitems.len() as i32,
+                outputs: r.dataitems.len() as i32,
+                safe: SafetyPolicy::is_read_hex(&r.sentbytes),
+                index: i as i32,
+            });
+            view.push(i);
+        }
+        o.request_view = view;
+        ui.set_requests(ModelRc::new(VecModel::from(rows)));
+        drop(st);
+        self.refresh_request_detail();
+    }
+
+    fn refresh_request_detail(&self) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        let Some(o) = st.open.as_ref() else { return };
+        let sel = ui.get_selected_request();
+        let Some(req): Option<&EcuRequest> = (sel >= 0)
+            .then(|| o.file.requests.get(sel as usize))
+            .flatten()
+        else {
+            ui.set_request_info(ModelRc::new(VecModel::from(Vec::<KeyValue>::new())));
+            ui.set_request_items(ModelRc::new(VecModel::from(Vec::<ItemRow>::new())));
+            return;
+        };
+        let kv = |k: String, v: String| KeyValue {
+            key: ss(k),
+            value: ss(v),
+        };
+        let verdict = match st.policy.check(&req.sentbytes) {
+            SafetyVerdict::Allowed => tr("allowed"),
+            SafetyVerdict::Blocked { .. } => tr("blocked in read-only mode (writes to the ECU)"),
+            SafetyVerdict::Malformed => tr("not a valid request"),
+        };
+        let mut info = vec![
+            kv(tr("Name"), req.name.clone()),
+            kv(tr("Sent bytes"), spaced_hex(&req.sentbytes)),
+            kv(tr("Default reply"), spaced_hex(&req.replybytes)),
+            kv(tr("Min. reply bytes"), req.minbytes.to_string()),
+            kv(tr("Safety"), verdict),
+        ];
+        if !req.sendbyte_dataitems.is_empty() {
+            info.push(kv(
+                tr("Inputs"),
+                req.sendbyte_dataitems
+                    .keys()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            ));
+        }
+        if !req.deny_sds.is_empty() {
+            info.push(kv(tr("Denied sessions"), req.deny_sds.join(", ")));
+        }
+        let items: Vec<ItemRow> = if req.sendbyte_dataitems.is_empty() {
+            Self::reply_rows(o, req)
+        } else {
+            Self::input_rows(o, req)
+        };
+        ui.set_request_info(ModelRc::new(VecModel::from(info)));
+        ui.set_request_items(ModelRc::new(VecModel::from(items)));
+    }
+
+    /// Data items of a read request's reply.
+    fn reply_rows(o: &OpenEcu, req: &EcuRequest) -> Vec<ItemRow> {
+        let vals = o.values.get(&req.name);
+        req.dataitems
+            .iter()
+            .map(|(k, di)| {
+                let bits = o.file.data.get(k).map(|d| d.bitscount).unwrap_or(0);
+                let unit = o
+                    .file
+                    .data
+                    .get(k)
+                    .map(|d| d.unit.clone())
+                    .unwrap_or_default();
+                let v = vals
+                    .and_then(|m| m.get(k).cloned().flatten())
+                    .unwrap_or_else(|| "—".into());
+                ItemRow {
+                    name: ss(k),
+                    value: ss(if unit.is_empty() {
+                        v
+                    } else {
+                        format!("{v} {unit}")
+                    }),
+                    detail: ss(trf(
+                        "byte {}, bit {}, {} bits",
+                        &[&di.firstbyte, &di.bitoffset, &bits],
+                    )),
+                    ..Default::default()
+                }
+            })
+            .collect()
+    }
+
+    /// The value of a parameter as last read from the ECU (any request).
+    fn read_value(o: &OpenEcu, data: &str) -> Option<String> {
+        o.values
+            .values()
+            .find_map(|m| m.get(data).cloned().flatten())
+    }
+
+    /// What a write request would send for `data` if left alone: the value
+    /// read from the ECU, else the database default in its template.
+    fn current_input(o: &OpenEcu, req: &EcuRequest, data: &str) -> String {
+        Self::read_value(o, data)
+            .or_else(|| {
+                let d = o.file.data.get(data)?;
+                let item = req.sendbyte_dataitems.get(data)?;
+                d.display_value(&spaced_hex(&req.sentbytes), item, o.file.endian())
+            })
+            .unwrap_or_default()
+    }
+
+    /// Editable rows for the inputs of a write request.
+    fn input_rows(o: &OpenEcu, req: &EcuRequest) -> Vec<ItemRow> {
+        req.sendbyte_dataitems
+            .iter()
+            .map(|(k, di)| {
+                let d = o.file.data.get(k);
+                let bits = d.map(|d| d.bitscount).unwrap_or(0);
+                let unit = d.map(|d| d.unit.clone()).unwrap_or_default();
+                let mut options: Vec<SharedString> = Vec::new();
+                if let Some(d) = d {
+                    let mut labels: Vec<&str> = d.lists.iter().map(|(_, v)| v.as_str()).collect();
+                    labels.sort_unstable();
+                    labels.dedup();
+                    options = labels.into_iter().map(ss).collect();
+                }
+                let read = Self::current_input(o, req, k);
+                let value = o.inputs.get(k).cloned().unwrap_or_else(|| read.clone());
+                let mut detail = trf(
+                    "byte {}, bit {}, {} bits",
+                    &[&di.firstbyte, &di.bitoffset, &bits],
+                );
+                if !unit.is_empty() {
+                    detail.push_str(&format!(", {unit}"));
+                }
+                ItemRow {
+                    name: ss(k),
+                    changed: value != read,
+                    value: ss(value),
+                    detail: ss(detail),
+                    editable: true,
+                    options: ModelRc::new(VecModel::from(options)),
+                    read: ss(if read.is_empty() { "—".into() } else { read }),
+                }
+            })
+            .collect()
+    }
+
+    /// A value was edited on the Requests tab.
+    fn request_input_changed(&self, row: usize, value: String) {
+        let changed = {
+            let mut st = self.st.borrow_mut();
+            let sel = self.ui().get_selected_request();
+            let Some(o) = st.open.as_mut() else { return };
+            let Some(req) = (sel >= 0)
+                .then(|| o.file.requests.get(sel as usize))
+                .flatten()
+            else {
+                return;
+            };
+            let Some(key) = req.sendbyte_dataitems.keys().nth(row).cloned() else {
+                return;
+            };
+            let read = Self::current_input(o, req, &key);
+            o.inputs.insert(key, value.clone());
+            value != read
+        };
+        let model = self.ui().get_request_items();
+        if let Some(mut r) = model.row_data(row) {
+            if r.changed != changed || r.value != value.as_str() {
+                r.changed = changed;
+                r.value = ss(&value);
+                model.set_row_data(row, r);
+            }
+        }
+    }
+
+    /// Inputs for a manual write: every parameter of the request, edited or
+    /// as read, so the parts left alone keep the ECU's current value.
+    fn request_inputs(&self, index: usize) -> (Vec<(String, String)>, Vec<String>) {
+        let st = self.st.borrow();
+        let Some(o) = st.open.as_ref() else {
+            return (Vec::new(), Vec::new());
+        };
+        let Some(req) = o.file.requests.get(index) else {
+            return (Vec::new(), Vec::new());
+        };
+        let mut inputs = Vec::new();
+        let mut changes = Vec::new();
+        for k in req.sendbyte_dataitems.keys() {
+            let read = Self::current_input(o, req, k);
+            let v = o.inputs.get(k).cloned().unwrap_or_else(|| read.clone());
+            if v != read {
+                changes.push(format!("{k}: {read} → {v}"));
+            }
+            if !v.is_empty() {
+                inputs.push((k.clone(), v));
+            }
+        }
+        (inputs, changes)
+    }
+
+    // ---------- data tab ----------
+
+    fn refresh_data(&self) {
+        let ui = self.ui();
+        let q = ui.get_data_filter().to_lowercase();
+        let mut st = self.st.borrow_mut();
+        let Some(o) = st.open.as_mut() else { return };
+        let mut rows = Vec::new();
+        let mut view = Vec::new();
+        for (name, d) in &o.file.data {
+            if !q.is_empty()
+                && !name.to_lowercase().contains(&q)
+                && !d.comment.to_lowercase().contains(&q)
+            {
+                continue;
+            }
+            let kind = if d.bytesascii {
+                "ASCII"
+            } else if !d.lists.is_empty() {
+                "LIST"
+            } else if d.scaled {
+                "SCALED"
+            } else {
+                "HEX"
+            };
+            let detail = if d.scaled {
+                format!(
+                    "{} bits · x×{} {:+} / {}",
+                    d.bitscount, d.step, d.offset, d.divideby
+                )
+            } else if !d.lists.is_empty() {
+                trf("{} bits · {} values", &[&d.bitscount, &d.lists.len()])
+            } else {
+                format!("{} bits", d.bitscount)
+            };
+            rows.push(DataRow {
+                name: ss(name),
+                kind: ss(kind),
+                detail: ss(detail),
+                unit: ss(&d.unit),
+                comment: ss(&d.comment),
+                index: view.len() as i32,
+            });
+            view.push(name.clone());
+        }
+        o.data_view = view;
+        ui.set_data_rows(ModelRc::new(VecModel::from(rows)));
+        ui.set_selected_data(-1);
+        ui.set_data_info(ModelRc::new(VecModel::from(Vec::<KeyValue>::new())));
+    }
+
+    fn data_selected(&self, index: usize) {
+        let ui = self.ui();
+        let st = self.st.borrow();
+        let Some(o) = st.open.as_ref() else { return };
+        let Some(name) = o.data_view.get(index) else {
+            return;
+        };
+        let Some(d) = o.file.data.get(name) else {
+            return;
+        };
+        let kv = |k: String, v: String| KeyValue {
+            key: ss(k),
+            value: ss(v),
+        };
+        let yes = |b: bool| if b { tr("yes") } else { tr("no") };
+        let mut rows = vec![
+            kv(tr("Name"), name.clone()),
+            kv(
+                tr("Bits / bytes"),
+                format!("{} / {}", d.bitscount, d.bytescount),
+            ),
+            kv(tr("Scaled"), yes(d.scaled)),
+            kv(tr("Signed"), yes(d.signed)),
+            kv(tr("ASCII"), yes(d.bytesascii)),
+        ];
+        if d.scaled {
+            rows.push(kv(
+                tr("Formula"),
+                format!("(x × {} {:+}) / {}", d.step, d.offset, d.divideby),
+            ));
+            if !d.format.is_empty() {
+                rows.push(kv(tr("Format"), d.format.clone()));
+            }
+        }
+        if !d.unit.is_empty() {
+            rows.push(kv(tr("Unit"), d.unit.clone()));
+        }
+        if !d.comment.trim().is_empty() {
+            rows.push(kv(tr("Comment"), d.comment.trim().to_string()));
+        }
+        if !d.description.trim().is_empty() {
+            rows.push(kv(tr("Description"), d.description.trim().to_string()));
+        }
+        let used: Vec<String> = o
+            .file
+            .requests
+            .iter()
+            .filter(|r| r.dataitems.contains_key(name) || r.sendbyte_dataitems.contains_key(name))
+            .map(|r| r.name.clone())
+            .collect();
+        rows.push(kv(tr("Used by"), used.join("\n")));
+        if !d.lists.is_empty() {
+            rows.push(kv(tr("Values"), String::new()));
+            for (k, v) in &d.lists {
+                rows.push(kv(format!("  {k} (0x{k:X})"), v.clone()));
+            }
+        }
+        drop(st);
+        ui.set_selected_data(index as i32);
+        ui.set_data_info(ModelRc::new(VecModel::from(rows)));
+    }
+}
+
+/// CRC-16/X-25 of the VIN, byte-swapped like DDT4All's `vin_crc` plugin.
+/// Open a folder in Finder / Explorer / the file manager.
+fn open_path(dir: &Path) {
+    let opener = if cfg!(target_os = "macos") {
+        "open"
+    } else if cfg!(target_os = "windows") {
+        "explorer"
+    } else {
+        "xdg-open"
+    };
+    let _ = std::process::Command::new(opener).arg(dir).spawn();
+}
+
+fn vin_crc(vin: &str) -> String {
+    let mut crc: u16 = 0xFFFF;
+    for b in vin.trim().to_uppercase().bytes() {
+        crc ^= b as u16;
+        for _ in 0..8 {
+            crc = if crc & 1 != 0 {
+                (crc >> 1) ^ 0x8408
+            } else {
+                crc >> 1
+            };
+        }
+    }
+    let crc = !crc;
+    format!("{:02X}{:02X}", crc & 0xFF, crc >> 8)
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn vin_crc_matches_ddt4all() {
+        // CRC-16/X-25 check value 0x906E, byte-swapped like the Python plugin
+        assert_eq!(super::vin_crc("123456789"), "6E90");
+        assert_eq!(super::vin_crc("VF1BG0F0638123456"), "F8E1");
+    }
+}
+
+/// Run `f` on the app (UI thread only).
+fn with_app(f: impl FnOnce(&App)) {
+    let app = APP.with(|a| a.borrow().clone());
+    if let Some(app) = app {
+        f(&app);
+    }
+}
+
+/// Run `f` on the app after `ms` milliseconds.
+fn later(ms: u64, f: impl FnOnce(&App) + 'static) {
+    slint::Timer::single_shot(std::time::Duration::from_millis(ms), move || with_app(f));
+}
+
+thread_local! {
+    static APP: RefCell<Option<Rc<App>>> = const { RefCell::new(None) };
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let ui = AppWindow::new()?;
+    let settings = config::Settings::load();
+    config::set_folders(settings.backup_dir.clone(), settings.log_dir.clone());
+    Theme::get(&ui).set_dark(settings.dark);
+    ui.set_app_version(ss(env!("CARGO_PKG_VERSION")));
+    if let Some(f) = settings.text_scale {
+        Theme::get(&ui).set_text_scale(f.clamp(0.8, 2.0));
+    }
+    ui.invoke_apply_theme();
+
+    // language: saved choice, else the system's
+    let lang_index = settings
+        .language
+        .as_deref()
+        .and_then(|c| i18n::LANGUAGES.iter().position(|(code, _)| *code == c))
+        .unwrap_or_else(|| {
+            sys_locale::get_locale()
+                .map(|l| i18n::index_for_locale(&l))
+                .unwrap_or(0)
+        });
+    i18n::set_language(lang_index);
+    ui.set_language_index(lang_index as i32);
+
+    let catalog =
+        VehicleCatalog::from_json(include_bytes!("../resources/vehicles.json")).unwrap_or_default();
+    let journal = Journal::open();
+    ui.set_log(ModelRc::from(journal.model.clone()));
+    ui.set_log_file(ss(journal
+        .path()
+        .map(|p| p.display().to_string())
+        .unwrap_or_default()));
+    let conn = Conn::spawn(
+        catalog.dnat.clone(),
+        catalog.snat.clone(),
+        std::sync::Arc::new(|| {
+            let _ = slint::invoke_from_event_loop(|| {
+                APP.with(|a| {
+                    if let Some(app) = a.borrow().as_ref() {
+                        app.pump();
+                    }
+                })
+            });
+        }),
+    );
+
+    let app = Rc::new(App {
+        ui: ui.as_weak(),
+        st: RefCell::new(State {
+            db: None,
+            data_dir: None,
+            catalog,
+            vehicle: None,
+            entries: Vec::new(),
+            open: None,
+            policy: SafetyPolicy::read_only(),
+            settings,
+            group_filter: None,
+            vecus: Vec::new(),
+            connected: false,
+            demo: true,
+            profile: AdapterProfile::demo(),
+            ports: Vec::new(),
+            ble_devices: Vec::new(),
+            pending: HashMap::new(),
+            next_tag: 0,
+            scanning: false,
+            scan_started: None,
+            backup: None,
+            demo_ecu: demo::DemoEcu::default(),
+            backup_view: None,
+            backup_list: Vec::new(),
+            backup_dir: None,
+            backup_feed: Default::default(),
+        }),
+        journal: RefCell::new(journal),
+        conn,
+    });
+    APP.with(|a| *a.borrow_mut() = Some(app.clone()));
+    app.begin(tr("DDT-Next started"));
+    app.refresh_adapters();
+    let last = {
+        let st = app.st.borrow();
+        st.settings
+            .last_profile
+            .and_then(|i| st.settings.profiles.get(i).cloned())
+    };
+    match last {
+        Some(p) => {
+            let i = app.st.borrow().settings.last_profile.unwrap_or(0);
+            ui.set_profile_index(i as i32);
+            app.show_profile(&p);
+        }
+        None => app.refresh_ports(),
+    }
+    app.update_connection_text();
+
+    // ---- callbacks ----
+    let a = app.clone();
+    ui.on_open_database(move || {
+        let start = a.st.borrow().data_dir.clone();
+        let mut dlg =
+            rfd::FileDialog::new().set_title(tr("Choose the folder that contains ecu.zip"));
+        if let Some(s) = start {
+            dlg = dlg.set_directory(s);
+        }
+        if let Some(dir) = dlg.pick_folder() {
+            a.load_database(&dir);
+        }
+    });
+    let a = app.clone();
+    ui.on_vehicle_selected(move |i| {
+        {
+            let mut st = a.st.borrow_mut();
+            st.vehicle = Some(i as usize);
+            st.group_filter = None;
+        }
+        a.refresh_all();
+        a.persist_vehicle();
+    });
+    let a = app.clone();
+    ui.on_vehicle_search(move |q| a.filter_vehicles(&q));
+    let a = app.clone();
+    ui.on_vehicle_all(move || {
+        a.st.borrow_mut().vehicle = None;
+        a.refresh_all();
+        a.persist_vehicle();
+    });
+    let a = app.clone();
+    ui.on_ecu_filter_changed(move |_| a.refresh_ecu_list());
+    let a = app.clone();
+    ui.on_ecu_selected(move |i| a.open_ecu(i as usize));
+    let a = app.clone();
+    ui.on_screen_selected(move |i| a.open_screen(i as usize));
+    let a = app.clone();
+    ui.on_refresh_screen(move || {
+        let cur = a.st.borrow().open.as_ref().and_then(|o| o.screen);
+        if let Some(i) = cur {
+            a.open_screen(i);
+        }
+    });
+    let a = app.clone();
+    ui.on_button_clicked(move |i| a.button_clicked(i as usize));
+    let a = app.clone();
+    ui.on_input_changed(move |i, v| a.input_changed(i as usize, v.to_string()));
+    let a = app.clone();
+    ui.on_item_focused(move |i| a.item_focused(i as usize));
+    let a = app.clone();
+    ui.on_request_selected(move |i| {
+        a.ui().set_selected_request(i);
+        a.refresh_request_detail();
+    });
+    let a = app.clone();
+    ui.on_request_filter_changed(move |_| a.refresh_requests());
+    let a = app.clone();
+    ui.on_request_input_changed(move |row, v| a.request_input_changed(row as usize, v.to_string()));
+    let a = app.clone();
+    ui.on_send_request(move |i| {
+        let name =
+            a.st.borrow()
+                .open
+                .as_ref()
+                .and_then(|o| o.file.requests.get(i as usize).map(|r| r.name.clone()));
+        if let Some(n) = name {
+            a.begin(trf("Manual request {}", &[&n]));
+            let (inputs, changes) = a.request_inputs(i as usize);
+            for c in changes {
+                a.log(journal::INFO, format!("  ✎ {c}"));
+            }
+            a.run_request(&n, &inputs, true);
+            a.refresh_request_detail();
+            a.render_screen();
+        }
+    });
+    let a = app.clone();
+    ui.on_data_selected(move |i| a.data_selected(i as usize));
+    let a = app.clone();
+    ui.on_data_filter_changed(move |_| a.refresh_data());
+    let a = app.clone();
+    ui.on_language_changed(move |i| {
+        i18n::set_language(i as usize);
+        {
+            let mut st = a.st.borrow_mut();
+            st.settings.language = Some(i18n::LANGUAGES[i as usize].0.to_string());
+            st.settings.save();
+        }
+        a.refresh_all();
+    });
+    let a = app.clone();
+    ui.on_request_expert(move |on| {
+        let ui = a.ui();
+        ui.set_expert_mode(false);
+        a.st.borrow_mut().policy.mode = SafetyMode::ReadOnly;
+        a.conn.send(Cmd::Mode(SafetyMode::ReadOnly));
+        if on {
+            ui.invoke_ask_expert();
+        } else {
+            a.log(4, tr("Read-only mode: write requests are blocked."));
+            a.refresh_request_detail();
+        }
+    });
+    let a = app.clone();
+    ui.on_expert_changed(move |on| {
+        let mode = if on {
+            SafetyMode::Expert
+        } else {
+            SafetyMode::ReadOnly
+        };
+        a.st.borrow_mut().policy.mode = mode;
+        a.conn.send(Cmd::Mode(mode));
+        if on {
+            a.log(2, tr("Expert mode enabled: write requests are allowed."));
+        }
+        a.refresh_request_detail();
+    });
+    let a = app.clone();
+    ui.on_clear_log(move || a.journal.borrow_mut().clear_view());
+    let a = app.clone();
+    ui.on_start_backup(move || a.start_backup());
+    let a = app.clone();
+    ui.on_stop_backup(move || a.stop_backup());
+    let a = app.clone();
+    ui.on_open_backup_folder(move || a.open_backup_folder());
+    let a = app.clone();
+    ui.on_text_scale_changed(move |f| {
+        Theme::get(&a.ui()).set_text_scale(f);
+        let mut st = a.st.borrow_mut();
+        st.settings.text_scale = Some(f);
+        st.settings.save();
+    });
+    // ---------- Backup browser ----------
+    app.refresh_has_backups();
+    let a = app.clone();
+    ui.on_show_backup_browser_clicked(move || a.show_backup_browser());
+    let a = app.clone();
+    ui.on_open_backup_row(move |i| {
+        let folder =
+            a.st.borrow()
+                .backup_list
+                .get(i.max(0) as usize)
+                .map(|b| b.folder.clone());
+        if let Some(f) = folder {
+            a.open_backup(f);
+        }
+    });
+    let a = app.clone();
+    ui.on_open_backup_elsewhere(move || {
+        if let Some(f) = rfd::FileDialog::new()
+            .set_title(tr("Choose a backup folder"))
+            .set_directory(backup::backup_root())
+            .pick_folder()
+        {
+            a.open_backup(f);
+        }
+    });
+    let a = app.clone();
+    ui.on_close_backup_view(move || a.close_backup_view());
+
+    // ---------- Settings: folders ----------
+    app.show_folders();
+    let a = app.clone();
+    ui.on_choose_folder(move |which| a.choose_folder(which, true));
+    let a = app.clone();
+    ui.on_reset_folder(move |which| a.choose_folder(which, false));
+    ui.on_open_log_folder(|| {
+        let dir = journal::log_dir();
+        let _ = std::fs::create_dir_all(&dir);
+        let opener = if cfg!(target_os = "macos") {
+            "open"
+        } else if cfg!(target_os = "windows") {
+            "explorer"
+        } else {
+            "xdg-open"
+        };
+        let _ = std::process::Command::new(opener).arg(&dir).spawn();
+    });
+    let a = app.clone();
+    ui.on_group_changed(move |i| {
+        let g = a
+            .ui()
+            .get_groups()
+            .row_data(i.max(0) as usize)
+            .map(|s| s.to_string());
+        a.st.borrow_mut().group_filter = if i <= 0 { None } else { g };
+        a.refresh_ecu_list();
+    });
+    let a = app.clone();
+    ui.on_add_to_vehicle(move |i| a.add_to_vehicle(i as usize));
+    let a = app.clone();
+    ui.on_vehicle_ecu_selected(move |i| a.vehicle_ecu_selected(i as usize));
+    let a = app.clone();
+    ui.on_vehicle_ecu_remove(move |i| {
+        {
+            let mut st = a.st.borrow_mut();
+            if (i as usize) < st.vecus.len() {
+                st.vecus.remove(i as usize);
+            }
+        }
+        a.refresh_ecu_list();
+        a.persist_vehicle();
+    });
+    let a = app.clone();
+    ui.on_clear_vehicle_ecus(move || {
+        a.st.borrow_mut().vecus.clear();
+        a.ui().set_scan_status(ss(""));
+        a.refresh_ecu_list();
+        a.persist_vehicle();
+    });
+    let a = app.clone();
+    ui.on_scan_ecus(move || a.start_scan());
+    let a = app.clone();
+    ui.on_stop_scan(move || {
+        a.conn
+            .stop_scan
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+    });
+    let a = app.clone();
+    ui.on_save_ecu_list(move || a.save_ecu_list());
+    let a = app.clone();
+    ui.on_load_ecu_list(move || a.load_ecu_list());
+    let a = app.clone();
+    ui.on_theme_changed(move |dark| {
+        let ui = a.ui();
+        Theme::get(&ui).set_dark(dark);
+        ui.invoke_apply_theme();
+        let mut st = a.st.borrow_mut();
+        st.settings.dark = dark;
+        st.settings.save();
+    });
+    let a = app.clone();
+    ui.on_adapter_changed(move |i| a.adapter_changed(i as usize));
+    let a = app.clone();
+    ui.on_refresh_ports(move || a.refresh_ports_with(true));
+    let a = app.clone();
+    ui.on_profile_selected(move |i| {
+        let p =
+            a.st.borrow()
+                .settings
+                .profiles
+                .get(i.max(0) as usize)
+                .cloned();
+        if let Some(p) = p {
+            a.show_profile(&p);
+            let vs = {
+                let mut st = a.st.borrow_mut();
+                st.settings.last_profile = Some(i as usize);
+                st.settings.save();
+                st.settings.profile_vehicles.get(&p.name).cloned()
+            };
+            // the profile's vehicle and ECUs
+            if let Some(vs) = vs {
+                a.apply_vehicle_state(&vs);
+                a.persist_vehicle();
+            }
+        }
+    });
+    let a = app.clone();
+    ui.on_save_profile(move || {
+        let p = a.profile_from_ui();
+        let idx = {
+            let mut st = a.st.borrow_mut();
+            let idx = match st.settings.profiles.iter().position(|x| x.name == p.name) {
+                Some(i) => {
+                    st.settings.profiles[i] = p.clone();
+                    i
+                }
+                None => {
+                    st.settings.profiles.push(p.clone());
+                    st.settings.profiles.len() - 1
+                }
+            };
+            st.settings.last_profile = Some(idx);
+            st.settings.save();
+            idx
+        };
+        // the profile keeps the current vehicle and its ECUs
+        a.persist_vehicle();
+        a.refresh_adapters();
+        a.ui().set_profile_index(idx as i32);
+        a.log(journal::OK, trf("Profile saved: {}", &[&p.name]));
+    });
+    let a = app.clone();
+    ui.on_delete_profile(move || {
+        let i = a.ui().get_profile_index();
+        {
+            let mut st = a.st.borrow_mut();
+            if i >= 0 && (i as usize) < st.settings.profiles.len() {
+                let gone = st.settings.profiles.remove(i as usize);
+                st.settings.profile_vehicles.remove(&gone.name);
+                st.settings.last_profile = None;
+                st.settings.save();
+            }
+        }
+        a.refresh_adapters();
+        a.ui().set_profile_index(-1);
+        a.ui().set_profile_name(ss(""));
+    });
+    let a = app.clone();
+    ui.on_check_connection(move || {
+        let p = a.profile_from_ui();
+        let ui = a.ui();
+        ui.set_checking(true);
+        ui.set_check_result(ss(tr("Checking…")));
+        a.journal.borrow_mut().begin(
+            "",
+            &trf("Connection check: {} {}", &[&p.kind.label(), &p.port]),
+        );
+        a.log_changed();
+        a.conn.send(Cmd::Check(p));
+    });
+    let a = app.clone();
+    ui.on_start_session(move |with_adapter| a.start_session(with_adapter));
+    let a = app.clone();
+    ui.on_disconnect(move || a.conn.send(Cmd::Close));
+    let a = app.clone();
+    ui.on_crc_changed(move |vin| {
+        a.ui().set_crc_result(ss(if vin.trim().is_empty() {
+            String::new()
+        } else {
+            vin_crc(&vin)
+        }));
+    });
+    // closing the window only puts it in the Dock / taskbar: a running
+    // session (or a write) is never cut off by a stray click
+    let a = app.clone();
+    ui.window().on_close_requested(move || {
+        a.ui().window().set_minimized(true);
+        a.log(
+            journal::INFO,
+            tr("The window was minimized. Use File > Exit to quit."),
+        );
+        slint::CloseRequestResponse::KeepWindowShown
+    });
+    let a = app.clone();
+    ui.on_quit(move || a.request_quit(false));
+    let a = app.clone();
+    ui.on_confirm_quit(move || a.request_quit(true));
+
+    app.refresh_all();
+    let last_vehicle = app.st.borrow().settings.last_vehicle.clone();
+    app.apply_vehicle_state(&last_vehicle);
+
+    // load the database once the window is up
+    let a = app.clone();
+    slint::Timer::single_shot(std::time::Duration::from_millis(50), move || {
+        let arg = std::env::args_os().nth(1).map(PathBuf::from);
+        let saved = a.st.borrow().settings.data_dir.clone();
+        let dir = arg
+            .into_iter()
+            .chain(saved)
+            .chain(config::candidate_dirs())
+            .find(|d| d.join("ecu.zip").is_file() || d.join("json").is_dir());
+        match dir {
+            Some(d) => a.load_database(&d),
+            None => a.log(
+                3,
+                tr("No ecu.zip found yet. Use “Open…” to pick its folder."),
+            ),
+        }
+    });
+
+    ui.run()?;
+    Ok(())
+}

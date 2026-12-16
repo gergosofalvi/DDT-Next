@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "EKSPERTSKI REŽIM – upis dozvoljen"
+
+msgid "Read only (safe)"
+msgstr "Samo čitanje (bezbedno)"
+
+msgid "All vehicles"
+msgstr "Sva vozila"
+
+msgid "File"
+msgstr "Datoteka"
+
+msgid "Open database…"
+msgstr "Otvori bazu podataka…"
+
+msgid "Load ECU list…"
+msgstr "Učitaj listu ECU…"
+
+msgid "Save ECU list…"
+msgstr "Sačuvaj listu ECU…"
+
+msgid "Open log folder"
+msgstr "Otvori fasciklu dnevnika"
+
+msgid "Settings…"
+msgstr "Podešavanja…"
+
+msgid "Exit"
+msgstr "Izlaz"
+
+msgid "Connection"
+msgstr "Veza"
+
+msgid "Adapter and connection…"
+msgstr "Adapter i veza…"
+
+msgid "Disconnect"
+msgstr "Prekini vezu"
+
+msgid "Scan ECUs"
+msgstr "Skeniraj ECU"
+
+msgid "Tools"
+msgstr "Alati"
+
+msgid "VIN CRC calculator"
+msgstr "VIN CRC kalkulator"
+
+msgid "Back to read-only mode"
+msgstr "Nazad na samo čitanje"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Ekspertski režim (dozvoli upis)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Rezervna kopija ECU (samo čitanje)…"
+
+msgid "Open backup folder"
+msgstr "Otvori fasciklu kopija"
+
+msgid "Backup browser…"
+msgstr "Pregled kopija…"
+
+msgid "Clear log"
+msgstr "Obriši dnevnik"
+
+msgid "View"
+msgstr "Prikaz"
+
+msgid "Light theme"
+msgstr "Svetla tema"
+
+msgid "Dark theme"
+msgstr "Tamna tema"
+
+msgid "Text size"
+msgstr "Veličina teksta"
+
+msgid "Small"
+msgstr "Mala"
+
+msgid "Normal"
+msgstr "Normalna"
+
+msgid "Large"
+msgstr "Velika"
+
+msgid "Extra large"
+msgstr "Vrlo velika"
+
+msgid "Hide log"
+msgstr "Sakrij dnevnik"
+
+msgid "Show log"
+msgstr "Prikaži dnevnik"
+
+msgid "Help"
+msgstr "Pomoć"
+
+msgid "About DDT-Next"
+msgstr "O programu DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Dijagnostika računara"
+
+msgid "Close backup"
+msgstr "Zatvori kopiju"
+
+msgid "Database"
+msgstr "Baza podataka"
+
+msgid "Open…"
+msgstr "Otvori…"
+
+msgid "Vehicle"
+msgstr "Vozilo"
+
+msgid "Vehicle ECUs"
+msgstr "ECU vozila"
+
+msgid "Stop"
+msgstr "Zaustavi"
+
+msgid "Clear"
+msgstr "Obriši"
+
+msgid "exact"
+msgstr "tačno"
+
+msgid "approximate"
+msgstr "približno"
+
+msgid "added by hand"
+msgstr "dodato ručno"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Pritisni „Skeniraj ECU” da pronađeš module automobila, ili dodaj ECU iz baze dugmetom +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Poveži adapter (ili pokreni demo režim) da skeniraš automobil. ECU se mogu dodati i iz baze dugmetom +."
+
+msgid "Search name, group, address, version…"
+msgstr "Pretraga po imenu, grupi, adresi, verziji…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Izaberite računar levo da otvorite njegove ekrane"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Otvorite folder koji sadrži ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Ekrani, zahtevi i definicije podataka dolaze direktno iz ecu.zip. Dok se adapter ne poveže, vrednosti se simuliraju iz podrazumevanih odgovora."
+
+msgid "Backup"
+msgstr "Kopija"
+
+msgid "Screens"
+msgstr "Ekrani"
+
+msgid "Requests"
+msgstr "Zahtevi"
+
+msgid "Data"
+msgstr "Podaci"
+
+msgid "ECU info"
+msgstr "Info o računaru"
+
+msgid "Refresh"
+msgstr "Osveži"
+
+msgid "Fit width"
+msgstr "Prilagodi širini"
+
+msgid "Choose a screen from the list"
+msgstr "Izaberite ekran sa liste"
+
+msgid "Filter requests…"
+msgstr "Filtriraj zahteve…"
+
+msgid "write"
+msgstr "upis"
+
+msgid "manual"
+msgstr "ručno"
+
+msgid "Select a request"
+msgstr "Izaberite zahtev"
+
+msgid "Send to ECU"
+msgstr "Pošalji na ECU"
+
+msgid "Send (simulated)"
+msgstr "Pošalji (simulirano)"
+
+msgid "Values to write"
+msgstr "Vrednosti za upis"
+
+msgid "Data in the reply"
+msgstr "Podaci u odgovoru"
+
+msgid "read: {}"
+msgstr "pročitano: {}"
+
+msgid "Filter data…"
+msgstr "Filtriraj podatke…"
+
+msgid "Select a data item"
+msgstr "Izaberite podatak"
+
+msgid "Log"
+msgstr "Dnevnik"
+
+msgid "Open folder"
+msgstr "Otvori fasciklu"
+
+msgid "Search vehicle…"
+msgstr "Pretraži vozilo…"
+
+msgid "Enable expert mode?"
+msgstr "Uključiti ekspertski režim?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Zahtevi za upis i rutine će takođe biti poslati računaru. Pogrešna vrednost može onesposobiti automobil. Nastavite samo ako tačno znate šta radite."
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Enable"
+msgstr "Uključi"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) VIN-a, kako ga ECU čuvaju posle VIN-a."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "ECU backup (read-only)"
+msgstr "Rezervna kopija ECU (samo čitanje)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Svaki čitljiv parametar se čita i čuva, a svaki ekran se čuva kao slika sa pročitanim vrednostima. Šalju se samo servisi čitanja (17, 18, 19, 1A, 21, 22): ništa se ne upisuje u vozilo."
+
+msgid "Rust edition, version {}"
+msgstr "Rust izdanje, verzija {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Nezavisna aplikacija zasnovana na DDT4All (Cedric Paille i saradnici, GPL-3.0), kompatibilna sa njegovom ECU bazom (ecu.zip). Slobodan softver bez ikakve garancije. Nije povezana sa proizvođačima vozila ni adaptera."
+
+msgid "Welcome to DDT-Next"
+msgstr "Dobro došli u DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Izaberi adapter ili pokreni demo režim bez automobila."
+
+msgid "Light"
+msgstr "Svetla"
+
+msgid "Dark"
+msgstr "Tamna"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Ime profila"
+
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Delete"
+msgstr "Obriši"
+
+msgid "Adapter"
+msgstr "Adapter"
+
+msgid "Backup browser"
+msgstr "Pregled kopija"
+
+msgid "view a saved backup, no car needed"
+msgstr "pregled sačuvane kopije, bez auta"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Brzina"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Checking…"
+msgstr "Provera…"
+
+msgid "Check connection"
+msgstr "Proveri vezu"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Ovaj program koristim na sopstvenu odgovornost. Njegovi autori ne daju nikakvu garanciju i ne odgovaraju za bilo kakvu štetu, povredu ili pogrešnu radnju."
+
+msgid "Accept the statement above to continue."
+msgstr "Prihvati izjavu iznad da bi nastavio."
+
+msgid "Demo mode"
+msgstr "Demo režim"
+
+msgid "Connect"
+msgstr "Poveži"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Otvorite kopiju: modul se otvara, a ekrani prikazuju sačuvane vrednosti. Ništa se ne šalje vozilu. Polja bez odgovora pri kopiranju su narandžasta."
+
+msgid "No backup in this folder yet."
+msgstr "Još nema kopija u ovoj fascikli."
+
+msgid "Reading backups…"
+msgstr "Читање резервних копија…"
+
+msgid "Other folder…"
+msgstr "Druga fascikla…"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Quit DDT-Next?"
+msgstr "Izaći iz DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Vozilo je povezano ili kopija ili zahtev još traje. Izlazak prekida vezu. Sačekajte da se svi zahtevi završe."
+
+msgid "Disconnect and quit"
+msgstr "Prekini i izađi"
+
+msgid "Settings"
+msgstr "Podešavanja"
+
+msgid "Backups"
+msgstr "Rezervne kopije"
+
+msgid "Log files"
+msgstr "Log fajlovi"
+
+msgid "default"
+msgstr "podrazumevano"
+
+msgid "Change…"
+msgstr "Promeni…"
+
+msgid "Default"
+msgstr "Podrazumevano"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Novi unosi odmah idu u novu fasciklu. Postojeće kopije i logovi ostaju gde jesu."
+
+msgid "Loading database…"
+msgstr "Učitavanje baze podataka…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Baza učitana: {} datoteka računara iz {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "Nema ecu.zip u {}"
+
+msgid "Database error: {}"
+msgstr "Greška baze podataka: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} datoteka računara, prikazano {}"
+
+msgid "No database loaded"
+msgstr "Baza podataka nije učitana"
+
+msgid "All categories"
+msgstr "Sve kategorije"
+
+msgid "Cannot open {}: {}"
+msgstr "Nije moguće otvoriti {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Otvoren {}: {} ekrana, {} zahteva, {} podataka"
+
+msgid "OTHER SCREENS"
+msgstr "OSTALI EKRANI"
+
+msgid "This ECU has no screens"
+msgstr "Ovaj računar nema ekrane"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Send ID"
+msgstr "ID slanja"
+
+msgid "Receive ID"
+msgstr "ID prijema"
+
+msgid "Baud rate"
+msgstr "Brzina prenosa"
+
+msgid "Function address"
+msgstr "Funkcionalna adresa"
+
+msgid "Fast init"
+msgstr "Brza inicijalizacija"
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Byte order"
+msgstr "Redosled bajtova"
+
+msgid "Contents"
+msgstr "Sadržaj"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} ekrana, {} zahteva, {} podataka, {} uređaja"
+
+msgid "Vehicles"
+msgstr "Vozila"
+
+msgid "Identifications"
+msgstr "Identifikacije"
+
+msgid "diag version {}, version {}"
+msgstr "diag verzija {}, verzija {}"
+
+msgid "no identification in the database"
+msgstr "nema identifikacije u bazi"
+
+msgid "Screen “{}”"
+msgstr "Ekran „{}”"
+
+msgid "Request"
+msgstr "Zahtev"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Dugme „{}”: {} zahtev(a)"
+
+msgid "  wait {} ms"
+msgstr "  čekaj {} ms"
+
+msgid "  request {} not found"
+msgstr "  zahtev {} nije pronađen"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: zahtev se ne može sastaviti: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] blokiran: servis {} upisuje u računar (samo čitanje)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] nije ispravan zahtev"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] blokiran bezbednosnim pravilom"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: prikaz kopije, ništa se ne šalje (vrednosti iz kopije)"
+
+msgid "simulated"
+msgstr "simulirano"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "{} ECU još nisu podržani u drajveru adaptera (u ovoj verziji samo CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Za ovaj ECU nisu poznati CAN identifikatori"
+
+msgid "Demo (no car)"
+msgstr "Demo (bez automobila)"
+
+msgid "simulated ECUs"
+msgstr "simulirani ECU"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "ne uparuj ga u podešavanjima sistema"
+
+msgid "pair it first, then pick its port"
+msgstr "prvo ga upari, pa izaberi njegov port"
+
+msgid "USB serial port"
+msgstr "USB serijski port"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Bluetooth LE uređaj zapamćen: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Traženje Bluetooth LE uređaja…"
+
+msgid "{} (last used)"
+msgstr "{} (poslednji korišćen)"
+
+msgid "no serial port found"
+msgstr "nije pronađen serijski port"
+
+msgid "Backup: {}"
+msgstr "Kopija: {}"
+
+msgid "Not connected"
+msgstr "Nije povezano"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Demo režim – adapter nije povezan"
+
+msgid "Connected: {}"
+msgstr "Povezano: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Povezivanje: {} {}"
+
+msgid "Connecting…"
+msgstr "Povezivanje…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "CAN skeniranje: {} adresa ({})"
+
+msgid "Adapter: {}"
+msgstr "Adapter: {}"
+
+msgid "Addresses: {}"
+msgstr "Adrese: {}"
+
+msgid "Scanning…"
+msgstr "Skeniranje…"
+
+msgid "no ECU file"
+msgstr "nema ECU datoteke"
+
+msgid "Identified ECU"
+msgstr "ECU prepoznat"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Pronađen ECU (nije tačno poklapanje)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Pronađen ECU (nema odgovarajuće ECU datoteke)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Skeniranje završeno: {} tačnih, {} približnih, {} bez ECU datoteke"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "Odgovorilo {} od {} adresa, {} bez odgovora, {} s"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} tačnih, {} približnih, {} bez ECU datoteke"
+
+msgid "No ECU file for this module in the database"
+msgstr "Nema ECU datoteke za ovaj modul u bazi"
+
+msgid "Save ECU list"
+msgstr "Sačuvaj listu ECU"
+
+msgid "ECU list saved: {}"
+msgstr "Lista ECU sačuvana: {}"
+
+msgid "Cannot write {}"
+msgstr "Ne može da se upiše {}"
+
+msgid "Load ECU list"
+msgstr "Učitaj listu ECU"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Lista ECU učitana: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Ne može da se pročita {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Demo režim: ništa se ne šalje vozilu. Vrednosti dolaze iz podrazumevanih odgovora baze."
+
+msgid "Adapter ready: {}"
+msgstr "Adapter spreman: {}"
+
+msgid "Connection failed: {}"
+msgstr "Povezivanje nije uspelo: {}"
+
+msgid "Connection check: {}"
+msgstr "Provera veze: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Skeniranje {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "nije pronađen Bluetooth LE uređaj"
+
+msgid "Disconnected"
+msgstr "Veza prekinuta"
+
+msgid "Disconnecting before quitting…"
+msgstr "Prekid veze pre izlaska…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} od {} parametara, {} ekrana"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Ne mogu da otvorim kopiju {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "ECU fajl ove kopije nije u bazi: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Prvo učitajte bazu (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Kopija otvorena: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – ništa se ne šalje vozilu."
+
+msgid "Folder for backups"
+msgstr "Fascikla za rezervne kopije"
+
+msgid "Folder for log files"
+msgstr "Fascikla za logove"
+
+msgid "Log folder: {}"
+msgstr "Fascikla logova: {}"
+
+msgid "Backup folder: {}"
+msgstr "Fascikla kopija: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Vozilo vraćeno: {} sa {} ECU"
+
+msgid "demo write, simulated"
+msgstr "demo upis, simuliran"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} upisano: {} (demo)"
+
+msgid "refused:"
+msgstr "odbijeno:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Prvo otvorite ECU, pa pokrenite kopiju."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Pre kopije povežite se sa vozilom (ili pokrenite demo režim)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Kopija ECU (samo čitanje): {} zahteva čitanja, {} izostavljeno"
+
+msgid "Reading {} requests…"
+msgstr "Čitanje {} zahteva…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Čitanje {}/{}: {}"
+
+msgid "values"
+msgstr "vrednosti"
+
+msgid "Backup stopped by the user"
+msgstr "Korisnik je zaustavio kopiju"
+
+msgid "Saving screens and report…"
+msgstr "Čuvanje ekrana i izveštaja…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Čuvanje {} slika ekrana…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Slika ekrana {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Kopija sačuvana: {} od {} čitljivih parametara, {} nije sačuvano, {} ekrana → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Gotovo: sačuvano {} od {} parametara ({} čitljivih, {} nije sačuvano), {} slika ekrana."
+
+msgid "Backup could not be written: {}"
+msgstr "Kopija nije mogla biti upisana: {}"
+
+msgid "allowed"
+msgstr "dozvoljeno"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "blokirano u režimu samo čitanja (upis u računar)"
+
+msgid "not a valid request"
+msgstr "neispravan zahtev"
+
+msgid "Sent bytes"
+msgstr "Poslati bajtovi"
+
+msgid "Default reply"
+msgstr "Podrazumevani odgovor"
+
+msgid "Min. reply bytes"
+msgstr "Min. bajtova odgovora"
+
+msgid "Safety"
+msgstr "Bezbednost"
+
+msgid "Inputs"
+msgstr "Ulazi"
+
+msgid "Denied sessions"
+msgstr "Odbijene sesije"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "bajt {}, bit {}, {} bita"
+
+msgid "{} bits · {} values"
+msgstr "{} bita · {} vrednosti"
+
+msgid "Bits / bytes"
+msgstr "Bitovi / bajtovi"
+
+msgid "Scaled"
+msgstr "Skalirano"
+
+msgid "Signed"
+msgstr "Označeno"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Formula"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Unit"
+msgstr "Jedinica"
+
+msgid "Comment"
+msgstr "Komentar"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "Used by"
+msgstr "Koristi"
+
+msgid "Values"
+msgstr "Vrednosti"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next pokrenut"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Izaberite folder koji sadrži ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Ručni zahtev {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Samo čitanje: zahtevi za upis su blokirani."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Ekspertski režim uključen: zahtevi za upis su dozvoljeni."
+
+msgid "Choose a backup folder"
+msgstr "Izaberite fasciklu kopije"
+
+msgid "Profile saved: {}"
+msgstr "Profil sačuvan: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Provera veze: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Prozor je umanjen. Izlaz: Datoteka > Izlaz."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "ecu.zip još nije pronađen. Izaberite folder pomoću „Otvori…”."
+

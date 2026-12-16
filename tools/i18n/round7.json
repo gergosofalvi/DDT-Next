@@ -1,0 +1,107 @@
+{
+ "hu": {
+  "Vehicle restored: {} with {} ECUs": "Jármű visszatöltve: {}, {} ECU",
+  "profile": "profil",
+  "Adapter: {}": "Adapter: {}",
+  "Addresses: {}": "Címek: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} / {} cím válaszolt, {} néma, {} mp"
+ },
+ "de": {
+  "Vehicle restored: {} with {} ECUs": "Fahrzeug wiederhergestellt: {} mit {} Steuergeräten",
+  "profile": "Profil",
+  "Adapter: {}": "Adapter: {}",
+  "Addresses: {}": "Adressen: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} von {} Adressen antworteten, {} stumm, {} s"
+ },
+ "fr": {
+  "Vehicle restored: {} with {} ECUs": "Véhicule restauré : {} avec {} calculateurs",
+  "profile": "profil",
+  "Adapter: {}": "Adaptateur : {}",
+  "Addresses: {}": "Adresses : {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} adresses sur {} ont répondu, {} muettes, {} s"
+ },
+ "es": {
+  "Vehicle restored: {} with {} ECUs": "Vehículo restaurado: {} con {} ECU",
+  "profile": "perfil",
+  "Adapter: {}": "Adaptador: {}",
+  "Addresses: {}": "Direcciones: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} de {} direcciones respondieron, {} sin respuesta, {} s"
+ },
+ "it": {
+  "Vehicle restored: {} with {} ECUs": "Veicolo ripristinato: {} con {} centraline",
+  "profile": "profilo",
+  "Adapter: {}": "Adattatore: {}",
+  "Addresses: {}": "Indirizzi: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} indirizzi su {} hanno risposto, {} muti, {} s"
+ },
+ "nl": {
+  "Vehicle restored: {} with {} ECUs": "Voertuig hersteld: {} met {} ECU's",
+  "profile": "profiel",
+  "Adapter: {}": "Adapter: {}",
+  "Addresses: {}": "Adressen: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} van {} adressen antwoordden, {} stil, {} s"
+ },
+ "pl": {
+  "Vehicle restored: {} with {} ECUs": "Przywrócono pojazd: {} z {} sterownikami",
+  "profile": "profil",
+  "Adapter: {}": "Adapter: {}",
+  "Addresses: {}": "Adresy: {}",
+  "{} of {} addresses answered, {} silent, {} s": "Odpowiedziało {} z {} adresów, {} bez odpowiedzi, {} s"
+ },
+ "pt": {
+  "Vehicle restored: {} with {} ECUs": "Veículo restaurado: {} com {} ECUs",
+  "profile": "perfil",
+  "Adapter: {}": "Adaptador: {}",
+  "Addresses: {}": "Endereços: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} de {} endereços responderam, {} sem resposta, {} s"
+ },
+ "ro": {
+  "Vehicle restored: {} with {} ECUs": "Vehicul restaurat: {} cu {} ECU",
+  "profile": "profil",
+  "Adapter: {}": "Adaptor: {}",
+  "Addresses: {}": "Adrese: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} din {} adrese au răspuns, {} fără răspuns, {} s"
+ },
+ "ru": {
+  "Vehicle restored: {} with {} ECUs": "Автомобиль восстановлен: {}, блоков: {}",
+  "profile": "профиль",
+  "Adapter: {}": "Адаптер: {}",
+  "Addresses: {}": "Адреса: {}",
+  "{} of {} addresses answered, {} silent, {} s": "Ответили {} из {} адресов, без ответа {}, {} с"
+ },
+ "sr": {
+  "Vehicle restored: {} with {} ECUs": "Vozilo vraćeno: {} sa {} ECU",
+  "profile": "profil",
+  "Adapter: {}": "Adapter: {}",
+  "Addresses: {}": "Adrese: {}",
+  "{} of {} addresses answered, {} silent, {} s": "Odgovorilo {} od {} adresa, {} bez odgovora, {} s"
+ },
+ "tr": {
+  "Vehicle restored: {} with {} ECUs": "Araç geri yüklendi: {}, {} ECU",
+  "profile": "profil",
+  "Adapter: {}": "Adaptör: {}",
+  "Addresses: {}": "Adresler: {}",
+  "{} of {} addresses answered, {} silent, {} s": "{} / {} adres yanıt verdi, {} sessiz, {} sn"
+ },
+ "cs_CZ": {
+  "Vehicle restored: {} with {} ECUs": "Vozidlo obnoveno: {} s {} ECU",
+  "profile": "profil",
+  "Adapter: {}": "Adaptér: {}",
+  "Addresses: {}": "Adresy: {}",
+  "{} of {} addresses answered, {} silent, {} s": "Odpovědělo {} z {} adres, {} bez odpovědi, {} s"
+ },
+ "uk_UA": {
+  "Vehicle restored: {} with {} ECUs": "Автомобіль відновлено: {}, блоків: {}",
+  "profile": "профіль",
+  "Adapter: {}": "Адаптер: {}",
+  "Addresses: {}": "Адреси: {}",
+  "{} of {} addresses answered, {} silent, {} s": "Відповіли {} з {} адрес, без відповіді {}, {} с"
+ },
+ "zh_CN": {
+  "Vehicle restored: {} with {} ECUs": "已恢复车辆：{}，{} 个 ECU",
+  "profile": "配置",
+  "Adapter: {}": "适配器：{}",
+  "Addresses: {}": "地址：{}",
+  "{} of {} addresses answered, {} silent, {} s": "{} / {} 个地址应答，{} 个无应答，{} 秒"
+ }
+}

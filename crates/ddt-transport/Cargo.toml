@@ -1,0 +1,18 @@
+[package]
+name = "ddt-transport"
+description = "DDT-Next vehicle transport: ELM327 family adapters (USB, Bluetooth, WiFi), ISO-TP framing, ECU scan. Every request goes through the core safety policy."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ddt-core = { path = "../ddt-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+serialport = { version = "4", default-features = false }
+btleplug = "0.13"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+futures = "0.3"
+uuid = "1"

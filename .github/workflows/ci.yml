@@ -1,0 +1,128 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  LINUX_DEPS: libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev libudev-dev libdbus-1-dev
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux build deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y $LINUX_DEPS
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --all
+
+  package:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            formats: app,dmg
+          - os: windows-latest
+            formats: nsis
+          - os: ubuntu-22.04
+            formats: appimage,deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: package
+      - name: Linux build deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y $LINUX_DEPS
+      - name: Tag matches the Cargo version
+        shell: bash
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          case "${GITHUB_REF_NAME}" in
+            "v${version}"|"v${version}"-*) echo "tag ${GITHUB_REF_NAME}, version ${version}" ;;
+            *) echo "tag ${GITHUB_REF_NAME} does not match Cargo version ${version}"; exit 1 ;;
+          esac
+      - name: Install cargo-packager
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-packager@0.11
+      - name: Cache packager downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/.cargo-packager
+            ~/AppData/Local/.cargo-packager
+            ~/Library/Caches/.cargo-packager
+          key: cargo-packager-${{ runner.os }}-0.11
+      - name: Build installers
+        shell: bash
+        run: |
+          # downloads (NSIS, AppImage tools) sometimes fail with a 5xx: retry
+          pack() {
+            for i in 1 2 3; do
+              cargo packager --release -p ddt-app --formats "$1" && return 0
+              echo "packaging $1 failed (attempt $i), retrying in 20 s"
+              # cargo-packager caches AppRun as 0744; newer appimagetool
+              # refuses that, so make it world-executable before retrying
+              chmod 755 ~/.cache/.cargo-packager/AppImage/AppRun-* 2>/dev/null || true
+              rm -rf dist/.cargo-packager/appimage
+              sleep 20
+            done
+            return 1
+          }
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            pack deb
+            pack appimage
+          else
+            pack "${{ matrix.formats }}"
+          fi
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir -p out
+          find dist -maxdepth 1 -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' \) -exec cp {} out/ \;
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ runner.os }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: DDT-Next ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: out/*

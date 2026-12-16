@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "EXPERTMODUS – schrijven toegestaan"
+
+msgid "Read only (safe)"
+msgstr "Alleen lezen (veilig)"
+
+msgid "All vehicles"
+msgstr "Alle voertuigen"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "Open database…"
+msgstr "Database openen…"
+
+msgid "Load ECU list…"
+msgstr "ECU-lijst laden…"
+
+msgid "Save ECU list…"
+msgstr "ECU-lijst opslaan…"
+
+msgid "Open log folder"
+msgstr "Logmap openen"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "Connection"
+msgstr "Verbinding"
+
+msgid "Adapter and connection…"
+msgstr "Adapter en verbinding…"
+
+msgid "Disconnect"
+msgstr "Verbinding verbreken"
+
+msgid "Scan ECUs"
+msgstr "ECU's zoeken"
+
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+msgid "VIN CRC calculator"
+msgstr "VIN-CRC-calculator"
+
+msgid "Back to read-only mode"
+msgstr "Terug naar alleen-lezen"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Expertmodus (schrijven toestaan)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "ECU-back-up (alleen lezen)…"
+
+msgid "Open backup folder"
+msgstr "Back-upmap openen"
+
+msgid "Backup browser…"
+msgstr "Back-upbrowser…"
+
+msgid "Clear log"
+msgstr "Log wissen"
+
+msgid "View"
+msgstr "Beeld"
+
+msgid "Light theme"
+msgstr "Licht thema"
+
+msgid "Dark theme"
+msgstr "Donker thema"
+
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Extra large"
+msgstr "Extra groot"
+
+msgid "Hide log"
+msgstr "Log verbergen"
+
+msgid "Show log"
+msgstr "Log tonen"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "About DDT-Next"
+msgstr "Over DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "ECU-diagnose"
+
+msgid "Close backup"
+msgstr "Back-up sluiten"
+
+msgid "Database"
+msgstr "Database"
+
+msgid "Open…"
+msgstr "Openen…"
+
+msgid "Vehicle"
+msgstr "Voertuig"
+
+msgid "Vehicle ECUs"
+msgstr "ECU's van het voertuig"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "exact"
+msgstr "exact"
+
+msgid "approximate"
+msgstr "bij benadering"
+
+msgid "added by hand"
+msgstr "handmatig toegevoegd"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Druk op \"ECU's zoeken\" om de modules van de auto te vinden, of voeg ECU's uit de database toe met +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Sluit een adapter aan (of start de demomodus) om de auto te scannen. ECU's kunnen ook uit de database worden toegevoegd met +."
+
+msgid "Search name, group, address, version…"
+msgstr "Zoek op naam, groep, adres, versie…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Kies links een ECU om de schermen te openen"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Open de map met ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Schermen, verzoeken en datadefinities komen rechtstreeks uit ecu.zip. Zolang er geen adapter is verbonden, worden waarden gesimuleerd uit de standaardantwoorden."
+
+msgid "Backup"
+msgstr "Back-up"
+
+msgid "Screens"
+msgstr "Schermen"
+
+msgid "Requests"
+msgstr "Verzoeken"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "ECU info"
+msgstr "ECU-info"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Fit width"
+msgstr "Passend in breedte"
+
+msgid "Choose a screen from the list"
+msgstr "Kies een scherm uit de lijst"
+
+msgid "Filter requests…"
+msgstr "Verzoeken filteren…"
+
+msgid "write"
+msgstr "schrijven"
+
+msgid "manual"
+msgstr "handmatig"
+
+msgid "Select a request"
+msgstr "Selecteer een verzoek"
+
+msgid "Send to ECU"
+msgstr "Naar ECU sturen"
+
+msgid "Send (simulated)"
+msgstr "Verzenden (gesimuleerd)"
+
+msgid "Values to write"
+msgstr "Te schrijven waarden"
+
+msgid "Data in the reply"
+msgstr "Data in het antwoord"
+
+msgid "read: {}"
+msgstr "gelezen: {}"
+
+msgid "Filter data…"
+msgstr "Data filteren…"
+
+msgid "Select a data item"
+msgstr "Selecteer een data-item"
+
+msgid "Log"
+msgstr "Log"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Search vehicle…"
+msgstr "Voertuig zoeken…"
+
+msgid "Enable expert mode?"
+msgstr "Expertmodus inschakelen?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Schrijfverzoeken en routines worden ook naar de ECU gestuurd. Een verkeerde waarde kan de auto onbruikbaar maken. Ga alleen door als je precies weet wat je doet."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Enable"
+msgstr "Inschakelen"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) van het VIN, zoals -ECU's het na het VIN opslaan."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "ECU backup (read-only)"
+msgstr "ECU-back-up (alleen lezen)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Elke leesbare parameter wordt gelezen en opgeslagen, en elk scherm wordt als afbeelding met de gelezen waarden opgeslagen. Alleen leesdiensten (17, 18, 19, 1A, 21, 22) worden verzonden: er wordt niets naar het voertuig geschreven."
+
+msgid "Rust edition, version {}"
+msgstr "Rust-editie, versie {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Zelfstandige toepassing, gebaseerd op DDT4All (Cedric Paille en bijdragers, GPL-3.0) en compatibel met de ECU-database (ecu.zip). Vrije software zonder enige garantie. Niet verbonden aan voertuig- of adapterfabrikanten."
+
+msgid "Welcome to DDT-Next"
+msgstr "Welkom bij DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Kies een adapter, of start in demomodus zonder auto."
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Profile"
+msgstr "Profiel"
+
+msgid "Profile name"
+msgstr "Profielnaam"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Adapter"
+msgstr "Adapter"
+
+msgid "Backup browser"
+msgstr "Back-upbrowser"
+
+msgid "view a saved backup, no car needed"
+msgstr "bekijk een opgeslagen back-up, zonder auto"
+
+msgid "Port"
+msgstr "Poort"
+
+msgid "Speed"
+msgstr "Snelheid"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Checking…"
+msgstr "Controleren…"
+
+msgid "Check connection"
+msgstr "Verbinding controleren"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Ik gebruik dit programma op eigen risico. De makers geven geen garantie en zijn niet aansprakelijk voor schade, letsel of foutieve handelingen."
+
+msgid "Accept the statement above to continue."
+msgstr "Accepteer de verklaring hierboven om verder te gaan."
+
+msgid "Demo mode"
+msgstr "Demomodus"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Open een back-up: de module opent en de schermen tonen de opgeslagen waarden. Er wordt niets naar een voertuig gestuurd. Velden zonder antwoord bij de back-up zijn oranje."
+
+msgid "No backup in this folder yet."
+msgstr "Nog geen back-up in deze map."
+
+msgid "Reading backups…"
+msgstr "Back-ups lezen…"
+
+msgid "Other folder…"
+msgstr "Andere map…"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Quit DDT-Next?"
+msgstr "DDT-Next afsluiten?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Er is een voertuig verbonden of een back-up of verzoek loopt nog. Afsluiten verbreekt de verbinding. Wacht tot alle verzoeken klaar zijn."
+
+msgid "Disconnect and quit"
+msgstr "Verbreken en afsluiten"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Backups"
+msgstr "Back-ups"
+
+msgid "Log files"
+msgstr "Logbestanden"
+
+msgid "default"
+msgstr "standaard"
+
+msgid "Change…"
+msgstr "Wijzigen…"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Nieuwe logregels gaan meteen naar de nieuwe map. Bestaande back-ups en logs blijven staan."
+
+msgid "Loading database…"
+msgstr "Database laden…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Database geladen: {} ECU-bestanden uit {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "Geen ecu.zip in {}"
+
+msgid "Database error: {}"
+msgstr "Databasefout: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} ECU-bestanden, {} getoond"
+
+msgid "No database loaded"
+msgstr "Geen database geladen"
+
+msgid "All categories"
+msgstr "Alle categorieën"
+
+msgid "Cannot open {}: {}"
+msgstr "Kan {} niet openen: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "{} geopend: {} schermen, {} verzoeken, {} data"
+
+msgid "OTHER SCREENS"
+msgstr "ANDERE SCHERMEN"
+
+msgid "This ECU has no screens"
+msgstr "Deze ECU heeft geen schermen"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Group"
+msgstr "Groep"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Send ID"
+msgstr "Verzend-ID"
+
+msgid "Receive ID"
+msgstr "Ontvang-ID"
+
+msgid "Baud rate"
+msgstr "Baudrate"
+
+msgid "Function address"
+msgstr "Functieadres"
+
+msgid "Fast init"
+msgstr "Snelle init"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nee"
+
+msgid "Byte order"
+msgstr "Bytevolgorde"
+
+msgid "Contents"
+msgstr "Inhoud"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} schermen, {} verzoeken, {} data, {} apparaten"
+
+msgid "Vehicles"
+msgstr "Voertuigen"
+
+msgid "Identifications"
+msgstr "Identificaties"
+
+msgid "diag version {}, version {}"
+msgstr "diagversie {}, versie {}"
+
+msgid "no identification in the database"
+msgstr "geen identificatie in de database"
+
+msgid "Screen “{}”"
+msgstr "Scherm \"{}\""
+
+msgid "Request"
+msgstr "Verzoek"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Knop “{}”: {} verzoek(en)"
+
+msgid "  wait {} ms"
+msgstr "  {} ms wachten"
+
+msgid "  request {} not found"
+msgstr "  verzoek {} niet gevonden"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: verzoek kan niet worden opgebouwd: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] geblokkeerd: dienst {} schrijft naar de ECU (alleen-lezen)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] is geen geldig verzoek"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] geblokkeerd door de veiligheidsregel"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: back-upweergave, er wordt niets verzonden (waarden uit de back-up)"
+
+msgid "simulated"
+msgstr "gesimuleerd"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "{}-ECU's worden nog niet ondersteund door het adapterstuurprogramma (alleen CAN in deze versie)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Geen CAN-ID's bekend voor deze ECU"
+
+msgid "Demo (no car)"
+msgstr "Demo (zonder auto)"
+
+msgid "simulated ECUs"
+msgstr "gesimuleerde ECU's"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "niet koppelen in de systeeminstellingen"
+
+msgid "pair it first, then pick its port"
+msgstr "eerst koppelen, dan de poort kiezen"
+
+msgid "USB serial port"
+msgstr "USB-seriële poort"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Bluetooth LE-apparaat onthouden: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Zoeken naar Bluetooth LE-apparaten…"
+
+msgid "{} (last used)"
+msgstr "{} (laatst gebruikt)"
+
+msgid "no serial port found"
+msgstr "geen seriële poort gevonden"
+
+msgid "Backup: {}"
+msgstr "Back-up: {}"
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Demomodus – geen adapter verbonden"
+
+msgid "Connected: {}"
+msgstr "Verbonden: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Verbinden: {} {}"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "profile"
+msgstr "profiel"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "CAN-scan: {} adressen ({})"
+
+msgid "Adapter: {}"
+msgstr "Adapter: {}"
+
+msgid "Addresses: {}"
+msgstr "Adressen: {}"
+
+msgid "Scanning…"
+msgstr "Scannen…"
+
+msgid "no ECU file"
+msgstr "geen ECU-bestand"
+
+msgid "Identified ECU"
+msgstr "ECU herkend"
+
+msgid "Found ECU (not perfect match)"
+msgstr "ECU gevonden (geen exacte match)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "ECU gevonden (geen passend ECU-bestand)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Scan klaar: {} exact, {} bij benadering, {} zonder ECU-bestand"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "{} van {} adressen antwoordden, {} stil, {} s"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} exact, {} bij benadering, {} zonder ECU-bestand"
+
+msgid "No ECU file for this module in the database"
+msgstr "Geen ECU-bestand voor deze module in de database"
+
+msgid "Save ECU list"
+msgstr "ECU-lijst opslaan"
+
+msgid "ECU list saved: {}"
+msgstr "ECU-lijst opgeslagen: {}"
+
+msgid "Cannot write {}"
+msgstr "Kan niet schrijven: {}"
+
+msgid "Load ECU list"
+msgstr "ECU-lijst laden"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "ECU-lijst geladen: {} ECU's"
+
+msgid "Cannot read {}"
+msgstr "Kan niet lezen: {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Demomodus: er wordt niets naar een voertuig gestuurd. Waarden komen uit de standaardantwoorden van de database."
+
+msgid "Adapter ready: {}"
+msgstr "Adapter gereed: {}"
+
+msgid "Connection failed: {}"
+msgstr "Verbinding mislukt: {}"
+
+msgid "Connection check: {}"
+msgstr "Verbindingscontrole: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Scannen {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "geen Bluetooth LE-apparaat gevonden"
+
+msgid "Disconnected"
+msgstr "Verbinding verbroken"
+
+msgid "Disconnecting before quitting…"
+msgstr "Verbinding verbreken voor afsluiten…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} van {} parameters, {} schermen"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Kan back-up niet openen {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "Het ECU-bestand van deze back-up staat niet in de database: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Laad eerst de database (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Back-up geopend: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – er wordt niets naar een voertuig gestuurd."
+
+msgid "Folder for backups"
+msgstr "Map voor back-ups"
+
+msgid "Folder for log files"
+msgstr "Map voor logbestanden"
+
+msgid "Log folder: {}"
+msgstr "Logmap: {}"
+
+msgid "Backup folder: {}"
+msgstr "Back-upmap: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Voertuig hersteld: {} met {} ECU's"
+
+msgid "demo write, simulated"
+msgstr "demo-schrijfactie, gesimuleerd"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} geschreven: {} (demo)"
+
+msgid "refused:"
+msgstr "geweigerd:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Open eerst een ECU en start daarna de back-up."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Maak verbinding met het voertuig (of start de demomodus) voor een back-up."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "ECU-back-up (alleen lezen): {} leesverzoeken, {} overgeslagen"
+
+msgid "Reading {} requests…"
+msgstr "{} verzoeken lezen…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Lezen {}/{}: {}"
+
+msgid "values"
+msgstr "waarden"
+
+msgid "Backup stopped by the user"
+msgstr "Back-up gestopt door de gebruiker"
+
+msgid "Saving screens and report…"
+msgstr "Schermen en rapport opslaan…"
+
+msgid "Saving {} screen pictures…"
+msgstr "{} schermafbeeldingen opslaan…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Schermafbeelding {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Back-up opgeslagen: {} van {} leesbare parameters, {} niet op te slaan, {} schermen → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Klaar: {} van {} parameters opgeslagen ({} leesbaar, {} niet op te slaan), {} schermafbeeldingen."
+
+msgid "Backup could not be written: {}"
+msgstr "Back-up kon niet worden geschreven: {}"
+
+msgid "allowed"
+msgstr "toegestaan"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "geblokkeerd in alleen-lezen (schrijft naar de ECU)"
+
+msgid "not a valid request"
+msgstr "geen geldig verzoek"
+
+msgid "Sent bytes"
+msgstr "Verzonden bytes"
+
+msgid "Default reply"
+msgstr "Standaardantwoord"
+
+msgid "Min. reply bytes"
+msgstr "Min. antwoordbytes"
+
+msgid "Safety"
+msgstr "Veiligheid"
+
+msgid "Inputs"
+msgstr "Invoer"
+
+msgid "Denied sessions"
+msgstr "Geweigerde sessies"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "byte {}, bit {}, {} bits"
+
+msgid "{} bits · {} values"
+msgstr "{} bits · {} waarden"
+
+msgid "Bits / bytes"
+msgstr "Bits / bytes"
+
+msgid "Scaled"
+msgstr "Geschaald"
+
+msgid "Signed"
+msgstr "Met teken"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Formule"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "Unit"
+msgstr "Eenheid"
+
+msgid "Comment"
+msgstr "Opmerking"
+
+msgid "Description"
+msgstr "Beschrijving"
+
+msgid "Used by"
+msgstr "Gebruikt door"
+
+msgid "Values"
+msgstr "Waarden"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next gestart"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Kies de map met ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Handmatig verzoek {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Alleen-lezen: schrijfverzoeken worden geblokkeerd."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Expertmodus aan: schrijfverzoeken zijn toegestaan."
+
+msgid "Choose a backup folder"
+msgstr "Kies een back-upmap"
+
+msgid "Profile saved: {}"
+msgstr "Profiel opgeslagen: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Verbindingscontrole: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Het venster is geminimaliseerd. Afsluiten via Bestand > Afsluiten."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "Nog geen ecu.zip gevonden. Kies de map met “Openen…”."
+

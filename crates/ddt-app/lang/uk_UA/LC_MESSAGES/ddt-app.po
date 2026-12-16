@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk_UA\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "РЕЖИМ ЕКСПЕРТА – запис дозволено"
+
+msgid "Read only (safe)"
+msgstr "Лише читання (безпечно)"
+
+msgid "All vehicles"
+msgstr "Усі автомобілі"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Open database…"
+msgstr "Відкрити базу даних…"
+
+msgid "Load ECU list…"
+msgstr "Завантажити список ЕБУ…"
+
+msgid "Save ECU list…"
+msgstr "Зберегти список ЕБУ…"
+
+msgid "Open log folder"
+msgstr "Відкрити теку журналів"
+
+msgid "Settings…"
+msgstr "Налаштування…"
+
+msgid "Exit"
+msgstr "Вихід"
+
+msgid "Connection"
+msgstr "Підключення"
+
+msgid "Adapter and connection…"
+msgstr "Адаптер і підключення…"
+
+msgid "Disconnect"
+msgstr "Відключитися"
+
+msgid "Scan ECUs"
+msgstr "Пошук ЕБУ"
+
+msgid "Tools"
+msgstr "Інструменти"
+
+msgid "VIN CRC calculator"
+msgstr "Калькулятор CRC VIN"
+
+msgid "Back to read-only mode"
+msgstr "Повернутися до режиму лише читання"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Експертний режим (дозволити запис)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Резервна копія ЕБК (лише читання)…"
+
+msgid "Open backup folder"
+msgstr "Відкрити теку копій"
+
+msgid "Backup browser…"
+msgstr "Огляд резервних копій…"
+
+msgid "Clear log"
+msgstr "Очистити журнал"
+
+msgid "View"
+msgstr "Вигляд"
+
+msgid "Light theme"
+msgstr "Світла тема"
+
+msgid "Dark theme"
+msgstr "Темна тема"
+
+msgid "Text size"
+msgstr "Розмір тексту"
+
+msgid "Small"
+msgstr "Дрібний"
+
+msgid "Normal"
+msgstr "Звичайний"
+
+msgid "Large"
+msgstr "Великий"
+
+msgid "Extra large"
+msgstr "Дуже великий"
+
+msgid "Hide log"
+msgstr "Сховати журнал"
+
+msgid "Show log"
+msgstr "Показати журнал"
+
+msgid "Help"
+msgstr "Довідка"
+
+msgid "About DDT-Next"
+msgstr "Про DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Діагностика блоків"
+
+msgid "Close backup"
+msgstr "Закрити копію"
+
+msgid "Database"
+msgstr "База даних"
+
+msgid "Open…"
+msgstr "Відкрити…"
+
+msgid "Vehicle"
+msgstr "Автомобіль"
+
+msgid "Vehicle ECUs"
+msgstr "ЕБУ автомобіля"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgid "exact"
+msgstr "точний"
+
+msgid "approximate"
+msgstr "приблизний"
+
+msgid "added by hand"
+msgstr "додано вручну"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Натисніть «Пошук ЕБУ», щоб знайти блоки автомобіля, або додайте ЕБУ з бази кнопкою +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Підключіть адаптер (або запустіть демо-режим), щоб просканувати автомобіль. ЕБУ також можна додати з бази кнопкою +."
+
+msgid "Search name, group, address, version…"
+msgstr "Пошук за назвою, групою, адресою, версією…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Виберіть блок ліворуч, щоб відкрити його екрани"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Відкрийте теку з ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Екрани, запити та описи даних беруться безпосередньо з ecu.zip. Доки адаптер не підключено, значення моделюються за типовими відповідями."
+
+msgid "Backup"
+msgstr "Копія"
+
+msgid "Screens"
+msgstr "Екрани"
+
+msgid "Requests"
+msgstr "Запити"
+
+msgid "Data"
+msgstr "Дані"
+
+msgid "ECU info"
+msgstr "Інформація про блок"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "Fit width"
+msgstr "За шириною"
+
+msgid "Choose a screen from the list"
+msgstr "Виберіть екран зі списку"
+
+msgid "Filter requests…"
+msgstr "Фільтр запитів…"
+
+msgid "write"
+msgstr "запис"
+
+msgid "manual"
+msgstr "вручну"
+
+msgid "Select a request"
+msgstr "Виберіть запит"
+
+msgid "Send to ECU"
+msgstr "Надіслати в ЕБК"
+
+msgid "Send (simulated)"
+msgstr "Надіслати (симуляція)"
+
+msgid "Values to write"
+msgstr "Значення для запису"
+
+msgid "Data in the reply"
+msgstr "Дані у відповіді"
+
+msgid "read: {}"
+msgstr "прочитано: {}"
+
+msgid "Filter data…"
+msgstr "Фільтр даних…"
+
+msgid "Select a data item"
+msgstr "Виберіть параметр"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Open folder"
+msgstr "Відкрити теку"
+
+msgid "Search vehicle…"
+msgstr "Пошук автомобіля…"
+
+msgid "Enable expert mode?"
+msgstr "Увімкнути режим експерта?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Запити запису та процедури також надсилатимуться до блоку. Неправильне значення може вивести автомобіль з ладу. Продовжуйте, лише якщо точно знаєте, що робите."
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) VIN, як блоки зберігають його після VIN."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "ECU backup (read-only)"
+msgstr "Резервна копія ЕБК (лише читання)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Кожен параметр, який можна прочитати, зчитується й зберігається, а кожен екран зберігається як зображення зі зчитаними значеннями. Надсилаються лише служби читання (17, 18, 19, 1A, 21, 22): в автомобіль нічого не записується."
+
+msgid "Rust edition, version {}"
+msgstr "Версія на Rust, {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Незалежна програма на основі DDT4All (Cedric Paille та учасники, GPL-3.0), сумісна з його базою ЕБУ (ecu.zip). Вільне ПЗ без жодних гарантій. Не пов'язана з виробниками автомобілів чи адаптерів."
+
+msgid "Welcome to DDT-Next"
+msgstr "Ласкаво просимо до DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Виберіть адаптер або запустіть демо-режим без автомобіля."
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "Profile"
+msgstr "Профіль"
+
+msgid "Profile name"
+msgstr "Назва профілю"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Adapter"
+msgstr "Адаптер"
+
+msgid "Backup browser"
+msgstr "Огляд резервних копій"
+
+msgid "view a saved backup, no car needed"
+msgstr "перегляд збереженої копії без автомобіля"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Speed"
+msgstr "Швидкість"
+
+msgid "Address"
+msgstr "Адреса"
+
+msgid "Checking…"
+msgstr "Перевірка…"
+
+msgid "Check connection"
+msgstr "Перевірити підключення"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Я використовую цю програму на власний ризик. Її автори не надають жодних гарантій і не відповідають за будь-яку шкоду, травми чи помилкові дії."
+
+msgid "Accept the statement above to continue."
+msgstr "Прийміть заяву вище, щоб продовжити."
+
+msgid "Demo mode"
+msgstr "Демо-режим"
+
+msgid "Connect"
+msgstr "Підключити"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Відкрийте копію: блок відкриється, а екрани покажуть збережені значення. До автомобіля нічого не надсилається. Поля без відповіді під час копіювання — помаранчеві."
+
+msgid "No backup in this folder yet."
+msgstr "У цій теці ще немає копій."
+
+msgid "Reading backups…"
+msgstr "Читання резервних копій…"
+
+msgid "Other folder…"
+msgstr "Інша тека…"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Quit DDT-Next?"
+msgstr "Вийти з DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Автомобіль під'єднано або ще триває копіювання чи запит. Вихід розірве з'єднання. Дочекайтеся завершення всіх запитів."
+
+msgid "Disconnect and quit"
+msgstr "Від'єднати й вийти"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Backups"
+msgstr "Резервні копії"
+
+msgid "Log files"
+msgstr "Файли журналів"
+
+msgid "default"
+msgstr "типово"
+
+msgid "Change…"
+msgstr "Змінити…"
+
+msgid "Default"
+msgstr "Типово"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Нові записи одразу йдуть у нову теку. Наявні копії та журнали лишаються на місці."
+
+msgid "Loading database…"
+msgstr "Завантаження бази даних…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Базу завантажено: {} файлів блоків з {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "У {} немає ecu.zip"
+
+msgid "Database error: {}"
+msgstr "Помилка бази даних: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} файлів блоків, показано {}"
+
+msgid "No database loaded"
+msgstr "Базу даних не завантажено"
+
+msgid "All categories"
+msgstr "Усі категорії"
+
+msgid "Cannot open {}: {}"
+msgstr "Не вдалося відкрити {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Відкрито {}: {} екранів, {} запитів, {} даних"
+
+msgid "OTHER SCREENS"
+msgstr "ІНШІ ЕКРАНИ"
+
+msgid "This ECU has no screens"
+msgstr "Цей блок не має екранів"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Send ID"
+msgstr "ID надсилання"
+
+msgid "Receive ID"
+msgstr "ID прийому"
+
+msgid "Baud rate"
+msgstr "Швидкість"
+
+msgid "Function address"
+msgstr "Функціональна адреса"
+
+msgid "Fast init"
+msgstr "Швидка ініціалізація"
+
+msgid "yes"
+msgstr "так"
+
+msgid "no"
+msgstr "ні"
+
+msgid "Byte order"
+msgstr "Порядок байтів"
+
+msgid "Contents"
+msgstr "Вміст"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} екранів, {} запитів, {} даних, {} пристроїв"
+
+msgid "Vehicles"
+msgstr "Автомобілі"
+
+msgid "Identifications"
+msgstr "Ідентифікації"
+
+msgid "diag version {}, version {}"
+msgstr "діаг. версія {}, версія {}"
+
+msgid "no identification in the database"
+msgstr "немає ідентифікації в базі"
+
+msgid "Screen “{}”"
+msgstr "Екран «{}»"
+
+msgid "Request"
+msgstr "Запит"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Кнопка «{}»: {} запит(ів)"
+
+msgid "  wait {} ms"
+msgstr "  очікування {} мс"
+
+msgid "  request {} not found"
+msgstr "  запит {} не знайдено"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: не вдається зібрати запит: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] заблоковано: сервіс {} пише в блок (лише читання)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] — недійсний запит"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] заблоковано правилом безпеки"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: перегляд копії, нічого не надсилається (значення з копії)"
+
+msgid "simulated"
+msgstr "симуляція"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "ЕБУ {} ще не підтримуються драйвером адаптера (у цій версії лише CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Для цього ЕБУ не відомі ідентифікатори CAN"
+
+msgid "Demo (no car)"
+msgstr "Демо (без автомобіля)"
+
+msgid "simulated ECUs"
+msgstr "змодельовані ЕБУ"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "не створюйте пару в налаштуваннях системи"
+
+msgid "pair it first, then pick its port"
+msgstr "спершу створіть пару, потім виберіть порт"
+
+msgid "USB serial port"
+msgstr "послідовний порт USB"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Пристрій Bluetooth LE запам'ятовано: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Пошук пристроїв Bluetooth LE…"
+
+msgid "{} (last used)"
+msgstr "{} (останній)"
+
+msgid "no serial port found"
+msgstr "послідовний порт не знайдено"
+
+msgid "Backup: {}"
+msgstr "Копія: {}"
+
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Демо-режим – адаптер не підключено"
+
+msgid "Connected: {}"
+msgstr "Підключено: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Підключення: {} {}"
+
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgid "profile"
+msgstr "профіль"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "Сканування CAN: {} адрес ({})"
+
+msgid "Adapter: {}"
+msgstr "Адаптер: {}"
+
+msgid "Addresses: {}"
+msgstr "Адреси: {}"
+
+msgid "Scanning…"
+msgstr "Сканування…"
+
+msgid "no ECU file"
+msgstr "немає файлу ЕБУ"
+
+msgid "Identified ECU"
+msgstr "ЕБУ визначено"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Знайдено ЕБУ (неточний збіг)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Знайдено ЕБУ (немає відповідного файлу ЕБУ)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Сканування завершено: {} точних, {} приблизних, {} без файлу ЕБУ"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "Відповіли {} з {} адрес, без відповіді {}, {} с"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} точних, {} приблизних, {} без файлу ЕБУ"
+
+msgid "No ECU file for this module in the database"
+msgstr "У базі немає файлу ЕБУ для цього блока"
+
+msgid "Save ECU list"
+msgstr "Зберегти список ЕБУ"
+
+msgid "ECU list saved: {}"
+msgstr "Список ЕБУ збережено: {}"
+
+msgid "Cannot write {}"
+msgstr "Не вдається записати {}"
+
+msgid "Load ECU list"
+msgstr "Завантажити список ЕБУ"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Список ЕБУ завантажено: {} ЕБУ"
+
+msgid "Cannot read {}"
+msgstr "Не вдається прочитати {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Демо-режим: до автомобіля нічого не надсилається. Значення беруться з типових відповідей бази."
+
+msgid "Adapter ready: {}"
+msgstr "Адаптер готовий: {}"
+
+msgid "Connection failed: {}"
+msgstr "Помилка підключення: {}"
+
+msgid "Connection check: {}"
+msgstr "Перевірка підключення: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Сканування {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "пристрій Bluetooth LE не знайдено"
+
+msgid "Disconnected"
+msgstr "Відключено"
+
+msgid "Disconnecting before quitting…"
+msgstr "Від'єднання перед виходом…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} з {} параметрів, {} екранів"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Не вдається відкрити копію {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "ECU-файлу цієї копії немає в базі: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Спершу завантажте базу (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Копію відкрито: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – до автомобіля нічого не надсилається."
+
+msgid "Folder for backups"
+msgstr "Тека резервних копій"
+
+msgid "Folder for log files"
+msgstr "Тека журналів"
+
+msgid "Log folder: {}"
+msgstr "Тека журналів: {}"
+
+msgid "Backup folder: {}"
+msgstr "Тека резервних копій: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Автомобіль відновлено: {}, блоків: {}"
+
+msgid "demo write, simulated"
+msgstr "запис у демо, імітація"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} записано: {} (демо)"
+
+msgid "refused:"
+msgstr "відхилено:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Спершу відкрийте ЕБК, потім запустіть копіювання."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Перед копіюванням під'єднайтеся до автомобіля (або запустіть демо-режим)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Резервна копія ЕБК (лише читання): {} запитів читання, {} пропущено"
+
+msgid "Reading {} requests…"
+msgstr "Читання {} запитів…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Читання {}/{}: {}"
+
+msgid "values"
+msgstr "значень"
+
+msgid "Backup stopped by the user"
+msgstr "Копіювання зупинено користувачем"
+
+msgid "Saving screens and report…"
+msgstr "Збереження екранів і звіту…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Збереження {} зображень екранів…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Зображення екрана {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Копію збережено: {} з {} параметрів, {} не вдалося зберегти, {} екранів → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Готово: збережено {} з {} параметрів ({} читаних, {} не вдалося зберегти), {} зображень екранів."
+
+msgid "Backup could not be written: {}"
+msgstr "Не вдалося записати копію: {}"
+
+msgid "allowed"
+msgstr "дозволено"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "заблоковано в режимі лише читання (запис у блок)"
+
+msgid "not a valid request"
+msgstr "недійсний запит"
+
+msgid "Sent bytes"
+msgstr "Надіслані байти"
+
+msgid "Default reply"
+msgstr "Типова відповідь"
+
+msgid "Min. reply bytes"
+msgstr "Мін. байтів відповіді"
+
+msgid "Safety"
+msgstr "Безпека"
+
+msgid "Inputs"
+msgstr "Вхідні дані"
+
+msgid "Denied sessions"
+msgstr "Заборонені сесії"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "байт {}, біт {}, {} біт"
+
+msgid "{} bits · {} values"
+msgstr "{} біт · {} значень"
+
+msgid "Bits / bytes"
+msgstr "Біти / байти"
+
+msgid "Scaled"
+msgstr "Масштабоване"
+
+msgid "Signed"
+msgstr "Зі знаком"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Unit"
+msgstr "Одиниця"
+
+msgid "Comment"
+msgstr "Коментар"
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Used by"
+msgstr "Використовується в"
+
+msgid "Values"
+msgstr "Значення"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next запущено"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Виберіть теку з ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Ручний запит {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Лише читання: запити запису блокуються."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Режим експерта увімкнено: запити запису дозволено."
+
+msgid "Choose a backup folder"
+msgstr "Оберіть теку копії"
+
+msgid "Profile saved: {}"
+msgstr "Профіль збережено: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Перевірка підключення: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Вікно згорнуто. Вихід: Файл > Вихід."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "ecu.zip ще не знайдено. Вкажіть теку через «Відкрити…»."
+

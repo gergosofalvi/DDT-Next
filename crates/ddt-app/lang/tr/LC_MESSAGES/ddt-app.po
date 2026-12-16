@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "UZMAN MODU – yazmaya izin var"
+
+msgid "Read only (safe)"
+msgstr "Yalnızca okuma (güvenli)"
+
+msgid "All vehicles"
+msgstr "Tüm araçlar"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Open database…"
+msgstr "Veritabanını aç…"
+
+msgid "Load ECU list…"
+msgstr "ECU listesini yükle…"
+
+msgid "Save ECU list…"
+msgstr "ECU listesini kaydet…"
+
+msgid "Open log folder"
+msgstr "Günlük klasörünü aç"
+
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Adapter and connection…"
+msgstr "Adaptör ve bağlantı…"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgid "Scan ECUs"
+msgstr "ECU'ları tara"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "VIN CRC calculator"
+msgstr "VIN CRC hesaplayıcı"
+
+msgid "Back to read-only mode"
+msgstr "Salt okunur moda dön"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Uzman modu (yazmaya izin ver)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "ECU yedeği (salt okunur)…"
+
+msgid "Open backup folder"
+msgstr "Yedek klasörünü aç"
+
+msgid "Backup browser…"
+msgstr "Yedek tarayıcı…"
+
+msgid "Clear log"
+msgstr "Günlüğü temizle"
+
+msgid "View"
+msgstr "Görünüm"
+
+msgid "Light theme"
+msgstr "Açık tema"
+
+msgid "Dark theme"
+msgstr "Koyu tema"
+
+msgid "Text size"
+msgstr "Yazı boyutu"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Extra large"
+msgstr "Çok büyük"
+
+msgid "Hide log"
+msgstr "Günlüğü gizle"
+
+msgid "Show log"
+msgstr "Günlüğü göster"
+
+msgid "Help"
+msgstr "Yardım"
+
+msgid "About DDT-Next"
+msgstr "DDT-Next hakkında"
+
+msgid "ECU diagnostics"
+msgstr "ECU teşhisi"
+
+msgid "Close backup"
+msgstr "Yedeği kapat"
+
+msgid "Database"
+msgstr "Veritabanı"
+
+msgid "Open…"
+msgstr "Aç…"
+
+msgid "Vehicle"
+msgstr "Araç"
+
+msgid "Vehicle ECUs"
+msgstr "Aracın ECU'ları"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Clear"
+msgstr "Temizle"
+
+msgid "exact"
+msgstr "tam"
+
+msgid "approximate"
+msgstr "yaklaşık"
+
+msgid "added by hand"
+msgstr "elle eklendi"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Aracın modüllerini bulmak için \"ECU'ları tara\"ya bas ya da veritabanından + ile ECU ekle."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Aracı taramak için bir adaptör bağla (veya demo modunu başlat). ECU'lar veritabanından + ile de eklenebilir."
+
+msgid "Search name, group, address, version…"
+msgstr "Ad, grup, adres, sürüm ara…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Ekranlarını açmak için soldan bir ECU seçin"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "ecu.zip içeren klasörü açın"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Ekranlar, istekler ve veri tanımları doğrudan ecu.zip'ten gelir. Bir adaptör bağlanana kadar değerler varsayılan yanıtlardan simüle edilir."
+
+msgid "Backup"
+msgstr "Yedek"
+
+msgid "Screens"
+msgstr "Ekranlar"
+
+msgid "Requests"
+msgstr "İstekler"
+
+msgid "Data"
+msgstr "Veriler"
+
+msgid "ECU info"
+msgstr "ECU bilgisi"
+
+msgid "Refresh"
+msgstr "Yenile"
+
+msgid "Fit width"
+msgstr "Genişliğe sığdır"
+
+msgid "Choose a screen from the list"
+msgstr "Listeden bir ekran seçin"
+
+msgid "Filter requests…"
+msgstr "İstekleri filtrele…"
+
+msgid "write"
+msgstr "yazma"
+
+msgid "manual"
+msgstr "manuel"
+
+msgid "Select a request"
+msgstr "Bir istek seçin"
+
+msgid "Send to ECU"
+msgstr "ECU'ya gönder"
+
+msgid "Send (simulated)"
+msgstr "Gönder (simüle)"
+
+msgid "Values to write"
+msgstr "Yazılacak değerler"
+
+msgid "Data in the reply"
+msgstr "Yanıttaki veriler"
+
+msgid "read: {}"
+msgstr "okunan: {}"
+
+msgid "Filter data…"
+msgstr "Verileri filtrele…"
+
+msgid "Select a data item"
+msgstr "Bir veri öğesi seçin"
+
+msgid "Log"
+msgstr "Günlük"
+
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+msgid "Search vehicle…"
+msgstr "Araç ara…"
+
+msgid "Enable expert mode?"
+msgstr "Uzman modu açılsın mı?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Yazma istekleri ve rutinler de ECU'ya gönderilecek. Yanlış bir değer aracı kullanılamaz hale getirebilir. Yalnızca ne yaptığınızı tam olarak biliyorsanız devam edin."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Enable"
+msgstr "Aç"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "VIN'in CRC-16 (X-25) değeri, ECU'larının VIN'den sonra sakladığı biçimde."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "ECU backup (read-only)"
+msgstr "ECU yedeği (salt okunur)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Okunabilen her parametre okunur ve kaydedilir, her ekran da okunan değerlerle resim olarak kaydedilir. Yalnızca okuma servisleri (17, 18, 19, 1A, 21, 22) gönderilir: araca hiçbir şey yazılmaz."
+
+msgid "Rust edition, version {}"
+msgstr "Rust sürümü, {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "DDT4All (Cedric Paille ve katkıda bulunanlar, GPL-3.0) tabanlı, ECU veritabanıyla (ecu.zip) uyumlu bağımsız uygulama. Hiçbir garanti verilmeyen özgür yazılım. Hiçbir araç veya adaptör üreticisiyle bağlantısı yoktur."
+
+msgid "Welcome to DDT-Next"
+msgstr "DDT-Next'a hoş geldiniz"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Bir adaptör seç ya da araç olmadan demo modunda başla."
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Profil adı"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Adapter"
+msgstr "Adaptör"
+
+msgid "Backup browser"
+msgstr "Yedek tarayıcı"
+
+msgid "view a saved backup, no car needed"
+msgstr "kayıtlı yedeği araçsız görüntüle"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Checking…"
+msgstr "Kontrol ediliyor…"
+
+msgid "Check connection"
+msgstr "Bağlantıyı kontrol et"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Bu programı kendi sorumluluğumda kullanıyorum. Yazarları hiçbir garanti vermez ve herhangi bir hasar, yaralanma veya hatalı işlemden sorumlu tutulamaz."
+
+msgid "Accept the statement above to continue."
+msgstr "Devam etmek için yukarıdaki beyanı kabul et."
+
+msgid "Demo mode"
+msgstr "Demo modu"
+
+msgid "Connect"
+msgstr "Bağlan"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Bir yedek açın: modül açılır ve ekranlar kayıtlı değerleri gösterir. Araca hiçbir şey gönderilmez. Yedekleme sırasında yanıt alınmayan alanlar turuncudur."
+
+msgid "No backup in this folder yet."
+msgstr "Bu klasörde henüz yedek yok."
+
+msgid "Reading backups…"
+msgstr "Yedekler okunuyor…"
+
+msgid "Other folder…"
+msgstr "Başka klasör…"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Quit DDT-Next?"
+msgstr "DDT-Next'ten çıkılsın mı?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Bir araç bağlı ya da yedekleme veya istek sürüyor. Çıkmak bağlantıyı kapatır. Tüm isteklerin bitmesini bekleyin."
+
+msgid "Disconnect and quit"
+msgstr "Bağlantıyı kes ve çık"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Backups"
+msgstr "Yedekler"
+
+msgid "Log files"
+msgstr "Günlük dosyaları"
+
+msgid "default"
+msgstr "varsayılan"
+
+msgid "Change…"
+msgstr "Değiştir…"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Yeni kayıtlar hemen yeni klasöre gider. Mevcut yedekler ve günlükler yerinde kalır."
+
+msgid "Loading database…"
+msgstr "Veritabanı yükleniyor…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Veritabanı yüklendi: {} ECU dosyası, kaynak: {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "{} içinde ecu.zip yok"
+
+msgid "Database error: {}"
+msgstr "Veritabanı hatası: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} ECU dosyası, {} gösteriliyor"
+
+msgid "No database loaded"
+msgstr "Yüklü veritabanı yok"
+
+msgid "All categories"
+msgstr "Tüm kategoriler"
+
+msgid "Cannot open {}: {}"
+msgstr "{} açılamıyor: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "{} açıldı: {} ekran, {} istek, {} veri"
+
+msgid "OTHER SCREENS"
+msgstr "DİĞER EKRANLAR"
+
+msgid "This ECU has no screens"
+msgstr "Bu ECU'nun ekranı yok"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Send ID"
+msgstr "Gönderme ID"
+
+msgid "Receive ID"
+msgstr "Alma ID"
+
+msgid "Baud rate"
+msgstr "Baud hızı"
+
+msgid "Function address"
+msgstr "Fonksiyon adresi"
+
+msgid "Fast init"
+msgstr "Hızlı başlatma"
+
+msgid "yes"
+msgstr "evet"
+
+msgid "no"
+msgstr "hayır"
+
+msgid "Byte order"
+msgstr "Bayt sırası"
+
+msgid "Contents"
+msgstr "İçerik"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} ekran, {} istek, {} veri, {} cihaz"
+
+msgid "Vehicles"
+msgstr "Araçlar"
+
+msgid "Identifications"
+msgstr "Tanımlamalar"
+
+msgid "diag version {}, version {}"
+msgstr "teşhis sürümü {}, sürüm {}"
+
+msgid "no identification in the database"
+msgstr "veritabanında tanımlama yok"
+
+msgid "Screen “{}”"
+msgstr "Ekran \"{}\""
+
+msgid "Request"
+msgstr "İstek"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "“{}” düğmesi: {} istek"
+
+msgid "  wait {} ms"
+msgstr "  {} ms bekle"
+
+msgid "  request {} not found"
+msgstr "  {} isteği bulunamadı"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: istek oluşturulamıyor: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] engellendi: {} servisi ECU'ya yazar (yalnızca okuma)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] geçerli bir istek değil"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] güvenlik kuralı tarafından engellendi"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: yedek görünümü, hiçbir şey gönderilmez (değerler yedekten)"
+
+msgid "simulated"
+msgstr "simüle"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "{} ECU'ları adaptör sürücüsünde henüz desteklenmiyor (bu sürümde yalnızca CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Bu ECU için bilinen CAN kimliği yok"
+
+msgid "Demo (no car)"
+msgstr "Demo (araçsız)"
+
+msgid "simulated ECUs"
+msgstr "simüle ECU'lar"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "sistem ayarlarında eşleştirme"
+
+msgid "pair it first, then pick its port"
+msgstr "önce eşleştir, sonra portunu seç"
+
+msgid "USB serial port"
+msgstr "USB seri port"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Bluetooth LE cihazı hatırlandı: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Bluetooth LE cihazları aranıyor…"
+
+msgid "{} (last used)"
+msgstr "{} (son kullanılan)"
+
+msgid "no serial port found"
+msgstr "seri port bulunamadı"
+
+msgid "Backup: {}"
+msgstr "Yedek: {}"
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Demo modu – bağlı adaptör yok"
+
+msgid "Connected: {}"
+msgstr "Bağlı: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Bağlanıyor: {} {}"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "CAN taraması: {} adres ({})"
+
+msgid "Adapter: {}"
+msgstr "Adaptör: {}"
+
+msgid "Addresses: {}"
+msgstr "Adresler: {}"
+
+msgid "Scanning…"
+msgstr "Taranıyor…"
+
+msgid "no ECU file"
+msgstr "ECU dosyası yok"
+
+msgid "Identified ECU"
+msgstr "ECU tanındı"
+
+msgid "Found ECU (not perfect match)"
+msgstr "ECU bulundu (tam eşleşme değil)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "ECU bulundu (uygun ECU dosyası yok)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Tarama bitti: {} tam, {} yaklaşık, {} ECU dosyasız"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "{} / {} adres yanıt verdi, {} sessiz, {} sn"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} tam, {} yaklaşık, {} ECU dosyasız"
+
+msgid "No ECU file for this module in the database"
+msgstr "Veritabanında bu modül için ECU dosyası yok"
+
+msgid "Save ECU list"
+msgstr "ECU listesini kaydet"
+
+msgid "ECU list saved: {}"
+msgstr "ECU listesi kaydedildi: {}"
+
+msgid "Cannot write {}"
+msgstr "Yazılamıyor: {}"
+
+msgid "Load ECU list"
+msgstr "ECU listesini yükle"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "ECU listesi yüklendi: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Okunamıyor: {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Demo modu: araca hiçbir şey gönderilmez. Değerler veritabanının varsayılan yanıtlarından gelir."
+
+msgid "Adapter ready: {}"
+msgstr "Adaptör hazır: {}"
+
+msgid "Connection failed: {}"
+msgstr "Bağlantı başarısız: {}"
+
+msgid "Connection check: {}"
+msgstr "Bağlantı kontrolü: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Taranıyor {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "Bluetooth LE cihazı bulunamadı"
+
+msgid "Disconnected"
+msgstr "Bağlantı kesildi"
+
+msgid "Disconnecting before quitting…"
+msgstr "Çıkmadan önce bağlantı kesiliyor…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} / {} parametre, {} ekran"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Yedek açılamıyor {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "Bu yedeğin ECU dosyası veritabanında yok: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Önce veritabanını (ecu.zip) yükleyin."
+
+msgid "Backup opened: {}"
+msgstr "Yedek açıldı: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – araca hiçbir şey gönderilmez."
+
+msgid "Folder for backups"
+msgstr "Yedek klasörü"
+
+msgid "Folder for log files"
+msgstr "Günlük klasörü"
+
+msgid "Log folder: {}"
+msgstr "Günlük klasörü: {}"
+
+msgid "Backup folder: {}"
+msgstr "Yedek klasörü: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Araç geri yüklendi: {}, {} ECU"
+
+msgid "demo write, simulated"
+msgstr "demo yazma, simüle"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} yazıldı: {} (demo)"
+
+msgid "refused:"
+msgstr "reddedildi:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Önce bir ECU açın, sonra yedeği başlatın."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Yedekten önce araca bağlanın (veya demo modunu başlatın)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "ECU yedeği (salt okunur): {} okuma isteği, {} atlandı"
+
+msgid "Reading {} requests…"
+msgstr "{} istek okunuyor…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Okunuyor {}/{}: {}"
+
+msgid "values"
+msgstr "değer"
+
+msgid "Backup stopped by the user"
+msgstr "Yedek kullanıcı tarafından durduruldu"
+
+msgid "Saving screens and report…"
+msgstr "Ekranlar ve rapor kaydediliyor…"
+
+msgid "Saving {} screen pictures…"
+msgstr "{} ekran resmi kaydediliyor…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Ekran resmi {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Yedek kaydedildi: {} / {} okunabilir parametre, {} kaydedilemedi, {} ekran → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Bitti: {} / {} parametre kaydedildi ({} okunabilir, {} kaydedilemedi), {} ekran resmi."
+
+msgid "Backup could not be written: {}"
+msgstr "Yedek yazılamadı: {}"
+
+msgid "allowed"
+msgstr "izin verildi"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "yalnızca okuma modunda engellendi (ECU'ya yazar)"
+
+msgid "not a valid request"
+msgstr "geçersiz istek"
+
+msgid "Sent bytes"
+msgstr "Gönderilen baytlar"
+
+msgid "Default reply"
+msgstr "Varsayılan yanıt"
+
+msgid "Min. reply bytes"
+msgstr "Min. yanıt baytı"
+
+msgid "Safety"
+msgstr "Güvenlik"
+
+msgid "Inputs"
+msgstr "Girişler"
+
+msgid "Denied sessions"
+msgstr "Reddedilen oturumlar"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "bayt {}, bit {}, {} bit"
+
+msgid "{} bits · {} values"
+msgstr "{} bit · {} değer"
+
+msgid "Bits / bytes"
+msgstr "Bit / bayt"
+
+msgid "Scaled"
+msgstr "Ölçekli"
+
+msgid "Signed"
+msgstr "İşaretli"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Formül"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Unit"
+msgstr "Birim"
+
+msgid "Comment"
+msgstr "Yorum"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Used by"
+msgstr "Kullanan"
+
+msgid "Values"
+msgstr "Değerler"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next başlatıldı"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "ecu.zip içeren klasörü seçin"
+
+msgid "Manual request {}"
+msgstr "Manuel istek {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Yalnızca okuma: yazma istekleri engellenir."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Uzman modu açık: yazma isteklerine izin verilir."
+
+msgid "Choose a backup folder"
+msgstr "Yedek klasörü seçin"
+
+msgid "Profile saved: {}"
+msgstr "Profil kaydedildi: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Bağlantı kontrolü: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Pencere küçültüldü. Çıkmak için Dosya > Çıkış."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "Henüz ecu.zip bulunamadı. Klasörünü seçmek için “Aç…” kullanın."
+
