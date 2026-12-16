@@ -1,0 +1,77 @@
+{
+ "hu": {
+  "values": "érték",
+  "Saving {} screen pictures…": "{} screen kép mentése…",
+  "Screen picture {}/{}: {}": "Screen kép {}/{}: {}"
+ },
+ "de": {
+  "values": "Werte",
+  "Saving {} screen pictures…": "{} Bildschirmbilder werden gespeichert…",
+  "Screen picture {}/{}: {}": "Bildschirmbild {}/{}: {}"
+ },
+ "fr": {
+  "values": "valeurs",
+  "Saving {} screen pictures…": "Enregistrement de {} images d'écran…",
+  "Screen picture {}/{}: {}": "Image d'écran {}/{} : {}"
+ },
+ "es": {
+  "values": "valores",
+  "Saving {} screen pictures…": "Guardando {} imágenes de pantalla…",
+  "Screen picture {}/{}: {}": "Imagen de pantalla {}/{}: {}"
+ },
+ "it": {
+  "values": "valori",
+  "Saving {} screen pictures…": "Salvataggio di {} immagini di schermate…",
+  "Screen picture {}/{}: {}": "Immagine schermata {}/{}: {}"
+ },
+ "nl": {
+  "values": "waarden",
+  "Saving {} screen pictures…": "{} schermafbeeldingen opslaan…",
+  "Screen picture {}/{}: {}": "Schermafbeelding {}/{}: {}"
+ },
+ "pl": {
+  "values": "wartości",
+  "Saving {} screen pictures…": "Zapisywanie {} obrazów ekranów…",
+  "Screen picture {}/{}: {}": "Obraz ekranu {}/{}: {}"
+ },
+ "pt": {
+  "values": "valores",
+  "Saving {} screen pictures…": "A guardar {} imagens de ecrã…",
+  "Screen picture {}/{}: {}": "Imagem de ecrã {}/{}: {}"
+ },
+ "ro": {
+  "values": "valori",
+  "Saving {} screen pictures…": "Se salvează {} imagini de ecran…",
+  "Screen picture {}/{}: {}": "Imagine ecran {}/{}: {}"
+ },
+ "ru": {
+  "values": "значений",
+  "Saving {} screen pictures…": "Сохранение {} изображений экранов…",
+  "Screen picture {}/{}: {}": "Изображение экрана {}/{}: {}"
+ },
+ "sr": {
+  "values": "vrednosti",
+  "Saving {} screen pictures…": "Čuvanje {} slika ekrana…",
+  "Screen picture {}/{}: {}": "Slika ekrana {}/{}: {}"
+ },
+ "tr": {
+  "values": "değer",
+  "Saving {} screen pictures…": "{} ekran resmi kaydediliyor…",
+  "Screen picture {}/{}: {}": "Ekran resmi {}/{}: {}"
+ },
+ "cs_CZ": {
+  "values": "hodnot",
+  "Saving {} screen pictures…": "Ukládání {} obrázků obrazovek…",
+  "Screen picture {}/{}: {}": "Obrázek obrazovky {}/{}: {}"
+ },
+ "uk_UA": {
+  "values": "значень",
+  "Saving {} screen pictures…": "Збереження {} зображень екранів…",
+  "Screen picture {}/{}: {}": "Зображення екрана {}/{}: {}"
+ },
+ "zh_CN": {
+  "values": "个值",
+  "Saving {} screen pictures…": "正在保存 {} 张界面图片…",
+  "Screen picture {}/{}: {}": "界面图片 {}/{}：{}"
+ }
+}

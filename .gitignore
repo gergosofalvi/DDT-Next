@@ -1,0 +1,22 @@
+# Build output
+target/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# ECU databases and vehicle name lists are never part of this repository
+ecu.zip
+*.ecu.zip
+ecus/
+json/
+projects.json
+vehicles/
+
+# Local archives
+*.tgz
+*.tar.gz

@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "TRYB EKSPERTA – zapis dozwolony"
+
+msgid "Read only (safe)"
+msgstr "Tylko odczyt (bezpieczny)"
+
+msgid "All vehicles"
+msgstr "Wszystkie pojazdy"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Open database…"
+msgstr "Otwórz bazę danych…"
+
+msgid "Load ECU list…"
+msgstr "Wczytaj listę ECU…"
+
+msgid "Save ECU list…"
+msgstr "Zapisz listę ECU…"
+
+msgid "Open log folder"
+msgstr "Otwórz folder logów"
+
+msgid "Settings…"
+msgstr "Ustawienia…"
+
+msgid "Exit"
+msgstr "Zakończ"
+
+msgid "Connection"
+msgstr "Połączenie"
+
+msgid "Adapter and connection…"
+msgstr "Adapter i połączenie…"
+
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+msgid "Scan ECUs"
+msgstr "Skanuj ECU"
+
+msgid "Tools"
+msgstr "Narzędzia"
+
+msgid "VIN CRC calculator"
+msgstr "Kalkulator CRC VIN"
+
+msgid "Back to read-only mode"
+msgstr "Wróć do trybu tylko do odczytu"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Tryb eksperta (zezwól na zapis)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Kopia zapasowa ECU (tylko odczyt)…"
+
+msgid "Open backup folder"
+msgstr "Otwórz folder kopii"
+
+msgid "Backup browser…"
+msgstr "Przeglądarka kopii…"
+
+msgid "Clear log"
+msgstr "Wyczyść log"
+
+msgid "View"
+msgstr "Widok"
+
+msgid "Light theme"
+msgstr "Jasny motyw"
+
+msgid "Dark theme"
+msgstr "Ciemny motyw"
+
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+msgid "Small"
+msgstr "Mały"
+
+msgid "Normal"
+msgstr "Normalny"
+
+msgid "Large"
+msgstr "Duży"
+
+msgid "Extra large"
+msgstr "Bardzo duży"
+
+msgid "Hide log"
+msgstr "Ukryj log"
+
+msgid "Show log"
+msgstr "Pokaż log"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "About DDT-Next"
+msgstr "O programie DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Diagnostyka sterowników"
+
+msgid "Close backup"
+msgstr "Zamknij kopię"
+
+msgid "Database"
+msgstr "Baza danych"
+
+msgid "Open…"
+msgstr "Otwórz…"
+
+msgid "Vehicle"
+msgstr "Pojazd"
+
+msgid "Vehicle ECUs"
+msgstr "ECU pojazdu"
+
+msgid "Stop"
+msgstr "Zatrzymaj"
+
+msgid "Clear"
+msgstr "Wyczyść"
+
+msgid "exact"
+msgstr "dokładne"
+
+msgid "approximate"
+msgstr "przybliżone"
+
+msgid "added by hand"
+msgstr "dodane ręcznie"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Naciśnij „Skanuj ECU”, aby znaleźć moduły samochodu, albo dodaj ECU z bazy przyciskiem +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Podłącz adapter (lub uruchom tryb demo), aby przeskanować samochód. ECU można też dodać z bazy przyciskiem +."
+
+msgid "Search name, group, address, version…"
+msgstr "Szukaj nazwy, grupy, adresu, wersji…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Wybierz sterownik po lewej, aby otworzyć jego ekrany"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Otwórz folder zawierający ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Ekrany, zapytania i definicje danych pochodzą bezpośrednio z ecu.zip. Dopóki nie podłączysz adaptera, wartości są symulowane na podstawie domyślnych odpowiedzi."
+
+msgid "Backup"
+msgstr "Kopia"
+
+msgid "Screens"
+msgstr "Ekrany"
+
+msgid "Requests"
+msgstr "Zapytania"
+
+msgid "Data"
+msgstr "Dane"
+
+msgid "ECU info"
+msgstr "Info o sterowniku"
+
+msgid "Refresh"
+msgstr "Odśwież"
+
+msgid "Fit width"
+msgstr "Dopasuj do szerokości"
+
+msgid "Choose a screen from the list"
+msgstr "Wybierz ekran z listy"
+
+msgid "Filter requests…"
+msgstr "Filtruj zapytania…"
+
+msgid "write"
+msgstr "zapis"
+
+msgid "manual"
+msgstr "ręczne"
+
+msgid "Select a request"
+msgstr "Wybierz zapytanie"
+
+msgid "Send to ECU"
+msgstr "Wyślij do sterownika"
+
+msgid "Send (simulated)"
+msgstr "Wyślij (symulacja)"
+
+msgid "Values to write"
+msgstr "Wartości do zapisu"
+
+msgid "Data in the reply"
+msgstr "Dane w odpowiedzi"
+
+msgid "read: {}"
+msgstr "odczytano: {}"
+
+msgid "Filter data…"
+msgstr "Filtruj dane…"
+
+msgid "Select a data item"
+msgstr "Wybierz element danych"
+
+msgid "Log"
+msgstr "Dziennik"
+
+msgid "Open folder"
+msgstr "Otwórz folder"
+
+msgid "Search vehicle…"
+msgstr "Szukaj pojazdu…"
+
+msgid "Enable expert mode?"
+msgstr "Włączyć tryb eksperta?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Zapytania zapisu i procedury również zostaną wysłane do sterownika. Błędna wartość może unieruchomić samochód. Kontynuuj tylko, jeśli dokładnie wiesz, co robisz."
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Enable"
+msgstr "Włącz"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) numeru VIN, tak jak sterowniki zapisują go po VIN."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "ECU backup (read-only)"
+msgstr "Kopia zapasowa ECU (tylko odczyt)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Każdy czytelny parametr jest odczytywany i zapisywany, a każdy ekran jest zapisywany jako obraz z odczytanymi wartościami. Wysyłane są tylko usługi odczytu (17, 18, 19, 1A, 21, 22): nic nie jest zapisywane w pojeździe."
+
+msgid "Rust edition, version {}"
+msgstr "Wydanie Rust, wersja {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Niezależna aplikacja oparta na DDT4All (Cedric Paille i współtwórcy, GPL-3.0), zgodna z jego bazą ECU (ecu.zip). Wolne oprogramowanie bez żadnej gwarancji. Niezwiązana z producentami pojazdów ani adapterów."
+
+msgid "Welcome to DDT-Next"
+msgstr "Witaj w DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Wybierz adapter lub uruchom tryb demo bez samochodu."
+
+msgid "Light"
+msgstr "Jasny"
+
+msgid "Dark"
+msgstr "Ciemny"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Nazwa profilu"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Delete"
+msgstr "Usuń"
+
+msgid "Adapter"
+msgstr "Adapter"
+
+msgid "Backup browser"
+msgstr "Przeglądarka kopii"
+
+msgid "view a saved backup, no car needed"
+msgstr "podgląd zapisanej kopii, bez auta"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Prędkość"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Checking…"
+msgstr "Sprawdzanie…"
+
+msgid "Check connection"
+msgstr "Sprawdź połączenie"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Używam tego programu na własne ryzyko. Jego autorzy nie udzielają żadnej gwarancji i nie odpowiadają za żadne szkody, obrażenia ani błędne operacje."
+
+msgid "Accept the statement above to continue."
+msgstr "Zaakceptuj powyższe oświadczenie, aby kontynuować."
+
+msgid "Demo mode"
+msgstr "Tryb demo"
+
+msgid "Connect"
+msgstr "Połącz"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Otwórz kopię: moduł się otworzy, a ekrany pokażą zapisane wartości. Nic nie jest wysyłane do pojazdu. Pola bez odpowiedzi przy tworzeniu kopii są pomarańczowe."
+
+msgid "No backup in this folder yet."
+msgstr "W tym folderze nie ma jeszcze kopii."
+
+msgid "Reading backups…"
+msgstr "Odczyt kopii zapasowych…"
+
+msgid "Other folder…"
+msgstr "Inny folder…"
+
+msgid "Open"
+msgstr "Otwórz"
+
+msgid "Quit DDT-Next?"
+msgstr "Zamknąć DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Pojazd jest podłączony lub trwa kopia albo zapytanie. Zamknięcie przerwie połączenie. Poczekaj na zakończenie wszystkich zapytań."
+
+msgid "Disconnect and quit"
+msgstr "Rozłącz i zamknij"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Backups"
+msgstr "Kopie zapasowe"
+
+msgid "Log files"
+msgstr "Pliki logów"
+
+msgid "default"
+msgstr "domyślny"
+
+msgid "Change…"
+msgstr "Zmień…"
+
+msgid "Default"
+msgstr "Domyślny"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Nowe wpisy trafiają od razu do nowego folderu. Istniejące kopie i logi zostają na miejscu."
+
+msgid "Loading database…"
+msgstr "Wczytywanie bazy danych…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Baza wczytana: {} plików sterowników z {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "Brak ecu.zip w {}"
+
+msgid "Database error: {}"
+msgstr "Błąd bazy danych: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} plików sterowników, widocznych {}"
+
+msgid "No database loaded"
+msgstr "Brak wczytanej bazy danych"
+
+msgid "All categories"
+msgstr "Wszystkie kategorie"
+
+msgid "Cannot open {}: {}"
+msgstr "Nie można otworzyć {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Otwarto {}: {} ekranów, {} zapytań, {} danych"
+
+msgid "OTHER SCREENS"
+msgstr "INNE EKRANY"
+
+msgid "This ECU has no screens"
+msgstr "Ten sterownik nie ma ekranów"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Protocol"
+msgstr "Protokół"
+
+msgid "Send ID"
+msgstr "ID nadawania"
+
+msgid "Receive ID"
+msgstr "ID odbioru"
+
+msgid "Baud rate"
+msgstr "Prędkość transmisji"
+
+msgid "Function address"
+msgstr "Adres funkcyjny"
+
+msgid "Fast init"
+msgstr "Szybka inicjalizacja"
+
+msgid "yes"
+msgstr "tak"
+
+msgid "no"
+msgstr "nie"
+
+msgid "Byte order"
+msgstr "Kolejność bajtów"
+
+msgid "Contents"
+msgstr "Zawartość"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} ekranów, {} zapytań, {} danych, {} urządzeń"
+
+msgid "Vehicles"
+msgstr "Pojazdy"
+
+msgid "Identifications"
+msgstr "Identyfikacje"
+
+msgid "diag version {}, version {}"
+msgstr "wersja diag {}, wersja {}"
+
+msgid "no identification in the database"
+msgstr "brak identyfikacji w bazie"
+
+msgid "Screen “{}”"
+msgstr "Ekran „{}”"
+
+msgid "Request"
+msgstr "Zapytanie"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Przycisk „{}”: {} zapytań"
+
+msgid "  wait {} ms"
+msgstr "  czekaj {} ms"
+
+msgid "  request {} not found"
+msgstr "  nie znaleziono zapytania {}"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: nie można zbudować zapytania: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] zablokowane: usługa {} zapisuje do sterownika (tryb tylko odczyt)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] nie jest poprawnym zapytaniem"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] zablokowane przez regułę bezpieczeństwa"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: widok kopii, nic nie jest wysyłane (wartości z kopii)"
+
+msgid "simulated"
+msgstr "symulacja"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "ECU {} nie są jeszcze obsługiwane przez sterownik adaptera (w tej wersji tylko CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Brak znanych identyfikatorów CAN dla tego ECU"
+
+msgid "Demo (no car)"
+msgstr "Demo (bez samochodu)"
+
+msgid "simulated ECUs"
+msgstr "symulowane ECU"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "nie paruj go w ustawieniach systemu"
+
+msgid "pair it first, then pick its port"
+msgstr "najpierw sparuj, potem wybierz jego port"
+
+msgid "USB serial port"
+msgstr "port szeregowy USB"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Zapamiętano urządzenie Bluetooth LE: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Wyszukiwanie urządzeń Bluetooth LE…"
+
+msgid "{} (last used)"
+msgstr "{} (ostatnio używane)"
+
+msgid "no serial port found"
+msgstr "nie znaleziono portu szeregowego"
+
+msgid "Backup: {}"
+msgstr "Kopia: {}"
+
+msgid "Not connected"
+msgstr "Brak połączenia"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Tryb demo – brak podłączonego adaptera"
+
+msgid "Connected: {}"
+msgstr "Połączono: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Łączenie: {} {}"
+
+msgid "Connecting…"
+msgstr "Łączenie…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "Skan CAN: {} adresów ({})"
+
+msgid "Adapter: {}"
+msgstr "Adapter: {}"
+
+msgid "Addresses: {}"
+msgstr "Adresy: {}"
+
+msgid "Scanning…"
+msgstr "Skanowanie…"
+
+msgid "no ECU file"
+msgstr "brak pliku ECU"
+
+msgid "Identified ECU"
+msgstr "Rozpoznano ECU"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Znaleziono ECU (dopasowanie niedokładne)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Znaleziono ECU (brak pasującego pliku ECU)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Skan zakończony: {} dokładnych, {} przybliżonych, {} bez pliku ECU"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "Odpowiedziało {} z {} adresów, {} bez odpowiedzi, {} s"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} dokładnych, {} przybliżonych, {} bez pliku ECU"
+
+msgid "No ECU file for this module in the database"
+msgstr "Brak pliku ECU dla tego modułu w bazie"
+
+msgid "Save ECU list"
+msgstr "Zapisz listę ECU"
+
+msgid "ECU list saved: {}"
+msgstr "Zapisano listę ECU: {}"
+
+msgid "Cannot write {}"
+msgstr "Nie można zapisać {}"
+
+msgid "Load ECU list"
+msgstr "Wczytaj listę ECU"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Wczytano listę ECU: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Nie można odczytać {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Tryb demo: nic nie jest wysyłane do pojazdu. Wartości pochodzą z domyślnych odpowiedzi bazy."
+
+msgid "Adapter ready: {}"
+msgstr "Adapter gotowy: {}"
+
+msgid "Connection failed: {}"
+msgstr "Połączenie nieudane: {}"
+
+msgid "Connection check: {}"
+msgstr "Sprawdzenie połączenia: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Skanowanie {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "nie znaleziono urządzenia Bluetooth LE"
+
+msgid "Disconnected"
+msgstr "Rozłączono"
+
+msgid "Disconnecting before quitting…"
+msgstr "Rozłączanie przed zamknięciem…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} z {} parametrów, {} ekranów"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Nie można otworzyć kopii {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "Pliku ECU tej kopii nie ma w bazie: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Najpierw wczytaj bazę (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Otwarto kopię: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – nic nie jest wysyłane do pojazdu."
+
+msgid "Folder for backups"
+msgstr "Folder kopii zapasowych"
+
+msgid "Folder for log files"
+msgstr "Folder logów"
+
+msgid "Log folder: {}"
+msgstr "Folder logów: {}"
+
+msgid "Backup folder: {}"
+msgstr "Folder kopii: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Przywrócono pojazd: {} z {} sterownikami"
+
+msgid "demo write, simulated"
+msgstr "zapis demo, symulowany"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} zapisano: {} (demo)"
+
+msgid "refused:"
+msgstr "odrzucono:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Najpierw otwórz sterownik, potem uruchom kopię."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Przed kopią połącz się z pojazdem (lub uruchom tryb demo)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Kopia ECU (tylko odczyt): {} zapytań odczytu, {} pominięto"
+
+msgid "Reading {} requests…"
+msgstr "Odczyt {} zapytań…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Odczyt {}/{}: {}"
+
+msgid "values"
+msgstr "wartości"
+
+msgid "Backup stopped by the user"
+msgstr "Kopia zatrzymana przez użytkownika"
+
+msgid "Saving screens and report…"
+msgstr "Zapisywanie ekranów i raportu…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Zapisywanie {} obrazów ekranów…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Obraz ekranu {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Kopia zapisana: {} z {} czytelnych parametrów, {} nie udało się zapisać, {} ekranów → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Gotowe: zapisano {} z {} parametrów ({} czytelnych, {} nie udało się zapisać), {} obrazów ekranów."
+
+msgid "Backup could not be written: {}"
+msgstr "Nie udało się zapisać kopii: {}"
+
+msgid "allowed"
+msgstr "dozwolone"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "zablokowane w trybie tylko odczyt (zapis do sterownika)"
+
+msgid "not a valid request"
+msgstr "niepoprawne zapytanie"
+
+msgid "Sent bytes"
+msgstr "Wysłane bajty"
+
+msgid "Default reply"
+msgstr "Domyślna odpowiedź"
+
+msgid "Min. reply bytes"
+msgstr "Min. bajtów odpowiedzi"
+
+msgid "Safety"
+msgstr "Bezpieczeństwo"
+
+msgid "Inputs"
+msgstr "Wejścia"
+
+msgid "Denied sessions"
+msgstr "Odrzucone sesje"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "bajt {}, bit {}, {} bitów"
+
+msgid "{} bits · {} values"
+msgstr "{} bitów · {} wartości"
+
+msgid "Bits / bytes"
+msgstr "Bity / bajty"
+
+msgid "Scaled"
+msgstr "Skalowane"
+
+msgid "Signed"
+msgstr "Ze znakiem"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Wzór"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Unit"
+msgstr "Jednostka"
+
+msgid "Comment"
+msgstr "Komentarz"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "Used by"
+msgstr "Używane przez"
+
+msgid "Values"
+msgstr "Wartości"
+
+msgid "DDT-Next started"
+msgstr "Uruchomiono DDT-Next"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Wybierz folder zawierający ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Ręczne zapytanie {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Tryb tylko odczyt: zapytania zapisu są blokowane."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Tryb eksperta włączony: zapytania zapisu są dozwolone."
+
+msgid "Choose a backup folder"
+msgstr "Wybierz folder kopii"
+
+msgid "Profile saved: {}"
+msgstr "Zapisano profil: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Sprawdzenie połączenia: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Okno zostało zminimalizowane. Zamknij przez Plik > Zakończ."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "Nie znaleziono jeszcze ecu.zip. Użyj „Otwórz…”, aby wskazać folder."
+

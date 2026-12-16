@@ -1,0 +1,16 @@
+[package]
+name = "ddt-core"
+description = "DDT-Next core: ECU database, ECU file model, data codec and safety policy (no I/O to vehicles)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+

@@ -1,0 +1,1542 @@
+import { Button, LineEdit, ListView, Switch, ScrollView, Slider, ComboBox, CheckBox, Palette, ProgressIndicator } from "std-widgets.slint";
+
+// ---------- data passed from Rust ----------
+
+export struct VehicleRow {
+    name: string,
+    code: string,
+    index: int,
+}
+
+export struct EcuRow {
+    header: bool,       // group header line
+    name: string,
+    group: string,
+    addr: string,
+    protocol: string,
+    idents: string,     // supplier / soft / version summary
+    count: int,         // header: ECUs in group; row: number of identifications
+    index: int,         // index in Rust-side list
+    in-vehicle: bool,   // already in the vehicle's ECU list
+}
+
+// ECU found on the vehicle (scan) or added by hand.
+export struct VehicleEcu {
+    name: string,
+    group: string,
+    addr: string,
+    detail: string,
+    status: int,        // 0 exact match (green), 1 approximate (yellow), 2 added by hand, 3 answered but unknown
+    index: int,
+    entry: int,         // database entry, -1 if none
+}
+
+export struct NavRow {
+    header: bool,       // category
+    text: string,
+    screen: int,
+}
+
+export struct ScreenItem {
+    kind: int,          // 0 label, 1 display, 2 input, 3 button, 4 picture
+    x: float, y: float, w: float, h: float,   // DDT units / uiscale
+    text: string,
+    value: string,
+    caption-w: float,
+    bg: color,
+    fg: color,
+    has-bg: bool,
+    font-px: float,
+    bold: bool,
+    italic: bool,
+    align: int,         // 0 left, 1 right, 2 centre
+    picture: image,
+    options: [string],
+    index: int,
+    changed: bool,      // input differs from the value read: will be written
+    missing: bool,      // the ECU gave no answer for this field: orange
+}
+
+export struct RequestRow {
+    name: string,
+    sent: string,
+    reply: string,
+    manual: bool,
+    inputs: int,
+    outputs: int,
+    safe: bool,
+    index: int,
+}
+
+export struct ItemRow {
+    name: string,
+    value: string,
+    detail: string,
+    // write requests: the value can be edited
+    editable: bool,
+    options: [string],
+    read: string,       // value read from the ECU (or the database default)
+    changed: bool,      // differs from what was read: will be written
+}
+
+export struct DataRow {
+    name: string,
+    kind: string,
+    detail: string,
+    unit: string,
+    comment: string,
+    index: int,
+}
+
+export struct KeyValue {
+    key: string,
+    value: string,
+}
+
+export struct LogLine {
+    header: bool,       // first line of an action (button, scan, screen read…)
+    time: string,
+    ecu: string,
+    text: string,
+    level: int,         // 0 info, 1 sent, 2 blocked, 3 error, 4 ok, 5 received
+}
+
+export struct Language {
+    code: string,
+    name: string,
+}
+
+export struct BackupRow {
+    title: string,
+    detail: string,
+    counts: string,
+    folder: string,
+}
+
+export struct AdapterOption {
+    label: string,
+    hint: string,
+    available: bool,
+}
+
+// ---------- theme ----------
+
+export global Theme {
+    in-out property <bool> dark: false;
+    // text size factor (View > Text size); 1.0 = the old fixed sizes
+    in-out property <float> text-scale: 1.15;
+    out property <length> ts: 1px * text-scale;
+    out property <color> bg: dark ? #11151a : #f4f6f9;
+    out property <color> panel: dark ? #1a2027 : #ffffff;
+    out property <color> field: dark ? #222a33 : #ffffff;
+    out property <color> border: dark ? #2d3742 : #e2e6ec;
+    out property <color> text: dark ? #e6edf3 : #1f2933;
+    out property <color> muted: dark ? #8b98a5 : #66788a;
+    out property <color> accent: #2ec4a6;
+    out property <color> accent-dark: dark ? #2ec4a6 : #1f2933;
+    out property <color> accent-text: dark ? #11151a : #ffffff;
+    out property <color> nav: dark ? #0b0e12 : #161b22;
+    out property <color> nav-text: #c9d1d9;
+    out property <color> select: dark ? #12352f : #d9f5ee;
+    out property <color> hover: dark ? #222a33 : #fafbfc;
+    out property <color> subtle: dark ? #232b35 : #eef1f5;
+    out property <color> line: dark ? #232b35 : #f0f2f5;
+    out property <color> canvas-bg: dark ? #0f1318 : #e9edf2;
+    out property <color> value: dark ? #8cc4ff : #0b3d91;
+    out property <color> note-bg: dark ? #17283a : #eaf2fb;
+    out property <color> note-text: dark ? #bcd7f5 : #1a365d;
+    out property <color> ok: #2f855a;
+    out property <color> danger: #c53030;
+    out property <color> info: dark ? #63b3ed : #2b6cb0;
+    out property <color> exact: dark ? #48bb78 : #1f8a4c;
+    out property <color> approx: dark ? #ecc94b : #b7791f;
+}
+
+// ---------- small components ----------
+
+component Chip inherits Rectangle {
+    in property <string> text;
+    in property <color> tint: Theme.muted;
+    height: 20px;
+    width: t.preferred-width + 14px;
+    border-radius: 10px;
+    background: tint.with-alpha(0.14);
+    t := Text { text: root.text; color: tint; font-size: 11 * Theme.ts; font-weight: 600; }
+}
+
+component SafetyBadge inherits Rectangle {
+    in property <bool> expert;
+    callback clicked;
+    height: 28px;
+    width: t.preferred-width + 26px;
+    border-radius: 14px;
+    background: expert ? Theme.danger : Theme.ok;
+    t := Text {
+        text: expert ? @tr("EXPERT MODE – writing allowed") : @tr("Read only (safe)");
+        color: white; font-size: 12 * Theme.ts; font-weight: 700;
+    }
+    TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+component TabButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked;
+    height: 34px;
+    width: t.preferred-width + 28px;
+    border-radius: 6px;
+    background: active ? Theme.accent-dark : (ta.has-hover ? Theme.subtle : transparent);
+    t := Text { text: root.text; color: active ? Theme.accent-text : Theme.text; font-size: 13 * Theme.ts; font-weight: active ? 700 : 500; }
+    ta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+component Card inherits Rectangle {
+    background: Theme.panel;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.border;
+    clip: true;
+}
+
+// Dropdown used for list inputs on DDT screens (no minimum size, scales with zoom).
+component MiniDropdown inherits Rectangle {
+    in property <[string]> options;
+    in-out property <string> value;
+    in property <length> font-px;
+    in property <color> fg;
+    in property <bool> changed;
+    in property <bool> missing;
+    callback selected(string);
+    border-radius: 3px;
+    border-width: changed || missing ? 2px : 1px;
+    border-color: changed ? #d00000 : (missing ? #e06c00 : #9aa5b1);
+    background: changed ? #ffe8e8 : (missing ? #ff9f1a : white);
+    clip: true;
+    HorizontalLayout {
+        padding-left: 4px; padding-right: 4px;
+        Text { text: root.value; font-size: root.font-px; color: root.fg; font-weight: root.changed ? 800 : 400; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+        Text { text: "▾"; font-size: root.font-px; color: #66788a; vertical-alignment: center; }
+    }
+    TouchArea { clicked => { popup.show(); } mouse-cursor: pointer; }
+    popup := PopupWindow {
+        x: 0; y: root.height;
+        width: max(root.width, 220px);
+        height: min(options.length * 26 * Theme.ts + 8px, 360px);
+        Rectangle {
+            background: Theme.panel; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+            drop-shadow-blur: 8px; drop-shadow-color: #0003;
+            ListView {
+                for opt in root.options: Rectangle {
+                    height: 26 * Theme.ts;
+                    background: ota.has-hover ? Theme.select : transparent;
+                    Text { x: 8px; text: opt; font-size: 12 * Theme.ts; vertical-alignment: center; color: Theme.text; }
+                    ota := TouchArea { clicked => { root.value = opt; root.selected(opt); popup.close(); } }
+                }
+            }
+        }
+    }
+}
+
+// ---------- DDT screen canvas ----------
+
+component DdtCanvas inherits Rectangle {
+    in property <[ScreenItem]> items;
+    in property <float> screen-w;
+    in property <float> screen-h;
+    in property <color> screen-bg;
+    in property <float> zoom;
+    callback button-clicked(int);
+    callback input-changed(int, string);
+    callback item-focused(int);
+
+    width: screen-w * zoom * 1px;
+    height: screen-h * zoom * 1px;
+    background: screen-bg;
+    border-radius: 6px;
+
+    for it in items: Rectangle {
+        x: it.x * zoom * 1px;
+        y: it.y * zoom * 1px;
+        width: it.w * zoom * 1px;
+        height: it.h * zoom * 1px;
+        // follows View > Text size too
+        property <length> fpx: max(9px, it.font-px * zoom * 1px) * Theme.text-scale;
+        clip: true;
+
+        // label
+        if it.kind == 0: Rectangle {
+            background: it.has-bg ? it.bg : transparent;
+            border-radius: 3px;
+            Text {
+                x: 3px; width: parent.width - 6px;
+                text: it.text; color: it.fg; font-size: fpx;
+                font-weight: it.bold ? 700 : 400; font-italic: it.italic;
+                wrap: word-wrap;
+                horizontal-alignment: it.align == 2 ? center : (it.align == 1 ? right : left);
+                vertical-alignment: center;
+            }
+        }
+        // picture
+        if it.kind == 4: Image {
+            source: it.picture; image-fit: contain;
+        }
+        // display: caption + value
+        if it.kind == 1: Rectangle {
+            Rectangle {
+                x: 0; width: it.caption-w * zoom * 1px;
+                background: it.has-bg ? it.bg : transparent;
+                border-radius: 3px;
+                Text {
+                    x: 4px; width: parent.width - 8px;
+                    text: it.text; color: it.fg; font-size: fpx; wrap: word-wrap; vertical-alignment: center;
+                    font-weight: it.bold ? 700 : 400;
+                }
+            }
+            Rectangle {
+                x: it.caption-w * zoom * 1px + 2px;
+                width: parent.width - self.x;
+                background: it.missing ? #ff9f1a : #ffffff;
+                border-radius: 3px;
+                border-width: it.missing ? 2px : 1px;
+                border-color: it.missing ? #e06c00 : (dta.has-hover ? Theme.info : #c5ccd4);
+                Text {
+                    x: 5px; width: parent.width - 10px;
+                    text: it.value; color: #0b3d91; font-size: fpx; font-weight: 600;
+                    vertical-alignment: center; overflow: elide;
+                }
+                dta := TouchArea { clicked => { root.item-focused(it.index); } }
+            }
+        }
+        // input: caption + editor
+        if it.kind == 2: Rectangle {
+            property <float> cap: it.caption-w > 0 ? it.caption-w : 0;
+            if cap > 0: Rectangle {
+                x: 0; width: cap * zoom * 1px;
+                background: it.has-bg ? it.bg : transparent;
+                Text { x: 4px; width: parent.width - 8px; text: it.text; color: it.fg; font-size: fpx; wrap: word-wrap; vertical-alignment: center; }
+            }
+            if it.options.length > 0: MiniDropdown {
+                x: cap * zoom * 1px; width: parent.width - self.x;
+                options: it.options; value: it.value; font-px: fpx;
+                fg: it.changed ? #d00000 : #1f2933; changed: it.changed; missing: it.missing;
+                selected(v) => { root.input-changed(it.index, v); }
+            }
+            if it.options.length == 0: Rectangle {
+                x: cap * zoom * 1px; width: parent.width - self.x;
+                background: it.changed ? #ffe8e8 : (it.missing ? #ff9f1a : white); border-radius: 3px;
+                border-width: it.changed || it.missing ? 2px : 1px;
+                border-color: it.changed ? #d00000 : (it.missing ? #e06c00 : (ti.has-focus ? Theme.info : #9aa5b1));
+                clip: true;
+                ti := TextInput {
+                    x: 5px; width: parent.width - 10px;
+                    text: it.value; font-size: fpx; vertical-alignment: center;
+                    color: it.changed ? #d00000 : #1f2933; font-weight: it.changed ? 800 : 400;
+                    single-line: true;
+                    edited => { root.input-changed(it.index, self.text); }
+                }
+            }
+        }
+        // button
+        if it.kind == 3: Rectangle {
+            border-radius: 5px;
+            background: bta.pressed ? #d5dbe3 : (bta.has-hover ? #eef1f5 : #f7f8fa);
+            border-width: 1px;
+            border-color: #9aa5b1;
+            drop-shadow-blur: 2px; drop-shadow-color: #0002; drop-shadow-offset-y: 1px;
+            Text {
+                width: parent.width - 6px;
+                text: it.text; font-size: fpx; font-weight: it.bold ? 700 : 500; color: #1f2933;  // the canvas is always light
+                horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap;
+            }
+            bta := TouchArea { clicked => { root.button-clicked(it.index); } mouse-cursor: pointer; }
+        }
+    }
+}
+
+
+// Segmented choice used in the start dialog.
+component Segment inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked;
+    height: 30px;
+    border-radius: 6px;
+    background: active ? Theme.accent : (sta.has-hover ? Theme.subtle : transparent);
+    t := Text { text: root.text; color: active ? #1f2933 : Theme.text; font-weight: active ? 700 : 500; font-size: 12 * Theme.ts; }
+    sta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+component Dialog inherits Rectangle {
+    in property <length> card-width: 640px;
+    in property <length> card-height: 600px;
+    background: #000a;
+    TouchArea { }  // swallow clicks behind the card
+    card := Rectangle {
+        width: min(root.width - 40px, root.card-width);
+        height: min(root.height - 40px, root.card-height);
+        background: Theme.panel;
+        border-radius: 14px;
+        border-width: 1px; border-color: Theme.border;
+        drop-shadow-blur: 30px; drop-shadow-color: #0008;
+        clip: true;
+        @children
+    }
+}
+
+// ---------- main window ----------
+
+export component AppWindow inherits Window {
+    title: "DDT-Next";
+    icon: @image-url("../resources/icon.png");
+    preferred-width: 1400px;
+    preferred-height: 880px;
+    min-width: 1000px;
+    min-height: 640px;
+    background: Theme.bg;
+    default-font-size: 13 * Theme.ts;
+
+    // database / status
+    in property <string> db-path;
+    in property <string> db-summary;
+    in property <bool> db-loaded;
+    // vehicles & ECUs
+    in property <[VehicleRow]> vehicles;
+    in property <string> vehicle-name: @tr("All vehicles");
+    in property <[EcuRow]> ecus;
+    in-out property <string> ecu-filter;
+    in property <int> selected-ecu: -1;
+    in property <[string]> groups;
+    in-out property <int> group-index: 0;
+    // vehicle ECU list (scan / manual)
+    in property <[VehicleEcu]> vehicle-ecus;
+    in-out property <int> side-tab: 1;      // 0 vehicle ECUs, 1 database
+    in property <bool> scanning;
+    in property <float> scan-progress;
+    in property <string> scan-status;
+    // connection
+    in property <bool> connected;
+    in property <bool> demo: true;
+    in property <string> connection-text;
+    in property <[AdapterOption]> adapters;
+    in-out property <int> adapter-index: 0;
+    in property <[string]> ports;
+    in-out property <int> port-index: 0;
+    in-out property <string> wifi-address: "192.168.0.10:35000";
+    in property <[string]> bauds: ["38400", "57600", "115200", "230400", "500000"];
+    in-out property <int> baud-index: 0;
+    in property <[string]> profiles;
+    in-out property <int> profile-index: -1;
+    in-out property <string> profile-name;
+    in property <string> check-result;
+    in property <bool> checking;
+    in-out property <bool> disclaimer-accepted;
+    in-out property <bool> show-start: true;
+    // opened ECU
+    in property <bool> ecu-open;
+    in property <string> ecu-title;
+    in property <string> ecu-subtitle;
+    in property <[NavRow]> nav;
+    in property <int> current-screen: -1;
+    in property <string> screen-title;
+    in property <[ScreenItem]> screen-items;
+    in property <float> screen-w;
+    in property <float> screen-h;
+    in property <color> screen-bg: white;
+    in property <string> focus-info;
+    in property <[RequestRow]> requests;
+    in property <int> selected-request: -1;
+    in property <[KeyValue]> request-info;
+    in property <[ItemRow]> request-items;
+    in property <[DataRow]> data-rows;
+    in property <int> selected-data: -1;
+    in property <[KeyValue]> data-info;
+    in property <[KeyValue]> ecu-info;
+    in property <[LogLine]> log;
+    in property <string> log-file;
+    // settings
+    in property <[Language]> languages;
+    in-out property <int> language-index;
+    in-out property <bool> expert-mode: false;
+    in-out property <int> tab: 0;
+    in-out property <float> zoom: 0.8;
+    in-out property <bool> fit-width: true;
+    in-out property <bool> show-log: true;
+    in-out property <length> log-height: 190px;
+    in-out property <string> request-filter;
+    in-out property <string> data-filter;
+    // tools
+    in-out property <bool> show-crc: false;
+    in-out property <string> crc-vin;
+    in property <string> crc-result;
+    in-out property <bool> show-about: false;
+    in-out property <bool> show-settings: false;
+    // Backup browser
+    in property <bool> has-backups: false;
+    in property <bool> backup-view: false;
+    in-out property <bool> show-backup-browser: false;
+    in property <[BackupRow]> backup-rows;
+    in property <bool> backup-loading;
+    in-out property <int> backup-row: -1;
+    in property <string> backup-root;
+    callback show-backup-browser-clicked();
+    callback open-backup-row(int);
+    callback open-backup-elsewhere();
+    callback close-backup-view();
+    in property <string> backup-folder;
+    in property <string> log-folder;
+    in property <bool> backup-folder-default: true;
+    in property <bool> log-folder-default: true;
+    callback choose-folder(int);
+    callback reset-folder(int);
+    in property <string> app-version;
+
+    // ECU backup (read-only)
+    in-out property <bool> show-backup: false;
+    in property <bool> backup-running: false;
+    in property <float> backup-progress: 0;
+    in property <string> backup-status;
+    in property <string> backup-report;
+    in property <string> backup-path;
+    callback start-backup();
+    callback stop-backup();
+    callback open-backup-folder();
+    callback text-scale-changed(float);
+
+    callback open-database();
+    callback vehicle-selected(int);
+    callback vehicle-search(string);
+    callback vehicle-all();
+    callback ecu-filter-changed(string);
+    callback group-changed(int);
+    callback ecu-selected(int);
+    callback add-to-vehicle(int);
+    callback vehicle-ecu-selected(int);
+    callback vehicle-ecu-remove(int);
+    callback scan-ecus();
+    callback stop-scan();
+    callback save-ecu-list();
+    callback load-ecu-list();
+    callback clear-vehicle-ecus();
+    callback screen-selected(int);
+    callback button-clicked(int);
+    callback input-changed(int, string);
+    callback item-focused(int);
+    callback request-selected(int);
+    callback request-filter-changed(string);
+    callback send-request(int);
+    callback request-input-changed(int, string);
+    callback data-selected(int);
+    callback data-filter-changed(string);
+    callback language-changed(int);
+    callback request-expert(bool);
+    callback expert-changed(bool);
+    callback clear-log();
+    callback open-log-folder();
+    callback refresh-screen();
+    callback theme-changed(bool);
+    callback adapter-changed(int);
+    callback refresh-ports();
+    callback profile-selected(int);
+    callback save-profile();
+    callback delete-profile();
+    callback check-connection();
+    callback start-session(bool);    // true: connect the adapter, false: demo
+    callback disconnect();
+    callback crc-changed(string);
+    callback quit();
+    in-out property <bool> show-quit-confirm: false;
+    callback confirm-quit();
+
+    public function ask-expert() { confirm.show(); }
+    public function apply-theme() {
+        Palette.color-scheme = Theme.dark ? ColorScheme.dark : ColorScheme.light;
+    }
+    public function log-to-end() {
+        loglist.content-y = min(0px, loglist.visible-height - loglist.content-height);
+    }
+
+    MenuBar {
+        Menu {
+            title: @tr("File");
+            MenuItem { title: @tr("Open database…"); activated => { root.open-database(); } }
+            MenuSeparator { }
+            MenuItem { title: @tr("Load ECU list…"); activated => { root.load-ecu-list(); } }
+            MenuItem { title: @tr("Save ECU list…"); activated => { root.save-ecu-list(); } }
+            MenuSeparator { }
+            MenuItem { title: @tr("Open log folder"); activated => { root.open-log-folder(); } }
+            MenuItem { title: @tr("Settings…"); activated => { root.show-settings = true; } }
+            MenuSeparator { }
+            MenuItem { title: @tr("Exit"); activated => { root.quit(); } }
+        }
+        Menu {
+            title: @tr("Connection");
+            MenuItem { title: @tr("Adapter and connection…"); activated => { root.show-start = true; } }
+            MenuItem { title: @tr("Disconnect"); enabled: root.connected; activated => { root.disconnect(); } }
+            MenuSeparator { }
+            MenuItem { title: @tr("Scan ECUs"); enabled: root.connected && !root.scanning; activated => { root.side-tab = 0; root.scan-ecus(); } }
+        }
+        Menu {
+            title: @tr("Tools");
+            MenuItem { title: @tr("VIN CRC calculator"); activated => { root.show-crc = true; } }
+            MenuItem {
+                title: root.expert-mode ? @tr("Back to read-only mode") : @tr("Expert mode (enable writing)…");
+                activated => { root.request-expert(!root.expert-mode); }
+            }
+            MenuSeparator { }
+            MenuItem { title: @tr("ECU backup (read-only)…"); enabled: root.ecu-open && root.connected && !root.backup-running; activated => { root.start-backup(); } }
+            MenuItem { title: @tr("Open backup folder"); activated => { root.open-backup-folder(); } }
+            MenuItem { title: @tr("Backup browser…"); activated => { root.show-backup-browser-clicked(); } }
+            MenuSeparator { }
+            MenuItem { title: @tr("Clear log"); activated => { root.clear-log(); } }
+        }
+        Menu {
+            title: @tr("View");
+            MenuItem { title: @tr("Light theme"); activated => { root.theme-changed(false); } }
+            MenuItem { title: @tr("Dark theme"); activated => { root.theme-changed(true); } }
+            MenuSeparator { }
+            Menu {
+                title: @tr("Text size");
+                MenuItem { title: @tr("Small"); activated => { root.text-scale-changed(1.0); } }
+                MenuItem { title: @tr("Normal"); activated => { root.text-scale-changed(1.15); } }
+                MenuItem { title: @tr("Large"); activated => { root.text-scale-changed(1.3); } }
+                MenuItem { title: @tr("Extra large"); activated => { root.text-scale-changed(1.5); } }
+            }
+            MenuSeparator { }
+            MenuItem { title: root.show-log ? @tr("Hide log") : @tr("Show log"); activated => { root.show-log = !root.show-log; } }
+        }
+        Menu {
+            title: @tr("Help");
+            MenuItem { title: @tr("About DDT-Next"); activated => { root.show-about = true; } }
+        }
+    }
+
+    VerticalLayout {
+        // ---------- top bar ----------
+        Rectangle {
+            height: 54px;
+            background: Theme.nav;
+            HorizontalLayout {
+                padding-left: 16px; padding-right: 16px; spacing: 14px;
+                alignment: stretch;
+                HorizontalLayout {
+                    spacing: 10px;
+                    Image { source: @image-url("../resources/icon.png"); width: 30px; height: 30px; y: 12px; }
+                    VerticalLayout {
+                        alignment: center;
+                        Text { text: "DDT-Next"; color: white; font-size: 18 * Theme.ts; font-weight: 800; }
+                        Text { text: @tr("ECU diagnostics"); color: Theme.nav-text; font-size: 11 * Theme.ts; }
+                    }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                // connection status
+                Rectangle {
+                    y: 13px; height: 28px; width: ct.preferred-width + 34px;
+                    border-radius: 14px; background: cta.has-hover ? #ffffff24 : #ffffff14;
+                    Rectangle {
+                        x: 12px; width: 8px; height: 8px; border-radius: 4px;
+                        background: root.backup-view ? #4299e1 : (root.connected ? (root.demo ? Theme.accent : #48bb78) : #e53e3e);
+                    }
+                    ct := Text { x: 26px; text: root.connection-text; color: Theme.nav-text; font-size: 12 * Theme.ts; }
+                    cta := TouchArea { clicked => { root.show-start = true; } mouse-cursor: pointer; }
+                }
+                if root.backup-view: Rectangle {
+                    y: 13px; height: 28px; width: cbt.preferred-width + 24px;
+                    border-radius: 14px; background: cba.has-hover ? #4299e1 : #4299e1aa;
+                    cbt := Text { text: @tr("Close backup"); color: white; font-size: 12 * Theme.ts; font-weight: 700; }
+                    cba := TouchArea { clicked => { root.close-backup-view(); } mouse-cursor: pointer; }
+                }
+                SafetyBadge {
+                    y: 13px;
+                    expert: root.expert-mode;
+                    clicked => { root.request-expert(!root.expert-mode); }
+                }
+                ComboBox {
+                    y: 11px; width: 150px; height: 32px;
+                    model: ["English", "Magyar", "Deutsch", "Français", "Español", "Italiano", "Nederlands", "Polski", "Português", "Română", "Русский", "Srpski", "Türkçe", "Čeština", "Українська", "中文"];
+                    current-index <=> root.language-index;
+                    selected => { root.language-changed(self.current-index); }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            // ---------- sidebar ----------
+            Rectangle {
+                width: 340px;
+                background: Theme.panel;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 10px;
+
+                    // database
+                    Rectangle {
+                        height: dbl.preferred-height + 16px;
+                        border-radius: 8px; background: Theme.bg;
+                        dbl := VerticalLayout {
+                            padding: 8px; spacing: 6px;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Text { text: @tr("Database"); font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; color: Theme.text; }
+                                Button { text: @tr("Open…"); clicked => { root.open-database(); } }
+                            }
+                            Text { text: root.db-summary; color: Theme.muted; font-size: 11 * Theme.ts; wrap: word-wrap; }
+                        }
+                    }
+
+                    // vehicle picker
+                    Text { text: @tr("Vehicle"); font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; }
+                    vehbtn := Rectangle {
+                        height: 36px; border-radius: 8px; border-width: 1px; border-color: Theme.border;
+                        background: vta.has-hover ? Theme.bg : Theme.field;
+                        HorizontalLayout {
+                            padding-left: 10px; padding-right: 10px;
+                            Text { text: root.vehicle-name; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-weight: 600; color: Theme.text; }
+                            Text { text: "▾"; vertical-alignment: center; color: Theme.muted; }
+                        }
+                        vta := TouchArea { clicked => { vpop.show(); } mouse-cursor: pointer; }
+                    }
+
+                    // vehicle ECUs | database
+                    HorizontalLayout {
+                        spacing: 4px;
+                        Segment { text: @tr("Vehicle ECUs") + " (" + root.vehicle-ecus.length + ")"; active: root.side-tab == 0; clicked => { root.side-tab = 0; } }
+                        Segment { text: @tr("Database"); active: root.side-tab == 1; clicked => { root.side-tab = 1; } }
+                    }
+
+                    // ----- vehicle ECUs: scan result and hand-picked ECUs -----
+                    if root.side-tab == 0: VerticalLayout {
+                        spacing: 8px;
+                        vertical-stretch: 1;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            Button {
+                                text: root.scanning ? @tr("Stop") : @tr("Scan ECUs");
+                                primary: !root.scanning;
+                                enabled: root.connected || root.scanning;
+                                clicked => { if (root.scanning) { root.stop-scan(); } else { root.scan-ecus(); } }
+                            }
+                            Button { text: @tr("Clear"); enabled: !root.scanning && root.vehicle-ecus.length > 0; clicked => { root.clear-vehicle-ecus(); } }
+                            Rectangle { horizontal-stretch: 1; }
+                        }
+                        if root.scanning || root.scan-status != "": VerticalLayout {
+                            spacing: 4px;
+                            if root.scanning: ProgressIndicator { height: 6px; progress: root.scan-progress; }
+                            Text { text: root.scan-status; font-size: 11 * Theme.ts; color: Theme.muted; wrap: word-wrap; }
+                        }
+                        HorizontalLayout {
+                            spacing: 10px;
+                            Rectangle { width: 8px; height: 8px; y: 4px; border-radius: 4px; background: Theme.exact; }
+                            Text { text: @tr("exact"); font-size: 10 * Theme.ts; color: Theme.muted; }
+                            Rectangle { width: 8px; height: 8px; y: 4px; border-radius: 4px; background: Theme.approx; }
+                            Text { text: @tr("approximate"); font-size: 10 * Theme.ts; color: Theme.muted; }
+                            Rectangle { width: 8px; height: 8px; y: 4px; border-radius: 4px; background: Theme.text; }
+                            Text { text: @tr("added by hand"); font-size: 10 * Theme.ts; color: Theme.muted; }
+                            Rectangle { horizontal-stretch: 1; }
+                        }
+                        Rectangle {
+                            vertical-stretch: 1;
+                            border-radius: 8px; border-width: 1px; border-color: Theme.border;
+                            background: Theme.field;
+                            clip: true;
+                            if root.vehicle-ecus.length == 0: Text {
+                                x: 12px; width: parent.width - 24px;
+                                text: root.connected ? @tr("Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +.") : @tr("Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +.");
+                                wrap: word-wrap; color: Theme.muted; font-size: 12 * Theme.ts; horizontal-alignment: center;
+                            }
+                            ListView {
+                                for v in root.vehicle-ecus: Rectangle {
+                                    height: 48px;
+                                    background: (v.entry >= 0 && v.entry == root.selected-ecu) ? Theme.select : (veta.has-hover ? Theme.hover : transparent);
+                                    property <color> tint: v.status == 0 ? Theme.exact : (v.status == 1 ? Theme.approx : (v.status == 2 ? Theme.text : Theme.danger));
+                                    veta := TouchArea { clicked => { root.vehicle-ecu-selected(v.index); } mouse-cursor: pointer; }
+                                    Rectangle { x: 0; width: 4px; background: tint; }
+                                    HorizontalLayout {
+                                        padding-left: 14px; padding-right: 6px; spacing: 6px;
+                                        VerticalLayout {
+                                            alignment: center;
+                                            horizontal-stretch: 1;
+                                            Text { text: v.name; color: tint; font-weight: 700; font-size: 12 * Theme.ts; overflow: elide; }
+                                            Text { text: v.group + "  @" + v.addr + "   " + v.detail; font-size: 10 * Theme.ts; color: Theme.muted; overflow: elide; }
+                                        }
+                                        Rectangle {
+                                            width: 22px; height: 22px; y: 13px; border-radius: 11px;
+                                            background: rta2.has-hover ? Theme.subtle : transparent;
+                                            Text { text: "×"; color: Theme.muted; font-size: 15 * Theme.ts; }
+                                            rta2 := TouchArea { clicked => { root.vehicle-ecu-remove(v.index); } mouse-cursor: pointer; }
+                                        }
+                                    }
+                                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                }
+                            }
+                        }
+                    }
+
+                    // ----- database ECU list -----
+                    if root.side-tab == 1: VerticalLayout {
+                        spacing: 8px;
+                        vertical-stretch: 1;
+                        ComboBox {
+                            model: root.groups;
+                            current-index <=> root.group-index;
+                            selected => { root.group-changed(self.current-index); }
+                        }
+                        LineEdit {
+                            placeholder-text: @tr("Search name, group, address, version…");
+                            text <=> root.ecu-filter;
+                            edited(t) => { root.ecu-filter-changed(t); }
+                        }
+                        Rectangle {
+                            vertical-stretch: 1;
+                            border-radius: 8px; border-width: 1px; border-color: Theme.border;
+                            background: Theme.field;
+                            clip: true;
+                            ListView {
+                                for row in root.ecus: Rectangle {
+                                    height: row.header ? 30px : 46px;
+                                    background: row.header ? Theme.subtle : (row.index == root.selected-ecu ? Theme.select : (eta.has-hover ? Theme.hover : transparent));
+                                    eta := TouchArea { enabled: !row.header; clicked => { root.ecu-selected(row.index); } mouse-cursor: pointer; }
+                                    if row.header: HorizontalLayout {
+                                        padding-left: 10px; padding-right: 10px;
+                                        Text { text: row.group; font-weight: 700; font-size: 12 * Theme.ts; vertical-alignment: center; color: Theme.text; horizontal-stretch: 1; overflow: elide; }
+                                        Text { text: row.count; font-size: 11 * Theme.ts; vertical-alignment: center; color: Theme.muted; }
+                                    }
+                                    if !row.header: HorizontalLayout {
+                                        padding-left: 14px; padding-right: 6px; spacing: 4px;
+                                        VerticalLayout {
+                                            padding-top: 5px; padding-bottom: 5px;
+                                            horizontal-stretch: 1;
+                                            HorizontalLayout {
+                                                spacing: 6px;
+                                                Text { text: row.name; font-weight: 600; font-size: 12 * Theme.ts; overflow: elide; horizontal-stretch: 1; color: Theme.text; }
+                                                Chip { text: row.protocol; tint: row.protocol == "DoIP" ? #805ad5 : (row.protocol == "CAN" ? Theme.info : #b7791f); }
+                                            }
+                                            Text { text: "@" + row.addr + "   " + row.idents; font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+                                        }
+                                        Rectangle {
+                                            width: 24px; height: 24px; y: 11px; border-radius: 12px;
+                                            background: row.in-vehicle ? Theme.exact.with-alpha(0.15) : (ata2.has-hover ? Theme.subtle : transparent);
+                                            Text { text: row.in-vehicle ? "✓" : "+"; color: row.in-vehicle ? Theme.exact : Theme.info; font-size: 15 * Theme.ts; font-weight: 700; }
+                                            ata2 := TouchArea { enabled: !row.in-vehicle; clicked => { root.add-to-vehicle(row.index); } mouse-cursor: pointer; }
+                                        }
+                                    }
+                                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                }
+                            }
+                        }
+                    }
+                }
+                Rectangle { x: parent.width - 1px; width: 1px; background: Theme.border; }
+            }
+
+            // ---------- main area ----------
+            VerticalLayout {
+                padding: 14px;
+                padding-bottom: 0px;
+                spacing: 10px;
+
+                if !root.ecu-open: Card {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 10px;
+                        padding: 20px;
+                        Image { source: @image-url("../resources/icon.png"); height: 96px; image-fit: contain; }
+                        Text { text: root.db-loaded ? @tr("Pick an ECU on the left to open its screens") : @tr("Open the folder that contains ecu.zip"); horizontal-alignment: center; font-size: 18 * Theme.ts; font-weight: 700; color: Theme.text; }
+                        Text {
+                            text: @tr("Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected.");
+                            horizontal-alignment: center; color: Theme.muted; wrap: word-wrap;
+                        }
+                        if !root.db-loaded: HorizontalLayout {
+                            alignment: center;
+                            Button { text: @tr("Open database…"); primary: true; clicked => { root.open-database(); } }
+                        }
+                    }
+                }
+
+                if root.ecu-open: HorizontalLayout {
+                    spacing: 12px;
+                    height: 44px;
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        Text { text: root.ecu-title; font-size: 18 * Theme.ts; font-weight: 800; overflow: elide; color: Theme.text; }
+                        Text { text: root.ecu-subtitle; color: Theme.muted; font-size: 12 * Theme.ts; overflow: elide; }
+                    }
+                    HorizontalLayout {
+                        spacing: 4px;
+                        alignment: end;
+                        Button {
+                            text: @tr("Backup");
+                            enabled: root.connected && !root.backup-running;
+                            clicked => { root.start-backup(); }
+                        }
+                        Rectangle { width: 8px; }
+                        TabButton { y: 5px; text: @tr("Screens"); active: root.tab == 0; clicked => { root.tab = 0; } }
+                        TabButton { y: 5px; text: @tr("Requests"); active: root.tab == 1; clicked => { root.tab = 1; } }
+                        TabButton { y: 5px; text: @tr("Data"); active: root.tab == 2; clicked => { root.tab = 2; } }
+                        TabButton { y: 5px; text: @tr("ECU info"); active: root.tab == 3; clicked => { root.tab = 3; } }
+                    }
+                }
+
+                // ----- Screens tab -----
+                if root.ecu-open && root.tab == 0: HorizontalLayout {
+                    vertical-stretch: 1;
+                    spacing: 12px;
+                    Card {
+                        width: 250px;
+                        ListView {
+                            for n in root.nav: Rectangle {
+                                height: (n.header ? 32 : 31) * Theme.ts;
+                                background: n.header ? transparent : (n.screen == root.current-screen ? Theme.accent : (nta.has-hover ? Theme.hover : transparent));
+                                Text {
+                                    x: n.header ? 10px : 22px; width: parent.width - self.x - 8px;
+                                    text: n.text;
+                                    font-size: (n.header ? 11.5 : 13.5) * Theme.ts;
+                                    font-weight: n.header ? 800 : (n.screen == root.current-screen ? 700 : 400);
+                                    color: n.header ? Theme.muted : Theme.text;
+                                    vertical-alignment: center; overflow: elide;
+                                }
+                                nta := TouchArea { enabled: !n.header; clicked => { root.screen-selected(n.screen); } mouse-cursor: pointer; }
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        spacing: 8px;
+                        horizontal-stretch: 1;
+                        HorizontalLayout {
+                            spacing: 10px;
+                            height: 34px;
+                            Text { text: root.screen-title; font-size: 15 * Theme.ts; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                            Button { text: @tr("Refresh"); enabled: root.current-screen >= 0; clicked => { root.refresh-screen(); } }
+                            CheckBox { text: @tr("Fit width"); checked <=> root.fit-width; }
+                            Slider { width: 120px; minimum: 0.25; maximum: 1.6; value <=> root.zoom; enabled: !root.fit-width; }
+                        }
+                        property <float> fitz: root.screen-w > 0 ? min(1.3, max(0.3, (sv.visible-width / 1px - 24) / root.screen-w)) : 1.0;
+                        Card {
+                            vertical-stretch: 1;
+                            background: Theme.canvas-bg;
+                            sv := ScrollView {
+                                content-width: max(self.visible-width, canvas.width + 24px);
+                                content-height: max(self.visible-height, canvas.height + 24px);
+                                canvas := DdtCanvas {
+                                    x: 12px; y: 12px;
+                                    items: root.screen-items;
+                                    screen-w: root.screen-w;
+                                    screen-h: root.screen-h;
+                                    screen-bg: root.screen-bg;
+                                    zoom: root.fit-width ? fitz : root.zoom;
+                                    button-clicked(i) => { root.button-clicked(i); }
+                                    input-changed(i, v) => { root.input-changed(i, v); }
+                                    item-focused(i) => { root.item-focused(i); }
+                                }
+                            }
+                            if root.current-screen < 0: Text {
+                                text: @tr("Choose a screen from the list");
+                                color: Theme.muted; font-size: 15 * Theme.ts;
+                            }
+                        }
+                        if root.focus-info != "": Rectangle {
+                            height: fi.preferred-height + 12px;
+                            border-radius: 6px; background: Theme.note-bg;
+                            fi := Text { x: 10px; width: parent.width - 20px; text: root.focus-info; font-size: 11 * Theme.ts; color: Theme.note-text; wrap: word-wrap; font-family: "Menlo"; }
+                        }
+                    }
+                }
+
+                // ----- Requests tab -----
+                if root.ecu-open && root.tab == 1: HorizontalLayout {
+                    vertical-stretch: 1;
+                    spacing: 12px;
+                    VerticalLayout {
+                        width: 46%;
+                        spacing: 8px;
+                        LineEdit { placeholder-text: @tr("Filter requests…"); text <=> root.request-filter; edited(t) => { root.request-filter-changed(t); } }
+                        Card {
+                            vertical-stretch: 1;
+                            ListView {
+                                for r in root.requests: Rectangle {
+                                    height: 48px;
+                                    background: r.index == root.selected-request ? Theme.select : (rta.has-hover ? Theme.hover : transparent);
+                                    VerticalLayout {
+                                        padding-left: 12px; padding-right: 12px; padding-top: 5px; padding-bottom: 5px;
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { text: r.name; font-weight: 600; font-size: 12 * Theme.ts; overflow: elide; horizontal-stretch: 1; }
+                                            if !r.safe: Chip { text: @tr("write"); tint: Theme.danger; }
+                                            if r.manual: Chip { text: @tr("manual"); tint: Theme.info; }
+                                        }
+                                        Text { text: r.sent + "  →  " + r.reply; font-size: 11 * Theme.ts; color: Theme.muted; font-family: "Menlo"; overflow: elide; }
+                                    }
+                                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                    rta := TouchArea { clicked => { root.request-selected(r.index); } mouse-cursor: pointer; }
+                                }
+                            }
+                        }
+                    }
+                    Card {
+                        horizontal-stretch: 1;
+                        VerticalLayout {
+                            padding: 14px; spacing: 10px;
+                            if root.selected-request < 0: Text { text: @tr("Select a request"); color: Theme.muted; }
+                            for kv in root.request-info: HorizontalLayout {
+                                spacing: 10px;
+                                Text { text: kv.key; width: 130px; color: Theme.muted; font-size: 12 * Theme.ts; }
+                                Text { text: kv.value; font-size: 12 * Theme.ts; wrap: word-wrap; horizontal-stretch: 1; font-family: "Menlo"; }
+                            }
+                            if root.selected-request >= 0: HorizontalLayout {
+                                alignment: start;
+                                Button {
+                                    text: root.connected && !root.demo ? @tr("Send to ECU") : @tr("Send (simulated)");
+                                    clicked => { root.send-request(root.selected-request); }
+                                }
+                            }
+                            if root.selected-request >= 0: Text {
+                                text: root.request-items.length > 0 && root.request-items[0].editable ? @tr("Values to write") : @tr("Data in the reply");
+                                font-weight: 700;
+                            }
+                            ListView {
+                                vertical-stretch: 1;
+                                for item[ii] in root.request-items: Rectangle {
+                                    height: 44 * Theme.ts;
+                                    background: item.changed ? (Theme.dark ? #4a1c1c : #fff0f0) : transparent;
+                                    HorizontalLayout {
+                                        padding-left: 4px; padding-right: 8px; spacing: 10px;
+                                        VerticalLayout {
+                                            alignment: center;
+                                            horizontal-stretch: 1;
+                                            Text { text: item.name; font-size: 12 * Theme.ts; font-weight: 600; overflow: elide; color: item.changed ? #e53e3e : Theme.text; }
+                                            Text {
+                                                text: item.editable ? item.detail + "   ·   " + @tr("read: {}", item.read) : item.detail;
+                                                font-size: 10 * Theme.ts; color: Theme.muted; overflow: elide;
+                                            }
+                                        }
+                                        if !item.editable: Text { text: item.value; font-size: 12 * Theme.ts; color: Theme.value; font-weight: 700; vertical-alignment: center; horizontal-alignment: right; width: 34%; overflow: elide; }
+                                        if item.editable && item.options.length > 0: MiniDropdown {
+                                            width: 38%; height: 28 * Theme.ts; y: (parent.height - self.height) / 2;
+                                            options: item.options; value: item.value; font-px: 12 * Theme.ts;
+                                            fg: item.changed ? #d00000 : #1f2933; changed: item.changed;
+                                            selected(v) => { root.request-input-changed(ii, v); }
+                                        }
+                                        if item.editable && item.options.length == 0: Rectangle {
+                                            width: 38%; height: 28 * Theme.ts; y: (parent.height - self.height) / 2;
+                                            background: item.changed ? #ffe8e8 : white; border-radius: 3px;
+                                            border-width: item.changed ? 2px : 1px;
+                                            border-color: item.changed ? #d00000 : (rti.has-focus ? Theme.info : #9aa5b1);
+                                            clip: true;
+                                            rti := TextInput {
+                                                x: 6px; width: parent.width - 12px;
+                                                text: item.value; font-size: 12 * Theme.ts; vertical-alignment: center; single-line: true;
+                                                color: item.changed ? #d00000 : #1f2933; font-weight: item.changed ? 800 : 400;
+                                                edited => { root.request-input-changed(ii, self.text); }
+                                            }
+                                        }
+                                    }
+                                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ----- Data tab -----
+                if root.ecu-open && root.tab == 2: HorizontalLayout {
+                    vertical-stretch: 1;
+                    spacing: 12px;
+                    VerticalLayout {
+                        width: 46%;
+                        spacing: 8px;
+                        LineEdit { placeholder-text: @tr("Filter data…"); text <=> root.data-filter; edited(t) => { root.data-filter-changed(t); } }
+                        Card {
+                            vertical-stretch: 1;
+                            ListView {
+                                for d in root.data-rows: Rectangle {
+                                    height: 46px;
+                                    background: d.index == root.selected-data ? Theme.select : (dta2.has-hover ? Theme.hover : transparent);
+                                    VerticalLayout {
+                                        padding-left: 12px; padding-right: 12px; padding-top: 5px; padding-bottom: 5px;
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { text: d.name; font-weight: 600; font-size: 12 * Theme.ts; overflow: elide; horizontal-stretch: 1; }
+                                            Chip { text: d.kind; tint: Theme.muted; }
+                                        }
+                                        Text { text: d.detail + (d.unit != "" ? "  [" + d.unit + "]" : ""); font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+                                    }
+                                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                    dta2 := TouchArea { clicked => { root.data-selected(d.index); } mouse-cursor: pointer; }
+                                }
+                            }
+                        }
+                    }
+                    Card {
+                        horizontal-stretch: 1;
+                        VerticalLayout {
+                            padding: 14px; spacing: 8px;
+                            if root.selected-data < 0: Text { text: @tr("Select a data item"); color: Theme.muted; }
+                            ListView {
+                                for kv in root.data-info: Rectangle {
+                                    height: max(26px, dv.preferred-height + 8px);
+                                    HorizontalLayout {
+                                        spacing: 10px;
+                                        Text { text: kv.key; width: 130px; color: Theme.muted; font-size: 12 * Theme.ts; vertical-alignment: center; }
+                                        dv := Text { text: kv.value; font-size: 12 * Theme.ts; wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ----- ECU info tab -----
+                if root.ecu-open && root.tab == 3: Card {
+                    vertical-stretch: 1;
+                    ListView {
+                        for kv in root.ecu-info: Rectangle {
+                            height: max(30px, iv.preferred-height + 10px);
+                            HorizontalLayout {
+                                padding-left: 16px; padding-right: 16px; spacing: 12px;
+                                Text { text: kv.key; width: 200px; color: Theme.muted; vertical-alignment: center; font-weight: kv.value == "" ? 800 : 400; }
+                                iv := Text { text: kv.value; wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; }
+                            }
+                            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                        }
+                    }
+                }
+
+                // ----- log -----
+                Rectangle {
+                    height: 30px;
+                    // drag handle: resize the log
+                    Rectangle {
+                        y: 0; height: 6px;
+                        background: dragta.has-hover || dragta.pressed ? Theme.accent : transparent;
+                        border-radius: 3px;
+                        Rectangle { width: 40px; height: 3px; border-radius: 2px; background: Theme.border; }
+                        dragta := TouchArea {
+                            mouse-cursor: ns-resize;
+                            moved => {
+                                if (root.show-log) {
+                                    root.log-height = max(80px, min(root.height - 260px, root.log-height - (self.mouse-y - self.pressed-y)));
+                                }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        y: 6px; height: 24px;
+                        spacing: 10px;
+                        Text { text: root.show-log ? "▾" : "▸"; color: Theme.muted; vertical-alignment: center; TouchArea { clicked => { root.show-log = !root.show-log; } mouse-cursor: pointer; } }
+                        Text { text: @tr("Log"); font-weight: 700; color: Theme.text; vertical-alignment: center; TouchArea { clicked => { root.show-log = !root.show-log; } mouse-cursor: pointer; } }
+                        Text { text: root.log-file; color: Theme.muted; font-size: 10 * Theme.ts; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+                        Text { text: @tr("Open folder"); color: Theme.info; vertical-alignment: center; font-size: 12 * Theme.ts; TouchArea { clicked => { root.open-log-folder(); } mouse-cursor: pointer; } }
+                        Text { text: @tr("Clear"); color: Theme.info; vertical-alignment: center; font-size: 12 * Theme.ts; TouchArea { clicked => { root.clear-log(); } mouse-cursor: pointer; } }
+                    }
+                }
+                Rectangle {
+                    visible: root.show-log;
+                    height: root.show-log ? root.log-height : 0px;
+                    background: #0f1419;
+                    border-radius: 8px;
+                    border-width: 1px;
+                    border-color: #263040;
+                    clip: true;
+                    loglist := ListView {
+                        for l in root.log: Rectangle {
+                            height: l.header ? 30px : 18px;
+                            if l.header: Rectangle {
+                                y: 6px; height: 1px; background: #2d3a4a;
+                            }
+                            HorizontalLayout {
+                                y: l.header ? 10px : 0px;
+                                height: 18px;
+                                padding-left: 10px; padding-right: 10px; spacing: 8px;
+                                Text { text: l.time; width: 64px; font-family: "Menlo"; font-size: 11 * Theme.ts; color: #6b7b8c; vertical-alignment: center; }
+                                if l.ecu != "": Text { text: l.ecu; font-family: "Menlo"; font-size: 11 * Theme.ts; color: #d6bcfa; vertical-alignment: center; overflow: elide; max-width: 140px; }
+                                Text {
+                                    text: l.text;
+                                    horizontal-stretch: 1;
+                                    font-family: "Menlo";
+                                    font-size: 11 * Theme.ts;
+                                    font-weight: l.header ? 700 : 400;
+                                    vertical-alignment: center;
+                                    overflow: elide;
+                                    color: l.header ? #2ec4a6 : (l.level == 1 ? #63b3ed : (l.level == 2 ? #fc8181 : (l.level == 3 ? #f6ad55 : (l.level == 4 ? #68d391 : (l.level == 5 ? #9ae6b4 : #cbd5e0)))));
+                                }
+                            }
+                        }
+                    }
+                }
+                Rectangle { height: 10px; }
+            }
+        }
+    }
+
+    // ---------- vehicle popup ----------
+    vpop := PopupWindow {
+        x: 12px; y: 54px + 150px;
+        width: 360px; height: 460px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
+            drop-shadow-blur: 16px; drop-shadow-color: #0004;
+            VerticalLayout {
+                padding: 10px; spacing: 8px;
+                LineEdit { placeholder-text: @tr("Search vehicle…"); edited(t) => { root.vehicle-search(t); } }
+                Rectangle {
+                    height: 30px; border-radius: 6px;
+                    background: ata.has-hover ? Theme.select : transparent;
+                    Text { x: 8px; text: @tr("All vehicles"); font-weight: 700; vertical-alignment: center; color: Theme.text; }
+                    ata := TouchArea { clicked => { root.vehicle-all(); vpop.close(); } }
+                }
+                ListView {
+                    for v in root.vehicles: Rectangle {
+                        height: 28px;
+                        background: vvta.has-hover ? Theme.select : transparent;
+                        border-radius: 6px;
+                        Text { x: 8px; width: parent.width - 16px; text: v.name; vertical-alignment: center; overflow: elide; font-size: 12 * Theme.ts; color: Theme.text; }
+                        vvta := TouchArea { clicked => { root.vehicle-selected(v.index); vpop.close(); } }
+                    }
+                }
+            }
+        }
+    }
+
+    // ---------- expert confirmation ----------
+    confirm := PopupWindow {
+        x: (root.width - 460px) / 2;
+        y: (root.height - 210px) / 2;
+        width: 460px;
+        height: 210px;
+        close-policy: no-auto-close;
+        Rectangle {
+            background: Theme.panel; border-radius: 12px; border-width: 2px; border-color: Theme.danger;
+            drop-shadow-blur: 24px; drop-shadow-color: #0005;
+            VerticalLayout {
+                padding: 18px; spacing: 12px;
+                Text { text: @tr("Enable expert mode?"); font-size: 17 * Theme.ts; font-weight: 800; color: Theme.danger; }
+                Text { wrap: word-wrap; color: Theme.text; text: @tr("Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."); }
+                HorizontalLayout {
+                    alignment: end; spacing: 10px;
+                    Button { text: @tr("Cancel"); clicked => { root.expert-mode = false; root.expert-changed(false); confirm.close(); } }
+                    Button { text: @tr("Enable"); primary: true; clicked => { root.expert-mode = true; root.expert-changed(true); confirm.close(); } }
+                }
+            }
+        }
+    }
+
+    // ---------- VIN CRC calculator ----------
+    if root.show-crc: Dialog {
+        card-width: 460px; card-height: 250px;
+        VerticalLayout {
+            padding: 20px; spacing: 12px;
+            Text { text: @tr("VIN CRC calculator"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text { text: @tr("CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."); color: Theme.muted; wrap: word-wrap; font-size: 12 * Theme.ts; }
+            LineEdit {
+                placeholder-text: "VF1…";
+                text <=> root.crc-vin;
+                edited(t) => { root.crc-changed(t); }
+            }
+            HorizontalLayout {
+                spacing: 10px;
+                Text { text: @tr("CRC"); color: Theme.muted; vertical-alignment: center; }
+                Text { text: root.crc-result; font-family: "Menlo"; font-size: 20 * Theme.ts; font-weight: 800; color: Theme.value; vertical-alignment: center; horizontal-stretch: 1; }
+                Button { text: @tr("Close"); clicked => { root.show-crc = false; } }
+            }
+        }
+    }
+
+    // ---------- ECU backup ----------
+    if root.show-backup: Dialog {
+        card-width: 720px; card-height: 560px;
+        VerticalLayout {
+            padding: 20px; spacing: 10px;
+            Text { text: @tr("ECU backup (read-only)"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text {
+                text: @tr("Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle.");
+                color: Theme.muted; wrap: word-wrap; font-size: 12 * Theme.ts;
+            }
+            ProgressIndicator { height: 6px; progress: root.backup-progress; }
+            Text { text: root.backup-status; color: Theme.text; wrap: word-wrap; }
+            Rectangle {
+                vertical-stretch: 1;
+                background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+                ScrollView {
+                    content-width: self.visible-width;
+                    content-height: rt.preferred-height + 20px;
+                    rt := Text {
+                        x: 10px; y: 10px; width: parent.visible-width - 20px;
+                        text: root.backup-report; wrap: word-wrap; color: Theme.text;
+                        font-family: "Menlo"; font-size: 12 * Theme.ts;
+                    }
+                }
+            }
+            if root.backup-path != "": Text { text: root.backup-path; color: Theme.muted; font-size: 11 * Theme.ts; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 10px; alignment: end;
+                if root.backup-running: Button { text: @tr("Stop"); clicked => { root.stop-backup(); } }
+                if !root.backup-running && root.backup-path != "": Button { text: @tr("Open backup folder"); clicked => { root.open-backup-folder(); } }
+                Button { text: @tr("Close"); enabled: !root.backup-running; clicked => { root.show-backup = false; } }
+            }
+        }
+    }
+
+    // ---------- about ----------
+    if root.show-about: Dialog {
+        card-width: 480px; card-height: 300px;
+        VerticalLayout {
+            padding: 22px; spacing: 10px;
+            HorizontalLayout {
+                spacing: 12px;
+                Image { source: @image-url("../resources/icon.png"); width: 48px; height: 48px; }
+                VerticalLayout {
+                    alignment: center;
+                    Text { text: "DDT-Next"; font-size: 20 * Theme.ts; font-weight: 800; color: Theme.text; }
+                    Text { text: @tr("Rust edition, version {}", root.app-version); color: Theme.muted; }
+                }
+            }
+            Text { wrap: word-wrap; color: Theme.text; text: @tr("Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."); }
+            Rectangle { vertical-stretch: 1; }
+            HorizontalLayout { alignment: end; Button { text: @tr("Close"); clicked => { root.show-about = false; } } }
+        }
+    }
+
+    // ---------- start dialog: adapter, theme, disclaimer ----------
+    if root.show-start: Dialog {
+        card-width: 760px; card-height: 720px;
+        VerticalLayout {
+            padding: 22px; spacing: 12px;
+            HorizontalLayout {
+                spacing: 12px;
+                Image { source: @image-url("../resources/icon.png"); width: 44px; height: 44px; }
+                VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 1;
+                    Text { text: @tr("Welcome to DDT-Next"); font-size: 20 * Theme.ts; font-weight: 800; color: Theme.text; }
+                    Text { text: @tr("Choose an adapter, or start in demo mode without a car."); color: Theme.muted; }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 4px;
+                    HorizontalLayout {
+                        spacing: 4px;
+                        Segment { width: 70px; text: @tr("Light"); active: !Theme.dark; clicked => { root.theme-changed(false); } }
+                        Segment { width: 70px; text: @tr("Dark"); active: Theme.dark; clicked => { root.theme-changed(true); } }
+                    }
+                }
+            }
+
+            // profiles
+            HorizontalLayout {
+                spacing: 8px;
+                Text { text: @tr("Profile"); color: Theme.muted; vertical-alignment: center; width: 70px; }
+                ComboBox {
+                    horizontal-stretch: 1;
+                    model: root.profiles;
+                    current-index <=> root.profile-index;
+                    selected => { root.profile-selected(self.current-index); }
+                }
+                LineEdit { width: 160px; placeholder-text: @tr("Profile name"); text <=> root.profile-name; }
+                Button { text: @tr("Save"); enabled: root.profile-name != ""; clicked => { root.save-profile(); } }
+                Button { text: @tr("Delete"); enabled: root.profile-index >= 0; clicked => { root.delete-profile(); } }
+            }
+
+            // adapter kinds
+            Text { text: @tr("Adapter"); font-weight: 700; color: Theme.text; }
+            property <int> cols: 3;
+            Rectangle {
+                height: 3 * 52px + 2 * 8px;
+                for a[i] in root.adapters: Rectangle {
+                    x: mod(i, cols) * (parent.width + 8px) / cols;
+                    y: floor(i / cols) * 60px;
+                    width: (parent.width - 16px) / cols;
+                    height: 52px;
+                    border-radius: 8px;
+                    border-width: i == root.adapter-index ? 2px : 1px;
+                    border-color: i == root.adapter-index ? Theme.accent : Theme.border;
+                    background: i == root.adapter-index ? Theme.select : (ata3.has-hover ? Theme.hover : Theme.field);
+                    opacity: a.available ? 1.0 : 0.55;
+                    VerticalLayout {
+                        padding-left: 12px; padding-right: 8px;
+                        alignment: center;
+                        Text { text: a.label; font-weight: 700; color: Theme.text; overflow: elide; }
+                        Text { text: a.hint; font-size: 10 * Theme.ts; color: Theme.muted; overflow: elide; }
+                    }
+                    ata3 := TouchArea { clicked => { root.adapter-index = i; root.adapter-changed(i); } mouse-cursor: pointer; }
+                }
+                // the free tile under the adapters: open a saved backup
+                if root.has-backups: Rectangle {
+                    x: mod(root.adapters.length, cols) * (parent.width + 8px) / cols;
+                    y: floor(root.adapters.length / cols) * 60px;
+                    width: (parent.width - 16px) / cols;
+                    height: 52px;
+                    border-radius: 8px;
+                    border-width: 1px;
+                    border-color: #2f9e6e;
+                    background: bbta.has-hover ? Theme.hover : Theme.field;
+                    VerticalLayout {
+                        padding-left: 12px; padding-right: 8px;
+                        alignment: center;
+                        Text { text: "🗂 " + @tr("Backup browser"); font-weight: 700; color: Theme.text; overflow: elide; }
+                        Text { text: @tr("view a saved backup, no car needed"); font-size: 10 * Theme.ts; color: Theme.muted; overflow: elide; }
+                    }
+                    bbta := TouchArea { clicked => { root.show-backup-browser-clicked(); } mouse-cursor: pointer; }
+                }
+            }
+
+            // port / address
+            if root.adapter-index > 0 && root.adapter-index != 3: HorizontalLayout {
+                spacing: 8px;
+                Text { text: @tr("Port"); color: Theme.muted; vertical-alignment: center; width: 70px; }
+                ComboBox { horizontal-stretch: 1; model: root.ports; current-index <=> root.port-index; }
+                Button { text: @tr("Refresh"); clicked => { root.refresh-ports(); } }
+                if root.adapter-index != 5: Text { text: @tr("Speed"); color: Theme.muted; vertical-alignment: center; }
+                if root.adapter-index != 5: ComboBox { width: 110px; model: root.bauds; current-index <=> root.baud-index; }
+            }
+            if root.adapter-index == 3: HorizontalLayout {
+                spacing: 8px;
+                Text { text: @tr("Address"); color: Theme.muted; vertical-alignment: center; width: 70px; }
+                LineEdit { horizontal-stretch: 1; text <=> root.wifi-address; placeholder-text: "192.168.0.10:35000"; }
+            }
+            if root.adapter-index > 0: HorizontalLayout {
+                spacing: 10px;
+                Button {
+                    text: root.checking ? @tr("Checking…") : @tr("Check connection");
+                    enabled: !root.checking;
+                    clicked => { root.check-connection(); }
+                }
+                Text { text: root.check-result; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts; horizontal-stretch: 1; vertical-alignment: center; }
+            }
+            Rectangle { vertical-stretch: 1; }
+
+            // disclaimer
+            Rectangle {
+                height: disc.preferred-height + 20px;
+                border-radius: 10px;
+                background: root.disclaimer-accepted ? Theme.subtle : Theme.danger.with-alpha(0.10);
+                border-width: 1px;
+                border-color: root.disclaimer-accepted ? Theme.border : Theme.danger;
+                disc := HorizontalLayout {
+                    padding: 10px; spacing: 10px;
+                    CheckBox { checked <=> root.disclaimer-accepted; }
+                    Text {
+                        horizontal-stretch: 1;
+                        wrap: word-wrap;
+                        color: Theme.text;
+                        text: @tr("I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation.");
+                        TouchArea { clicked => { root.disclaimer-accepted = !root.disclaimer-accepted; } }
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: end;
+                Text { text: root.disclaimer-accepted ? "" : @tr("Accept the statement above to continue."); color: Theme.danger; vertical-alignment: center; font-size: 12 * Theme.ts; horizontal-stretch: 1; }
+                if root.connected: Button {
+                    text: @tr("Close");
+                    clicked => { root.show-start = false; }
+                }
+                Button {
+                    text: @tr("Demo mode");
+                    enabled: root.disclaimer-accepted;
+                    clicked => { root.start-session(false); }
+                }
+                Button {
+                    text: @tr("Connect");
+                    primary: true;
+                    enabled: root.disclaimer-accepted && root.adapter-index > 0 && !root.checking;
+                    clicked => { root.start-session(true); }
+                }
+            }
+        }
+    }
+    // ---------- Backup browser ----------
+    if root.show-backup-browser: Dialog {
+        card-width: 760px; card-height: 600px;
+        VerticalLayout {
+            padding: 20px; spacing: 10px;
+            Text { text: @tr("Backup browser"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text { text: @tr("Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."); color: Theme.muted; wrap: word-wrap; font-size: 12 * Theme.ts; }
+            Text { text: root.backup-root; color: Theme.muted; font-size: 11 * Theme.ts; overflow: elide; }
+            Rectangle {
+                vertical-stretch: 1;
+                background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+                if root.backup-rows.length == 0 && !root.backup-loading: Text { text: @tr("No backup in this folder yet."); color: Theme.muted; }
+                if root.backup-loading: Text { text: @tr("Reading backups…"); color: Theme.muted; }
+                ListView {
+                    for b[i] in root.backup-rows: Rectangle {
+                        height: 64px * Theme.text-scale;
+                        background: i == root.backup-row ? Theme.select : (bta2.has-hover ? Theme.hover : transparent);
+                        border-radius: 6px;
+                        VerticalLayout {
+                            padding-left: 12px; padding-right: 12px; alignment: center; spacing: 2px;
+                            Text { text: b.title; font-weight: 700; color: Theme.text; font-size: 13 * Theme.ts; overflow: elide; }
+                            Text { text: b.detail; color: Theme.text; font-size: 11.5 * Theme.ts; overflow: elide; }
+                            Text { text: b.counts + "   ·   " + b.folder; color: Theme.muted; font-size: 10.5 * Theme.ts; overflow: elide; }
+                        }
+                        bta2 := TouchArea {
+                            clicked => { root.backup-row = i; }
+                            double-clicked => { root.backup-row = i; root.open-backup-row(i); }
+                            mouse-cursor: pointer;
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: 10px;
+                Button { text: @tr("Other folder…"); clicked => { root.open-backup-elsewhere(); } }
+                Rectangle { horizontal-stretch: 1; }
+                Button { text: @tr("Open"); primary: true; enabled: root.backup-row >= 0; clicked => { root.open-backup-row(root.backup-row); } }
+                Button { text: @tr("Close"); clicked => { root.show-backup-browser = false; } }
+            }
+        }
+    }
+
+    // ---------- quit while busy ----------
+    if root.show-quit-confirm: Dialog {
+        card-width: 480px; card-height: 230px;
+        VerticalLayout {
+            padding: 20px; spacing: 12px;
+            Text { text: @tr("Quit DDT-Next?"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text { text: @tr("A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."); color: Theme.text; wrap: word-wrap; }
+            Rectangle { vertical-stretch: 1; }
+            HorizontalLayout {
+                spacing: 10px; alignment: end;
+                Button { text: @tr("Cancel"); primary: true; clicked => { root.show-quit-confirm = false; } }
+                Button { text: @tr("Disconnect and quit"); clicked => { root.confirm-quit(); } }
+            }
+        }
+    }
+    // ---------- settings ----------
+    if root.show-settings: Dialog {
+        card-width: 640px; card-height: 330px;
+        VerticalLayout {
+            padding: 20px; spacing: 12px;
+            Text { text: @tr("Settings"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            for row[i] in [
+                { title: @tr("Backups"), path: root.backup-folder, def: root.backup-folder-default },
+                { title: @tr("Log files"), path: root.log-folder, def: root.log-folder-default },
+            ]: VerticalLayout {
+                spacing: 4px;
+                Text { text: row.title; font-weight: 700; color: Theme.text; font-size: 13 * Theme.ts; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+                        min-height: 30px * Theme.text-scale;
+                        Text {
+                            x: 8px; width: parent.width - 16px;
+                            text: row.path + (row.def ? "  (" + @tr("default") + ")" : "");
+                            color: Theme.text; font-size: 12 * Theme.ts; overflow: elide; vertical-alignment: center;
+                        }
+                    }
+                    Button { text: @tr("Change…"); clicked => { root.choose-folder(i); } }
+                    Button { text: @tr("Default"); enabled: !row.def; clicked => { root.reset-folder(i); } }
+                }
+            }
+            Text { text: @tr("New log entries go to the new log folder at once. Existing backups and logs stay where they are."); color: Theme.muted; wrap: word-wrap; font-size: 11.5 * Theme.ts; }
+            Rectangle { vertical-stretch: 1; }
+            HorizontalLayout { alignment: end; Button { text: @tr("Close"); clicked => { root.show-settings = false; } } }
+        }
+    }
+
+}

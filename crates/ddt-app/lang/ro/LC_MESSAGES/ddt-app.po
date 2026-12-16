@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "MOD EXPERT – scriere permisă"
+
+msgid "Read only (safe)"
+msgstr "Doar citire (sigur)"
+
+msgid "All vehicles"
+msgstr "Toate vehiculele"
+
+msgid "File"
+msgstr "Fișier"
+
+msgid "Open database…"
+msgstr "Deschide baza de date…"
+
+msgid "Load ECU list…"
+msgstr "Încarcă lista de ECU…"
+
+msgid "Save ECU list…"
+msgstr "Salvează lista de ECU…"
+
+msgid "Open log folder"
+msgstr "Deschide dosarul de jurnale"
+
+msgid "Settings…"
+msgstr "Setări…"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "Connection"
+msgstr "Conexiune"
+
+msgid "Adapter and connection…"
+msgstr "Adaptor și conexiune…"
+
+msgid "Disconnect"
+msgstr "Deconectare"
+
+msgid "Scan ECUs"
+msgstr "Scanează ECU"
+
+msgid "Tools"
+msgstr "Instrumente"
+
+msgid "VIN CRC calculator"
+msgstr "Calculator CRC VIN"
+
+msgid "Back to read-only mode"
+msgstr "Înapoi la doar citire"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Mod expert (permite scrierea)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Backup ECU (doar citire)…"
+
+msgid "Open backup folder"
+msgstr "Deschide dosarul de backup"
+
+msgid "Backup browser…"
+msgstr "Navigator copii…"
+
+msgid "Clear log"
+msgstr "Golește jurnalul"
+
+msgid "View"
+msgstr "Vizualizare"
+
+msgid "Light theme"
+msgstr "Temă luminoasă"
+
+msgid "Dark theme"
+msgstr "Temă întunecată"
+
+msgid "Text size"
+msgstr "Mărimea textului"
+
+msgid "Small"
+msgstr "Mică"
+
+msgid "Normal"
+msgstr "Normală"
+
+msgid "Large"
+msgstr "Mare"
+
+msgid "Extra large"
+msgstr "Foarte mare"
+
+msgid "Hide log"
+msgstr "Ascunde jurnalul"
+
+msgid "Show log"
+msgstr "Arată jurnalul"
+
+msgid "Help"
+msgstr "Ajutor"
+
+msgid "About DDT-Next"
+msgstr "Despre DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Diagnoză calculatoare"
+
+msgid "Close backup"
+msgstr "Închide copia"
+
+msgid "Database"
+msgstr "Bază de date"
+
+msgid "Open…"
+msgstr "Deschide…"
+
+msgid "Vehicle"
+msgstr "Vehicul"
+
+msgid "Vehicle ECUs"
+msgstr "ECU ale vehiculului"
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "Clear"
+msgstr "Șterge"
+
+msgid "exact"
+msgstr "exact"
+
+msgid "approximate"
+msgstr "aproximativ"
+
+msgid "added by hand"
+msgstr "adăugat manual"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Apasă „Scanează ECU” pentru a găsi modulele mașinii sau adaugă ECU din baza de date cu +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Conectează un adaptor (sau pornește modul demo) pentru a scana mașina. Poți adăuga ECU și din baza de date cu +."
+
+msgid "Search name, group, address, version…"
+msgstr "Caută nume, grup, adresă, versiune…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Alege un calculator din stânga pentru a-i deschide ecranele"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Deschide folderul care conține ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Ecranele, cererile și definițiile de date vin direct din ecu.zip. Până la conectarea unui adaptor, valorile sunt simulate din răspunsurile implicite."
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Screens"
+msgstr "Ecrane"
+
+msgid "Requests"
+msgstr "Cereri"
+
+msgid "Data"
+msgstr "Date"
+
+msgid "ECU info"
+msgstr "Info calculator"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+msgid "Fit width"
+msgstr "Potrivește la lățime"
+
+msgid "Choose a screen from the list"
+msgstr "Alege un ecran din listă"
+
+msgid "Filter requests…"
+msgstr "Filtrează cererile…"
+
+msgid "write"
+msgstr "scriere"
+
+msgid "manual"
+msgstr "manual"
+
+msgid "Select a request"
+msgstr "Selectează o cerere"
+
+msgid "Send to ECU"
+msgstr "Trimite la calculator"
+
+msgid "Send (simulated)"
+msgstr "Trimite (simulat)"
+
+msgid "Values to write"
+msgstr "Valori de scris"
+
+msgid "Data in the reply"
+msgstr "Date în răspuns"
+
+msgid "read: {}"
+msgstr "citit: {}"
+
+msgid "Filter data…"
+msgstr "Filtrează datele…"
+
+msgid "Select a data item"
+msgstr "Selectează o dată"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Open folder"
+msgstr "Deschide dosarul"
+
+msgid "Search vehicle…"
+msgstr "Caută vehicul…"
+
+msgid "Enable expert mode?"
+msgstr "Activezi modul expert?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Cererile de scriere și rutinele vor fi trimise și la calculator. O valoare greșită poate face mașina inutilizabilă. Continuă doar dacă știi exact ce faci."
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Enable"
+msgstr "Activează"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) al VIN-ului, așa cum îl stochează ECU-urile după VIN."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "ECU backup (read-only)"
+msgstr "Backup ECU (doar citire)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Fiecare parametru citibil este citit și salvat, iar fiecare ecran este salvat ca imagine cu valorile citite. Se trimit doar servicii de citire (17, 18, 19, 1A, 21, 22): nimic nu se scrie în vehicul."
+
+msgid "Rust edition, version {}"
+msgstr "Ediția Rust, versiunea {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Aplicație independentă, bazată pe DDT4All (Cedric Paille și colaboratori, GPL-3.0) și compatibilă cu baza sa ECU (ecu.zip). Software liber fără nicio garanție. Fără legătură cu producători de vehicule sau adaptoare."
+
+msgid "Welcome to DDT-Next"
+msgstr "Bun venit în DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Alege un adaptor sau pornește în modul demo fără mașină."
+
+msgid "Light"
+msgstr "Luminos"
+
+msgid "Dark"
+msgstr "Întunecat"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Numele profilului"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Adapter"
+msgstr "Adaptor"
+
+msgid "Backup browser"
+msgstr "Navigator copii"
+
+msgid "view a saved backup, no car needed"
+msgstr "vezi o copie salvată, fără mașină"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Viteză"
+
+msgid "Address"
+msgstr "Adresă"
+
+msgid "Checking…"
+msgstr "Se verifică…"
+
+msgid "Check connection"
+msgstr "Verifică conexiunea"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Folosesc acest program pe propria răspundere. Autorii nu oferă nicio garanție și nu răspund pentru nicio daună, vătămare sau operare greșită."
+
+msgid "Accept the statement above to continue."
+msgstr "Acceptă declarația de mai sus pentru a continua."
+
+msgid "Demo mode"
+msgstr "Mod demo"
+
+msgid "Connect"
+msgstr "Conectare"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Deschideți o copie: modulul se deschide și ecranele arată valorile salvate. Nimic nu se trimite la vehicul. Câmpurile fără răspuns la copiere sunt portocalii."
+
+msgid "No backup in this folder yet."
+msgstr "Încă nicio copie în acest dosar."
+
+msgid "Reading backups…"
+msgstr "Se citesc copiile de rezervă…"
+
+msgid "Other folder…"
+msgstr "Alt dosar…"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Quit DDT-Next?"
+msgstr "Ieșiți din DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Un vehicul este conectat sau rulează o copie sau o cerere. Ieșirea închide conexiunea. Așteptați terminarea tuturor cererilor."
+
+msgid "Disconnect and quit"
+msgstr "Deconectează și ieși"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Backups"
+msgstr "Copii de rezervă"
+
+msgid "Log files"
+msgstr "Fișiere jurnal"
+
+msgid "default"
+msgstr "implicit"
+
+msgid "Change…"
+msgstr "Schimbă…"
+
+msgid "Default"
+msgstr "Implicit"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Intrările noi merg imediat în noul dosar. Copiile și jurnalele existente rămân pe loc."
+
+msgid "Loading database…"
+msgstr "Se încarcă baza de date…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Bază de date încărcată: {} fișiere calculator din {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "Niciun ecu.zip în {}"
+
+msgid "Database error: {}"
+msgstr "Eroare bază de date: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} fișiere calculator, {} afișate"
+
+msgid "No database loaded"
+msgstr "Nicio bază de date încărcată"
+
+msgid "All categories"
+msgstr "Toate categoriile"
+
+msgid "Cannot open {}: {}"
+msgstr "Nu se poate deschide {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "{} deschis: {} ecrane, {} cereri, {} date"
+
+msgid "OTHER SCREENS"
+msgstr "ALTE ECRANE"
+
+msgid "This ECU has no screens"
+msgstr "Acest calculator nu are ecrane"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Send ID"
+msgstr "ID trimitere"
+
+msgid "Receive ID"
+msgstr "ID recepție"
+
+msgid "Baud rate"
+msgstr "Viteză"
+
+msgid "Function address"
+msgstr "Adresă funcțională"
+
+msgid "Fast init"
+msgstr "Inițializare rapidă"
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "nu"
+
+msgid "Byte order"
+msgstr "Ordinea octeților"
+
+msgid "Contents"
+msgstr "Conținut"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} ecrane, {} cereri, {} date, {} dispozitive"
+
+msgid "Vehicles"
+msgstr "Vehicule"
+
+msgid "Identifications"
+msgstr "Identificări"
+
+msgid "diag version {}, version {}"
+msgstr "versiune diag {}, versiune {}"
+
+msgid "no identification in the database"
+msgstr "nicio identificare în baza de date"
+
+msgid "Screen “{}”"
+msgstr "Ecranul „{}”"
+
+msgid "Request"
+msgstr "Cerere"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Butonul „{}”: {} cerere(i)"
+
+msgid "  wait {} ms"
+msgstr "  așteaptă {} ms"
+
+msgid "  request {} not found"
+msgstr "  cererea {} nu a fost găsită"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: cererea nu poate fi construită: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] blocată: serviciul {} scrie în calculator (doar citire)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] nu este o cerere validă"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] blocată de regula de siguranță"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: vizualizare copie, nimic nu se trimite (valori din copie)"
+
+msgid "simulated"
+msgstr "simulat"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "ECU-urile {} nu sunt încă suportate de driverul adaptorului (doar CAN în această versiune)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Nu se cunosc identificatori CAN pentru acest ECU"
+
+msgid "Demo (no car)"
+msgstr "Demo (fără mașină)"
+
+msgid "simulated ECUs"
+msgstr "ECU simulate"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "nu-l împerechea în setările sistemului"
+
+msgid "pair it first, then pick its port"
+msgstr "împerechează-l mai întâi, apoi alege portul"
+
+msgid "USB serial port"
+msgstr "port serial USB"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Dispozitiv Bluetooth LE memorat: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Se caută dispozitive Bluetooth LE…"
+
+msgid "{} (last used)"
+msgstr "{} (folosit ultima dată)"
+
+msgid "no serial port found"
+msgstr "nu s-a găsit niciun port serial"
+
+msgid "Backup: {}"
+msgstr "Copie: {}"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Mod demo – niciun adaptor conectat"
+
+msgid "Connected: {}"
+msgstr "Conectat: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Conectare: {} {}"
+
+msgid "Connecting…"
+msgstr "Conectare…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "Scanare CAN: {} adrese ({})"
+
+msgid "Adapter: {}"
+msgstr "Adaptor: {}"
+
+msgid "Addresses: {}"
+msgstr "Adrese: {}"
+
+msgid "Scanning…"
+msgstr "Scanare…"
+
+msgid "no ECU file"
+msgstr "fără fișier ECU"
+
+msgid "Identified ECU"
+msgstr "ECU identificat"
+
+msgid "Found ECU (not perfect match)"
+msgstr "ECU găsit (potrivire inexactă)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "ECU găsit (niciun fișier ECU potrivit)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Scanare terminată: {} exacte, {} aproximative, {} fără fișier ECU"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "{} din {} adrese au răspuns, {} fără răspuns, {} s"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} exacte, {} aproximative, {} fără fișier ECU"
+
+msgid "No ECU file for this module in the database"
+msgstr "Niciun fișier ECU pentru acest modul în baza de date"
+
+msgid "Save ECU list"
+msgstr "Salvează lista de ECU"
+
+msgid "ECU list saved: {}"
+msgstr "Lista de ECU salvată: {}"
+
+msgid "Cannot write {}"
+msgstr "Nu se poate scrie {}"
+
+msgid "Load ECU list"
+msgstr "Încarcă lista de ECU"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Lista de ECU încărcată: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Nu se poate citi {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Mod demo: nu se trimite nimic la vehicul. Valorile vin din răspunsurile implicite ale bazei de date."
+
+msgid "Adapter ready: {}"
+msgstr "Adaptor pregătit: {}"
+
+msgid "Connection failed: {}"
+msgstr "Conectare eșuată: {}"
+
+msgid "Connection check: {}"
+msgstr "Verificarea conexiunii: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Scanare {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "nu s-a găsit niciun dispozitiv Bluetooth LE"
+
+msgid "Disconnected"
+msgstr "Deconectat"
+
+msgid "Disconnecting before quitting…"
+msgstr "Deconectare înainte de ieșire…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} din {} parametri, {} ecrane"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Nu se poate deschide copia {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "Fișierul ECU al acestei copii nu e în bază: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Încărcați întâi baza de date (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Copie deschisă: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – nimic nu se trimite la vehicul."
+
+msgid "Folder for backups"
+msgstr "Dosar pentru copii"
+
+msgid "Folder for log files"
+msgstr "Dosar pentru jurnale"
+
+msgid "Log folder: {}"
+msgstr "Dosar jurnale: {}"
+
+msgid "Backup folder: {}"
+msgstr "Dosar copii: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Vehicul restaurat: {} cu {} ECU"
+
+msgid "demo write, simulated"
+msgstr "scriere demo, simulată"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} scris: {} (demo)"
+
+msgid "refused:"
+msgstr "refuzat:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Deschideți mai întâi un calculator, apoi porniți backup-ul."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Conectați-vă la vehicul (sau porniți modul demo) înainte de backup."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Backup ECU (doar citire): {} cereri de citire, {} omise"
+
+msgid "Reading {} requests…"
+msgstr "Se citesc {} cereri…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Citire {}/{}: {}"
+
+msgid "values"
+msgstr "valori"
+
+msgid "Backup stopped by the user"
+msgstr "Backup oprit de utilizator"
+
+msgid "Saving screens and report…"
+msgstr "Se salvează ecranele și raportul…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Se salvează {} imagini de ecran…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Imagine ecran {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Backup salvat: {} din {} parametri citibili, {} nu au putut fi salvați, {} ecrane → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Gata: {} din {} parametri salvați ({} citibili, {} nesalvați), {} imagini de ecran."
+
+msgid "Backup could not be written: {}"
+msgstr "Backup-ul nu a putut fi scris: {}"
+
+msgid "allowed"
+msgstr "permisă"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "blocată în modul doar citire (scrie în calculator)"
+
+msgid "not a valid request"
+msgstr "cerere invalidă"
+
+msgid "Sent bytes"
+msgstr "Octeți trimiși"
+
+msgid "Default reply"
+msgstr "Răspuns implicit"
+
+msgid "Min. reply bytes"
+msgstr "Octeți min. răspuns"
+
+msgid "Safety"
+msgstr "Siguranță"
+
+msgid "Inputs"
+msgstr "Intrări"
+
+msgid "Denied sessions"
+msgstr "Sesiuni refuzate"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "octet {}, bit {}, {} biți"
+
+msgid "{} bits · {} values"
+msgstr "{} biți · {} valori"
+
+msgid "Bits / bytes"
+msgstr "Biți / octeți"
+
+msgid "Scaled"
+msgstr "Scalat"
+
+msgid "Signed"
+msgstr "Cu semn"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Formulă"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Unit"
+msgstr "Unitate"
+
+msgid "Comment"
+msgstr "Comentariu"
+
+msgid "Description"
+msgstr "Descriere"
+
+msgid "Used by"
+msgstr "Folosit de"
+
+msgid "Values"
+msgstr "Valori"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next a pornit"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Alege folderul care conține ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Cerere manuală {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Doar citire: cererile de scriere sunt blocate."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Mod expert activ: cererile de scriere sunt permise."
+
+msgid "Choose a backup folder"
+msgstr "Alegeți dosarul copiei"
+
+msgid "Profile saved: {}"
+msgstr "Profil salvat: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Verificarea conexiunii: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Fereastra a fost minimizată. Ieșiți cu Fișier > Ieșire."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "Nu s-a găsit încă ecu.zip. Folosește „Deschide…” pentru a-i alege folderul."
+

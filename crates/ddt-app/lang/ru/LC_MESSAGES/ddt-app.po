@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "РЕЖИМ ЭКСПЕРТА – запись разрешена"
+
+msgid "Read only (safe)"
+msgstr "Только чтение (безопасно)"
+
+msgid "All vehicles"
+msgstr "Все автомобили"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Open database…"
+msgstr "Открыть базу данных…"
+
+msgid "Load ECU list…"
+msgstr "Загрузить список ЭБУ…"
+
+msgid "Save ECU list…"
+msgstr "Сохранить список ЭБУ…"
+
+msgid "Open log folder"
+msgstr "Открыть папку журналов"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "Exit"
+msgstr "Выход"
+
+msgid "Connection"
+msgstr "Подключение"
+
+msgid "Adapter and connection…"
+msgstr "Адаптер и подключение…"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Scan ECUs"
+msgstr "Поиск ЭБУ"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "VIN CRC calculator"
+msgstr "Калькулятор CRC VIN"
+
+msgid "Back to read-only mode"
+msgstr "Вернуться в режим только чтения"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Экспертный режим (разрешить запись)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Резервная копия ЭБУ (только чтение)…"
+
+msgid "Open backup folder"
+msgstr "Открыть папку копий"
+
+msgid "Backup browser…"
+msgstr "Обзор резервных копий…"
+
+msgid "Clear log"
+msgstr "Очистить журнал"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Light theme"
+msgstr "Светлая тема"
+
+msgid "Dark theme"
+msgstr "Тёмная тема"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "Small"
+msgstr "Мелкий"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Large"
+msgstr "Крупный"
+
+msgid "Extra large"
+msgstr "Очень крупный"
+
+msgid "Hide log"
+msgstr "Скрыть журнал"
+
+msgid "Show log"
+msgstr "Показать журнал"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "About DDT-Next"
+msgstr "О программе DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Диагностика блоков"
+
+msgid "Close backup"
+msgstr "Закрыть копию"
+
+msgid "Database"
+msgstr "База данных"
+
+msgid "Open…"
+msgstr "Открыть…"
+
+msgid "Vehicle"
+msgstr "Автомобиль"
+
+msgid "Vehicle ECUs"
+msgstr "ЭБУ автомобиля"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "exact"
+msgstr "точное"
+
+msgid "approximate"
+msgstr "приблизительное"
+
+msgid "added by hand"
+msgstr "добавлено вручную"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Нажмите «Поиск ЭБУ», чтобы найти блоки автомобиля, или добавьте ЭБУ из базы кнопкой +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Подключите адаптер (или запустите демо-режим), чтобы просканировать автомобиль. ЭБУ можно также добавить из базы кнопкой +."
+
+msgid "Search name, group, address, version…"
+msgstr "Поиск по имени, группе, адресу, версии…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Выберите блок слева, чтобы открыть его экраны"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Откройте папку с ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Экраны, запросы и описания данных берутся прямо из ecu.zip. Пока адаптер не подключён, значения моделируются по ответам по умолчанию."
+
+msgid "Backup"
+msgstr "Копия"
+
+msgid "Screens"
+msgstr "Экраны"
+
+msgid "Requests"
+msgstr "Запросы"
+
+msgid "Data"
+msgstr "Данные"
+
+msgid "ECU info"
+msgstr "Информация о блоке"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Fit width"
+msgstr "По ширине"
+
+msgid "Choose a screen from the list"
+msgstr "Выберите экран из списка"
+
+msgid "Filter requests…"
+msgstr "Фильтр запросов…"
+
+msgid "write"
+msgstr "запись"
+
+msgid "manual"
+msgstr "вручную"
+
+msgid "Select a request"
+msgstr "Выберите запрос"
+
+msgid "Send to ECU"
+msgstr "Отправить в ЭБУ"
+
+msgid "Send (simulated)"
+msgstr "Отправить (симуляция)"
+
+msgid "Values to write"
+msgstr "Значения для записи"
+
+msgid "Data in the reply"
+msgstr "Данные в ответе"
+
+msgid "read: {}"
+msgstr "прочитано: {}"
+
+msgid "Filter data…"
+msgstr "Фильтр данных…"
+
+msgid "Select a data item"
+msgstr "Выберите параметр"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Open folder"
+msgstr "Открыть папку"
+
+msgid "Search vehicle…"
+msgstr "Поиск автомобиля…"
+
+msgid "Enable expert mode?"
+msgstr "Включить режим эксперта?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Запросы записи и процедуры тоже будут отправляться в блок. Неверное значение может вывести автомобиль из строя. Продолжайте, только если точно знаете, что делаете."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) VIN, как блоки хранят его после VIN."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "ECU backup (read-only)"
+msgstr "Резервная копия ЭБУ (только чтение)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Каждый читаемый параметр считывается и сохраняется, а каждый экран сохраняется как изображение со считанными значениями. Отправляются только службы чтения (17, 18, 19, 1A, 21, 22): в автомобиль ничего не записывается."
+
+msgid "Rust edition, version {}"
+msgstr "Версия на Rust, {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Независимое приложение на основе DDT4All (Cedric Paille и участники, GPL-3.0), совместимое с его базой ЭБУ (ecu.zip). Свободное ПО без каких-либо гарантий. Не связано с производителями автомобилей или адаптеров."
+
+msgid "Welcome to DDT-Next"
+msgstr "Добро пожаловать в DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Выберите адаптер или запустите демо-режим без автомобиля."
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile name"
+msgstr "Имя профиля"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Adapter"
+msgstr "Адаптер"
+
+msgid "Backup browser"
+msgstr "Обзор резервных копий"
+
+msgid "view a saved backup, no car needed"
+msgstr "просмотр сохранённой копии без автомобиля"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Checking…"
+msgstr "Проверка…"
+
+msgid "Check connection"
+msgstr "Проверить подключение"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Я использую эту программу на свой страх и риск. Её авторы не дают никаких гарантий и не несут ответственности за любой ущерб, травмы или ошибочные действия."
+
+msgid "Accept the statement above to continue."
+msgstr "Примите заявление выше, чтобы продолжить."
+
+msgid "Demo mode"
+msgstr "Демо-режим"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Откройте копию: блок откроется, а экраны покажут сохранённые значения. В автомобиль ничего не отправляется. Поля без ответа при копировании — оранжевые."
+
+msgid "No backup in this folder yet."
+msgstr "В этой папке пока нет копий."
+
+msgid "Reading backups…"
+msgstr "Чтение резервных копий…"
+
+msgid "Other folder…"
+msgstr "Другая папка…"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Quit DDT-Next?"
+msgstr "Выйти из DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Автомобиль подключён или ещё идёт копирование или запрос. Выход разорвёт соединение. Дождитесь завершения всех запросов."
+
+msgid "Disconnect and quit"
+msgstr "Отключить и выйти"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Backups"
+msgstr "Резервные копии"
+
+msgid "Log files"
+msgstr "Файлы журналов"
+
+msgid "default"
+msgstr "по умолчанию"
+
+msgid "Change…"
+msgstr "Изменить…"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Новые записи сразу идут в новую папку. Существующие копии и журналы остаются на месте."
+
+msgid "Loading database…"
+msgstr "Загрузка базы данных…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "База загружена: {} файлов блоков из {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "В {} нет ecu.zip"
+
+msgid "Database error: {}"
+msgstr "Ошибка базы данных: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} файлов блоков, показано {}"
+
+msgid "No database loaded"
+msgstr "База данных не загружена"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "Cannot open {}: {}"
+msgstr "Не удалось открыть {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Открыт {}: {} экранов, {} запросов, {} данных"
+
+msgid "OTHER SCREENS"
+msgstr "ДРУГИЕ ЭКРАНЫ"
+
+msgid "This ECU has no screens"
+msgstr "У этого блока нет экранов"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Send ID"
+msgstr "ID отправки"
+
+msgid "Receive ID"
+msgstr "ID приёма"
+
+msgid "Baud rate"
+msgstr "Скорость"
+
+msgid "Function address"
+msgstr "Функциональный адрес"
+
+msgid "Fast init"
+msgstr "Быстрая инициализация"
+
+msgid "yes"
+msgstr "да"
+
+msgid "no"
+msgstr "нет"
+
+msgid "Byte order"
+msgstr "Порядок байтов"
+
+msgid "Contents"
+msgstr "Содержимое"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} экранов, {} запросов, {} данных, {} устройств"
+
+msgid "Vehicles"
+msgstr "Автомобили"
+
+msgid "Identifications"
+msgstr "Идентификации"
+
+msgid "diag version {}, version {}"
+msgstr "диаг. версия {}, версия {}"
+
+msgid "no identification in the database"
+msgstr "нет идентификации в базе"
+
+msgid "Screen “{}”"
+msgstr "Экран «{}»"
+
+msgid "Request"
+msgstr "Запрос"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Кнопка «{}»: {} запрос(ов)"
+
+msgid "  wait {} ms"
+msgstr "  ожидание {} мс"
+
+msgid "  request {} not found"
+msgstr "  запрос {} не найден"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: не удаётся собрать запрос: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] заблокирован: сервис {} пишет в блок (только чтение)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] — недопустимый запрос"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] заблокирован правилом безопасности"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: просмотр копии, ничего не отправляется (значения из копии)"
+
+msgid "simulated"
+msgstr "симуляция"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "ЭБУ {} пока не поддерживаются драйвером адаптера (в этой версии только CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Для этого ЭБУ не известны идентификаторы CAN"
+
+msgid "Demo (no car)"
+msgstr "Демо (без автомобиля)"
+
+msgid "simulated ECUs"
+msgstr "симулированные ЭБУ"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "не создавайте пару в настройках системы"
+
+msgid "pair it first, then pick its port"
+msgstr "сначала выполните сопряжение, затем выберите порт"
+
+msgid "USB serial port"
+msgstr "последовательный порт USB"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Устройство Bluetooth LE запомнено: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Поиск устройств Bluetooth LE…"
+
+msgid "{} (last used)"
+msgstr "{} (последнее)"
+
+msgid "no serial port found"
+msgstr "последовательный порт не найден"
+
+msgid "Backup: {}"
+msgstr "Копия: {}"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Демо-режим – адаптер не подключён"
+
+msgid "Connected: {}"
+msgstr "Подключено: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Подключение: {} {}"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "Сканирование CAN: {} адресов ({})"
+
+msgid "Adapter: {}"
+msgstr "Адаптер: {}"
+
+msgid "Addresses: {}"
+msgstr "Адреса: {}"
+
+msgid "Scanning…"
+msgstr "Сканирование…"
+
+msgid "no ECU file"
+msgstr "нет файла ЭБУ"
+
+msgid "Identified ECU"
+msgstr "ЭБУ определён"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Найден ЭБУ (неточное совпадение)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Найден ЭБУ (нет подходящего файла ЭБУ)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Сканирование завершено: {} точных, {} приблизительных, {} без файла ЭБУ"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "Ответили {} из {} адресов, без ответа {}, {} с"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} точных, {} приблизительных, {} без файла ЭБУ"
+
+msgid "No ECU file for this module in the database"
+msgstr "В базе нет файла ЭБУ для этого блока"
+
+msgid "Save ECU list"
+msgstr "Сохранить список ЭБУ"
+
+msgid "ECU list saved: {}"
+msgstr "Список ЭБУ сохранён: {}"
+
+msgid "Cannot write {}"
+msgstr "Не удаётся записать {}"
+
+msgid "Load ECU list"
+msgstr "Загрузить список ЭБУ"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Список ЭБУ загружен: {} ЭБУ"
+
+msgid "Cannot read {}"
+msgstr "Не удаётся прочитать {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Демо-режим: ничего не отправляется в автомобиль. Значения берутся из ответов базы по умолчанию."
+
+msgid "Adapter ready: {}"
+msgstr "Адаптер готов: {}"
+
+msgid "Connection failed: {}"
+msgstr "Ошибка подключения: {}"
+
+msgid "Connection check: {}"
+msgstr "Проверка подключения: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Сканирование {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "устройство Bluetooth LE не найдено"
+
+msgid "Disconnected"
+msgstr "Отключено"
+
+msgid "Disconnecting before quitting…"
+msgstr "Отключение перед выходом…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} из {} параметров, {} экранов"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Не удаётся открыть копию {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "ECU-файла этой копии нет в базе: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Сначала загрузите базу (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Копия открыта: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – в автомобиль ничего не отправляется."
+
+msgid "Folder for backups"
+msgstr "Папка резервных копий"
+
+msgid "Folder for log files"
+msgstr "Папка журналов"
+
+msgid "Log folder: {}"
+msgstr "Папка журналов: {}"
+
+msgid "Backup folder: {}"
+msgstr "Папка резервных копий: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Автомобиль восстановлен: {}, блоков: {}"
+
+msgid "demo write, simulated"
+msgstr "запись в демо, имитация"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} записано: {} (демо)"
+
+msgid "refused:"
+msgstr "отклонено:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Сначала откройте ЭБУ, затем запустите копирование."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Перед копированием подключитесь к автомобилю (или запустите демо-режим)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Резервная копия ЭБУ (только чтение): {} запросов чтения, {} пропущено"
+
+msgid "Reading {} requests…"
+msgstr "Чтение {} запросов…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Чтение {}/{}: {}"
+
+msgid "values"
+msgstr "значений"
+
+msgid "Backup stopped by the user"
+msgstr "Копирование остановлено пользователем"
+
+msgid "Saving screens and report…"
+msgstr "Сохранение экранов и отчёта…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Сохранение {} изображений экранов…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Изображение экрана {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Копия сохранена: {} из {} читаемых параметров, {} не удалось сохранить, {} экранов → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Готово: сохранено {} из {} параметров ({} читаемых, {} не удалось сохранить), {} изображений экранов."
+
+msgid "Backup could not be written: {}"
+msgstr "Не удалось записать копию: {}"
+
+msgid "allowed"
+msgstr "разрешён"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "заблокирован в режиме только чтения (запись в блок)"
+
+msgid "not a valid request"
+msgstr "недопустимый запрос"
+
+msgid "Sent bytes"
+msgstr "Отправленные байты"
+
+msgid "Default reply"
+msgstr "Ответ по умолчанию"
+
+msgid "Min. reply bytes"
+msgstr "Мин. байт ответа"
+
+msgid "Safety"
+msgstr "Безопасность"
+
+msgid "Inputs"
+msgstr "Входные данные"
+
+msgid "Denied sessions"
+msgstr "Запрещённые сессии"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "байт {}, бит {}, {} бит"
+
+msgid "{} bits · {} values"
+msgstr "{} бит · {} значений"
+
+msgid "Bits / bytes"
+msgstr "Биты / байты"
+
+msgid "Scaled"
+msgstr "Масштабируется"
+
+msgid "Signed"
+msgstr "Со знаком"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Формула"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Unit"
+msgstr "Единица"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Used by"
+msgstr "Используется в"
+
+msgid "Values"
+msgstr "Значения"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next запущен"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Выберите папку с ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Ручной запрос {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Только чтение: запросы записи блокируются."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Режим эксперта включён: запросы записи разрешены."
+
+msgid "Choose a backup folder"
+msgstr "Выберите папку копии"
+
+msgid "Profile saved: {}"
+msgstr "Профиль сохранён: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Проверка подключения: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Окно свёрнуто. Выход: Файл > Выход."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "ecu.zip пока не найден. Укажите папку через «Открыть…»."
+

@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "EXPERT MÓD – írás engedélyezve"
+
+msgid "Read only (safe)"
+msgstr "Csak olvasás (biztonságos)"
+
+msgid "All vehicles"
+msgstr "Összes jármű"
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "Open database…"
+msgstr "Adatbázis megnyitása…"
+
+msgid "Load ECU list…"
+msgstr "ECU lista betöltése…"
+
+msgid "Save ECU list…"
+msgstr "ECU lista mentése…"
+
+msgid "Open log folder"
+msgstr "Naplómappa megnyitása"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+msgid "Connection"
+msgstr "Kapcsolat"
+
+msgid "Adapter and connection…"
+msgstr "Adapter és kapcsolat…"
+
+msgid "Disconnect"
+msgstr "Kapcsolat bontása"
+
+msgid "Scan ECUs"
+msgstr "ECU-k keresése"
+
+msgid "Tools"
+msgstr "Eszközök"
+
+msgid "VIN CRC calculator"
+msgstr "VIN CRC kalkulátor"
+
+msgid "Back to read-only mode"
+msgstr "Vissza csak olvasás módba"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Expert mód (írás engedélyezése)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "ECU mentés (csak olvasás)…"
+
+msgid "Open backup folder"
+msgstr "Mentések mappája"
+
+msgid "Backup browser…"
+msgstr "Mentés böngésző…"
+
+msgid "Clear log"
+msgstr "Napló törlése"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "Light theme"
+msgstr "Világos téma"
+
+msgid "Dark theme"
+msgstr "Sötét téma"
+
+msgid "Text size"
+msgstr "Betűméret"
+
+msgid "Small"
+msgstr "Kicsi"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Large"
+msgstr "Nagy"
+
+msgid "Extra large"
+msgstr "Extra nagy"
+
+msgid "Hide log"
+msgstr "Napló elrejtése"
+
+msgid "Show log"
+msgstr "Napló mutatása"
+
+msgid "Help"
+msgstr "Súgó"
+
+msgid "About DDT-Next"
+msgstr "A DDT-Next névjegye"
+
+msgid "ECU diagnostics"
+msgstr "ECU diagnosztika"
+
+msgid "Close backup"
+msgstr "Mentés bezárása"
+
+msgid "Database"
+msgstr "Adatbázis"
+
+msgid "Open…"
+msgstr "Megnyitás…"
+
+msgid "Vehicle"
+msgstr "Jármű"
+
+msgid "Vehicle ECUs"
+msgstr "Autó moduljai"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Clear"
+msgstr "Törlés"
+
+msgid "exact"
+msgstr "pontos"
+
+msgid "approximate"
+msgstr "közelítő"
+
+msgid "added by hand"
+msgstr "kézzel hozzáadva"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Nyomd meg az „ECU-k keresése” gombot az autó moduljainak megkereséséhez, vagy adj hozzá ECU-kat az adatbázisból a + jellel."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Csatlakoztass egy adaptert (vagy indítsd demó módban) az autó átvizsgálásához. ECU-kat az adatbázisból is hozzáadhatsz a + jellel."
+
+msgid "Search name, group, address, version…"
+msgstr "Keresés név, csoport, cím, verzió szerint…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Válassz egy ECU-t a bal oldalon a képernyői megnyitásához"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Nyisd meg az ecu.zip-et tartalmazó mappát"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "A képernyők, kérések és adatdefiníciók közvetlenül az ecu.zip-ből jönnek. Amíg nincs adapter csatlakoztatva, az értékek az alapértelmezett válaszokból szimuláltak."
+
+msgid "Backup"
+msgstr "Mentés"
+
+msgid "Screens"
+msgstr "Képernyők"
+
+msgid "Requests"
+msgstr "Kérések"
+
+msgid "Data"
+msgstr "Adatok"
+
+msgid "ECU info"
+msgstr "ECU infó"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Fit width"
+msgstr "Szélességhez igazítás"
+
+msgid "Choose a screen from the list"
+msgstr "Válassz egy képernyőt a listából"
+
+msgid "Filter requests…"
+msgstr "Kérések szűrése…"
+
+msgid "write"
+msgstr "írás"
+
+msgid "manual"
+msgstr "kézi"
+
+msgid "Select a request"
+msgstr "Válassz egy kérést"
+
+msgid "Send to ECU"
+msgstr "Küldés az ECU-nak"
+
+msgid "Send (simulated)"
+msgstr "Küldés (szimulált)"
+
+msgid "Values to write"
+msgstr "Írandó értékek"
+
+msgid "Data in the reply"
+msgstr "Adatok a válaszban"
+
+msgid "read: {}"
+msgstr "olvasott: {}"
+
+msgid "Filter data…"
+msgstr "Adatok szűrése…"
+
+msgid "Select a data item"
+msgstr "Válassz egy adatot"
+
+msgid "Log"
+msgstr "Napló"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Search vehicle…"
+msgstr "Jármű keresése…"
+
+msgid "Enable expert mode?"
+msgstr "Bekapcsolod az expert módot?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Az írási kérések és rutinok is kimennek az ECU-ra. Egy rossz érték használhatatlanná teheti az autót. Csak akkor folytasd, ha pontosan tudod, mit csinálsz."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Enable"
+msgstr "Bekapcsolás"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "A VIN CRC-16 (X-25) ellenőrzőösszege, ahogy a ECU-k a VIN után tárolják."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "ECU backup (read-only)"
+msgstr "ECU mentés (csak olvasás)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Minden olvasható paramétert kiolvasunk és elmentünk, és minden screenről kép készül a kiolvasott értékekkel. Csak olvasó szolgáltatások (17, 18, 19, 1A, 21, 22) mennek ki: az autóba semmit nem írunk."
+
+msgid "Rust edition, version {}"
+msgstr "Rust kiadás, {}-es verzió"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Önálló alkalmazás, a DDT4All (Cedric Paille és közreműködők, GPL-3.0) alapján, az ECU adatbázisával (ecu.zip) kompatibilis. Szabad szoftver, mindenféle garancia nélkül. Nem kapcsolódik egyetlen jármű- vagy adaptergyártóhoz sem."
+
+msgid "Welcome to DDT-Next"
+msgstr "Üdvözöl a DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Válassz adaptert, vagy indítsd demó módban autó nélkül."
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Profil neve"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Adapter"
+msgstr "Adapter"
+
+msgid "Backup browser"
+msgstr "Mentés böngésző"
+
+msgid "view a saved backup, no car needed"
+msgstr "mentett adatok megnézése, autó nélkül"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Sebesség"
+
+msgid "Address"
+msgstr "Cím"
+
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+msgid "Check connection"
+msgstr "Kapcsolat ellenőrzése"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Saját felelősségemre használom a programot. A készítői semmilyen garanciát nem vállalnak, és nem felelnek semmiféle kárért, sérülésért vagy hibás műveletért."
+
+msgid "Accept the statement above to continue."
+msgstr "A folytatáshoz fogadd el a fenti nyilatkozatot."
+
+msgid "Demo mode"
+msgstr "Demó mód"
+
+msgid "Connect"
+msgstr "Csatlakozás"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Nyiss meg egy mentést: a modul megnyílik, és a screenek a mentett értékeket mutatják. Az autóra semmi nem megy ki. A narancssárga mezőkre a mentéskor nem jött válasz."
+
+msgid "No backup in this folder yet."
+msgstr "Ebben a mappában még nincs mentés."
+
+msgid "Reading backups…"
+msgstr "Mentések beolvasása…"
+
+msgid "Other folder…"
+msgstr "Másik mappa…"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Quit DDT-Next?"
+msgstr "Kilépsz a DDT-Nextből?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Autó van csatlakoztatva, vagy mentés, illetve kérés fut még. A kilépés bontja a kapcsolatot. Várd meg, amíg minden kérés befejeződik."
+
+msgid "Disconnect and quit"
+msgstr "Kapcsolat bontása és kilépés"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Backups"
+msgstr "Mentések"
+
+msgid "Log files"
+msgstr "Log fájlok"
+
+msgid "default"
+msgstr "alapértelmezett"
+
+msgid "Change…"
+msgstr "Módosítás…"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Az új log bejegyzések azonnal az új mappába kerülnek. A meglévő mentések és logok a helyükön maradnak."
+
+msgid "Loading database…"
+msgstr "Adatbázis betöltése…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Adatbázis betöltve: {} ECU fájl innen: {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "Nincs ecu.zip itt: {}"
+
+msgid "Database error: {}"
+msgstr "Adatbázis hiba: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} ECU fájl, {} látható"
+
+msgid "No database loaded"
+msgstr "Nincs betöltött adatbázis"
+
+msgid "All categories"
+msgstr "Összes kategória"
+
+msgid "Cannot open {}: {}"
+msgstr "Nem nyitható meg: {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Megnyitva: {}: {} képernyő, {} kérés, {} adat"
+
+msgid "OTHER SCREENS"
+msgstr "EGYÉB KÉPERNYŐK"
+
+msgid "This ECU has no screens"
+msgstr "Ennek az ECU-nak nincsenek képernyői"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Group"
+msgstr "Csoport"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Send ID"
+msgstr "Küldő ID"
+
+msgid "Receive ID"
+msgstr "Fogadó ID"
+
+msgid "Baud rate"
+msgstr "Átviteli sebesség"
+
+msgid "Function address"
+msgstr "Funkció cím"
+
+msgid "Fast init"
+msgstr "Gyors init"
+
+msgid "yes"
+msgstr "igen"
+
+msgid "no"
+msgstr "nem"
+
+msgid "Byte order"
+msgstr "Bájtsorrend"
+
+msgid "Contents"
+msgstr "Tartalom"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} képernyő, {} kérés, {} adat, {} eszköz"
+
+msgid "Vehicles"
+msgstr "Járművek"
+
+msgid "Identifications"
+msgstr "Azonosítások"
+
+msgid "diag version {}, version {}"
+msgstr "diag verzió {}, verzió {}"
+
+msgid "no identification in the database"
+msgstr "nincs azonosítás az adatbázisban"
+
+msgid "Screen “{}”"
+msgstr "Képernyő: „{}”"
+
+msgid "Request"
+msgstr "Kérés"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "„{}” gomb: {} kérés"
+
+msgid "  wait {} ms"
+msgstr "  várakozás {} ms"
+
+msgid "  request {} not found"
+msgstr "  a(z) {} kérés nem található"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: a kérés nem állítható össze: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] blokkolva: a(z) {} szolgáltatás az ECU-ra ír (csak olvasás mód)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] nem érvényes kérés"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] a biztonsági szabály blokkolta"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: mentés nézet, semmi nem megy ki (az értékek a mentésből jönnek)"
+
+msgid "simulated"
+msgstr "szimulált"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "A(z) {} ECU-kat az adapter-meghajtó még nem támogatja (ebben a verzióban csak CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Ehhez az ECU-hoz nem ismertek CAN azonosítók"
+
+msgid "Demo (no car)"
+msgstr "Demó (autó nélkül)"
+
+msgid "simulated ECUs"
+msgstr "szimulált ECU-k"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "ne párosítsd a rendszerbeállításokban"
+
+msgid "pair it first, then pick its port"
+msgstr "előbb párosítsd, aztán válaszd ki a portját"
+
+msgid "USB serial port"
+msgstr "USB soros port"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Bluetooth LE eszköz megjegyezve: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Bluetooth LE eszközök keresése…"
+
+msgid "{} (last used)"
+msgstr "{} (legutóbb használt)"
+
+msgid "no serial port found"
+msgstr "nem található soros port"
+
+msgid "Backup: {}"
+msgstr "Mentés: {}"
+
+msgid "Not connected"
+msgstr "Nincs kapcsolat"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Demó mód – nincs adapter csatlakoztatva"
+
+msgid "Connected: {}"
+msgstr "Csatlakoztatva: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Csatlakozás: {} {}"
+
+msgid "Connecting…"
+msgstr "Csatlakozás…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "CAN keresés: {} cím ({})"
+
+msgid "Adapter: {}"
+msgstr "Adapter: {}"
+
+msgid "Addresses: {}"
+msgstr "Címek: {}"
+
+msgid "Scanning…"
+msgstr "Keresés…"
+
+msgid "no ECU file"
+msgstr "nincs ECU fájl"
+
+msgid "Identified ECU"
+msgstr "Azonosított ECU"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Talált ECU (nem pontos egyezés)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Talált ECU (nincs hozzá ECU fájl)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Keresés kész: {} pontos, {} közelítő, {} ECU fájl nélkül"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "{} / {} cím válaszolt, {} néma, {} mp"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} pontos, {} közelítő, {} ECU fájl nélkül"
+
+msgid "No ECU file for this module in the database"
+msgstr "Ehhez a modulhoz nincs ECU fájl az adatbázisban"
+
+msgid "Save ECU list"
+msgstr "ECU lista mentése"
+
+msgid "ECU list saved: {}"
+msgstr "ECU lista elmentve: {}"
+
+msgid "Cannot write {}"
+msgstr "Nem írható: {}"
+
+msgid "Load ECU list"
+msgstr "ECU lista betöltése"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "ECU lista betöltve: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Nem olvasható: {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Demó mód: semmi nem megy ki a járműre. Az értékek az adatbázis alapértelmezett válaszaiból jönnek."
+
+msgid "Adapter ready: {}"
+msgstr "Adapter kész: {}"
+
+msgid "Connection failed: {}"
+msgstr "Sikertelen csatlakozás: {}"
+
+msgid "Connection check: {}"
+msgstr "Kapcsolat ellenőrzése: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Keresés {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "nem található Bluetooth LE eszköz"
+
+msgid "Disconnected"
+msgstr "Kapcsolat bontva"
+
+msgid "Disconnecting before quitting…"
+msgstr "Kapcsolat bontása kilépés előtt…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} / {} paraméter, {} screen"
+
+msgid "Cannot open backup {}: {}"
+msgstr "A mentés nem nyitható meg: {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "A mentés ECU fájlja nincs az adatbázisban: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Előbb töltsd be az adatbázist (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Mentés megnyitva: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – az autóra semmi nem megy ki."
+
+msgid "Folder for backups"
+msgstr "Mentések mappája"
+
+msgid "Folder for log files"
+msgstr "Log fájlok mappája"
+
+msgid "Log folder: {}"
+msgstr "Log mappa: {}"
+
+msgid "Backup folder: {}"
+msgstr "Mentések mappája: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Jármű visszatöltve: {}, {} ECU"
+
+msgid "demo write, simulated"
+msgstr "demo írás, szimulált"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} beírva: {} (demo)"
+
+msgid "refused:"
+msgstr "elutasítva:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Előbb nyiss meg egy ECU-t, utána indítsd a mentést."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Mentés előtt csatlakozz az autóhoz (vagy indítsd a demo módot)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "ECU mentés (csak olvasás): {} olvasó kérés, {} kihagyva"
+
+msgid "Reading {} requests…"
+msgstr "{} kérés olvasása…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Olvasás {}/{}: {}"
+
+msgid "values"
+msgstr "érték"
+
+msgid "Backup stopped by the user"
+msgstr "A mentést a felhasználó leállította"
+
+msgid "Saving screens and report…"
+msgstr "Screenek és report mentése…"
+
+msgid "Saving {} screen pictures…"
+msgstr "{} screen kép mentése…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Screen kép {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Mentés kész: {} / {} olvasható paraméter, {} nem menthető, {} screen → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Kész: {} / {} paraméter mentve ({} olvasható, {} nem menthető), {} screen kép."
+
+msgid "Backup could not be written: {}"
+msgstr "A mentést nem sikerült kiírni: {}"
+
+msgid "allowed"
+msgstr "engedélyezett"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "csak olvasás módban blokkolva (az ECU-ra ír)"
+
+msgid "not a valid request"
+msgstr "nem érvényes kérés"
+
+msgid "Sent bytes"
+msgstr "Küldött bájtok"
+
+msgid "Default reply"
+msgstr "Alapértelmezett válasz"
+
+msgid "Min. reply bytes"
+msgstr "Min. válasz bájt"
+
+msgid "Safety"
+msgstr "Biztonság"
+
+msgid "Inputs"
+msgstr "Bemenetek"
+
+msgid "Denied sessions"
+msgstr "Tiltott munkamenetek"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "bájt {}, bit {}, {} bit"
+
+msgid "{} bits · {} values"
+msgstr "{} bit · {} érték"
+
+msgid "Bits / bytes"
+msgstr "Bitek / bájtok"
+
+msgid "Scaled"
+msgstr "Skálázott"
+
+msgid "Signed"
+msgstr "Előjeles"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Képlet"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Unit"
+msgstr "Mértékegység"
+
+msgid "Comment"
+msgstr "Megjegyzés"
+
+msgid "Description"
+msgstr "Leírás"
+
+msgid "Used by"
+msgstr "Használja"
+
+msgid "Values"
+msgstr "Értékek"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next elindult"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Válaszd ki az ecu.zip-et tartalmazó mappát"
+
+msgid "Manual request {}"
+msgstr "Kézi kérés: {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Csak olvasás mód: az írási kérések blokkolva."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Expert mód bekapcsolva: az írási kérések engedélyezettek."
+
+msgid "Choose a backup folder"
+msgstr "Válassz mentés mappát"
+
+msgid "Profile saved: {}"
+msgstr "Profil elmentve: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Kapcsolat ellenőrzése: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Az ablak a Dockba került. Kilépés: File > Exit."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "Még nincs ecu.zip. A „Megnyitás…” gombbal válaszd ki a mappáját."
+

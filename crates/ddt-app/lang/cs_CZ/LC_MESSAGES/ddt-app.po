@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs_CZ\n"
+
+msgid "EXPERT MODE – writing allowed"
+msgstr "EXPERTNÍ REŽIM – zápis povolen"
+
+msgid "Read only (safe)"
+msgstr "Pouze čtení (bezpečné)"
+
+msgid "All vehicles"
+msgstr "Všechna vozidla"
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "Open database…"
+msgstr "Otevřít databázi…"
+
+msgid "Load ECU list…"
+msgstr "Načíst seznam ECU…"
+
+msgid "Save ECU list…"
+msgstr "Uložit seznam ECU…"
+
+msgid "Open log folder"
+msgstr "Otevřít složku protokolů"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "Exit"
+msgstr "Konec"
+
+msgid "Connection"
+msgstr "Připojení"
+
+msgid "Adapter and connection…"
+msgstr "Adaptér a připojení…"
+
+msgid "Disconnect"
+msgstr "Odpojit"
+
+msgid "Scan ECUs"
+msgstr "Hledat ECU"
+
+msgid "Tools"
+msgstr "Nástroje"
+
+msgid "VIN CRC calculator"
+msgstr "Kalkulačka CRC VIN"
+
+msgid "Back to read-only mode"
+msgstr "Zpět do režimu jen pro čtení"
+
+msgid "Expert mode (enable writing)…"
+msgstr "Expertní režim (povolit zápis)…"
+
+msgid "ECU backup (read-only)…"
+msgstr "Záloha ECU (jen čtení)…"
+
+msgid "Open backup folder"
+msgstr "Otevřít složku záloh"
+
+msgid "Backup browser…"
+msgstr "Prohlížeč záloh…"
+
+msgid "Clear log"
+msgstr "Vymazat protokol"
+
+msgid "View"
+msgstr "Zobrazení"
+
+msgid "Light theme"
+msgstr "Světlý motiv"
+
+msgid "Dark theme"
+msgstr "Tmavý motiv"
+
+msgid "Text size"
+msgstr "Velikost textu"
+
+msgid "Small"
+msgstr "Malá"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Large"
+msgstr "Velká"
+
+msgid "Extra large"
+msgstr "Velmi velká"
+
+msgid "Hide log"
+msgstr "Skrýt protokol"
+
+msgid "Show log"
+msgstr "Zobrazit protokol"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "About DDT-Next"
+msgstr "O programu DDT-Next"
+
+msgid "ECU diagnostics"
+msgstr "Diagnostika řídicích jednotek"
+
+msgid "Close backup"
+msgstr "Zavřít zálohu"
+
+msgid "Database"
+msgstr "Databáze"
+
+msgid "Open…"
+msgstr "Otevřít…"
+
+msgid "Vehicle"
+msgstr "Vozidlo"
+
+msgid "Vehicle ECUs"
+msgstr "ECU vozidla"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Clear"
+msgstr "Vymazat"
+
+msgid "exact"
+msgstr "přesná"
+
+msgid "approximate"
+msgstr "přibližná"
+
+msgid "added by hand"
+msgstr "přidána ručně"
+
+msgid "Press “Scan ECUs” to find the modules of the car, or add ECUs from the database with +."
+msgstr "Stiskni „Hledat ECU“ pro nalezení modulů auta, nebo přidej ECU z databáze tlačítkem +."
+
+msgid "Connect an adapter (or start demo mode) to scan the car. ECUs can also be added from the database with +."
+msgstr "Připoj adaptér (nebo spusť demo režim) pro skenování auta. ECU lze přidat i z databáze tlačítkem +."
+
+msgid "Search name, group, address, version…"
+msgstr "Hledat název, skupinu, adresu, verzi…"
+
+msgid "Pick an ECU on the left to open its screens"
+msgstr "Vyberte vlevo jednotku a otevřete její obrazovky"
+
+msgid "Open the folder that contains ecu.zip"
+msgstr "Otevřete složku, která obsahuje ecu.zip"
+
+msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr "Obrazovky, požadavky a definice dat pocházejí přímo z ecu.zip. Dokud není připojen adaptér, hodnoty se simulují z výchozích odpovědí."
+
+msgid "Backup"
+msgstr "Záloha"
+
+msgid "Screens"
+msgstr "Obrazovky"
+
+msgid "Requests"
+msgstr "Požadavky"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "ECU info"
+msgstr "Info o jednotce"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Fit width"
+msgstr "Přizpůsobit šířce"
+
+msgid "Choose a screen from the list"
+msgstr "Vyberte obrazovku ze seznamu"
+
+msgid "Filter requests…"
+msgstr "Filtrovat požadavky…"
+
+msgid "write"
+msgstr "zápis"
+
+msgid "manual"
+msgstr "ruční"
+
+msgid "Select a request"
+msgstr "Vyberte požadavek"
+
+msgid "Send to ECU"
+msgstr "Odeslat do ECU"
+
+msgid "Send (simulated)"
+msgstr "Odeslat (simulace)"
+
+msgid "Values to write"
+msgstr "Hodnoty k zápisu"
+
+msgid "Data in the reply"
+msgstr "Data v odpovědi"
+
+msgid "read: {}"
+msgstr "přečteno: {}"
+
+msgid "Filter data…"
+msgstr "Filtrovat data…"
+
+msgid "Select a data item"
+msgstr "Vyberte datovou položku"
+
+msgid "Log"
+msgstr "Protokol"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "Search vehicle…"
+msgstr "Hledat vozidlo…"
+
+msgid "Enable expert mode?"
+msgstr "Zapnout expertní režim?"
+
+msgid "Write requests and routines will also be sent to the ECU. A wrong value can make the car unusable. Only continue if you know exactly what you are doing."
+msgstr "Požadavky na zápis a rutiny budou také odeslány do jednotky. Chybná hodnota může vůz vyřadit z provozu. Pokračujte, jen pokud přesně víte, co děláte."
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Enable"
+msgstr "Zapnout"
+
+msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
+msgstr "CRC-16 (X-25) čísla VIN, jak ho jednotky ukládají za VIN."
+
+msgid "CRC"
+msgstr "CRC"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "ECU backup (read-only)"
+msgstr "Záloha ECU (jen čtení)"
+
+msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr "Každý čitelný parametr se přečte a uloží a každá obrazovka se uloží jako obrázek s přečtenými hodnotami. Odesílají se jen čtecí služby (17, 18, 19, 1A, 21, 22): do vozidla se nic nezapisuje."
+
+msgid "Rust edition, version {}"
+msgstr "Vydání v Rustu, verze {}"
+
+msgid "Independent application, based on DDT4All (Cedric Paille and contributors, GPL-3.0) and compatible with its ECU database (ecu.zip). Free software without any warranty. Not affiliated with any vehicle or adapter manufacturer."
+msgstr "Samostatná aplikace založená na DDT4All (Cedric Paille a přispěvatelé, GPL-3.0), kompatibilní s jeho databází ECU (ecu.zip). Svobodný software bez jakékoli záruky. Není spojena s žádným výrobcem vozidel ani adaptérů."
+
+msgid "Welcome to DDT-Next"
+msgstr "Vítejte v DDT-Next"
+
+msgid "Choose an adapter, or start in demo mode without a car."
+msgstr "Vyber adaptér, nebo spusť demo režim bez auta."
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Název profilu"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Adapter"
+msgstr "Adaptér"
+
+msgid "Backup browser"
+msgstr "Prohlížeč záloh"
+
+msgid "view a saved backup, no car needed"
+msgstr "zobrazit uloženou zálohu bez auta"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Checking…"
+msgstr "Kontroluji…"
+
+msgid "Check connection"
+msgstr "Zkontrolovat připojení"
+
+msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
+msgstr "Program používám na vlastní riziko. Jeho autoři neposkytují žádnou záruku a neodpovídají za žádnou škodu, zranění ani chybnou operaci."
+
+msgid "Accept the statement above to continue."
+msgstr "Pro pokračování přijmi prohlášení výše."
+
+msgid "Demo mode"
+msgstr "Demo režim"
+
+msgid "Connect"
+msgstr "Připojit"
+
+msgid "Open a saved backup: its module opens and the screens show the values saved in it. Nothing is sent to a vehicle. Fields that got no answer when the backup was made are orange."
+msgstr "Otevřete zálohu: modul se otevře a obrazovky ukážou uložené hodnoty. Do vozidla se nic neposílá. Pole bez odpovědi při zálohování jsou oranžová."
+
+msgid "No backup in this folder yet."
+msgstr "V této složce zatím není žádná záloha."
+
+msgid "Reading backups…"
+msgstr "Načítání záloh…"
+
+msgid "Other folder…"
+msgstr "Jiná složka…"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Quit DDT-Next?"
+msgstr "Ukončit DDT-Next?"
+
+msgid "A vehicle is connected or a backup or request is still running. Quitting now closes the connection. Wait until every request has finished before you quit."
+msgstr "Vozidlo je připojeno nebo ještě běží záloha či požadavek. Ukončení přeruší spojení. Počkejte na dokončení všech požadavků."
+
+msgid "Disconnect and quit"
+msgstr "Odpojit a ukončit"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Backups"
+msgstr "Zálohy"
+
+msgid "Log files"
+msgstr "Soubory logů"
+
+msgid "default"
+msgstr "výchozí"
+
+msgid "Change…"
+msgstr "Změnit…"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr "Nové záznamy jdou hned do nové složky. Stávající zálohy a logy zůstanou na místě."
+
+msgid "Loading database…"
+msgstr "Načítání databáze…"
+
+msgid "Database loaded: {} ECU files from {}"
+msgstr "Databáze načtena: {} souborů jednotek z {}"
+
+msgid "No ecu.zip found in {}"
+msgstr "V {} není ecu.zip"
+
+msgid "Database error: {}"
+msgstr "Chyba databáze: {}"
+
+msgid "{} ECU files, {} shown"
+msgstr "{} souborů jednotek, zobrazeno {}"
+
+msgid "No database loaded"
+msgstr "Není načtena žádná databáze"
+
+msgid "All categories"
+msgstr "Všechny kategorie"
+
+msgid "Cannot open {}: {}"
+msgstr "Nelze otevřít {}: {}"
+
+msgid "Opened {}: {} screens, {} requests, {} data"
+msgstr "Otevřeno {}: {} obrazovek, {} požadavků, {} dat"
+
+msgid "OTHER SCREENS"
+msgstr "DALŠÍ OBRAZOVKY"
+
+msgid "This ECU has no screens"
+msgstr "Tato jednotka nemá obrazovky"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Send ID"
+msgstr "ID odesílání"
+
+msgid "Receive ID"
+msgstr "ID příjmu"
+
+msgid "Baud rate"
+msgstr "Přenosová rychlost"
+
+msgid "Function address"
+msgstr "Funkční adresa"
+
+msgid "Fast init"
+msgstr "Rychlá inicializace"
+
+msgid "yes"
+msgstr "ano"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Byte order"
+msgstr "Pořadí bajtů"
+
+msgid "Contents"
+msgstr "Obsah"
+
+msgid "{} screens, {} requests, {} data, {} devices"
+msgstr "{} obrazovek, {} požadavků, {} dat, {} zařízení"
+
+msgid "Vehicles"
+msgstr "Vozidla"
+
+msgid "Identifications"
+msgstr "Identifikace"
+
+msgid "diag version {}, version {}"
+msgstr "diag. verze {}, verze {}"
+
+msgid "no identification in the database"
+msgstr "v databázi není identifikace"
+
+msgid "Screen “{}”"
+msgstr "Obrazovka „{}“"
+
+msgid "Request"
+msgstr "Požadavek"
+
+msgid "Button “{}”: {} request(s)"
+msgstr "Tlačítko „{}“: {} požadavků"
+
+msgid "  wait {} ms"
+msgstr "  čekat {} ms"
+
+msgid "  request {} not found"
+msgstr "  požadavek {} nenalezen"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: požadavek nelze sestavit: {}"
+
+msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
+msgstr "  ⛔ {} [{}] zablokováno: služba {} zapisuje do jednotky (pouze čtení)"
+
+msgid "  ✗ {} [{}] is not a valid request"
+msgstr "  ✗ {} [{}] není platný požadavek"
+
+msgid "  ⛔ {} [{}] blocked by the safety policy"
+msgstr "  ⛔ {} [{}] zablokováno bezpečnostním pravidlem"
+
+msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr "  {}: zobrazení zálohy, nic se neposílá (hodnoty ze zálohy)"
+
+msgid "simulated"
+msgstr "simulace"
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgstr "ECU {} zatím ovladač adaptéru nepodporuje (v této verzi jen CAN)"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Pro tuto ECU nejsou známé CAN identifikátory"
+
+msgid "Demo (no car)"
+msgstr "Demo (bez auta)"
+
+msgid "simulated ECUs"
+msgstr "simulované ECU"
+
+msgid "TCP, 192.168.0.10:35000"
+msgstr "TCP, 192.168.0.10:35000"
+
+msgid "do not pair it in the system settings"
+msgstr "nepárujte ho v nastavení systému"
+
+msgid "pair it first, then pick its port"
+msgstr "nejdřív ho spáruj, pak vyber jeho port"
+
+msgid "USB serial port"
+msgstr "sériový port USB"
+
+msgid "Bluetooth LE device remembered: {} ({})"
+msgstr "Zařízení Bluetooth LE zapamatováno: {} ({})"
+
+msgid "Searching for Bluetooth LE devices…"
+msgstr "Hledám zařízení Bluetooth LE…"
+
+msgid "{} (last used)"
+msgstr "{} (naposledy použité)"
+
+msgid "no serial port found"
+msgstr "nenalezen žádný sériový port"
+
+msgid "Backup: {}"
+msgstr "Záloha: {}"
+
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+msgid "Demo mode – no adapter connected"
+msgstr "Demo režim – není připojen adaptér"
+
+msgid "Connected: {}"
+msgstr "Připojeno: {}"
+
+msgid "Connecting: {} {}"
+msgstr "Připojuji: {} {}"
+
+msgid "Connecting…"
+msgstr "Připojuji…"
+
+msgid "profile"
+msgstr "profil"
+
+msgid "Scan CAN: {} addresses ({})"
+msgstr "Sken CAN: {} adres ({})"
+
+msgid "Adapter: {}"
+msgstr "Adaptér: {}"
+
+msgid "Addresses: {}"
+msgstr "Adresy: {}"
+
+msgid "Scanning…"
+msgstr "Hledám…"
+
+msgid "no ECU file"
+msgstr "žádný soubor ECU"
+
+msgid "Identified ECU"
+msgstr "ECU rozpoznána"
+
+msgid "Found ECU (not perfect match)"
+msgstr "Nalezena ECU (není přesná shoda)"
+
+msgid "Found ECU (no relevant ECU file found)"
+msgstr "Nalezena ECU (chybí vhodný soubor ECU)"
+
+msgid "Scan finished: {} exact, {} approximate, {} without ECU file"
+msgstr "Sken dokončen: {} přesných, {} přibližných, {} bez souboru ECU"
+
+msgid "{} of {} addresses answered, {} silent, {} s"
+msgstr "Odpovědělo {} z {} adres, {} bez odpovědi, {} s"
+
+msgid "{} exact, {} approximate, {} without ECU file"
+msgstr "{} přesných, {} přibližných, {} bez souboru ECU"
+
+msgid "No ECU file for this module in the database"
+msgstr "Pro tento modul není v databázi soubor ECU"
+
+msgid "Save ECU list"
+msgstr "Uložit seznam ECU"
+
+msgid "ECU list saved: {}"
+msgstr "Seznam ECU uložen: {}"
+
+msgid "Cannot write {}"
+msgstr "Nelze zapsat {}"
+
+msgid "Load ECU list"
+msgstr "Načíst seznam ECU"
+
+msgid "ECU list loaded: {} ECUs"
+msgstr "Seznam ECU načten: {} ECU"
+
+msgid "Cannot read {}"
+msgstr "Nelze přečíst {}"
+
+msgid "Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."
+msgstr "Demo režim: do vozidla se nic neodesílá. Hodnoty pocházejí z výchozích odpovědí databáze."
+
+msgid "Adapter ready: {}"
+msgstr "Adaptér připraven: {}"
+
+msgid "Connection failed: {}"
+msgstr "Připojení selhalo: {}"
+
+msgid "Connection check: {}"
+msgstr "Kontrola připojení: {}"
+
+msgid "Scanning {}/{}: {} {}"
+msgstr "Hledám {}/{}: {} {}"
+
+msgid "no Bluetooth LE device found"
+msgstr "nenalezeno žádné zařízení Bluetooth LE"
+
+msgid "Disconnected"
+msgstr "Odpojeno"
+
+msgid "Disconnecting before quitting…"
+msgstr "Odpojování před ukončením…"
+
+msgid "{} of {} parameters, {} screens"
+msgstr "{} z {} parametrů, {} obrazovek"
+
+msgid "Cannot open backup {}: {}"
+msgstr "Zálohu nelze otevřít {}: {}"
+
+msgid "The ECU file of this backup is not in the database: {}"
+msgstr "Soubor ECU této zálohy není v databázi: {}"
+
+msgid "Load the database (ecu.zip) first."
+msgstr "Nejprve načtěte databázi (ecu.zip)."
+
+msgid "Backup opened: {}"
+msgstr "Záloha otevřena: {}"
+
+msgid "{} – nothing is sent to a vehicle."
+msgstr "{} – do vozidla se nic neposílá."
+
+msgid "Folder for backups"
+msgstr "Složka záloh"
+
+msgid "Folder for log files"
+msgstr "Složka logů"
+
+msgid "Log folder: {}"
+msgstr "Složka logů: {}"
+
+msgid "Backup folder: {}"
+msgstr "Složka záloh: {}"
+
+msgid "Vehicle restored: {} with {} ECUs"
+msgstr "Vozidlo obnoveno: {} s {} ECU"
+
+msgid "demo write, simulated"
+msgstr "demo zápis, simulovaný"
+
+msgid "  ✓ {} written: {} (demo)"
+msgstr "  ✓ {} zapsáno: {} (demo)"
+
+msgid "refused:"
+msgstr "odmítnuto:"
+
+msgid "Open an ECU first, then start the backup."
+msgstr "Nejprve otevřete ECU, potom spusťte zálohu."
+
+msgid "Connect to the vehicle (or start demo mode) before a backup."
+msgstr "Před zálohou se připojte k vozidlu (nebo spusťte demo režim)."
+
+msgid "ECU backup (read-only): {} read requests, {} left out"
+msgstr "Záloha ECU (jen čtení): {} čtecích požadavků, {} vynecháno"
+
+msgid "Reading {} requests…"
+msgstr "Čtení {} požadavků…"
+
+msgid "Reading {}/{}: {}"
+msgstr "Čtení {}/{}: {}"
+
+msgid "values"
+msgstr "hodnot"
+
+msgid "Backup stopped by the user"
+msgstr "Záloha zastavena uživatelem"
+
+msgid "Saving screens and report…"
+msgstr "Ukládání obrazovek a zprávy…"
+
+msgid "Saving {} screen pictures…"
+msgstr "Ukládání {} obrázků obrazovek…"
+
+msgid "Screen picture {}/{}: {}"
+msgstr "Obrázek obrazovky {}/{}: {}"
+
+msgid "Backup saved: {} of {} readable parameters, {} could not be saved, {} screens → {}"
+msgstr "Záloha uložena: {} z {} čitelných parametrů, {} nelze uložit, {} obrazovek → {}"
+
+msgid "Done: {} of {} parameters saved ({} readable, {} could not be saved), {} screen pictures."
+msgstr "Hotovo: uloženo {} z {} parametrů ({} čitelných, {} nelze uložit), {} obrázků obrazovek."
+
+msgid "Backup could not be written: {}"
+msgstr "Zálohu nelze zapsat: {}"
+
+msgid "allowed"
+msgstr "povoleno"
+
+msgid "blocked in read-only mode (writes to the ECU)"
+msgstr "zablokováno v režimu pouze čtení (zápis do jednotky)"
+
+msgid "not a valid request"
+msgstr "neplatný požadavek"
+
+msgid "Sent bytes"
+msgstr "Odeslané bajty"
+
+msgid "Default reply"
+msgstr "Výchozí odpověď"
+
+msgid "Min. reply bytes"
+msgstr "Min. bajtů odpovědi"
+
+msgid "Safety"
+msgstr "Bezpečnost"
+
+msgid "Inputs"
+msgstr "Vstupy"
+
+msgid "Denied sessions"
+msgstr "Zakázané relace"
+
+msgid "byte {}, bit {}, {} bits"
+msgstr "bajt {}, bit {}, {} bitů"
+
+msgid "{} bits · {} values"
+msgstr "{} bitů · {} hodnot"
+
+msgid "Bits / bytes"
+msgstr "Bity / bajty"
+
+msgid "Scaled"
+msgstr "Škálováno"
+
+msgid "Signed"
+msgstr "Se znaménkem"
+
+msgid "ASCII"
+msgstr "ASCII"
+
+msgid "Formula"
+msgstr "Vzorec"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Unit"
+msgstr "Jednotka"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Used by"
+msgstr "Používá"
+
+msgid "Values"
+msgstr "Hodnoty"
+
+msgid "DDT-Next started"
+msgstr "DDT-Next spuštěn"
+
+msgid "Choose the folder that contains ecu.zip"
+msgstr "Vyberte složku, která obsahuje ecu.zip"
+
+msgid "Manual request {}"
+msgstr "Ruční požadavek {}"
+
+msgid "Read-only mode: write requests are blocked."
+msgstr "Pouze čtení: požadavky na zápis jsou blokovány."
+
+msgid "Expert mode enabled: write requests are allowed."
+msgstr "Expertní režim zapnut: požadavky na zápis jsou povoleny."
+
+msgid "Choose a backup folder"
+msgstr "Vyberte složku zálohy"
+
+msgid "Profile saved: {}"
+msgstr "Profil uložen: {}"
+
+msgid "Connection check: {} {}"
+msgstr "Kontrola připojení: {} {}"
+
+msgid "The window was minimized. Use File > Exit to quit."
+msgstr "Okno bylo minimalizováno. Ukončení: Soubor > Konec."
+
+msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgstr "ecu.zip zatím nebyl nalezen. Vyberte jeho složku pomocí „Otevřít…“."
+
