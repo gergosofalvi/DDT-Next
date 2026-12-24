@@ -393,6 +393,17 @@ pub fn list(root: &Path) -> Vec<Saved> {
     v
 }
 
+/// Does `root` hold a backup with values of this ECU file, made from the same
+/// source ("vehicle" or "demo")? Backups of another vehicle do not count.
+pub fn covers(list: &[Saved], ecu_file: &str, source: &str, vehicle: &str) -> bool {
+    list.iter().any(|b| {
+        b.summary.saved > 0
+            && b.meta.ecu_file == ecu_file
+            && b.meta.source == source
+            && (b.meta.vehicle == vehicle || b.meta.vehicle.is_empty() || vehicle.is_empty())
+    })
+}
+
 /// Is there at least one backup in `root`?
 pub fn any(root: &Path) -> bool {
     std::fs::read_dir(root)
@@ -440,6 +451,7 @@ mod tests {
             ecu: "Multimedia".into(),
             ecu_file: "ecus/Multimedia.json".into(),
             started: "2026-01-01 10:00:00".into(),
+            source: "vehicle".into(),
             ..Default::default()
         };
         let rep = Report {
@@ -476,6 +488,17 @@ mod tests {
         assert_eq!(l.len(), 1);
         assert_eq!(l[0].meta.ecu, "Multimedia");
         assert_eq!(l[0].summary.saved, 2);
+        let file = "ecus/Multimedia.json";
+        assert!(covers(&l, file, "vehicle", "Car"));
+        assert!(!covers(&l, file, "demo", "Car"));
+        assert!(!covers(&l, "ecus/Other.json", "vehicle", "Car"));
+        let mut other = l.clone();
+        other[0].meta.vehicle = "Bus".into();
+        assert!(!covers(&other, file, "vehicle", "Car"));
+        other[0].meta.vehicle = "Car".into();
+        assert!(covers(&other, file, "vehicle", "Car"));
+        other[0].summary.saved = 0;
+        assert!(!covers(&other, file, "vehicle", "Car"));
         let b = load(&folder).unwrap();
         assert_eq!(b.meta.ecu_file, "ecus/Multimedia.json");
         assert_eq!(

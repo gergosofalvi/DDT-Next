@@ -33,8 +33,8 @@ pub enum SessionError {
     /// The safety policy refused the request; nothing was sent.
     #[error("blocked by read-only mode (service {service:02X})")]
     Blocked { service: u8 },
-    /// The request can wipe the module and was not confirmed; nothing was sent.
-    #[error("not sent: this request can wipe the module and needs its own confirmation")]
+    /// The request can damage the module and was not confirmed; nothing was sent.
+    #[error("not sent: this request can damage the module and needs its own confirmation")]
     Unconfirmed,
     #[error("malformed request")]
     Malformed,
@@ -167,7 +167,7 @@ impl DiagSession {
     }
 
     /// Send a request. Refused without touching the adapter unless the policy
-    /// allows it. Requests that can wipe a module ([`SafetyPolicy::danger`])
+    /// allows it. Requests that can damage a module ([`SafetyPolicy::danger`])
     /// are refused here in every mode, see [`request_confirmed`](Self::request_confirmed).
     pub fn request(&mut self, request: &[u8]) -> Result<Vec<u8>, SessionError> {
         self.send(request, false)
@@ -316,7 +316,7 @@ mod tests {
     }
 
     #[test]
-    fn wiping_requests_need_their_own_confirmation() {
+    fn dangerous_requests_need_their_own_confirmation() {
         let sent = Arc::new(Mutex::new(Vec::new()));
         let mut s = DiagSession::new(Box::new(Spy(sent.clone())));
         // read-only mode: a confirmation changes nothing

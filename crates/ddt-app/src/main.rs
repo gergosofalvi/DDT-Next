@@ -123,10 +123,10 @@ struct BackupRun {
     waiting: bool,
 }
 
-/// An action that waits for the user's confirmation, because it sends a
-/// request that can wipe the module.
+/// A send that waits for the user: for a backup of the module first, or for
+/// the confirmation of a request that can damage it.
 #[derive(Clone, Copy)]
-enum Risky {
+enum Waiting {
     /// a button of the screen (item index)
     Button(usize),
     /// "Send" on the Requests tab (request index)
@@ -217,8 +217,11 @@ struct State {
     update: Option<update::Update>,
     /// the result shown in the diagnostics dialog
     diagnostics: Option<Diagnostics>,
-    /// shown in the confirmation dialog
-    risky: Option<Risky>,
+    /// the send shown in the confirmation or "backup first" dialog
+    waiting: Option<Waiting>,
+    /// ECU files that have a backup, or whose user went on without one,
+    /// since the adapter was connected
+    backup_settled: HashSet<String>,
     /// newest lines shown in the backup dialog
     backup_feed: std::collections::VecDeque<String>,
 }
@@ -1197,12 +1200,11 @@ impl App {
         };
         if !confirmed {
             // ask before the first step, so the sequence is sent whole or not at all
-            let risky: Vec<String> = steps
+            let requests: Vec<(String, Vec<(String, String)>)> = steps
                 .iter()
-                .filter_map(|(r, _)| self.risky_request(r, &self.screen_inputs(r)))
+                .map(|(r, _)| (r.clone(), self.screen_inputs(r)))
                 .collect();
-            if !risky.is_empty() {
-                self.ask_risky(Risky::Button(index), &risky);
+            if self.must_ask(Waiting::Button(index), &requests) {
                 return;
             }
         }
@@ -1246,9 +1248,8 @@ impl App {
             .collect()
     }
 
-    /// "name  [bytes]" when this request would be sent now and can wipe the
-    /// module; None when it is harmless, or blocked anyway.
-    fn risky_request(&self, name: &str, inputs: &[(String, String)]) -> Option<String> {
+    /// Bytes of a request that would be sent now; None when it is blocked.
+    fn stream_to_send(&self, name: &str, inputs: &[(String, String)]) -> Option<String> {
         let st = self.st.borrow();
         if st.backup_view.is_some() {
             return None;
@@ -1260,33 +1261,133 @@ impl App {
             .map(|(k, v)| (k.as_str(), v.as_str()))
             .collect();
         let stream = o.file.build_request_stream(req, &pairs).ok()?.join(" ");
-        if st.policy.check(&stream) != SafetyVerdict::Allowed {
-            return None;
-        }
-        let why = match SafetyPolicy::danger_hex(&stream)? {
-            Danger::VendorReset => tr("manufacturer reset, can clear the configuration"),
-            Danger::ShortRead => tr("incomplete read, resets some modules to factory state"),
-        };
-        Some(format!("{name}  [{stream}]\n{why}"))
+        (st.policy.check(&stream) == SafetyVerdict::Allowed).then_some(stream)
     }
 
-    fn ask_risky(&self, action: Risky, requests: &[String]) {
-        self.st.borrow_mut().risky = Some(action);
+    /// Before anything is sent: offer a backup if a write goes to a module
+    /// that has none, then ask about requests that can damage it. True when a
+    /// dialog opened; the send goes on from there.
+    fn must_ask(&self, action: Waiting, requests: &[(String, Vec<(String, String)>)]) -> bool {
+        let streams: Vec<(&str, String)> = requests
+            .iter()
+            .filter_map(|(n, i)| Some((n.as_str(), self.stream_to_send(n, i)?)))
+            .collect();
         let ui = self.ui();
-        ui.set_risky_requests(ss(requests.join("\n\n")));
+        let writes = streams.iter().any(|(_, s)| !SafetyPolicy::is_read_hex(s));
+        if writes && self.backup_missing() {
+            self.st.borrow_mut().waiting = Some(action);
+            ui.set_show_backup_first(true);
+            return true;
+        }
+        let risky: Vec<String> = streams
+            .iter()
+            .filter_map(|(name, stream)| {
+                let why = match SafetyPolicy::danger_hex(stream)? {
+                    Danger::VendorReset => tr("manufacturer reset, can clear the configuration"),
+                    Danger::ShortRead => {
+                        tr("incomplete read, resets some modules to factory state")
+                    }
+                    Danger::Programming => {
+                        tr("programming mode, the module stops working normally")
+                    }
+                    Danger::MemoryWrite => tr("writes the memory or the software of the module"),
+                    Danger::Erase => tr("erases the memory of the module"),
+                };
+                Some(format!("{name}  [{stream}]\n{why}"))
+            })
+            .collect();
+        if risky.is_empty() {
+            return false;
+        }
+        self.st.borrow_mut().waiting = Some(action);
+        ui.set_risky_requests(ss(risky.join("\n\n")));
         ui.set_risky_accepted(false);
         ui.set_show_risky(true);
+        true
     }
 
-    /// The answer of the confirmation dialog.
-    fn risky_answer(&self, send: bool) {
-        self.ui().set_show_risky(false);
-        let action = self.st.borrow_mut().risky.take();
-        match action {
-            Some(Risky::Button(i)) if send => self.button_clicked(i, true),
-            Some(Risky::Request(i)) if send => self.send_request(i, true),
-            _ => self.log(journal::INFO, tr("Cancelled, nothing was sent.")),
+    /// The open ECU has no backup yet and the user was not asked about it.
+    fn backup_missing(&self) -> bool {
+        let mut st = self.st.borrow_mut();
+        let Some(o) = st.open.as_ref().filter(|_| st.connected) else {
+            return false;
+        };
+        let href = st.entries[o.entry].href.clone();
+        if st.backup_settled.contains(&href) {
+            return false;
         }
+        let source = if st.demo { "demo" } else { "vehicle" };
+        let vehicle = st
+            .vehicle
+            .and_then(|i| st.catalog.vehicles.get(i))
+            .map(|v| v.name.clone())
+            .unwrap_or_default();
+        let list = backup::list(&backup::backup_root());
+        if backup::covers(&list, &href, source, &vehicle) {
+            st.backup_settled.insert(href);
+            return false;
+        }
+        true
+    }
+
+    /// The open ECU needs no more "backup first" question.
+    fn settle_backup(&self) {
+        let mut st = self.st.borrow_mut();
+        let href = st.open.as_ref().map(|o| st.entries[o.entry].href.clone());
+        st.backup_settled.extend(href);
+    }
+
+    /// Go on with the send that waited for a dialog.
+    fn resume(&self, confirmed: bool) {
+        let action = self.st.borrow_mut().waiting.take();
+        match action {
+            Some(Waiting::Button(i)) => self.button_clicked(i, confirmed),
+            Some(Waiting::Request(i)) => self.send_request(i, confirmed),
+            None => {}
+        }
+    }
+
+    /// Forget the send that waits, and close its dialogs.
+    fn drop_waiting(&self) {
+        let ui = self.ui();
+        ui.set_show_risky(false);
+        ui.set_show_backup_first(false);
+        ui.set_backup_then_send(false);
+        if self.st.borrow_mut().waiting.take().is_some() {
+            self.log(journal::INFO, tr("Cancelled, nothing was sent."));
+        }
+    }
+
+    /// The answer of the dialog about risky requests.
+    fn risky_answer(&self, send: bool) {
+        if send {
+            self.ui().set_show_risky(false);
+            self.resume(true);
+        } else {
+            self.drop_waiting();
+        }
+    }
+
+    /// The "backup first" dialog: 0 cancel, 1 make the backup, 2 go on
+    /// without one.
+    fn backup_first_answer(&self, answer: i32) {
+        self.ui().set_show_backup_first(false);
+        match answer {
+            1 => self.start_backup(),
+            2 => {
+                self.settle_backup();
+                self.resume(false);
+            }
+            _ => self.drop_waiting(),
+        }
+    }
+
+    /// "Continue" in the backup dialog: the send that waited for the backup.
+    fn send_after_backup(&self) {
+        let ui = self.ui();
+        ui.set_backup_then_send(false);
+        ui.set_show_backup(false);
+        self.resume(false);
     }
 
     /// "Send" on the Requests tab.
@@ -1300,8 +1401,8 @@ impl App {
         let Some(n) = name else { return };
         let (inputs, changes) = self.request_inputs(index);
         if !confirmed {
-            if let Some(r) = self.risky_request(&n, &inputs) {
-                self.ask_risky(Risky::Request(index), &[r]);
+            let request = [(n.clone(), inputs.clone())];
+            if self.must_ask(Waiting::Request(index), &request) {
                 return;
             }
         }
@@ -1387,7 +1488,7 @@ impl App {
                     self.log(
                         journal::BLOCKED,
                         trf(
-                            "  ⛔ {} [{}] not sent: it can wipe the module and needs its own confirmation",
+                            "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation",
                             &[&name, &stream],
                         ),
                     );
@@ -2465,6 +2566,8 @@ impl App {
                         st.voltage = None;
                         st.voltage_misses = 0;
                         st.diagnostics = None;
+                        // it can be another car
+                        st.backup_settled.clear();
                         st.demo
                     };
                     self.update_connection_text();
@@ -2660,6 +2763,7 @@ impl App {
                 Evt::Lost(why) => {
                     self.st.borrow_mut().connected = false;
                     self.update_connection_text();
+                    self.drop_waiting();
                     self.log(
                         journal::ERROR,
                         trf(
@@ -3505,6 +3609,11 @@ impl App {
                 ui.set_backup_report(ss(text));
                 ui.set_backup_path(ss(folder.display().to_string()));
                 self.st.borrow_mut().backup_dir = Some(folder);
+                if s.saved > 0 {
+                    self.settle_backup();
+                    let waits = self.st.borrow().waiting.is_some();
+                    ui.set_backup_then_send(waits);
+                }
             }
             Err(e) => {
                 self.log(
@@ -4017,7 +4126,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             voltage_misses: 0,
             update: None,
             diagnostics: None,
-            risky: None,
+            waiting: None,
+            backup_settled: HashSet::new(),
             backup_feed: Default::default(),
         }),
         journal: RefCell::new(journal),
@@ -4105,6 +4215,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.on_send_request(move |i| a.send_request(i as usize, false));
     let a = app.clone();
     ui.on_risky_answer(move |send| a.risky_answer(send));
+    let a = app.clone();
+    ui.on_backup_first_answer(move |n| a.backup_first_answer(n));
+    let a = app.clone();
+    ui.on_send_after_backup(move || a.send_after_backup());
+    let a = app.clone();
+    ui.on_backup_closed(move || a.drop_waiting());
     let a = app.clone();
     ui.on_data_selected(move |i| a.data_selected(i as usize));
     let a = app.clone();

@@ -24,7 +24,7 @@ pub const SAFE_SESSIONS: [u8; 5] = [0x01, 0x03, 0x81, 0x83, 0xC0];
 /// state" and lose their configuration, so it never counts as a read.
 pub const MIN_READ_BY_ID_LEN: usize = 3;
 
-/// Requests that can wipe a module. Even expert mode sends them only after
+/// Requests that can seriously damage a module. Even expert mode sends them only after
 /// the user confirmed that single request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Danger {
@@ -34,6 +34,13 @@ pub enum Danger {
     /// `11 40`, which clears the configuration of some modules.
     /// The standard resets (01, 02, 03) are not in here.
     VendorReset,
+    /// `10 02`, `10 85`: the module stops working normally and waits for new
+    /// software.
+    Programming,
+    /// `34`, `36`, `37`: software download; `3D`: write to memory.
+    MemoryWrite,
+    /// `31 01 FF 00`: the standard "erase memory" routine.
+    Erase,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -106,6 +113,9 @@ impl SafetyPolicy {
             [0x22, ..] if request.len() < MIN_READ_BY_ID_LEN => Some(Danger::ShortRead),
             // bit 7 only asks the ECU not to answer
             [0x11, kind, ..] if kind & 0x7F >= 0x40 => Some(Danger::VendorReset),
+            [0x10, 0x02 | 0x82 | 0x85, ..] => Some(Danger::Programming),
+            [0x34 | 0x36 | 0x37 | 0x3D, ..] => Some(Danger::MemoryWrite),
+            [0x31, 0x01, 0xFF, 0x00, ..] => Some(Danger::Erase),
             _ => None,
         }
     }
@@ -209,6 +219,25 @@ mod tests {
             assert_eq!(SafetyPolicy::danger_hex(bad), Some(Danger::VendorReset));
         }
         for ok in ["11", "1101", "1102", "1103", "1181", "2EF19040", "", "zz"] {
+            assert_eq!(SafetyPolicy::danger_hex(ok), None, "{ok}");
+        }
+    }
+    #[test]
+    fn programming_needs_confirmation() {
+        for (hex, d) in [
+            ("1002", Danger::Programming),
+            ("1085", Danger::Programming),
+            ("34 00 44", Danger::MemoryWrite),
+            ("3601", Danger::MemoryWrite),
+            ("3D 14 00", Danger::MemoryWrite),
+            ("3101FF00", Danger::Erase),
+        ] {
+            assert_eq!(SafetyPolicy::danger_hex(hex), Some(d), "{hex}");
+        }
+        // everyday writes and routines are covered by expert mode itself
+        for ok in [
+            "1001", "1003", "10C0", "2EF19041", "3B8000", "31010203", "14FFFFFF",
+        ] {
             assert_eq!(SafetyPolicy::danger_hex(ok), None, "{ok}");
         }
     }

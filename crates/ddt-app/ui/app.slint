@@ -590,7 +590,14 @@ export component AppWindow inherits Window {
     callback export-diagnostics();
     callback report-problem();
 
-    // a request that can wipe the module: asked every time, in expert mode too
+    // before the first write to a module without a backup
+    in-out property <bool> show-backup-first: false;
+    in-out property <bool> backup-then-send: false;     // a send waits for the running backup
+    callback backup-first-answer(int);  // 0 cancel, 1 back up, 2 go on without
+    callback send-after-backup();
+    callback backup-closed();
+
+    // a request that can damage the module: asked every time, in expert mode too
     in-out property <bool> show-risky: false;
     in-out property <bool> risky-accepted: false;
     in property <string> risky-requests;
@@ -1287,13 +1294,32 @@ export component AppWindow inherits Window {
         }
     }
 
-    // ---------- a request that can wipe the module ----------
+    // ---------- backup before the first write ----------
+    if root.show-backup-first: Dialog {
+        card-width: 560px; card-height: 270px;
+        VerticalLayout {
+            padding: 20px; spacing: 12px;
+            Text { text: @tr("Back up this module first?"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text { text: root.ecu-title; font-weight: 700; color: Theme.text; overflow: elide; }
+            Text { wrap: word-wrap; color: Theme.text; text: @tr("There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."); }
+            Rectangle { vertical-stretch: 1; }
+            HorizontalLayout {
+                spacing: 10px;
+                Button { text: @tr("Cancel"); clicked => { root.backup-first-answer(0); } }
+                Rectangle { horizontal-stretch: 1; }
+                Button { text: @tr("Go on without a backup"); clicked => { root.backup-first-answer(2); } }
+                Button { text: @tr("Make a backup"); primary: true; clicked => { root.backup-first-answer(1); } }
+            }
+        }
+    }
+
+    // ---------- a request that can damage the module ----------
     if root.show-risky: Dialog {
         card-width: 560px; card-height: 400px;
         VerticalLayout {
             padding: 20px; spacing: 12px;
-            Text { text: @tr("This can wipe the module"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.danger; }
-            Text { wrap: word-wrap; color: Theme.text; text: @tr("The request below can clear the configuration of the control unit or put it back to its factory state. The car may not start afterwards. Make a backup first."); }
+            Text { text: @tr("This can seriously damage your car"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.danger; }
+            Text { wrap: word-wrap; color: Theme.text; text: @tr("The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"); }
             Rectangle {
                 vertical-stretch: 1;
                 background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.danger;
@@ -1307,7 +1333,7 @@ export component AppWindow inherits Window {
                     }
                 }
             }
-            CheckBox { text: @tr("I have a backup and I want to send this request"); checked <=> root.risky-accepted; }
+            CheckBox { text: @tr("I understand the risk and I want to send it"); checked <=> root.risky-accepted; }
             HorizontalLayout {
                 alignment: end; spacing: 10px;
                 Button { text: @tr("Cancel"); clicked => { root.risky-answer(false); } }
@@ -1367,7 +1393,8 @@ export component AppWindow inherits Window {
                 spacing: 10px; alignment: end;
                 if root.backup-running: Button { text: @tr("Stop"); clicked => { root.stop-backup(); } }
                 if !root.backup-running && root.backup-path != "": Button { text: @tr("Open backup folder"); clicked => { root.open-backup-folder(); } }
-                Button { text: @tr("Close"); enabled: !root.backup-running; clicked => { root.show-backup = false; } }
+                Button { text: @tr("Close"); enabled: !root.backup-running; clicked => { root.show-backup = false; root.backup-closed(); } }
+                if root.backup-then-send && !root.backup-running: Button { text: @tr("Go on with the change"); primary: true; clicked => { root.send-after-backup(); } }
             }
         }
     }
