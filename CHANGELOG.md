@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.1
+
+- One folder for everything: `ecu.zip` is expected in `Documents/DDT-Next`, and
+  backups and logs go there too, on Windows, macOS and Linux. **File →
+  Settings…** has this one folder instead of separate ones for backups and logs.
+- Until there is a database, the start page shows this folder with an **Open
+  folder** button. `ecu.zip` is loaded by itself once the copy is finished; there
+  is no need to pick it any more.
+- An `ecu.zip` picked in an earlier version is still found, and backups from an
+  earlier backup folder stay in the list.
+- The database box above the vehicle list is gone.
+- Vehicles are picked in two steps: first the brand, then the model. Vehicles
+  without a known brand are under "Other". The search still looks through every
+  vehicle.
+- Placeholder entries such as `#TEXT` no longer show up as vehicles.
+
 ## 0.5.0
 
 Many of these changes come from the first detailed tester feedback. Thank you

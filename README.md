@@ -74,7 +74,7 @@ Windows and Linux builds are produced for every release but have had less testin
 - **Multilingual**: 16 languages (English, Hungarian, German, French, Spanish, Italian, Dutch,
   Polish, Portuguese, Romanian, Russian, Serbian, Turkish, Czech, Ukrainian, Chinese), chosen
   automatically from the system language.
-- **Settings** for the backup and log folders.
+- **One data folder** for `ecu.zip`, backups and logs, `Documents/DDT-Next` by default.
 - Closing the window only minimizes it; quitting while a vehicle is connected asks first and
   closes the adapter cleanly.
 
@@ -85,9 +85,9 @@ Planned: KWP2000 / ISO 9141 ECUs, a DTC dialog, backup restore, plugins and more
 ### 1. Connect
 
 Start the app, accept the disclaimer and pick your adapter (or **Demo mode** to try it without a
-car). Connection profiles keep the adapter, port, the vehicle and its modules. Open the folder that
-contains your `ecu.zip` with **File → Open database…**, or put `ecu.zip` (and `projects.json` for
-vehicle names) next to the app or into a `resources` folder there: it is then found by itself.
+car). Connection profiles keep the adapter, port, the vehicle and its modules. Copy your
+`ecu.zip` (and `projects.json` for vehicle names) into `Documents/DDT-Next`: it is loaded by itself.
+The start page shows that folder and opens it with one click.
 
 <p align="center">
   <img src="docs/media/start-dark.png" width="49%" alt="Start dialog, dark theme">
@@ -134,7 +134,7 @@ got no answer when the backup was made are orange.
 
 ### 6. Settings and logs
 
-**File → Settings…** chooses where backups and logs go. Every session writes a log file with
+**File → Settings…** chooses the folder of `ecu.zip`, backups and logs. Every session writes a log file with
 everything sent to and received from each ECU.
 
 <p align="center"><img src="docs/media/settings-dark.png" width="60%" alt="Settings"></p>
@@ -150,13 +150,13 @@ Download the installer for your system from the
 | Windows | `-setup.exe` |
 | Linux | `.AppImage` or `.deb` |
 
-The ECU database is not part of DDT-Next. Point the app to a folder that contains `ecu.zip`
-(**File → Open database…**); it also looks next to the app and in `~/Documents/DDT-Next`.
+The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Next`; the app also
+looks next to itself and in a `resources` folder there.
 DDT-Next has no vehicle list of its own: vehicles are listed by the project codes found in the
 database. To see vehicle names, put your own names list (a DDT4All-style `projects.json`, or
 `vehicles/projects.json`) next to `ecu.zip`.
 
-Backups and logs go to `Documents/DDT-Next` unless you choose other folders in **File → Settings…**.
+Backups and logs go to `Documents/DDT-Next` too, unless you choose another folder in **File → Settings…**.
 
 ## Build from source
 
