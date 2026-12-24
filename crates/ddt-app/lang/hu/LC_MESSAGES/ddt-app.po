@@ -15,8 +15,8 @@ msgstr "Összes jármű"
 msgid "File"
 msgstr "Fájl"
 
-msgid "Open database…"
-msgstr "Adatbázis megnyitása…"
+msgid "Open data folder"
+msgstr "Adatmappa megnyitása"
 
 msgid "Load ECU list…"
 msgstr "ECU lista betöltése…"
@@ -123,17 +123,17 @@ msgstr "Frissítés: {}"
 msgid "Close backup"
 msgstr "Mentés bezárása"
 
-msgid "Database"
-msgstr "Adatbázis"
-
-msgid "Open…"
-msgstr "Megnyitás…"
-
 msgid "Vehicle"
 msgstr "Jármű"
 
+msgid "Search vehicle…"
+msgstr "Jármű keresése…"
+
 msgid "Vehicle ECUs"
 msgstr "Autó moduljai"
+
+msgid "Database"
+msgstr "Adatbázis"
 
 msgid "Stop"
 msgstr "Leállítás"
@@ -162,11 +162,17 @@ msgstr "Keresés név, csoport, cím, verzió szerint…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Válassz egy ECU-t a bal oldalon a képernyői megnyitásához"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Nyisd meg az ecu.zip-et tartalmazó mappát"
+msgid "Copy ecu.zip into this folder"
+msgstr "Másold az ecu.zip fájlt ebbe a mappába"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Amint odakerült, magától betöltődik. Ha mellette van a projects.json is, a járművek névvel és márka szerint jelennek meg."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "A képernyők, kérések és adatdefiníciók közvetlenül az ecu.zip-ből jönnek. Amíg nincs adapter csatlakoztatva, az értékek az alapértelmezett válaszokból szimuláltak."
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
 
 msgid "Backup"
 msgstr "Mentés"
@@ -227,12 +233,6 @@ msgstr "Válassz egy adatot"
 
 msgid "Log"
 msgstr "Napló"
-
-msgid "Open folder"
-msgstr "Mappa megnyitása"
-
-msgid "Search vehicle…"
-msgstr "Jármű keresése…"
 
 msgid "Enable expert mode?"
 msgstr "Bekapcsolod az expert módot?"
@@ -420,11 +420,8 @@ msgstr "Kapcsolat bontása és kilépés"
 msgid "Settings"
 msgstr "Beállítások"
 
-msgid "Backups"
-msgstr "Mentések"
-
-msgid "Log files"
-msgstr "Log fájlok"
+msgid "Data folder"
+msgstr "Adatmappa"
 
 msgid "default"
 msgstr "alapértelmezett"
@@ -435,14 +432,11 @@ msgstr "Módosítás…"
 msgid "Default"
 msgstr "Alapértelmezett"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Az új log bejegyzések azonnal az új mappába kerülnek. A meglévő mentések és logok a helyükön maradnak."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "Az ecu.zip fájlt ebben a mappában keresi az app, és ide kerülnek a mentések és a naplók is (backups, logs). Ha megváltoztatod, a meglévő fájlok a helyükön maradnak."
 
 msgid "Look for a new version at start"
 msgstr "Új verzió keresése induláskor"
-
-msgid "Loading database…"
-msgstr "Adatbázis betöltése…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Adatbázis betöltve: {} ECU fájl innen: {}"
@@ -453,11 +447,8 @@ msgstr "Nincs ecu.zip itt: {}"
 msgid "Database error: {}"
 msgstr "Adatbázis hiba: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} ECU fájl, {} látható"
-
-msgid "No database loaded"
-msgstr "Nincs betöltött adatbázis"
+msgid "Other"
+msgstr "Egyéb"
 
 msgid "All categories"
 msgstr "Összes kategória"
@@ -810,17 +801,11 @@ msgstr "Mentés megnyitva: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – az autóra semmi nem megy ki."
 
-msgid "Folder for backups"
-msgstr "Mentések mappája"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Az ecu.zip, a mentések és a naplók mappája"
 
-msgid "Folder for log files"
-msgstr "Log fájlok mappája"
-
-msgid "Log folder: {}"
-msgstr "Log mappa: {}"
-
-msgid "Backup folder: {}"
-msgstr "Mentések mappája: {}"
+msgid "Data folder: {}"
+msgstr "Adatmappa: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Jármű visszatöltve: {}, {} ECU"
@@ -942,9 +927,6 @@ msgstr "Értékek"
 msgid "DDT-Next started"
 msgstr "DDT-Next elindult"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Válaszd ki az ecu.zip-et tartalmazó mappát"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Csak olvasás mód: az írási kérések blokkolva."
 
@@ -963,6 +945,6 @@ msgstr "Kapcsolat ellenőrzése: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Az ablak a Dockba került. Kilépés: File > Exit."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "Még nincs ecu.zip. A „Megnyitás…” gombbal válaszd ki a mappáját."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Még nincs ecu.zip. Másold ide: {}"
 

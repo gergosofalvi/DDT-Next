@@ -37,7 +37,7 @@ pub struct Journal {
 }
 
 pub fn log_dir() -> PathBuf {
-    crate::config::log_folder().unwrap_or_else(|| crate::config::default_folder("logs"))
+    crate::config::data_folder().join("logs")
 }
 
 fn level_tag(level: i32) -> &'static str {

@@ -15,8 +15,8 @@ msgstr "Tüm araçlar"
 msgid "File"
 msgstr "Dosya"
 
-msgid "Open database…"
-msgstr "Veritabanını aç…"
+msgid "Open data folder"
+msgstr "Veri klasörünü aç"
 
 msgid "Load ECU list…"
 msgstr "ECU listesini yükle…"
@@ -123,17 +123,17 @@ msgstr "Güncelleme: {}"
 msgid "Close backup"
 msgstr "Yedeği kapat"
 
-msgid "Database"
-msgstr "Veritabanı"
-
-msgid "Open…"
-msgstr "Aç…"
-
 msgid "Vehicle"
 msgstr "Araç"
 
+msgid "Search vehicle…"
+msgstr "Araç ara…"
+
 msgid "Vehicle ECUs"
 msgstr "Aracın ECU'ları"
+
+msgid "Database"
+msgstr "Veritabanı"
 
 msgid "Stop"
 msgstr "Durdur"
@@ -162,11 +162,17 @@ msgstr "Ad, grup, adres, sürüm ara…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Ekranlarını açmak için soldan bir ECU seçin"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "ecu.zip içeren klasörü açın"
+msgid "Copy ecu.zip into this folder"
+msgstr "ecu.zip dosyasını bu klasöre kopyalayın"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Oraya kopyalanır kopyalanmaz kendiliğinden yüklenir. Yanında projects.json varsa araçlar ada ve markaya göre gösterilir."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ekranlar, istekler ve veri tanımları doğrudan ecu.zip'ten gelir. Bir adaptör bağlanana kadar değerler varsayılan yanıtlardan simüle edilir."
+
+msgid "Open folder"
+msgstr "Klasörü aç"
 
 msgid "Backup"
 msgstr "Yedek"
@@ -227,12 +233,6 @@ msgstr "Bir veri öğesi seçin"
 
 msgid "Log"
 msgstr "Günlük"
-
-msgid "Open folder"
-msgstr "Klasörü aç"
-
-msgid "Search vehicle…"
-msgstr "Araç ara…"
 
 msgid "Enable expert mode?"
 msgstr "Uzman modu açılsın mı?"
@@ -420,11 +420,8 @@ msgstr "Bağlantıyı kes ve çık"
 msgid "Settings"
 msgstr "Ayarlar"
 
-msgid "Backups"
-msgstr "Yedekler"
-
-msgid "Log files"
-msgstr "Günlük dosyaları"
+msgid "Data folder"
+msgstr "Veri klasörü"
 
 msgid "default"
 msgstr "varsayılan"
@@ -435,14 +432,11 @@ msgstr "Değiştir…"
 msgid "Default"
 msgstr "Varsayılan"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Yeni kayıtlar hemen yeni klasöre gider. Mevcut yedekler ve günlükler yerinde kalır."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip bu klasörde beklenir; yedekler ve günlükler de buraya kaydedilir (backups, logs). Klasörü değiştirirseniz mevcut dosyalar yerinde kalır."
 
 msgid "Look for a new version at start"
 msgstr "Başlangıçta yeni sürüm ara"
-
-msgid "Loading database…"
-msgstr "Veritabanı yükleniyor…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Veritabanı yüklendi: {} ECU dosyası, kaynak: {}"
@@ -453,11 +447,8 @@ msgstr "{} içinde ecu.zip yok"
 msgid "Database error: {}"
 msgstr "Veritabanı hatası: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} ECU dosyası, {} gösteriliyor"
-
-msgid "No database loaded"
-msgstr "Yüklü veritabanı yok"
+msgid "Other"
+msgstr "Diğer"
 
 msgid "All categories"
 msgstr "Tüm kategoriler"
@@ -810,17 +801,11 @@ msgstr "Yedek açıldı: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – araca hiçbir şey gönderilmez."
 
-msgid "Folder for backups"
-msgstr "Yedek klasörü"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "ecu.zip, yedekler ve günlükler için klasör"
 
-msgid "Folder for log files"
-msgstr "Günlük klasörü"
-
-msgid "Log folder: {}"
-msgstr "Günlük klasörü: {}"
-
-msgid "Backup folder: {}"
-msgstr "Yedek klasörü: {}"
+msgid "Data folder: {}"
+msgstr "Veri klasörü: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Araç geri yüklendi: {}, {} ECU"
@@ -942,9 +927,6 @@ msgstr "Değerler"
 msgid "DDT-Next started"
 msgstr "DDT-Next başlatıldı"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "ecu.zip içeren klasörü seçin"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Yalnızca okuma: yazma istekleri engellenir."
 
@@ -963,6 +945,6 @@ msgstr "Bağlantı kontrolü: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Pencere küçültüldü. Çıkmak için Dosya > Çıkış."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "Henüz ecu.zip bulunamadı. Klasörünü seçmek için “Aç…” kullanın."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Henüz ecu.zip bulunamadı. Şuraya kopyalayın: {}"
 

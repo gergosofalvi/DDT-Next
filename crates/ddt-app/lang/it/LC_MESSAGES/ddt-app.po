@@ -15,8 +15,8 @@ msgstr "Tutti i veicoli"
 msgid "File"
 msgstr "File"
 
-msgid "Open database…"
-msgstr "Apri database…"
+msgid "Open data folder"
+msgstr "Apri cartella dati"
 
 msgid "Load ECU list…"
 msgstr "Carica elenco ECU…"
@@ -123,17 +123,17 @@ msgstr "Aggiornamento: {}"
 msgid "Close backup"
 msgstr "Chiudi backup"
 
-msgid "Database"
-msgstr "Database"
-
-msgid "Open…"
-msgstr "Apri…"
-
 msgid "Vehicle"
 msgstr "Veicolo"
 
+msgid "Search vehicle…"
+msgstr "Cerca veicolo…"
+
 msgid "Vehicle ECUs"
 msgstr "Centraline del veicolo"
+
+msgid "Database"
+msgstr "Database"
 
 msgid "Stop"
 msgstr "Ferma"
@@ -162,11 +162,17 @@ msgstr "Cerca nome, gruppo, indirizzo, versione…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Scegli una centralina a sinistra per aprirne le schermate"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Apri la cartella che contiene ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Copia ecu.zip in questa cartella"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Viene caricato automaticamente appena è presente. Con un projects.json accanto, i veicoli sono mostrati per nome e marca."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Schermate, richieste e definizioni dei dati provengono direttamente da ecu.zip. Finché non è collegato un adattatore, i valori sono simulati dalle risposte predefinite."
+
+msgid "Open folder"
+msgstr "Apri cartella"
 
 msgid "Backup"
 msgstr "Backup"
@@ -227,12 +233,6 @@ msgstr "Seleziona un dato"
 
 msgid "Log"
 msgstr "Registro"
-
-msgid "Open folder"
-msgstr "Apri cartella"
-
-msgid "Search vehicle…"
-msgstr "Cerca veicolo…"
 
 msgid "Enable expert mode?"
 msgstr "Attivare la modalità esperto?"
@@ -420,11 +420,8 @@ msgstr "Disconnetti ed esci"
 msgid "Settings"
 msgstr "Impostazioni"
 
-msgid "Backups"
-msgstr "Backup"
-
-msgid "Log files"
-msgstr "File di log"
+msgid "Data folder"
+msgstr "Cartella dati"
 
 msgid "default"
 msgstr "predefinita"
@@ -435,14 +432,11 @@ msgstr "Cambia…"
 msgid "Default"
 msgstr "Predefinita"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Le nuove voci vanno subito nella nuova cartella. Backup e log esistenti restano dove sono."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip deve trovarsi in questa cartella, dove vengono salvati anche i backup e i log (backups, logs). Se la cambi, i file esistenti restano dove sono."
 
 msgid "Look for a new version at start"
 msgstr "Cerca una nuova versione all'avvio"
-
-msgid "Loading database…"
-msgstr "Caricamento database…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Database caricato: {} file centralina da {}"
@@ -453,11 +447,8 @@ msgstr "Nessun ecu.zip in {}"
 msgid "Database error: {}"
 msgstr "Errore del database: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} file centralina, {} mostrati"
-
-msgid "No database loaded"
-msgstr "Nessun database caricato"
+msgid "Other"
+msgstr "Altri"
 
 msgid "All categories"
 msgstr "Tutte le categorie"
@@ -810,17 +801,11 @@ msgstr "Backup aperto: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – nulla viene inviato al veicolo."
 
-msgid "Folder for backups"
-msgstr "Cartella dei backup"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Cartella per ecu.zip, backup e log"
 
-msgid "Folder for log files"
-msgstr "Cartella dei log"
-
-msgid "Log folder: {}"
-msgstr "Cartella dei log: {}"
-
-msgid "Backup folder: {}"
-msgstr "Cartella dei backup: {}"
+msgid "Data folder: {}"
+msgstr "Cartella dati: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Veicolo ripristinato: {} con {} centraline"
@@ -942,9 +927,6 @@ msgstr "Valori"
 msgid "DDT-Next started"
 msgstr "DDT-Next avviato"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Scegli la cartella che contiene ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Sola lettura: le richieste di scrittura sono bloccate."
 
@@ -963,6 +945,6 @@ msgstr "Verifica connessione: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "La finestra è stata ridotta. Esci con File > Esci."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "Nessun ecu.zip trovato. Usa «Apri…» per sceglierne la cartella."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Nessun ecu.zip trovato. Copialo in {}"
 

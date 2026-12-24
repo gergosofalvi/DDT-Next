@@ -141,7 +141,7 @@ pub fn folder_name(parts: &[&str], when: &chrono::DateTime<chrono::Local>) -> St
 }
 
 pub fn backup_root() -> PathBuf {
-    crate::config::backup_folder().unwrap_or_else(|| crate::config::default_folder("backups"))
+    crate::config::data_folder().join("backups")
 }
 
 /// Counts for the report.
@@ -390,6 +390,18 @@ pub fn list(root: &Path) -> Vec<Saved> {
         })
         .collect();
     v.sort_by(|a, b| b.meta.started.cmp(&a.meta.started));
+    v
+}
+
+/// The backups of the app's folder and of the separate backup folder of
+/// earlier versions, newest first.
+pub fn list_all() -> Vec<Saved> {
+    let root = backup_root();
+    let mut v = list(&root);
+    if let Some(old) = crate::config::old_backup_folder().filter(|d| *d != root) {
+        v.extend(list(&old));
+        v.sort_by(|a, b| b.meta.started.cmp(&a.meta.started));
+    }
     v
 }
 

@@ -15,8 +15,8 @@ msgstr "Sva vozila"
 msgid "File"
 msgstr "Datoteka"
 
-msgid "Open database…"
-msgstr "Otvori bazu podataka…"
+msgid "Open data folder"
+msgstr "Otvori fasciklu sa podacima"
 
 msgid "Load ECU list…"
 msgstr "Učitaj listu ECU…"
@@ -123,17 +123,17 @@ msgstr "Ажурирање: {}"
 msgid "Close backup"
 msgstr "Zatvori kopiju"
 
-msgid "Database"
-msgstr "Baza podataka"
-
-msgid "Open…"
-msgstr "Otvori…"
-
 msgid "Vehicle"
 msgstr "Vozilo"
 
+msgid "Search vehicle…"
+msgstr "Pretraži vozilo…"
+
 msgid "Vehicle ECUs"
 msgstr "ECU vozila"
+
+msgid "Database"
+msgstr "Baza podataka"
 
 msgid "Stop"
 msgstr "Zaustavi"
@@ -162,11 +162,17 @@ msgstr "Pretraga po imenu, grupi, adresi, verziji…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Izaberite računar levo da otvorite njegove ekrane"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Otvorite folder koji sadrži ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Kopirajte ecu.zip u ovu fasciklu"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Učitava se automatski čim se nađe tamo. Ako je pored njega projects.json, vozila se prikazuju po nazivu i marki."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ekrani, zahtevi i definicije podataka dolaze direktno iz ecu.zip. Dok se adapter ne poveže, vrednosti se simuliraju iz podrazumevanih odgovora."
+
+msgid "Open folder"
+msgstr "Otvori fasciklu"
 
 msgid "Backup"
 msgstr "Kopija"
@@ -227,12 +233,6 @@ msgstr "Izaberite podatak"
 
 msgid "Log"
 msgstr "Dnevnik"
-
-msgid "Open folder"
-msgstr "Otvori fasciklu"
-
-msgid "Search vehicle…"
-msgstr "Pretraži vozilo…"
 
 msgid "Enable expert mode?"
 msgstr "Uključiti ekspertski režim?"
@@ -420,11 +420,8 @@ msgstr "Prekini i izađi"
 msgid "Settings"
 msgstr "Podešavanja"
 
-msgid "Backups"
-msgstr "Rezervne kopije"
-
-msgid "Log files"
-msgstr "Log fajlovi"
+msgid "Data folder"
+msgstr "Fascikla sa podacima"
 
 msgid "default"
 msgstr "podrazumevano"
@@ -435,14 +432,11 @@ msgstr "Promeni…"
 msgid "Default"
 msgstr "Podrazumevano"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Novi unosi odmah idu u novu fasciklu. Postojeće kopije i logovi ostaju gde jesu."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip se očekuje u ovoj fascikli, a u njoj se čuvaju i rezervne kopije i dnevnici (backups, logs). Postojeće datoteke ostaju na svom mestu ako je promenite."
 
 msgid "Look for a new version at start"
 msgstr "Тражи нову верзију при покретању"
-
-msgid "Loading database…"
-msgstr "Učitavanje baze podataka…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Baza učitana: {} datoteka računara iz {}"
@@ -453,11 +447,8 @@ msgstr "Nema ecu.zip u {}"
 msgid "Database error: {}"
 msgstr "Greška baze podataka: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} datoteka računara, prikazano {}"
-
-msgid "No database loaded"
-msgstr "Baza podataka nije učitana"
+msgid "Other"
+msgstr "Ostalo"
 
 msgid "All categories"
 msgstr "Sve kategorije"
@@ -810,17 +801,11 @@ msgstr "Kopija otvorena: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – ništa se ne šalje vozilu."
 
-msgid "Folder for backups"
-msgstr "Fascikla za rezervne kopije"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Fascikla za ecu.zip, rezervne kopije i dnevnike"
 
-msgid "Folder for log files"
-msgstr "Fascikla za logove"
-
-msgid "Log folder: {}"
-msgstr "Fascikla logova: {}"
-
-msgid "Backup folder: {}"
-msgstr "Fascikla kopija: {}"
+msgid "Data folder: {}"
+msgstr "Fascikla sa podacima: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Vozilo vraćeno: {} sa {} ECU"
@@ -942,9 +927,6 @@ msgstr "Vrednosti"
 msgid "DDT-Next started"
 msgstr "DDT-Next pokrenut"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Izaberite folder koji sadrži ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Samo čitanje: zahtevi za upis su blokirani."
 
@@ -963,6 +945,6 @@ msgstr "Provera veze: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Prozor je umanjen. Izlaz: Datoteka > Izlaz."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "ecu.zip još nije pronađen. Izaberite folder pomoću „Otvori…”."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "ecu.zip još nije pronađen. Kopirajte ga u {}"
 

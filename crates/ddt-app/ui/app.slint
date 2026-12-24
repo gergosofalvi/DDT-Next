@@ -4,7 +4,8 @@ import { Button, LineEdit, ListView, Switch, ScrollView, Slider, ComboBox, Check
 
 export struct VehicleRow {
     name: string,
-    code: string,
+    brand: bool,        // a brand: opens its models
+    count: int,         // brand: number of its vehicles
     index: int,
 }
 
@@ -412,12 +413,11 @@ export component AppWindow inherits Window {
     default-font-size: 13 * Theme.ts;
 
     // database / status
-    in property <string> db-path;
-    in property <string> db-summary;
     in property <bool> db-loaded;
     // vehicles & ECUs
     in property <[VehicleRow]> vehicles;
     in property <string> vehicle-name: @tr("All vehicles");
+    in property <string> vehicle-brand;     // brand open in the picker, "" = list of brands
     in property <[EcuRow]> ecus;
     in-out property <string> ecu-filter;
     in property <int> selected-ecu: -1;
@@ -498,12 +498,11 @@ export component AppWindow inherits Window {
     callback open-backup-row(int);
     callback open-backup-elsewhere();
     callback close-backup-view();
-    in property <string> backup-folder;
-    in property <string> log-folder;
-    in property <bool> backup-folder-default: true;
-    in property <bool> log-folder-default: true;
-    callback choose-folder(int);
-    callback reset-folder(int);
+    in property <string> data-folder;       // ecu.zip, backups and logs
+    in property <bool> data-folder-default: true;
+    callback choose-folder();
+    callback reset-folder();
+    callback open-data-folder();
     in property <string> app-version;
 
     // ECU backup (read-only)
@@ -518,7 +517,7 @@ export component AppWindow inherits Window {
     callback open-backup-folder();
     callback text-scale-changed(float);
 
-    callback open-database();
+    callback vehicle-brand-selected(int);   // -1: back to the brands
     callback vehicle-selected(int);
     callback vehicle-search(string);
     callback vehicle-all();
@@ -614,7 +613,7 @@ export component AppWindow inherits Window {
     MenuBar {
         Menu {
             title: @tr("File");
-            MenuItem { title: @tr("Open database…"); activated => { root.open-database(); } }
+            MenuItem { title: @tr("Open data folder"); activated => { root.open-data-folder(); } }
             MenuSeparator { }
             MenuItem { title: @tr("Load ECU list…"); activated => { root.load-ecu-list(); } }
             MenuItem { title: @tr("Save ECU list…"); activated => { root.save-ecu-list(); } }
@@ -740,21 +739,6 @@ export component AppWindow inherits Window {
                     padding: 12px;
                     spacing: 10px;
 
-                    // database
-                    Rectangle {
-                        height: dbl.preferred-height + 16px;
-                        border-radius: 8px; background: Theme.bg;
-                        dbl := VerticalLayout {
-                            padding: 8px; spacing: 6px;
-                            HorizontalLayout {
-                                spacing: 8px;
-                                Text { text: @tr("Database"); font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; color: Theme.text; }
-                                Button { text: @tr("Open…"); clicked => { root.open-database(); } }
-                            }
-                            Text { text: root.db-summary; color: Theme.muted; font-size: 11 * Theme.ts; wrap: word-wrap; }
-                        }
-                    }
-
                     // vehicle picker
                     Text { text: @tr("Vehicle"); font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; }
                     vehbtn := Rectangle {
@@ -765,7 +749,51 @@ export component AppWindow inherits Window {
                             Text { text: root.vehicle-name; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-weight: 600; color: Theme.text; }
                             Text { text: "▾"; vertical-alignment: center; color: Theme.muted; }
                         }
-                        vta := TouchArea { clicked => { vpop.show(); } mouse-cursor: pointer; }
+                        vta := TouchArea { enabled: root.db-loaded; clicked => { root.vehicle-brand-selected(-1); vpop.show(); } mouse-cursor: pointer; }
+
+                        // first the brand, then the model
+                        vpop := PopupWindow {
+                            y: parent.height + 4px;
+                            width: 360px; height: 460px;
+                            close-policy: close-on-click-outside;
+                            Rectangle {
+                                background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
+                                drop-shadow-blur: 16px; drop-shadow-color: #0004;
+                                VerticalLayout {
+                                    padding: 10px; spacing: 8px;
+                                    vsearch := LineEdit { placeholder-text: @tr("Search vehicle…"); edited(t) => { root.vehicle-search(t); } }
+                                    Rectangle {
+                                        height: 30px; border-radius: 6px;
+                                        background: ata.has-hover ? Theme.select : transparent;
+                                        Text { x: 8px; text: root.vehicle-brand == "" ? @tr("All vehicles") : "‹  " + root.vehicle-brand; font-weight: 700; vertical-alignment: center; color: Theme.text; }
+                                        ata := TouchArea {
+                                            clicked => {
+                                                if (root.vehicle-brand == "") { root.vehicle-all(); vpop.close(); }
+                                                else { vsearch.text = ""; vlist.content-y = 0px; root.vehicle-brand-selected(-1); }
+                                            }
+                                        }
+                                    }
+                                    vlist := ListView {
+                                        for v in root.vehicles: Rectangle {
+                                            height: 28px;
+                                            background: vvta.has-hover ? Theme.select : transparent;
+                                            border-radius: 6px;
+                                            HorizontalLayout {
+                                                padding-left: 8px; padding-right: 14px; spacing: 8px;
+                                                Text { text: v.name; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-size: 12 * Theme.ts; font-weight: v.brand ? 600 : 400; color: Theme.text; }
+                                                if v.brand: Text { text: v.count + "  ›"; vertical-alignment: center; font-size: 12 * Theme.ts; color: Theme.muted; }
+                                            }
+                                            vvta := TouchArea {
+                                                clicked => {
+                                                    if (v.brand) { vsearch.text = ""; vlist.content-y = 0px; root.vehicle-brand-selected(v.index); }
+                                                    else { root.vehicle-selected(v.index); vpop.close(); }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     // vehicle ECUs | database
@@ -913,14 +941,23 @@ export component AppWindow inherits Window {
                         spacing: 10px;
                         padding: 20px;
                         Image { source: @image-url("../resources/icon.png"); height: 96px; image-fit: contain; }
-                        Text { text: root.db-loaded ? @tr("Pick an ECU on the left to open its screens") : @tr("Open the folder that contains ecu.zip"); horizontal-alignment: center; font-size: 18 * Theme.ts; font-weight: 700; color: Theme.text; }
-                        Text {
+                        Text { text: root.db-loaded ? @tr("Pick an ECU on the left to open its screens") : @tr("Copy ecu.zip into this folder"); horizontal-alignment: center; font-size: 18 * Theme.ts; font-weight: 700; color: Theme.text; }
+                        if !root.db-loaded: Rectangle {
+                            height: dbf.preferred-height + 20px;
+                            border-radius: 8px; border-width: 1px; border-color: Theme.border; background: Theme.field;
+                            dbf := Text { x: 10px; width: parent.width - 20px; text: root.data-folder; horizontal-alignment: center; wrap: word-wrap; font-weight: 600; color: Theme.text; }
+                        }
+                        if !root.db-loaded: Text {
+                            text: @tr("It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.");
+                            horizontal-alignment: center; color: Theme.muted; wrap: word-wrap;
+                        }
+                        if root.db-loaded: Text {
                             text: @tr("Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected.");
                             horizontal-alignment: center; color: Theme.muted; wrap: word-wrap;
                         }
                         if !root.db-loaded: HorizontalLayout {
-                            alignment: center;
-                            Button { text: @tr("Open database…"); primary: true; clicked => { root.open-database(); } }
+                            alignment: center; spacing: 10px;
+                            Button { text: @tr("Open folder"); primary: true; clicked => { root.open-data-folder(); } }
                         }
                     }
                 }
@@ -1237,36 +1274,6 @@ export component AppWindow inherits Window {
                     }
                 }
                 Rectangle { height: 10px; }
-            }
-        }
-    }
-
-    // ---------- vehicle popup ----------
-    vpop := PopupWindow {
-        x: 12px; y: 54px + 150px;
-        width: 360px; height: 460px;
-        close-policy: close-on-click-outside;
-        Rectangle {
-            background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
-            drop-shadow-blur: 16px; drop-shadow-color: #0004;
-            VerticalLayout {
-                padding: 10px; spacing: 8px;
-                LineEdit { placeholder-text: @tr("Search vehicle…"); edited(t) => { root.vehicle-search(t); } }
-                Rectangle {
-                    height: 30px; border-radius: 6px;
-                    background: ata.has-hover ? Theme.select : transparent;
-                    Text { x: 8px; text: @tr("All vehicles"); font-weight: 700; vertical-alignment: center; color: Theme.text; }
-                    ata := TouchArea { clicked => { root.vehicle-all(); vpop.close(); } }
-                }
-                ListView {
-                    for v in root.vehicles: Rectangle {
-                        height: 28px;
-                        background: vvta.has-hover ? Theme.select : transparent;
-                        border-radius: 6px;
-                        Text { x: 8px; width: parent.width - 16px; text: v.name; vertical-alignment: center; overflow: elide; font-size: 12 * Theme.ts; color: Theme.text; }
-                        vvta := TouchArea { clicked => { root.vehicle-selected(v.index); vpop.close(); } }
-                    }
-                }
             }
         }
     }
@@ -1694,16 +1701,13 @@ export component AppWindow inherits Window {
     }
     // ---------- settings ----------
     if root.show-settings: Dialog {
-        card-width: 640px; card-height: 370px;
+        card-width: 640px; card-height: 340px;
         VerticalLayout {
             padding: 20px; spacing: 12px;
             Text { text: @tr("Settings"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
-            for row[i] in [
-                { title: @tr("Backups"), path: root.backup-folder, def: root.backup-folder-default },
-                { title: @tr("Log files"), path: root.log-folder, def: root.log-folder-default },
-            ]: VerticalLayout {
+            VerticalLayout {
                 spacing: 4px;
-                Text { text: row.title; font-weight: 700; color: Theme.text; font-size: 13 * Theme.ts; }
+                Text { text: @tr("Data folder"); font-weight: 700; color: Theme.text; font-size: 13 * Theme.ts; }
                 HorizontalLayout {
                     spacing: 8px;
                     Rectangle {
@@ -1712,15 +1716,16 @@ export component AppWindow inherits Window {
                         min-height: 30px * Theme.text-scale;
                         Text {
                             x: 8px; width: parent.width - 16px;
-                            text: row.path + (row.def ? "  (" + @tr("default") + ")" : "");
+                            text: root.data-folder + (root.data-folder-default ? "  (" + @tr("default") + ")" : "");
                             color: Theme.text; font-size: 12 * Theme.ts; overflow: elide; vertical-alignment: center;
                         }
                     }
-                    Button { text: @tr("Change…"); clicked => { root.choose-folder(i); } }
-                    Button { text: @tr("Default"); enabled: !row.def; clicked => { root.reset-folder(i); } }
+                    Button { text: @tr("Change…"); clicked => { root.choose-folder(); } }
+                    Button { text: @tr("Default"); enabled: !root.data-folder-default; clicked => { root.reset-folder(); } }
                 }
             }
-            Text { text: @tr("New log entries go to the new log folder at once. Existing backups and logs stay where they are."); color: Theme.muted; wrap: word-wrap; font-size: 11.5 * Theme.ts; }
+            Text { text: @tr("ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."); color: Theme.muted; wrap: word-wrap; font-size: 11.5 * Theme.ts; }
+            HorizontalLayout { alignment: start; Button { text: @tr("Open folder"); clicked => { root.open-data-folder(); } } }
             CheckBox { text: @tr("Look for a new version at start"); checked: root.auto-update-check; toggled => { root.auto-update-check-changed(self.checked); } }
             Rectangle { vertical-stretch: 1; }
             HorizontalLayout { alignment: end; Button { text: @tr("Close"); clicked => { root.show-settings = false; } } }

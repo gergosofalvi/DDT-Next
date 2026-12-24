@@ -15,8 +15,8 @@ msgstr "Усі автомобілі"
 msgid "File"
 msgstr "Файл"
 
-msgid "Open database…"
-msgstr "Відкрити базу даних…"
+msgid "Open data folder"
+msgstr "Відкрити папку даних"
 
 msgid "Load ECU list…"
 msgstr "Завантажити список ЕБУ…"
@@ -123,17 +123,17 @@ msgstr "Оновлення: {}"
 msgid "Close backup"
 msgstr "Закрити копію"
 
-msgid "Database"
-msgstr "База даних"
-
-msgid "Open…"
-msgstr "Відкрити…"
-
 msgid "Vehicle"
 msgstr "Автомобіль"
 
+msgid "Search vehicle…"
+msgstr "Пошук автомобіля…"
+
 msgid "Vehicle ECUs"
 msgstr "ЕБУ автомобіля"
+
+msgid "Database"
+msgstr "База даних"
 
 msgid "Stop"
 msgstr "Стоп"
@@ -162,11 +162,17 @@ msgstr "Пошук за назвою, групою, адресою, версіє
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Виберіть блок ліворуч, щоб відкрити його екрани"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Відкрийте теку з ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Скопіюйте ecu.zip у цю папку"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Він завантажиться сам, щойно з’явиться там. Якщо поруч є projects.json, автомобілі показуються за назвою та маркою."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Екрани, запити та описи даних беруться безпосередньо з ecu.zip. Доки адаптер не підключено, значення моделюються за типовими відповідями."
+
+msgid "Open folder"
+msgstr "Відкрити теку"
 
 msgid "Backup"
 msgstr "Копія"
@@ -227,12 +233,6 @@ msgstr "Виберіть параметр"
 
 msgid "Log"
 msgstr "Журнал"
-
-msgid "Open folder"
-msgstr "Відкрити теку"
-
-msgid "Search vehicle…"
-msgstr "Пошук автомобіля…"
 
 msgid "Enable expert mode?"
 msgstr "Увімкнути режим експерта?"
@@ -420,11 +420,8 @@ msgstr "Від'єднати й вийти"
 msgid "Settings"
 msgstr "Налаштування"
 
-msgid "Backups"
-msgstr "Резервні копії"
-
-msgid "Log files"
-msgstr "Файли журналів"
+msgid "Data folder"
+msgstr "Папка даних"
 
 msgid "default"
 msgstr "типово"
@@ -435,14 +432,11 @@ msgstr "Змінити…"
 msgid "Default"
 msgstr "Типово"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Нові записи одразу йдуть у нову теку. Наявні копії та журнали лишаються на місці."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip має бути в цій папці, у ній також зберігаються резервні копії та журнали (backups, logs). Якщо змінити папку, наявні файли залишаться на місці."
 
 msgid "Look for a new version at start"
 msgstr "Шукати нову версію під час запуску"
-
-msgid "Loading database…"
-msgstr "Завантаження бази даних…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Базу завантажено: {} файлів блоків з {}"
@@ -453,11 +447,8 @@ msgstr "У {} немає ecu.zip"
 msgid "Database error: {}"
 msgstr "Помилка бази даних: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} файлів блоків, показано {}"
-
-msgid "No database loaded"
-msgstr "Базу даних не завантажено"
+msgid "Other"
+msgstr "Інші"
 
 msgid "All categories"
 msgstr "Усі категорії"
@@ -810,17 +801,11 @@ msgstr "Копію відкрито: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – до автомобіля нічого не надсилається."
 
-msgid "Folder for backups"
-msgstr "Тека резервних копій"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Папка для ecu.zip, резервних копій і журналів"
 
-msgid "Folder for log files"
-msgstr "Тека журналів"
-
-msgid "Log folder: {}"
-msgstr "Тека журналів: {}"
-
-msgid "Backup folder: {}"
-msgstr "Тека резервних копій: {}"
+msgid "Data folder: {}"
+msgstr "Папка даних: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Автомобіль відновлено: {}, блоків: {}"
@@ -942,9 +927,6 @@ msgstr "Значення"
 msgid "DDT-Next started"
 msgstr "DDT-Next запущено"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Виберіть теку з ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Лише читання: запити запису блокуються."
 
@@ -963,6 +945,6 @@ msgstr "Перевірка підключення: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Вікно згорнуто. Вихід: Файл > Вихід."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "ecu.zip ще не знайдено. Вкажіть теку через «Відкрити…»."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Файл ecu.zip ще не знайдено. Скопіюйте його до {}"
 

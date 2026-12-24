@@ -15,8 +15,8 @@ msgstr "Všechna vozidla"
 msgid "File"
 msgstr "Soubor"
 
-msgid "Open database…"
-msgstr "Otevřít databázi…"
+msgid "Open data folder"
+msgstr "Otevřít datovou složku"
 
 msgid "Load ECU list…"
 msgstr "Načíst seznam ECU…"
@@ -123,17 +123,17 @@ msgstr "Aktualizace: {}"
 msgid "Close backup"
 msgstr "Zavřít zálohu"
 
-msgid "Database"
-msgstr "Databáze"
-
-msgid "Open…"
-msgstr "Otevřít…"
-
 msgid "Vehicle"
 msgstr "Vozidlo"
 
+msgid "Search vehicle…"
+msgstr "Hledat vozidlo…"
+
 msgid "Vehicle ECUs"
 msgstr "ECU vozidla"
+
+msgid "Database"
+msgstr "Databáze"
 
 msgid "Stop"
 msgstr "Zastavit"
@@ -162,11 +162,17 @@ msgstr "Hledat název, skupinu, adresu, verzi…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Vyberte vlevo jednotku a otevřete její obrazovky"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Otevřete složku, která obsahuje ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Zkopírujte ecu.zip do této složky"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Načte se sám, jakmile tam bude. Pokud je vedle něj projects.json, vozidla se zobrazují podle názvu a značky."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Obrazovky, požadavky a definice dat pocházejí přímo z ecu.zip. Dokud není připojen adaptér, hodnoty se simulují z výchozích odpovědí."
+
+msgid "Open folder"
+msgstr "Otevřít složku"
 
 msgid "Backup"
 msgstr "Záloha"
@@ -227,12 +233,6 @@ msgstr "Vyberte datovou položku"
 
 msgid "Log"
 msgstr "Protokol"
-
-msgid "Open folder"
-msgstr "Otevřít složku"
-
-msgid "Search vehicle…"
-msgstr "Hledat vozidlo…"
 
 msgid "Enable expert mode?"
 msgstr "Zapnout expertní režim?"
@@ -420,11 +420,8 @@ msgstr "Odpojit a ukončit"
 msgid "Settings"
 msgstr "Nastavení"
 
-msgid "Backups"
-msgstr "Zálohy"
-
-msgid "Log files"
-msgstr "Soubory logů"
+msgid "Data folder"
+msgstr "Datová složka"
 
 msgid "default"
 msgstr "výchozí"
@@ -435,14 +432,11 @@ msgstr "Změnit…"
 msgid "Default"
 msgstr "Výchozí"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Nové záznamy jdou hned do nové složky. Stávající zálohy a logy zůstanou na místě."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "Soubor ecu.zip se očekává v této složce a ukládají se do ní i zálohy a protokoly (backups, logs). Při změně zůstanou stávající soubory na svém místě."
 
 msgid "Look for a new version at start"
 msgstr "Při spuštění hledat novou verzi"
-
-msgid "Loading database…"
-msgstr "Načítání databáze…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Databáze načtena: {} souborů jednotek z {}"
@@ -453,11 +447,8 @@ msgstr "V {} není ecu.zip"
 msgid "Database error: {}"
 msgstr "Chyba databáze: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} souborů jednotek, zobrazeno {}"
-
-msgid "No database loaded"
-msgstr "Není načtena žádná databáze"
+msgid "Other"
+msgstr "Ostatní"
 
 msgid "All categories"
 msgstr "Všechny kategorie"
@@ -810,17 +801,11 @@ msgstr "Záloha otevřena: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – do vozidla se nic neposílá."
 
-msgid "Folder for backups"
-msgstr "Složka záloh"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Složka pro ecu.zip, zálohy a protokoly"
 
-msgid "Folder for log files"
-msgstr "Složka logů"
-
-msgid "Log folder: {}"
-msgstr "Složka logů: {}"
-
-msgid "Backup folder: {}"
-msgstr "Složka záloh: {}"
+msgid "Data folder: {}"
+msgstr "Datová složka: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Vozidlo obnoveno: {} s {} ECU"
@@ -942,9 +927,6 @@ msgstr "Hodnoty"
 msgid "DDT-Next started"
 msgstr "DDT-Next spuštěn"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Vyberte složku, která obsahuje ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Pouze čtení: požadavky na zápis jsou blokovány."
 
@@ -963,6 +945,6 @@ msgstr "Kontrola připojení: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Okno bylo minimalizováno. Ukončení: Soubor > Konec."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "ecu.zip zatím nebyl nalezen. Vyberte jeho složku pomocí „Otevřít…“."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Soubor ecu.zip zatím nebyl nalezen. Zkopírujte ho do {}"
 

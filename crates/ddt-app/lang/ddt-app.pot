@@ -14,7 +14,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-msgid "Open database…"
+msgid "Open data folder"
 msgstr ""
 
 msgid "Load ECU list…"
@@ -122,16 +122,16 @@ msgstr ""
 msgid "Close backup"
 msgstr ""
 
-msgid "Database"
-msgstr ""
-
-msgid "Open…"
-msgstr ""
-
 msgid "Vehicle"
 msgstr ""
 
+msgid "Search vehicle…"
+msgstr ""
+
 msgid "Vehicle ECUs"
+msgstr ""
+
+msgid "Database"
 msgstr ""
 
 msgid "Stop"
@@ -161,10 +161,16 @@ msgstr ""
 msgid "Pick an ECU on the left to open its screens"
 msgstr ""
 
-msgid "Open the folder that contains ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr ""
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
 msgstr ""
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
+msgstr ""
+
+msgid "Open folder"
 msgstr ""
 
 msgid "Backup"
@@ -225,12 +231,6 @@ msgid "Select a data item"
 msgstr ""
 
 msgid "Log"
-msgstr ""
-
-msgid "Open folder"
-msgstr ""
-
-msgid "Search vehicle…"
 msgstr ""
 
 msgid "Enable expert mode?"
@@ -419,10 +419,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-msgid "Backups"
-msgstr ""
-
-msgid "Log files"
+msgid "Data folder"
 msgstr ""
 
 msgid "default"
@@ -434,13 +431,10 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
 msgstr ""
 
 msgid "Look for a new version at start"
-msgstr ""
-
-msgid "Loading database…"
 msgstr ""
 
 msgid "Database loaded: {} ECU files from {}"
@@ -452,10 +446,7 @@ msgstr ""
 msgid "Database error: {}"
 msgstr ""
 
-msgid "{} ECU files, {} shown"
-msgstr ""
-
-msgid "No database loaded"
+msgid "Other"
 msgstr ""
 
 msgid "All categories"
@@ -809,16 +800,10 @@ msgstr ""
 msgid "{} – nothing is sent to a vehicle."
 msgstr ""
 
-msgid "Folder for backups"
+msgid "Folder for ecu.zip, backups and logs"
 msgstr ""
 
-msgid "Folder for log files"
-msgstr ""
-
-msgid "Log folder: {}"
-msgstr ""
-
-msgid "Backup folder: {}"
+msgid "Data folder: {}"
 msgstr ""
 
 msgid "Vehicle restored: {} with {} ECUs"
@@ -941,9 +926,6 @@ msgstr ""
 msgid "DDT-Next started"
 msgstr ""
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr ""
-
 msgid "Read-only mode: write requests are blocked."
 msgstr ""
 
@@ -962,6 +944,6 @@ msgstr ""
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr ""
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
+msgid "No ecu.zip found yet. Copy it to {}"
 msgstr ""
 

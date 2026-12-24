@@ -15,8 +15,8 @@ msgstr "Alle voertuigen"
 msgid "File"
 msgstr "Bestand"
 
-msgid "Open database…"
-msgstr "Database openen…"
+msgid "Open data folder"
+msgstr "Gegevensmap openen"
 
 msgid "Load ECU list…"
 msgstr "ECU-lijst laden…"
@@ -123,17 +123,17 @@ msgstr "Update: {}"
 msgid "Close backup"
 msgstr "Back-up sluiten"
 
-msgid "Database"
-msgstr "Database"
-
-msgid "Open…"
-msgstr "Openen…"
-
 msgid "Vehicle"
 msgstr "Voertuig"
 
+msgid "Search vehicle…"
+msgstr "Voertuig zoeken…"
+
 msgid "Vehicle ECUs"
 msgstr "ECU's van het voertuig"
+
+msgid "Database"
+msgstr "Database"
 
 msgid "Stop"
 msgstr "Stoppen"
@@ -162,11 +162,17 @@ msgstr "Zoek op naam, groep, adres, versie…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Kies links een ECU om de schermen te openen"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Open de map met ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Kopieer ecu.zip naar deze map"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Het wordt vanzelf geladen zodra het er staat. Met een projects.json ernaast worden voertuigen op naam en merk getoond."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Schermen, verzoeken en datadefinities komen rechtstreeks uit ecu.zip. Zolang er geen adapter is verbonden, worden waarden gesimuleerd uit de standaardantwoorden."
+
+msgid "Open folder"
+msgstr "Map openen"
 
 msgid "Backup"
 msgstr "Back-up"
@@ -227,12 +233,6 @@ msgstr "Selecteer een data-item"
 
 msgid "Log"
 msgstr "Log"
-
-msgid "Open folder"
-msgstr "Map openen"
-
-msgid "Search vehicle…"
-msgstr "Voertuig zoeken…"
 
 msgid "Enable expert mode?"
 msgstr "Expertmodus inschakelen?"
@@ -420,11 +420,8 @@ msgstr "Verbreken en afsluiten"
 msgid "Settings"
 msgstr "Instellingen"
 
-msgid "Backups"
-msgstr "Back-ups"
-
-msgid "Log files"
-msgstr "Logbestanden"
+msgid "Data folder"
+msgstr "Gegevensmap"
 
 msgid "default"
 msgstr "standaard"
@@ -435,14 +432,11 @@ msgstr "Wijzigen…"
 msgid "Default"
 msgstr "Standaard"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Nieuwe logregels gaan meteen naar de nieuwe map. Bestaande back-ups en logs blijven staan."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip wordt in deze map verwacht, en back-ups en logboeken worden erin opgeslagen (backups, logs). Bestaande bestanden blijven staan als u de map wijzigt."
 
 msgid "Look for a new version at start"
 msgstr "Bij het starten naar een nieuwe versie zoeken"
-
-msgid "Loading database…"
-msgstr "Database laden…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Database geladen: {} ECU-bestanden uit {}"
@@ -453,11 +447,8 @@ msgstr "Geen ecu.zip in {}"
 msgid "Database error: {}"
 msgstr "Databasefout: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} ECU-bestanden, {} getoond"
-
-msgid "No database loaded"
-msgstr "Geen database geladen"
+msgid "Other"
+msgstr "Overige"
 
 msgid "All categories"
 msgstr "Alle categorieën"
@@ -810,17 +801,11 @@ msgstr "Back-up geopend: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – er wordt niets naar een voertuig gestuurd."
 
-msgid "Folder for backups"
-msgstr "Map voor back-ups"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Map voor ecu.zip, back-ups en logboeken"
 
-msgid "Folder for log files"
-msgstr "Map voor logbestanden"
-
-msgid "Log folder: {}"
-msgstr "Logmap: {}"
-
-msgid "Backup folder: {}"
-msgstr "Back-upmap: {}"
+msgid "Data folder: {}"
+msgstr "Gegevensmap: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Voertuig hersteld: {} met {} ECU's"
@@ -942,9 +927,6 @@ msgstr "Waarden"
 msgid "DDT-Next started"
 msgstr "DDT-Next gestart"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Kies de map met ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Alleen-lezen: schrijfverzoeken worden geblokkeerd."
 
@@ -963,6 +945,6 @@ msgstr "Verbindingscontrole: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Het venster is geminimaliseerd. Afsluiten via Bestand > Afsluiten."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "Nog geen ecu.zip gevonden. Kies de map met “Openen…”."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Nog geen ecu.zip gevonden. Kopieer het naar {}"
 

@@ -1,0 +1,167 @@
+{
+ "hu": {
+  "Copy ecu.zip into this folder": "Másold az ecu.zip fájlt ebbe a mappába",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Amint odakerült, magától betöltődik. Ha mellette van a projects.json is, a járművek névvel és márka szerint jelennek meg.",
+  "Other": "Egyéb",
+  "No ecu.zip found yet. Copy it to {}": "Még nincs ecu.zip. Másold ide: {}",
+  "Data folder": "Adatmappa",
+  "Folder for ecu.zip, backups and logs": "Az ecu.zip, a mentések és a naplók mappája",
+  "Data folder: {}": "Adatmappa: {}",
+  "Open data folder": "Adatmappa megnyitása",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "Az ecu.zip fájlt ebben a mappában keresi az app, és ide kerülnek a mentések és a naplók is (backups, logs). Ha megváltoztatod, a meglévő fájlok a helyükön maradnak."
+ },
+ "de": {
+  "Copy ecu.zip into this folder": "Kopieren Sie ecu.zip in diesen Ordner",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Die Datei wird automatisch geladen, sobald sie dort liegt. Mit einer projects.json daneben werden Fahrzeuge mit Namen und nach Marke angezeigt.",
+  "Other": "Andere",
+  "No ecu.zip found yet. Copy it to {}": "Noch keine ecu.zip gefunden. Kopieren Sie sie nach {}",
+  "Data folder": "Datenordner",
+  "Folder for ecu.zip, backups and logs": "Ordner für ecu.zip, Sicherungen und Protokolle",
+  "Data folder: {}": "Datenordner: {}",
+  "Open data folder": "Datenordner öffnen",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip wird in diesem Ordner erwartet, Sicherungen und Protokolle werden darin gespeichert (backups, logs). Vorhandene Dateien bleiben bei einer Änderung an ihrem Ort."
+ },
+ "fr": {
+  "Copy ecu.zip into this folder": "Copiez ecu.zip dans ce dossier",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Il est chargé automatiquement dès qu’il s’y trouve. Avec un projects.json à côté, les véhicules sont affichés par nom et par marque.",
+  "Other": "Autres",
+  "No ecu.zip found yet. Copy it to {}": "Aucun ecu.zip trouvé pour l’instant. Copiez-le dans {}",
+  "Data folder": "Dossier de données",
+  "Folder for ecu.zip, backups and logs": "Dossier pour ecu.zip, les sauvegardes et les journaux",
+  "Data folder: {}": "Dossier de données : {}",
+  "Open data folder": "Ouvrir le dossier de données",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip est attendu dans ce dossier, et les sauvegardes et journaux y sont enregistrés (backups, logs). Les fichiers existants restent à leur place si vous le changez."
+ },
+ "es": {
+  "Copy ecu.zip into this folder": "Copie ecu.zip en esta carpeta",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Se carga automáticamente en cuanto esté ahí. Con un projects.json al lado, los vehículos se muestran por nombre y marca.",
+  "Other": "Otros",
+  "No ecu.zip found yet. Copy it to {}": "Aún no se ha encontrado ecu.zip. Cópielo en {}",
+  "Data folder": "Carpeta de datos",
+  "Folder for ecu.zip, backups and logs": "Carpeta para ecu.zip, copias de seguridad y registros",
+  "Data folder: {}": "Carpeta de datos: {}",
+  "Open data folder": "Abrir carpeta de datos",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip debe estar en esta carpeta, y en ella se guardan las copias de seguridad y los registros (backups, logs). Los archivos existentes se quedan donde están si la cambia."
+ },
+ "it": {
+  "Copy ecu.zip into this folder": "Copia ecu.zip in questa cartella",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Viene caricato automaticamente appena è presente. Con un projects.json accanto, i veicoli sono mostrati per nome e marca.",
+  "Other": "Altri",
+  "No ecu.zip found yet. Copy it to {}": "Nessun ecu.zip trovato. Copialo in {}",
+  "Data folder": "Cartella dati",
+  "Folder for ecu.zip, backups and logs": "Cartella per ecu.zip, backup e log",
+  "Data folder: {}": "Cartella dati: {}",
+  "Open data folder": "Apri cartella dati",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip deve trovarsi in questa cartella, dove vengono salvati anche i backup e i log (backups, logs). Se la cambi, i file esistenti restano dove sono."
+ },
+ "nl": {
+  "Copy ecu.zip into this folder": "Kopieer ecu.zip naar deze map",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Het wordt vanzelf geladen zodra het er staat. Met een projects.json ernaast worden voertuigen op naam en merk getoond.",
+  "Other": "Overige",
+  "No ecu.zip found yet. Copy it to {}": "Nog geen ecu.zip gevonden. Kopieer het naar {}",
+  "Data folder": "Gegevensmap",
+  "Folder for ecu.zip, backups and logs": "Map voor ecu.zip, back-ups en logboeken",
+  "Data folder: {}": "Gegevensmap: {}",
+  "Open data folder": "Gegevensmap openen",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip wordt in deze map verwacht, en back-ups en logboeken worden erin opgeslagen (backups, logs). Bestaande bestanden blijven staan als u de map wijzigt."
+ },
+ "pl": {
+  "Copy ecu.zip into this folder": "Skopiuj ecu.zip do tego folderu",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Zostanie wczytany automatycznie, gdy tylko się tam znajdzie. Jeśli obok jest projects.json, pojazdy są pokazywane według nazwy i marki.",
+  "Other": "Inne",
+  "No ecu.zip found yet. Copy it to {}": "Nie znaleziono jeszcze ecu.zip. Skopiuj go do {}",
+  "Data folder": "Folder danych",
+  "Folder for ecu.zip, backups and logs": "Folder na ecu.zip, kopie zapasowe i dzienniki",
+  "Data folder: {}": "Folder danych: {}",
+  "Open data folder": "Otwórz folder danych",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "Plik ecu.zip powinien być w tym folderze; zapisywane są w nim także kopie zapasowe i dzienniki (backups, logs). Po zmianie istniejące pliki pozostają na swoim miejscu."
+ },
+ "pt": {
+  "Copy ecu.zip into this folder": "Copie o ecu.zip para esta pasta",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "É carregado automaticamente assim que lá estiver. Com um projects.json ao lado, os veículos são mostrados por nome e marca.",
+  "Other": "Outros",
+  "No ecu.zip found yet. Copy it to {}": "Ainda não foi encontrado nenhum ecu.zip. Copie-o para {}",
+  "Data folder": "Pasta de dados",
+  "Folder for ecu.zip, backups and logs": "Pasta para ecu.zip, cópias de segurança e registos",
+  "Data folder: {}": "Pasta de dados: {}",
+  "Open data folder": "Abrir pasta de dados",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "O ecu.zip deve estar nesta pasta, onde também são guardadas as cópias de segurança e os registos (backups, logs). Os ficheiros existentes ficam onde estão se a alterar."
+ },
+ "ro": {
+  "Copy ecu.zip into this folder": "Copiați ecu.zip în acest dosar",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Se încarcă automat imediat ce este acolo. Cu un projects.json alături, vehiculele sunt afișate după nume și marcă.",
+  "Other": "Altele",
+  "No ecu.zip found yet. Copy it to {}": "Nu s-a găsit încă ecu.zip. Copiați-l în {}",
+  "Data folder": "Dosar de date",
+  "Folder for ecu.zip, backups and logs": "Dosar pentru ecu.zip, copii de rezervă și jurnale",
+  "Data folder: {}": "Dosar de date: {}",
+  "Open data folder": "Deschide dosarul de date",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip este așteptat în acest dosar, iar copiile de rezervă și jurnalele sunt salvate tot aici (backups, logs). Fișierele existente rămân la locul lor dacă îl schimbați."
+ },
+ "ru": {
+  "Copy ecu.zip into this folder": "Скопируйте ecu.zip в эту папку",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Он загрузится сам, как только появится там. Если рядом есть projects.json, автомобили показываются по названию и марке.",
+  "Other": "Другие",
+  "No ecu.zip found yet. Copy it to {}": "Файл ecu.zip пока не найден. Скопируйте его в {}",
+  "Data folder": "Папка данных",
+  "Folder for ecu.zip, backups and logs": "Папка для ecu.zip, резервных копий и журналов",
+  "Data folder: {}": "Папка данных: {}",
+  "Open data folder": "Открыть папку данных",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip должен лежать в этой папке, в ней же сохраняются резервные копии и журналы (backups, logs). При смене папки существующие файлы остаются на месте."
+ },
+ "sr": {
+  "Copy ecu.zip into this folder": "Kopirajte ecu.zip u ovu fasciklu",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Učitava se automatski čim se nađe tamo. Ako je pored njega projects.json, vozila se prikazuju po nazivu i marki.",
+  "Other": "Ostalo",
+  "No ecu.zip found yet. Copy it to {}": "ecu.zip još nije pronađen. Kopirajte ga u {}",
+  "Data folder": "Fascikla sa podacima",
+  "Folder for ecu.zip, backups and logs": "Fascikla za ecu.zip, rezervne kopije i dnevnike",
+  "Data folder: {}": "Fascikla sa podacima: {}",
+  "Open data folder": "Otvori fasciklu sa podacima",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip se očekuje u ovoj fascikli, a u njoj se čuvaju i rezervne kopije i dnevnici (backups, logs). Postojeće datoteke ostaju na svom mestu ako je promenite."
+ },
+ "tr": {
+  "Copy ecu.zip into this folder": "ecu.zip dosyasını bu klasöre kopyalayın",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Oraya kopyalanır kopyalanmaz kendiliğinden yüklenir. Yanında projects.json varsa araçlar ada ve markaya göre gösterilir.",
+  "Other": "Diğer",
+  "No ecu.zip found yet. Copy it to {}": "Henüz ecu.zip bulunamadı. Şuraya kopyalayın: {}",
+  "Data folder": "Veri klasörü",
+  "Folder for ecu.zip, backups and logs": "ecu.zip, yedekler ve günlükler için klasör",
+  "Data folder: {}": "Veri klasörü: {}",
+  "Open data folder": "Veri klasörünü aç",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip bu klasörde beklenir; yedekler ve günlükler de buraya kaydedilir (backups, logs). Klasörü değiştirirseniz mevcut dosyalar yerinde kalır."
+ },
+ "cs_CZ": {
+  "Copy ecu.zip into this folder": "Zkopírujte ecu.zip do této složky",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Načte se sám, jakmile tam bude. Pokud je vedle něj projects.json, vozidla se zobrazují podle názvu a značky.",
+  "Other": "Ostatní",
+  "No ecu.zip found yet. Copy it to {}": "Soubor ecu.zip zatím nebyl nalezen. Zkopírujte ho do {}",
+  "Data folder": "Datová složka",
+  "Folder for ecu.zip, backups and logs": "Složka pro ecu.zip, zálohy a protokoly",
+  "Data folder: {}": "Datová složka: {}",
+  "Open data folder": "Otevřít datovou složku",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "Soubor ecu.zip se očekává v této složce a ukládají se do ní i zálohy a protokoly (backups, logs). Při změně zůstanou stávající soubory na svém místě."
+ },
+ "uk_UA": {
+  "Copy ecu.zip into this folder": "Скопіюйте ecu.zip у цю папку",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "Він завантажиться сам, щойно з’явиться там. Якщо поруч є projects.json, автомобілі показуються за назвою та маркою.",
+  "Other": "Інші",
+  "No ecu.zip found yet. Copy it to {}": "Файл ecu.zip ще не знайдено. Скопіюйте його до {}",
+  "Data folder": "Папка даних",
+  "Folder for ecu.zip, backups and logs": "Папка для ecu.zip, резервних копій і журналів",
+  "Data folder: {}": "Папка даних: {}",
+  "Open data folder": "Відкрити папку даних",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip має бути в цій папці, у ній також зберігаються резервні копії та журнали (backups, logs). Якщо змінити папку, наявні файли залишаться на місці."
+ },
+ "zh_CN": {
+  "Copy ecu.zip into this folder": "请将 ecu.zip 复制到此文件夹",
+  "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.": "复制完成后会自动加载。如果旁边有 projects.json，车辆将按名称和品牌显示。",
+  "Other": "其他",
+  "No ecu.zip found yet. Copy it to {}": "尚未找到 ecu.zip。请将其复制到 {}",
+  "Data folder": "数据文件夹",
+  "Folder for ecu.zip, backups and logs": "ecu.zip、备份和日志的文件夹",
+  "Data folder: {}": "数据文件夹：{}",
+  "Open data folder": "打开数据文件夹",
+  "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it.": "ecu.zip 应放在此文件夹中，备份和日志也保存在这里（backups、logs）。更改文件夹时，现有文件保留在原处。"
+ }
+}

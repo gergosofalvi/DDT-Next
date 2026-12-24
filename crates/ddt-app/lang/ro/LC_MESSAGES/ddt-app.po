@@ -15,8 +15,8 @@ msgstr "Toate vehiculele"
 msgid "File"
 msgstr "Fișier"
 
-msgid "Open database…"
-msgstr "Deschide baza de date…"
+msgid "Open data folder"
+msgstr "Deschide dosarul de date"
 
 msgid "Load ECU list…"
 msgstr "Încarcă lista de ECU…"
@@ -123,17 +123,17 @@ msgstr "Actualizare: {}"
 msgid "Close backup"
 msgstr "Închide copia"
 
-msgid "Database"
-msgstr "Bază de date"
-
-msgid "Open…"
-msgstr "Deschide…"
-
 msgid "Vehicle"
 msgstr "Vehicul"
 
+msgid "Search vehicle…"
+msgstr "Caută vehicul…"
+
 msgid "Vehicle ECUs"
 msgstr "ECU ale vehiculului"
+
+msgid "Database"
+msgstr "Bază de date"
 
 msgid "Stop"
 msgstr "Oprește"
@@ -162,11 +162,17 @@ msgstr "Caută nume, grup, adresă, versiune…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "Alege un calculator din stânga pentru a-i deschide ecranele"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "Deschide folderul care conține ecu.zip"
+msgid "Copy ecu.zip into this folder"
+msgstr "Copiați ecu.zip în acest dosar"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "Se încarcă automat imediat ce este acolo. Cu un projects.json alături, vehiculele sunt afișate după nume și marcă."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ecranele, cererile și definițiile de date vin direct din ecu.zip. Până la conectarea unui adaptor, valorile sunt simulate din răspunsurile implicite."
+
+msgid "Open folder"
+msgstr "Deschide dosarul"
 
 msgid "Backup"
 msgstr "Backup"
@@ -227,12 +233,6 @@ msgstr "Selectează o dată"
 
 msgid "Log"
 msgstr "Jurnal"
-
-msgid "Open folder"
-msgstr "Deschide dosarul"
-
-msgid "Search vehicle…"
-msgstr "Caută vehicul…"
 
 msgid "Enable expert mode?"
 msgstr "Activezi modul expert?"
@@ -420,11 +420,8 @@ msgstr "Deconectează și ieși"
 msgid "Settings"
 msgstr "Setări"
 
-msgid "Backups"
-msgstr "Copii de rezervă"
-
-msgid "Log files"
-msgstr "Fișiere jurnal"
+msgid "Data folder"
+msgstr "Dosar de date"
 
 msgid "default"
 msgstr "implicit"
@@ -435,14 +432,11 @@ msgstr "Schimbă…"
 msgid "Default"
 msgstr "Implicit"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "Intrările noi merg imediat în noul dosar. Copiile și jurnalele existente rămân pe loc."
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip este așteptat în acest dosar, iar copiile de rezervă și jurnalele sunt salvate tot aici (backups, logs). Fișierele existente rămân la locul lor dacă îl schimbați."
 
 msgid "Look for a new version at start"
 msgstr "Caută o versiune nouă la pornire"
-
-msgid "Loading database…"
-msgstr "Se încarcă baza de date…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Bază de date încărcată: {} fișiere calculator din {}"
@@ -453,11 +447,8 @@ msgstr "Niciun ecu.zip în {}"
 msgid "Database error: {}"
 msgstr "Eroare bază de date: {}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} fișiere calculator, {} afișate"
-
-msgid "No database loaded"
-msgstr "Nicio bază de date încărcată"
+msgid "Other"
+msgstr "Altele"
 
 msgid "All categories"
 msgstr "Toate categoriile"
@@ -810,17 +801,11 @@ msgstr "Copie deschisă: {}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – nimic nu se trimite la vehicul."
 
-msgid "Folder for backups"
-msgstr "Dosar pentru copii"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "Dosar pentru ecu.zip, copii de rezervă și jurnale"
 
-msgid "Folder for log files"
-msgstr "Dosar pentru jurnale"
-
-msgid "Log folder: {}"
-msgstr "Dosar jurnale: {}"
-
-msgid "Backup folder: {}"
-msgstr "Dosar copii: {}"
+msgid "Data folder: {}"
+msgstr "Dosar de date: {}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "Vehicul restaurat: {} cu {} ECU"
@@ -942,9 +927,6 @@ msgstr "Valori"
 msgid "DDT-Next started"
 msgstr "DDT-Next a pornit"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "Alege folderul care conține ecu.zip"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "Doar citire: cererile de scriere sunt blocate."
 
@@ -963,6 +945,6 @@ msgstr "Verificarea conexiunii: {} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "Fereastra a fost minimizată. Ieșiți cu Fișier > Ieșire."
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "Nu s-a găsit încă ecu.zip. Folosește „Deschide…” pentru a-i alege folderul."
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "Nu s-a găsit încă ecu.zip. Copiați-l în {}"
 

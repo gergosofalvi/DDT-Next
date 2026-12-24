@@ -15,8 +15,8 @@ msgstr "所有车辆"
 msgid "File"
 msgstr "文件"
 
-msgid "Open database…"
-msgstr "打开数据库…"
+msgid "Open data folder"
+msgstr "打开数据文件夹"
 
 msgid "Load ECU list…"
 msgstr "加载 ECU 列表…"
@@ -123,17 +123,17 @@ msgstr "更新：{}"
 msgid "Close backup"
 msgstr "关闭备份"
 
-msgid "Database"
-msgstr "数据库"
-
-msgid "Open…"
-msgstr "打开…"
-
 msgid "Vehicle"
 msgstr "车辆"
 
+msgid "Search vehicle…"
+msgstr "搜索车辆…"
+
 msgid "Vehicle ECUs"
 msgstr "车辆 ECU"
+
+msgid "Database"
+msgstr "数据库"
 
 msgid "Stop"
 msgstr "停止"
@@ -162,11 +162,17 @@ msgstr "搜索名称、分组、地址、版本…"
 msgid "Pick an ECU on the left to open its screens"
 msgstr "在左侧选择一个 ECU 以打开其界面"
 
-msgid "Open the folder that contains ecu.zip"
-msgstr "打开包含 ecu.zip 的文件夹"
+msgid "Copy ecu.zip into this folder"
+msgstr "请将 ecu.zip 复制到此文件夹"
+
+msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgstr "复制完成后会自动加载。如果旁边有 projects.json，车辆将按名称和品牌显示。"
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "界面、请求和数据定义直接来自 ecu.zip。在连接适配器之前，数值由默认响应模拟。"
+
+msgid "Open folder"
+msgstr "打开文件夹"
 
 msgid "Backup"
 msgstr "备份"
@@ -227,12 +233,6 @@ msgstr "选择一个数据项"
 
 msgid "Log"
 msgstr "日志"
-
-msgid "Open folder"
-msgstr "打开文件夹"
-
-msgid "Search vehicle…"
-msgstr "搜索车辆…"
 
 msgid "Enable expert mode?"
 msgstr "启用专家模式？"
@@ -420,11 +420,8 @@ msgstr "断开并退出"
 msgid "Settings"
 msgstr "设置"
 
-msgid "Backups"
-msgstr "备份"
-
-msgid "Log files"
-msgstr "日志文件"
+msgid "Data folder"
+msgstr "数据文件夹"
 
 msgid "default"
 msgstr "默认"
@@ -435,14 +432,11 @@ msgstr "更改…"
 msgid "Default"
 msgstr "默认"
 
-msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
-msgstr "新的日志立即写入新文件夹。已有的备份和日志保留在原处。"
+msgid "ecu.zip is expected in this folder, and backups and logs are saved in it (backups, logs). Existing files stay where they are when you change it."
+msgstr "ecu.zip 应放在此文件夹中，备份和日志也保存在这里（backups、logs）。更改文件夹时，现有文件保留在原处。"
 
 msgid "Look for a new version at start"
 msgstr "启动时检查新版本"
-
-msgid "Loading database…"
-msgstr "正在加载数据库…"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "数据库已加载：{} 个 ECU 文件，来自 {}"
@@ -453,11 +447,8 @@ msgstr "{} 中没有 ecu.zip"
 msgid "Database error: {}"
 msgstr "数据库错误：{}"
 
-msgid "{} ECU files, {} shown"
-msgstr "{} 个 ECU 文件，显示 {} 个"
-
-msgid "No database loaded"
-msgstr "未加载数据库"
+msgid "Other"
+msgstr "其他"
 
 msgid "All categories"
 msgstr "所有类别"
@@ -810,17 +801,11 @@ msgstr "已打开备份：{}"
 msgid "{} – nothing is sent to a vehicle."
 msgstr "{} – 不向车辆发送任何内容。"
 
-msgid "Folder for backups"
-msgstr "备份文件夹"
+msgid "Folder for ecu.zip, backups and logs"
+msgstr "ecu.zip、备份和日志的文件夹"
 
-msgid "Folder for log files"
-msgstr "日志文件夹"
-
-msgid "Log folder: {}"
-msgstr "日志文件夹：{}"
-
-msgid "Backup folder: {}"
-msgstr "备份文件夹：{}"
+msgid "Data folder: {}"
+msgstr "数据文件夹：{}"
 
 msgid "Vehicle restored: {} with {} ECUs"
 msgstr "已恢复车辆：{}，{} 个 ECU"
@@ -942,9 +927,6 @@ msgstr "数值"
 msgid "DDT-Next started"
 msgstr "DDT-Next 已启动"
 
-msgid "Choose the folder that contains ecu.zip"
-msgstr "选择包含 ecu.zip 的文件夹"
-
 msgid "Read-only mode: write requests are blocked."
 msgstr "只读模式：写入请求被阻止。"
 
@@ -963,6 +945,6 @@ msgstr "连接检查：{} {}"
 msgid "The window was minimized. Use File > Exit to quit."
 msgstr "窗口已最小化。退出请用 文件 > 退出。"
 
-msgid "No ecu.zip found yet. Use “Open…” to pick its folder."
-msgstr "尚未找到 ecu.zip。请使用“打开…”选择其文件夹。"
+msgid "No ecu.zip found yet. Copy it to {}"
+msgstr "尚未找到 ecu.zip。请将其复制到 {}"
 

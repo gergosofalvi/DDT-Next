@@ -6,6 +6,11 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct Settings {
+    /// Settings: the folder of ecu.zip, backups and logs (None: Documents/DDT-Next)
+    #[serde(default)]
+    pub folder: Option<PathBuf>,
+    /// where ecu.zip was picked before 0.5.1, still looked at
+    #[serde(default)]
     pub data_dir: Option<PathBuf>,
     pub language: Option<String>,
     #[serde(default)]
@@ -23,12 +28,9 @@ pub struct Settings {
     /// vehicle and ECUs saved with each connection profile (by profile name)
     #[serde(default)]
     pub profile_vehicles: std::collections::BTreeMap<String, VehicleState>,
-    /// Settings: where backups go (None: Documents/DDT4All/backups)
+    /// where backups went before 0.5.1, still listed
     #[serde(default)]
     pub backup_dir: Option<PathBuf>,
-    /// Settings: where log files go (None: Documents/DDT4All/logs)
-    #[serde(default)]
-    pub log_dir: Option<PathBuf>,
     /// Settings: do not look for a new version at start
     #[serde(default)]
     pub no_update_check: bool,
@@ -44,27 +46,29 @@ pub struct BleDevice {
     pub name: String,
 }
 
-/// The folders chosen in Settings, read by `backup_root()` and `log_dir()`.
+/// The folder chosen in Settings, and the backup folder of earlier versions.
 static FOLDERS: std::sync::RwLock<(Option<PathBuf>, Option<PathBuf>)> =
     std::sync::RwLock::new((None, None));
 
-pub fn set_folders(backup: Option<PathBuf>, logs: Option<PathBuf>) {
+pub fn set_folders(data: Option<PathBuf>, old_backups: Option<PathBuf>) {
     if let Ok(mut f) = FOLDERS.write() {
-        *f = (backup, logs);
+        *f = (data, old_backups);
     }
 }
 
-pub fn backup_folder() -> Option<PathBuf> {
-    FOLDERS.read().ok().and_then(|f| f.0.clone())
+/// The one folder of the app: ecu.zip is expected here, backups and logs go
+/// into it. Documents/DDT-Next unless another one is chosen in Settings.
+pub fn data_folder() -> PathBuf {
+    FOLDERS
+        .read()
+        .ok()
+        .and_then(|f| f.0.clone())
+        .unwrap_or_else(|| documents().join(APP_DIR))
 }
 
-pub fn log_folder() -> Option<PathBuf> {
+/// A separate backup folder from before 0.5.1: its backups are still listed.
+pub fn old_backup_folder() -> Option<PathBuf> {
     FOLDERS.read().ok().and_then(|f| f.1.clone())
-}
-
-/// Documents/DDT-Next/<name>: the default place of backups and logs.
-pub fn default_folder(name: &str) -> PathBuf {
-    documents().join(APP_DIR).join(name)
 }
 
 fn documents() -> PathBuf {
@@ -116,16 +120,13 @@ impl Settings {
         if let Some(s) = read(path()) {
             return s;
         }
-        // first start after the rename: take over the old settings, and keep
-        // backups and logs where they are (Settings can move them later)
+        // first start after the rename: take over the old settings and keep
+        // the old backups in the list
         match read(old_path()) {
             Some(mut s) => {
                 let old_docs = documents().join(OLD_APP_DIR);
                 if s.backup_dir.is_none() && old_docs.join("backups").is_dir() {
                     s.backup_dir = Some(old_docs.join("backups"));
-                }
-                if s.log_dir.is_none() && old_docs.join("logs").is_dir() {
-                    s.log_dir = Some(old_docs.join("logs"));
                 }
                 s.save();
                 s
@@ -149,6 +150,22 @@ impl Settings {
 /// Does this folder hold an ECU database?
 pub fn has_database(dir: &Path) -> bool {
     dir.join("ecu.zip").is_file() || dir.join("json").is_dir()
+}
+
+/// Size and time of the ecu.zip in this folder, once its end is there: a file
+/// that is still being copied has no end record.
+pub fn zip_stamp(dir: &Path) -> Option<(u64, std::time::SystemTime)> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut f = std::fs::File::open(dir.join("ecu.zip")).ok()?;
+    let meta = f.metadata().ok()?;
+    // the end record is 22 bytes and a comment of up to 64 KB
+    f.seek(SeekFrom::Start(meta.len().saturating_sub(22 + 0xFFFF)))
+        .ok()?;
+    let mut end = Vec::new();
+    f.read_to_end(&mut end).ok()?;
+    end.windows(4)
+        .any(|w| w == b"PK\x05\x06")
+        .then_some((meta.len(), meta.modified().ok()?))
 }
 
 /// Folders that belong to the app: next to the program (on macOS also next
@@ -175,6 +192,7 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
     if let Some(d) = std::env::var_os("DDT_NEXT_DATA") {
         v.push(PathBuf::from(d));
     }
+    v.push(data_folder());
     v.extend(app_dirs(
         std::env::current_exe().ok().as_deref(),
         std::env::var_os("APPIMAGE").map(PathBuf::from).as_deref(),
@@ -201,6 +219,21 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn half_copied_zip_is_not_ready() {
+        let dir = std::env::temp_dir().join(format!("ddt-next-zip-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(zip_stamp(&dir).is_none());
+        let mut zip = b"PK\x03\x04 some data".to_vec();
+        std::fs::write(dir.join("ecu.zip"), &zip).unwrap();
+        assert!(zip_stamp(&dir).is_none());
+        zip.extend(b"PK\x05\x06");
+        zip.extend([0; 18]);
+        std::fs::write(dir.join("ecu.zip"), &zip).unwrap();
+        assert_eq!(zip_stamp(&dir).unwrap().0, zip.len() as u64);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     #[test]
     fn looks_next_to_the_app_and_in_resources() {

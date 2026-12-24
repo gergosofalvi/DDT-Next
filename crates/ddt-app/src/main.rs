@@ -174,6 +174,11 @@ struct State {
     data_dir: Option<PathBuf>,
     catalog: VehicleCatalog,
     vehicle: Option<usize>,
+    /// the brand open in the vehicle picker, lower case (Some(None): "Other")
+    picker_brand: Option<Option<String>>,
+    /// the ecu.zip last seen while waiting for one, and whether it was tried
+    zip_seen: Option<(PathBuf, (u64, std::time::SystemTime))>,
+    zip_tried: bool,
     entries: Vec<EcuEntry>,
     open: Option<OpenEcu>,
     policy: SafetyPolicy,
@@ -282,11 +287,7 @@ impl App {
 
     // ---------- database ----------
 
-    /// `chosen`: the user picked this folder, so it is remembered. A folder
-    /// found by itself is searched for again at the next start.
-    fn load_database(&self, dir: &Path, chosen: bool) {
-        let ui = self.ui();
-        ui.set_db_summary(ss(tr("Loading database…")));
+    fn load_database(&self, dir: &Path) {
         match EcuDatabase::load_dir(dir) {
             Ok(db) if db.numecu > 0 => {
                 let n = db.numecu;
@@ -295,10 +296,6 @@ impl App {
                     st.db = Some(Rc::new(db));
                     st.data_dir = Some(dir.to_path_buf());
                     st.open = None;
-                    if chosen {
-                        st.settings.data_dir = Some(dir.to_path_buf());
-                        st.settings.save();
-                    }
                 }
                 self.log(
                     4,
@@ -334,7 +331,6 @@ impl App {
             .entries
             .iter()
             .flat_map(|e| e.projects.iter().cloned())
-            .filter(|c| !c.is_empty())
             .collect();
         st.catalog.vehicles = codes
             .into_iter()
@@ -343,7 +339,10 @@ impl App {
                 code,
             })
             .collect();
-        'search: for d in std::iter::once(dir.to_path_buf()).chain(config::candidate_dirs()) {
+        let places = std::iter::once(dir.to_path_buf())
+            .chain(config::candidate_dirs())
+            .chain(st.settings.data_dir.clone());
+        'search: for d in places {
             for f in ["vehicles.json", "projects.json", "vehicles/projects.json"] {
                 if let Ok(b) = std::fs::read(d.join(f)) {
                     if st.catalog.apply_names(&b) > 0 {
@@ -383,7 +382,7 @@ impl App {
                 projects: BTreeSet::new(),
             });
             e.projects
-                .extend(t.projects.iter().map(|p| p.to_uppercase()));
+                .extend(project_codes(&t.projects).map(str::to_uppercase));
             if !t.diagversion.is_empty() && !e.idents.contains(t) {
                 e.idents.push(t.clone());
             }
@@ -401,38 +400,10 @@ impl App {
     // ---------- views ----------
 
     fn refresh_all(&self) {
-        self.refresh_db_summary();
+        self.ui().set_db_loaded(self.st.borrow().db.is_some());
         self.refresh_vehicles();
         self.refresh_ecu_list();
         self.refresh_open_ecu();
-    }
-
-    fn refresh_db_summary(&self) {
-        let ui = self.ui();
-        let st = self.st.borrow();
-        match (&st.db, &st.data_dir) {
-            (Some(db), Some(dir)) => {
-                ui.set_db_loaded(true);
-                ui.set_db_summary(ss(format!(
-                    "{}\n{}",
-                    trf(
-                        "{} ECU files, {} shown",
-                        &[
-                            &db.numecu,
-                            &st.entries
-                                .iter()
-                                .filter(|e| Self::for_vehicle(&st, e))
-                                .count()
-                        ]
-                    ),
-                    dir.display()
-                )));
-            }
-            _ => {
-                ui.set_db_loaded(false);
-                ui.set_db_summary(ss(tr("No database loaded")));
-            }
-        }
     }
 
     fn refresh_vehicles(&self) {
@@ -445,22 +416,100 @@ impl App {
         }));
     }
 
+    /// The rows of the vehicle picker: the brands first, then the models of
+    /// the chosen brand. A search on the first page looks through every vehicle.
     fn filter_vehicles(&self, q: &str) {
-        let q = q.to_lowercase();
+        let q = q.trim().to_lowercase();
         let st = self.st.borrow();
-        let rows: Vec<VehicleRow> = st
-            .catalog
-            .vehicles
-            .iter()
-            .enumerate()
-            .filter(|(_, v)| q.is_empty() || v.name.to_lowercase().contains(&q))
-            .map(|(i, v)| VehicleRow {
-                name: ss(&v.name),
-                code: ss(&v.code),
-                index: i as i32,
-            })
-            .collect();
-        self.ui().set_vehicles(ModelRc::new(VecModel::from(rows)));
+        let cat = &st.catalog;
+        let brands = cat.brands();
+        // without a names list there is nothing to group
+        let grouped = brands.iter().any(|(b, _)| b.is_some());
+        let brand_name = |b: Option<&str>| b.map_or_else(|| tr("Other"), str::to_string);
+
+        let mut rows: Vec<VehicleRow> = Vec::new();
+        if grouped && st.picker_brand.is_none() {
+            rows.extend(
+                brands
+                    .iter()
+                    .enumerate()
+                    .map(|(i, (b, n))| VehicleRow {
+                        name: ss(brand_name(*b)),
+                        brand: true,
+                        count: *n as i32,
+                        index: i as i32,
+                    })
+                    .filter(|r| q.is_empty() || r.name.to_lowercase().contains(&q)),
+            );
+        }
+        if !grouped || st.picker_brand.is_some() || !q.is_empty() {
+            rows.extend(
+                cat.vehicles
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, v)| match &st.picker_brand {
+                        Some(b) => v.brand().map(str::to_lowercase) == *b,
+                        None => true,
+                    })
+                    .filter(|(_, v)| q.is_empty() || v.name.to_lowercase().contains(&q))
+                    .map(|(i, v)| VehicleRow {
+                        name: ss(match st.picker_brand {
+                            Some(_) => v.model(),
+                            None => v.name.as_str(),
+                        }),
+                        brand: false,
+                        count: 0,
+                        index: i as i32,
+                    }),
+            );
+        }
+        let title = st.picker_brand.as_ref().map(|b| {
+            let shown = brands
+                .iter()
+                .find(|(x, _)| x.map(str::to_lowercase) == *b)
+                .and_then(|(x, _)| *x);
+            brand_name(shown)
+        });
+        let ui = self.ui();
+        ui.set_vehicle_brand(ss(title.unwrap_or_default()));
+        ui.set_vehicles(ModelRc::new(VecModel::from(rows)));
+    }
+
+    /// Vehicle picker: show the models of a brand (its place in the list of
+    /// brands), or the brands.
+    fn pick_brand(&self, index: Option<usize>) {
+        {
+            let mut st = self.st.borrow_mut();
+            let brand = index
+                .and_then(|i| st.catalog.brands().get(i).copied())
+                .map(|(b, _)| b.map(str::to_lowercase));
+            st.picker_brand = brand;
+        }
+        self.filter_vehicles("");
+    }
+
+    /// While there is no database: load ecu.zip as soon as it is copied to one
+    /// of the places the app looks in.
+    fn watch_database(&self) {
+        if self.st.borrow().db.is_some() {
+            return;
+        }
+        let found = config::candidate_dirs()
+            .into_iter()
+            .find_map(|d| config::zip_stamp(&d).map(|stamp| (d, stamp)));
+        // the same size and time twice in a row: the copy is finished
+        let steady = {
+            let mut st = self.st.borrow_mut();
+            let steady = found.is_some() && st.zip_seen == found;
+            if !steady {
+                st.zip_seen = found.clone();
+                st.zip_tried = false;
+            }
+            steady && !std::mem::replace(&mut st.zip_tried, steady)
+        };
+        if let (true, Some((dir, _))) = (steady, found) {
+            self.load_database(&dir);
+        }
     }
 
     /// The entry belongs to the selected vehicle (or no vehicle is selected).
@@ -848,6 +897,7 @@ impl App {
             })
             .unwrap_or_default()
             .iter()
+            .filter(|code| ddt_core::vehicles::is_project_code(code))
             .map(|code| {
                 st.catalog
                     .vehicles
@@ -1322,7 +1372,7 @@ impl App {
             .and_then(|i| st.catalog.vehicles.get(i))
             .map(|v| v.name.clone())
             .unwrap_or_default();
-        let list = backup::list(&backup::backup_root());
+        let list = backup::list_all();
         if backup::covers(&list, &href, source, &vehicle) {
             st.backup_settled.insert(href);
             return false;
@@ -2832,9 +2882,9 @@ impl App {
     /// cloud-synced Documents folder, where a read can wait for a download
     /// or for the system's folder access prompt.
     fn refresh_has_backups(&self) {
-        let root = backup::backup_root();
         std::thread::spawn(move || {
-            let any = backup::any(&root);
+            let any = backup::any(&backup::backup_root())
+                || config::old_backup_folder().is_some_and(|d| backup::any(&d));
             let _ = slint::invoke_from_event_loop(move || {
                 with_app(|a| a.ui().set_has_backups(any));
             });
@@ -2851,7 +2901,7 @@ impl App {
         ui.set_show_backup_browser(true);
         self.st.borrow_mut().backup_list.clear();
         std::thread::spawn(move || {
-            let list = backup::list(&root);
+            let list = backup::list_all();
             let _ = slint::invoke_from_event_loop(move || {
                 with_app(|a| a.fill_backup_browser(list));
             });
@@ -2988,31 +3038,19 @@ impl App {
 
     // ---------- Settings: backup and log folders ----------
 
-    fn show_folders(&self) {
+    fn show_folder(&self) {
         let ui = self.ui();
-        ui.set_backup_folder(ss(backup::backup_root().display().to_string()));
-        ui.set_log_folder(ss(journal::log_dir().display().to_string()));
-        let st = self.st.borrow();
-        ui.set_backup_folder_default(st.settings.backup_dir.is_none());
-        ui.set_log_folder_default(st.settings.log_dir.is_none());
+        ui.set_data_folder(ss(config::data_folder().display().to_string()));
+        ui.set_data_folder_default(self.st.borrow().settings.folder.is_none());
     }
 
-    /// which: 0 backups, 1 logs. pick: ask for a folder, else back to the default.
-    fn choose_folder(&self, which: i32, pick: bool) {
+    /// The one folder of ecu.zip, backups and logs. pick: ask for another one,
+    /// else back to the default.
+    fn choose_folder(&self, pick: bool) {
         let chosen = if pick {
-            let current = if which == 0 {
-                backup::backup_root()
-            } else {
-                journal::log_dir()
-            };
-            let title = if which == 0 {
-                tr("Folder for backups")
-            } else {
-                tr("Folder for log files")
-            };
             match rfd::FileDialog::new()
-                .set_title(title)
-                .set_directory(&current)
+                .set_title(tr("Folder for ecu.zip, backups and logs"))
+                .set_directory(config::data_folder())
                 .pick_folder()
             {
                 Some(p) => Some(p),
@@ -3023,35 +3061,23 @@ impl App {
         };
         {
             let mut st = self.st.borrow_mut();
-            if which == 0 {
-                st.settings.backup_dir = chosen;
-            } else {
-                st.settings.log_dir = chosen;
-            }
-            config::set_folders(st.settings.backup_dir.clone(), st.settings.log_dir.clone());
+            st.settings.folder = chosen;
+            config::set_folders(st.settings.folder.clone(), st.settings.backup_dir.clone());
             st.settings.save();
         }
-        if which == 1 {
+        let path = {
             let mut j = self.journal.borrow_mut();
             j.move_to_log_dir();
-            let path = j
-                .path()
-                .map(|p| p.display().to_string())
-                .unwrap_or_default();
-            drop(j);
-            self.ui().set_log_file(ss(&path));
-            self.log(
-                journal::OK,
-                trf("Log folder: {}", &[&journal::log_dir().display()]),
-            );
-        } else {
-            self.log(
-                journal::OK,
-                trf("Backup folder: {}", &[&backup::backup_root().display()]),
-            );
-            self.refresh_has_backups();
+            j.path().map(|p| p.display().to_string())
+        };
+        self.ui().set_log_file(ss(path.unwrap_or_default()));
+        let dir = config::data_folder();
+        self.log(journal::OK, trf("Data folder: {}", &[&dir.display()]));
+        self.refresh_has_backups();
+        self.show_folder();
+        if config::has_database(&dir) {
+            self.load_database(&dir);
         }
-        self.show_folders();
     }
 
     // ---------- vehicle and its ECUs, kept between runs ----------
@@ -3996,6 +4022,14 @@ fn open_path(dir: &Path) {
     let _ = std::process::Command::new(opener).arg(dir).spawn();
 }
 
+/// The project codes of a database entry, without placeholders ("#TEXT").
+fn project_codes(projects: &[String]) -> impl Iterator<Item = &str> {
+    projects
+        .iter()
+        .map(String::as_str)
+        .filter(|p| ddt_core::vehicles::is_project_code(p))
+}
+
 /// Under this the car's battery is weak: writing gets risky.
 fn low_voltage(v: f32) -> bool {
     v < 12.0
@@ -4047,7 +4081,7 @@ thread_local! {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let ui = AppWindow::new()?;
     let settings = config::Settings::load();
-    config::set_folders(settings.backup_dir.clone(), settings.log_dir.clone());
+    config::set_folders(settings.folder.clone(), settings.backup_dir.clone());
     Theme::get(&ui).set_dark(settings.dark);
     ui.set_app_version(ss(update::VERSION));
     if let Some(f) = settings.text_scale {
@@ -4097,6 +4131,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             data_dir: None,
             catalog,
             vehicle: None,
+            picker_brand: None,
+            zip_seen: None,
+            zip_tried: false,
             entries: Vec::new(),
             open: None,
             policy: SafetyPolicy::read_only(),
@@ -4153,17 +4190,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     app.update_connection_text();
 
     // ---- callbacks ----
-    let a = app.clone();
-    ui.on_open_database(move || {
-        let start = a.st.borrow().data_dir.clone();
-        let mut dlg =
-            rfd::FileDialog::new().set_title(tr("Choose the folder that contains ecu.zip"));
-        if let Some(s) = start {
-            dlg = dlg.set_directory(s);
-        }
-        if let Some(dir) = dlg.pick_folder() {
-            a.load_database(&dir, true);
-        }
+    ui.on_open_data_folder(|| {
+        let dir = config::data_folder();
+        let _ = std::fs::create_dir_all(&dir);
+        open_path(&dir);
     });
     let a = app.clone();
     ui.on_vehicle_selected(move |i| {
@@ -4177,6 +4207,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
     let a = app.clone();
     ui.on_vehicle_search(move |q| a.filter_vehicles(&q));
+    let a = app.clone();
+    ui.on_vehicle_brand_selected(move |i| a.pick_brand(usize::try_from(i).ok()));
     let a = app.clone();
     ui.on_vehicle_all(move || {
         a.st.borrow_mut().vehicle = None;
@@ -4305,23 +4337,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     ui.on_close_backup_view(move || a.close_backup_view());
 
-    // ---------- Settings: folders ----------
-    app.show_folders();
+    // ---------- Settings: the folder ----------
+    app.show_folder();
     let a = app.clone();
-    ui.on_choose_folder(move |which| a.choose_folder(which, true));
+    ui.on_choose_folder(move || a.choose_folder(true));
     let a = app.clone();
-    ui.on_reset_folder(move |which| a.choose_folder(which, false));
+    ui.on_reset_folder(move || a.choose_folder(false));
     ui.on_open_log_folder(|| {
         let dir = journal::log_dir();
         let _ = std::fs::create_dir_all(&dir);
-        let opener = if cfg!(target_os = "macos") {
-            "open"
-        } else if cfg!(target_os = "windows") {
-            "explorer"
-        } else {
-            "xdg-open"
-        };
-        let _ = std::process::Command::new(opener).arg(&dir).spawn();
+        open_path(&dir);
     });
     let a = app.clone();
     ui.on_group_changed(move |i| {
@@ -4417,6 +4442,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         slint::TimerMode::Repeated,
         std::time::Duration::from_secs(5),
         || with_app(|a| a.poll_voltage()),
+    );
+    let database_timer = slint::Timer::default();
+    database_timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_secs(2),
+        || with_app(|a| a.watch_database()),
     );
     let port_timer = slint::Timer::default();
     port_timer.start(
@@ -4537,18 +4568,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     slint::Timer::single_shot(std::time::Duration::from_millis(50), move || {
         let arg = std::env::args_os().nth(1).map(PathBuf::from);
-        // the folder the user picked, then the app's own places
+        // the app's own places, then the folder picked in an earlier version
         let saved = a.st.borrow().settings.data_dir.clone();
         let dir = arg
             .into_iter()
-            .chain(saved)
             .chain(config::candidate_dirs())
+            .chain(saved)
             .find(|d| config::has_database(d));
         match dir {
-            Some(d) => a.load_database(&d, false),
+            Some(d) => a.load_database(&d),
             None => a.log(
                 3,
-                tr("No ecu.zip found yet. Use “Open…” to pick its folder."),
+                trf(
+                    "No ecu.zip found yet. Copy it to {}",
+                    &[&config::data_folder().display()],
+                ),
             ),
         }
     });
