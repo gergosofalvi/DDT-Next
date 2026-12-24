@@ -4,6 +4,7 @@
 //!   Bluetooth, TCP for WiFi adapters).
 //! * [`elm`]: the ELM327 command set as DDT4All uses it (CAN with manual
 //!   ISO-TP framing, `AT CAF0`), ported from `core/elm/elm.py`.
+//! * [`diag`]: adapter version, voltage and CAN controller status.
 //! * [`session`]: [`DiagSession`], the only way the application sends a
 //!   diagnostic request. It checks every request with the core
 //!   [`ddt_core::SafetyPolicy`] before it reaches the adapter, and records a
@@ -14,6 +15,7 @@
 
 pub mod adapter;
 pub mod ble;
+pub mod diag;
 pub mod elm;
 pub mod isotp;
 pub mod link;

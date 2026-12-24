@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use ddt_core::SafetyMode;
 use ddt_transport::ble::{scan_devices, BleDevice, BleLink};
+use ddt_transport::diag::{self, Diagnostics};
 use ddt_transport::elm::Elm327;
 use ddt_transport::link::{Link, SerialLink, TcpLink};
 use ddt_transport::scan::{scan_can, RawIdent};
@@ -36,12 +37,19 @@ pub enum Cmd {
     },
     Sleep(u64),
     BleScan,
+    /// read the supply voltage
+    Voltage,
+    /// adapter diagnostics, on the open session or on this profile
+    Diagnose(Option<AdapterProfile>),
     Mode(SafetyMode),
     Close,
 }
 
 pub enum Evt {
-    Opened(Result<String, String>),
+    /// (adapter version, port and speed)
+    Opened(Result<(String, String), String>),
+    Voltage(Option<f32>),
+    Diagnosed(Result<Diagnostics, String>),
     Checked {
         ok: bool,
         text: String,
@@ -144,7 +152,7 @@ impl Conn {
                                 Ok(mut s) => {
                                     s.set_mode(mode);
                                     // the port and its speed too: "Auto" found it
-                                    let v = format!("{} ({})", s.version(), s.describe());
+                                    let v = (s.version(), s.describe());
                                     session = Some(s);
                                     send(Evt::Opened(Ok(v)));
                                 }
@@ -238,6 +246,32 @@ impl Conn {
                         }
                         Cmd::BleScan => {
                             send(Evt::BleDevices(scan_devices(8).map_err(|e| e.to_string())))
+                        }
+                        Cmd::Voltage => {
+                            if let Some(s) = session.as_mut() {
+                                let v = s.voltage();
+                                send(Evt::Voltage(v));
+                            }
+                        }
+                        Cmd::Diagnose(p) => {
+                            let r = match (session.as_mut(), p) {
+                                (Some(s), None) => {
+                                    let r = diag::run(s).map_err(|e| e.to_string());
+                                    flush(s);
+                                    r
+                                }
+                                (_, Some(p)) => open_link(&p)
+                                    .and_then(|l| Elm327::connect(l).map_err(|e| e.to_string()))
+                                    .and_then(|elm| {
+                                        let mut s = DiagSession::new(Box::new(elm));
+                                        let r = diag::run(&mut s).map_err(|e| e.to_string());
+                                        s.close();
+                                        flush(&mut s);
+                                        r
+                                    }),
+                                (None, None) => Err("not connected".into()),
+                            };
+                            send(Evt::Diagnosed(r));
                         }
                         Cmd::Sleep(ms) => std::thread::sleep(Duration::from_millis(ms.min(10_000))),
                         Cmd::Mode(m) => {

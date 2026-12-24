@@ -23,6 +23,8 @@ dirs = "7"
 sys-locale = "0.3"
 resvg = "0.50.0"
 base64 = "0.23.1"
+os_info = { version = "3", default-features = false }
+webbrowser = "1"
 
 [build-dependencies]
 slint-build = "1.19"

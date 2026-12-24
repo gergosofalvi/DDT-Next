@@ -233,7 +233,9 @@ impl DiagSession {
     /// that do not touch the bus are allowed here.
     pub fn adapter_info(&mut self, cmd: &str) -> Result<String, SessionError> {
         let up = cmd.trim().to_uppercase();
-        let allowed = ["ATI", "AT@1", "ATRV", "ATDP", "ATDPN", "STI", "STDI"];
+        let allowed = [
+            "ATI", "AT@1", "ATRV", "ATDP", "ATDPN", "ATCS", "STI", "STDI",
+        ];
         if !allowed.contains(&up.as_str()) {
             return Err(SessionError::Malformed);
         }
@@ -244,6 +246,18 @@ impl DiagSession {
         };
         self.push(TraceKind::Received, r.clone());
         Ok(r)
+    }
+
+    /// Supply voltage at the adapter, which is the car's battery voltage.
+    /// Read every few seconds, so it is not traced.
+    pub fn voltage(&mut self) -> Option<f32> {
+        match self.transport.adapter_command("ATRV") {
+            Ok(r) => crate::diag::parse_voltage(&r),
+            Err(e) => {
+                self.seen(e);
+                None
+            }
+        }
     }
 
     pub fn close(&mut self) {

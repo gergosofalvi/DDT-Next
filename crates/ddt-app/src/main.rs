@@ -13,6 +13,7 @@ mod conn;
 mod demo;
 mod i18n;
 mod journal;
+mod report;
 mod shot;
 
 use std::cell::RefCell;
@@ -28,6 +29,7 @@ use ddt_core::{
     Danger, EcuDatabase, EcuFile, EcuIdent, EcuRequest, Protocol, SafetyMode, SafetyPolicy,
     SafetyVerdict,
 };
+use ddt_transport::diag::Diagnostics;
 use ddt_transport::link::{list_serial_ports, PortInfo};
 use ddt_transport::scan::RawIdent;
 use ddt_transport::session::{CanSpeed, SessionError};
@@ -203,6 +205,15 @@ struct State {
     backup_list: Vec<backup::Saved>,
     /// folder of the last backup
     backup_dir: Option<PathBuf>,
+    /// the connected adapter: its own name, version, port and speed
+    adapter_name: String,
+    adapter_version: String,
+    adapter_link: String,
+    voltage: Option<f32>,
+    /// voltage reads in a row without an answer
+    voltage_misses: u32,
+    /// the result shown in the diagnostics dialog
+    diagnostics: Option<Diagnostics>,
     /// shown in the confirmation dialog
     risky: Option<Risky>,
     /// newest lines shown in the backup dialog
@@ -1798,8 +1809,204 @@ impl App {
         } else if st.demo {
             tr("Demo mode – no adapter connected")
         } else {
-            trf("Connected: {}", &[&st.profile.kind.label()])
+            let kind = st.profile.kind.label();
+            let name = st.adapter_name.as_str();
+            join_parts(&[kind, if name == kind { "" } else { name }])
         }));
+        let v = st.voltage.filter(|_| st.connected && !st.demo);
+        ui.set_voltage(ss(v.map(|v| format!("{v:.1} V")).unwrap_or_default()));
+        ui.set_voltage_low(v.is_some_and(low_voltage));
+    }
+
+    /// Every few seconds while a real adapter is connected. It also notices
+    /// an adapter that went away while nothing else was sent.
+    fn poll_voltage(&self) {
+        let ask = {
+            let st = self.st.borrow();
+            st.connected
+                && !st.demo
+                && !st.scanning
+                && (st.pending.is_empty() || st.backup.is_some())
+                // the adapter does not know the command
+                && st.voltage_misses < 3
+        };
+        if ask {
+            self.conn.send(Cmd::Voltage);
+        }
+    }
+
+    // ---------- diagnostics and problem reports ----------
+
+    /// Tools > Adapter diagnostics: the connected adapter, or the one chosen
+    /// in the start dialog.
+    fn diagnose(&self) {
+        let ui = self.ui();
+        let profile = if self.live() {
+            None
+        } else {
+            let p = self.profile_from_ui();
+            if p.kind == AdapterKind::Demo {
+                ui.set_show_diagnostics(true);
+                ui.set_diag_rows(Default::default());
+                ui.set_diag_status(ss(tr("Choose an adapter in the connection window first.")));
+                return;
+            }
+            Some(p)
+        };
+        self.st.borrow_mut().diagnostics = None;
+        ui.set_show_diagnostics(true);
+        ui.set_diag_running(true);
+        ui.set_diag_rows(Default::default());
+        ui.set_diag_status(ss(tr("Asking the adapter…")));
+        self.begin(tr("Adapter diagnostics"));
+        self.conn.send(Cmd::Diagnose(profile));
+    }
+
+    fn show_diagnostics(&self, r: Result<Diagnostics, String>) {
+        let ui = self.ui();
+        ui.set_diag_running(false);
+        match r {
+            Ok(d) => {
+                let rows: Vec<KeyValue> = Self::diag_rows(&d)
+                    .into_iter()
+                    .map(|(k, v)| KeyValue {
+                        key: ss(k),
+                        value: ss(v),
+                    })
+                    .collect();
+                for r in &rows {
+                    self.log(journal::INFO, format!("{}: {}", r.key, r.value));
+                }
+                ui.set_diag_rows(ModelRc::new(VecModel::from(rows)));
+                ui.set_diag_status(ss(""));
+                self.st.borrow_mut().diagnostics = Some(d);
+            }
+            Err(e) => {
+                ui.set_diag_status(ss(format!("✗ {e}")));
+                self.log(journal::ERROR, e);
+            }
+        }
+    }
+
+    fn diag_rows(d: &Diagnostics) -> Vec<(String, String)> {
+        let none = || tr("not reported by this adapter");
+        let voltage = match d.voltage {
+            Some(v) if low_voltage(v) => format!("{v:.1} V  ({})", tr("low")),
+            Some(v) => format!("{v:.1} V"),
+            None => none(),
+        };
+        let can = match &d.can {
+            Some(c) => match c.errors {
+                Some((0, 0)) => format!("{}  ({})", c.raw, tr("no bus errors")),
+                Some((t, r)) => format!(
+                    "{}  ({})",
+                    c.raw,
+                    trf("bus errors: {} sending, {} receiving", &[&t, &r])
+                ),
+                None => c.raw.clone(),
+            },
+            None => none(),
+        };
+        let mut rows = vec![
+            (tr("Port"), d.link.clone()),
+            (tr("Version"), d.version.clone()),
+            (tr("Device"), d.device.clone().unwrap_or_else(none)),
+        ];
+        if let Some(s) = &d.stn {
+            rows.push((tr("Chip"), s.clone()));
+        }
+        rows.extend([
+            (tr("Voltage"), voltage),
+            (tr("Protocol"), d.protocol.clone().unwrap_or_else(none)),
+            (tr("CAN status"), can),
+        ]);
+        rows
+    }
+
+    /// Version, system and adapter, for the export and the GitHub issue.
+    fn facts(&self) -> Vec<(&'static str, String)> {
+        let st = self.st.borrow();
+        let live = st.connected && !st.demo;
+        let d = st.diagnostics.as_ref();
+        let mut v = vec![
+            ("DDT-Next", env!("CARGO_PKG_VERSION").to_string()),
+            ("System", report::os_name()),
+            (
+                "Adapter",
+                if live {
+                    format!("{}, {}", st.profile.kind.label(), st.adapter_name)
+                } else {
+                    "not connected".into()
+                },
+            ),
+        ];
+        if live || d.is_some() {
+            let version = d.map(|d| d.version.as_str()).unwrap_or(&st.adapter_version);
+            let link = d.map(|d| d.link.as_str()).unwrap_or(&st.adapter_link);
+            v.push(("Adapter version", format!("{version} ({link})")));
+        }
+        if let Some(x) = d.and_then(|d| d.voltage).or(st.voltage) {
+            v.push(("Voltage", format!("{x:.1} V")));
+        }
+        if let Some(p) = d.and_then(|d| d.protocol.clone()) {
+            v.push(("Protocol", p));
+        }
+        if let Some(c) = d.and_then(|d| d.can.clone()) {
+            v.push(("CAN status", c.raw));
+        }
+        v
+    }
+
+    /// Save the diagnostics and the log of this session to one text file.
+    fn export_diagnostics(&self) {
+        let name = format!(
+            "ddt-next-diagnostics-{}.txt",
+            chrono::Local::now().format("%Y-%m-%d_%H-%M-%S")
+        );
+        let Some(file) = rfd::FileDialog::new()
+            .set_title(tr("Save diagnostics"))
+            .set_file_name(name)
+            .save_file()
+        else {
+            return;
+        };
+        let mut text = String::from("DDT-Next adapter diagnostics\n\n");
+        for (k, v) in self.facts() {
+            text.push_str(&format!("{k}: {v}\n"));
+        }
+        text.push_str("\n--- log of this session ---\n");
+        let log = self.journal.borrow().path().cloned();
+        if let Some(p) = log {
+            text.push_str(&report::file_tail(&p, 5 * 1024 * 1024));
+        }
+        match std::fs::write(&file, text) {
+            Ok(()) => self.log(
+                journal::OK,
+                trf("Diagnostics saved: {}", &[&file.display()]),
+            ),
+            Err(e) => self.log(journal::ERROR, format!("{}: {e}", file.display())),
+        }
+    }
+
+    /// Help > Report a problem: a prefilled GitHub issue in the browser.
+    fn report_problem(&self) {
+        let log = self
+            .journal
+            .borrow()
+            .path()
+            .map(|p| report::file_tail(p, 64 * 1024))
+            .unwrap_or_default();
+        let home = std::env::var_os("HOME")
+            .or_else(|| std::env::var_os("USERPROFILE"))
+            .map(PathBuf::from);
+        let url = report::issue_url(&self.facts(), &log, home.as_deref());
+        match webbrowser::open(&url) {
+            Ok(()) => self.log(
+                journal::INFO,
+                tr("The report opened in the browser. Check it, nothing is sent until you submit it."),
+            ),
+            Err(e) => self.log(journal::ERROR, format!("{}/issues: {e}", report::REPOSITORY)),
+        }
     }
 
     /// Start (or restart) the session from the start dialog.
@@ -2120,10 +2327,35 @@ impl App {
     fn pump(&self) {
         while let Ok(ev) = self.conn.rx.try_recv() {
             match ev {
-                Evt::Opened(Ok(version)) => {
+                Evt::Opened(Ok((version, link))) => {
                     let demo = {
                         let mut st = self.st.borrow_mut();
                         st.connected = true;
+                        // what the adapter calls itself: its Bluetooth or USB
+                        // name, else the ELM version
+                        let port = st.profile.port.clone();
+                        let kind = st.profile.kind;
+                        let name = if kind.uses_ble() {
+                            st.ble_devices
+                                .iter()
+                                .find(|d| d.id == port)
+                                .map(|d| d.name.clone())
+                        } else if kind.uses_serial() {
+                            st.all_ports
+                                .iter()
+                                .find(|p| p.path == port)
+                                .map(|p| p.hint.clone())
+                        } else {
+                            None
+                        };
+                        st.adapter_name = name
+                            .filter(|n| !n.is_empty())
+                            .unwrap_or_else(|| version.clone());
+                        st.adapter_version = version.clone();
+                        st.adapter_link = link.clone();
+                        st.voltage = None;
+                        st.voltage_misses = 0;
+                        st.diagnostics = None;
                         st.demo
                     };
                     self.update_connection_text();
@@ -2137,8 +2369,12 @@ impl App {
                             tr("Demo mode: nothing is sent to a vehicle. Values come from the database's default replies."),
                         );
                     } else {
-                        self.log(journal::OK, trf("Adapter ready: {}", &[&version]));
+                        self.log(
+                            journal::OK,
+                            trf("Adapter ready: {}", &[&format!("{version} ({link})")]),
+                        );
                         self.remember_ble_device();
+                        self.conn.send(Cmd::Voltage);
                         // re-read the open ECU from the car
                         let open = self.st.borrow().open.as_ref().map(|o| o.entry);
                         if let Some(e) = open {
@@ -2178,6 +2414,28 @@ impl App {
                         trf("Connection check: {}", &[&text]),
                     );
                 }
+                Evt::Voltage(v) => {
+                    let was_low = {
+                        let mut st = self.st.borrow_mut();
+                        if v.is_none() {
+                            st.voltage_misses += 1;
+                        } else {
+                            st.voltage_misses = 0;
+                        }
+                        std::mem::replace(&mut st.voltage, v).is_some_and(low_voltage)
+                    };
+                    if let Some(v) = v.filter(|v| low_voltage(*v) && !was_low) {
+                        self.log(
+                            journal::ERROR,
+                            trf(
+                                "Low battery voltage: {} V. Connect a charger before you go on.",
+                                &[&format!("{v:.1}")],
+                            ),
+                        );
+                    }
+                    self.update_connection_text();
+                }
+                Evt::Diagnosed(r) => self.show_diagnostics(r),
                 Evt::Trace(lines) => {
                     let mut j = self.journal.borrow_mut();
                     for t in &lines {
@@ -3520,6 +3778,11 @@ fn open_path(dir: &Path) {
     let _ = std::process::Command::new(opener).arg(dir).spawn();
 }
 
+/// Under this the car's battery is weak: writing gets risky.
+fn low_voltage(v: f32) -> bool {
+    v < 12.0
+}
+
 fn vin_crc(vin: &str) -> String {
     let mut crc: u16 = 0xFFFF;
     for b in vin.trim().to_uppercase().bytes() {
@@ -3638,6 +3901,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             backup_view: None,
             backup_list: Vec::new(),
             backup_dir: None,
+            adapter_name: String::new(),
+            adapter_version: String::new(),
+            adapter_link: String::new(),
+            voltage: None,
+            voltage_misses: 0,
+            diagnostics: None,
             risky: None,
             backup_feed: Default::default(),
         }),
@@ -3894,6 +4163,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map(|p| p.path.clone());
         a.show_ports(current);
     });
+    let a = app.clone();
+    ui.on_diagnose(move || a.diagnose());
+    let a = app.clone();
+    ui.on_export_diagnostics(move || a.export_diagnostics());
+    let a = app.clone();
+    ui.on_report_problem(move || a.report_problem());
+    let voltage_timer = slint::Timer::default();
+    voltage_timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_secs(5),
+        || with_app(|a| a.poll_voltage()),
+    );
     let port_timer = slint::Timer::default();
     port_timer.start(
         slint::TimerMode::Repeated,
