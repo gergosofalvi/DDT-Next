@@ -45,7 +45,10 @@ Windows and Linux builds are produced for every release but have had less testin
   (`22`, `21`, `1A`, `19`, `17`, `18`, `12`, `23`, tester present, and only the default or
   extended diagnostic session). Writing, DTC clearing, routines, resets, security access and
   programming sessions are refused in the communication layer and written to the log.
-  Expert mode must be switched on deliberately to write.
+  Expert mode must be switched on deliberately to write. Requests that can seriously damage a
+  module (manufacturer resets, programming, memory writes) need their own confirmation even then.
+- **Backup before the first write**: when a module has no backup yet, the app offers to make one
+  before it sends a change.
 - **Changed values in red**: the value that will be written is highlighted against the value read.
 - **Fields without an answer in orange**: you see at once which values the ECU did not return.
 - **ECU scan** (CAN): exact matches in green, approximate matches in yellow, hand-added ECUs in
@@ -58,7 +61,12 @@ Windows and Linux builds are produced for every release but have had less testin
 - **Requests tab**: every request of the ECU, with editable input values.
 - **Adapters**: ELM327-compatible adapters over USB, classic Bluetooth and Wi-Fi, Vlinker FS,
   Vlinker MC+ (Bluetooth LE), OBDLink SX/EX and FTDI-based USB cables. The last Bluetooth LE
-  device is remembered, so it reconnects without a new search.
+  device is remembered, so it reconnects without a new search. USB speeds up to 2000000 baud are
+  found automatically, and an adapter plugged in later shows up by itself.
+- **Adapter status**: type, name and battery voltage in the top bar, with a warning below 12 V, and
+  a diagnostics window whose result can be exported together with the log.
+- **Updates and problem reports**: the app looks for new releases and can install them, and opens a
+  prefilled GitHub issue (VINs masked) when something goes wrong.
 - **Logs**: one log file per session with everything sent and received, a detailed scan log,
   and size-based retention (500 MB in total, the oldest files go first).
 - **Demo mode** with plausible values everywhere and simulated writes that sometimes fail, so you
@@ -78,7 +86,8 @@ Planned: KWP2000 / ISO 9141 ECUs, a DTC dialog, backup restore, plugins and more
 
 Start the app, accept the disclaimer and pick your adapter (or **Demo mode** to try it without a
 car). Connection profiles keep the adapter, port, the vehicle and its modules. Open the folder that
-contains your `ecu.zip` with **File → Open database…**.
+contains your `ecu.zip` with **File → Open database…**, or put `ecu.zip` (and `projects.json` for
+vehicle names) next to the app or into a `resources` folder there: it is then found by itself.
 
 <p align="center">
   <img src="docs/media/start-dark.png" width="49%" alt="Start dialog, dark theme">

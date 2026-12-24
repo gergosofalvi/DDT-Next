@@ -160,6 +160,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from the changelog
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          awk -v h="## $version" '$0 == h {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md
       - uses: actions/download-artifact@v4
         with:
           path: out
@@ -170,5 +176,6 @@ jobs:
         with:
           name: DDT-Next ${{ github.ref_name }}
           prerelease: ${{ contains(github.ref_name, '-') }}
+          body_path: notes.md
           generate_release_notes: true
           files: out/*

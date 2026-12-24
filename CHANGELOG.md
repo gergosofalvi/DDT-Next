@@ -1,0 +1,45 @@
+# Changelog
+
+## 0.5.0
+
+Many of these changes come from the first detailed tester feedback. Thank you
+[@KarelSvo](https://github.com/KarelSvo) for the suggestions, the ideas and the
+warning about requests that can reset a module
+([#1](https://github.com/gergosofalvi/DDT-Next/issues/1))!
+
+### Connection
+
+- **Auto speed**: USB adapters are tried at 38400, 115200, 500000, 1000000 and
+  2000000 baud. The speeds can still be set by hand, now up to 2000000.
+- The port list shows only ports that can be an adapter. Modems, GPS receivers
+  and system ports are hidden; "Show all serial ports" brings them back.
+- An adapter plugged in after the start shows up in the list by itself.
+- Bluetooth LE: the search and the connection are retried, and late answers no
+  longer mix with the next one.
+- A lost adapter (unplugged, out of range) is noticed and reported.
+- The top bar shows the type, the name and the voltage of the connected
+  adapter. The voltage flashes red when it is below 12 V.
+- **Adapter diagnostics**: version, voltage, protocol and CAN status, with an
+  export that includes the log of the session.
+
+### Safety
+
+- `22` requests shorter than 3 bytes reset some modules to the factory state.
+  They no longer count as reads: read-only mode blocks them and a backup leaves
+  them out.
+- Requests that can seriously damage a module (manufacturer resets such as
+  `11 40`, short `22` requests, programming mode, software download, memory
+  writes, erase) need their own confirmation every time, in expert mode too.
+- Before the first write to a module that has no backup, the app offers to make
+  one, then goes on with the change.
+
+### Application
+
+- `ecu.zip` and `projects.json` are found by themselves next to the app or in
+  its `resources` folder.
+- Vehicles are listed alphabetically by name.
+- **Updates**: the app looks for a new release and can install it. The download
+  is checked against the checksums of the release.
+- **Report a problem** opens a prefilled GitHub issue with the version, system,
+  adapter and the end of the log. VINs are masked, and nothing is sent before
+  you submit it.
