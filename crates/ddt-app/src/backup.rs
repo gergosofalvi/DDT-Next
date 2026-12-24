@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use ddt_core::{EcuFile, SafetyPolicy, SafetyVerdict};
+use ddt_core::{Danger, EcuFile, SafetyPolicy, SafetyVerdict};
 
 /// Services a backup may send: read data, read identification, read DTCs.
 /// Session control (10), tester present (3E) and clear DTC (14) are left out
@@ -61,6 +61,13 @@ pub fn plan(file: &EcuFile) -> Plan {
                 continue;
             }
         };
+        if SafetyPolicy::danger_hex(&stream) == Some(Danger::ShortRead) {
+            p.skipped.push((
+                r.name.clone(),
+                format!("{stream}: a 22 request shorter than 3 bytes can reset the ECU"),
+            ));
+            continue;
+        }
         if !allowed(&stream) {
             let sid = service_of(&stream)
                 .map(|s| format!("{s:02X}"))
@@ -477,6 +484,24 @@ mod tests {
         );
         assert!(b.failed.contains("Read VIN"));
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn short_22_requests_are_left_out() {
+        for ok in ["22 F1 90", "21 80", "1A 80", "19 02 FF"] {
+            assert!(allowed(ok), "{ok}");
+        }
+        for bad in ["22", "22 01", "22 F1", "11 40", "2E F1 90 00"] {
+            assert!(!allowed(bad), "{bad}");
+        }
+        let json = br#"{"ecuname":"BCM","data":{"A":{"bitscount":8}},"requests":[
+            {"name":"Reset","sentbytes":"2201","receivebyte_dataitems":{"A":{"firstbyte":1}}},
+            {"name":"Read","sentbytes":"220100","receivebyte_dataitems":{"A":{"firstbyte":4}}}]}"#;
+        let p = plan(&EcuFile::from_json(json).unwrap());
+        assert_eq!(p.reads.len(), 1);
+        assert_eq!(p.reads[0].request, "Read");
+        assert_eq!(p.skipped.len(), 1);
+        assert!(p.skipped[0].1.contains("shorter than 3 bytes"));
     }
 
     #[test]

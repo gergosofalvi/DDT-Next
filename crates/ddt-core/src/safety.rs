@@ -19,6 +19,23 @@ pub const SAFE_SERVICES: [u8; 10] = [0x10, 0x12, 0x17, 0x18, 0x19, 0x1A, 0x21, 0
 /// uses. Programming (0x02, 0x85) and any other session are refused.
 pub const SAFE_SESSIONS: [u8; 5] = [0x01, 0x03, 0x81, 0x83, 0xC0];
 
+/// Shortest real ReadDataByIdentifier request: 22 and a two-byte identifier.
+/// Some body control modules take a two-byte `22 xx` as "back to the factory
+/// state" and lose their configuration, so it never counts as a read.
+pub const MIN_READ_BY_ID_LEN: usize = 3;
+
+/// Requests that can wipe a module. Even expert mode sends them only after
+/// the user confirmed that single request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Danger {
+    /// `22` with less than a two-byte identifier.
+    ShortRead,
+    /// `11` with a manufacturer-specific reset type (0x40 and up), such as
+    /// `11 40`, which clears the configuration of some modules.
+    /// The standard resets (01, 02, 03) are not in here.
+    VendorReset,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum SafetyMode {
     /// Default. Only read services leave the application.
@@ -64,29 +81,57 @@ impl SafetyPolicy {
         {
             return SafetyVerdict::Malformed;
         }
-        let sid = u8::from_str_radix(&compact[..2], 16).expect("hex");
-        let sub = compact
-            .get(2..4)
-            .and_then(|h| u8::from_str_radix(h, 16).ok());
+        let bytes = hex_bytes(&compact);
         match self.mode {
             SafetyMode::Expert => SafetyVerdict::Allowed,
-            SafetyMode::ReadOnly if Self::is_read_request(sid, sub) => SafetyVerdict::Allowed,
-            SafetyMode::ReadOnly => SafetyVerdict::Blocked { service: sid },
+            SafetyMode::ReadOnly if Self::is_read_request(&bytes) => SafetyVerdict::Allowed,
+            SafetyMode::ReadOnly => SafetyVerdict::Blocked { service: bytes[0] },
         }
     }
 
-    /// A request that only reads: a safe service, and for 0x10 a safe session.
-    pub fn is_read_request(sid: u8, sub: Option<u8>) -> bool {
-        match sid {
-            0x10 => sub.is_some_and(|s| SAFE_SESSIONS.contains(&s)),
-            _ => Self::is_safe_service(sid),
+    /// A request that only reads: a safe service, for 0x10 a safe session,
+    /// and for 0x22 a complete identifier.
+    pub fn is_read_request(request: &[u8]) -> bool {
+        match request {
+            [] => false,
+            [0x10, rest @ ..] => rest.first().is_some_and(|s| SAFE_SESSIONS.contains(s)),
+            [0x22, ..] => request.len() >= MIN_READ_BY_ID_LEN,
+            [sid, ..] => Self::is_safe_service(*sid),
         }
+    }
+
+    /// Does this request need its own confirmation, whatever the mode?
+    pub fn danger(request: &[u8]) -> Option<Danger> {
+        match request {
+            [0x22, ..] if request.len() < MIN_READ_BY_ID_LEN => Some(Danger::ShortRead),
+            // bit 7 only asks the ECU not to answer
+            [0x11, kind, ..] if kind & 0x7F >= 0x40 => Some(Danger::VendorReset),
+            _ => None,
+        }
+    }
+
+    /// Same as [`Self::danger`], for a request given as hex text.
+    pub fn danger_hex(request_hex: &str) -> Option<Danger> {
+        let compact: String = request_hex.chars().filter(|c| !c.is_whitespace()).collect();
+        Self::danger(&hex_bytes(&compact))
     }
 
     /// Same as [`Self::is_read_request`], for a request given as hex text.
     pub fn is_read_hex(request_hex: &str) -> bool {
         Self::read_only().check(request_hex) == SafetyVerdict::Allowed
     }
+}
+
+/// Bytes of hex text without spaces; stops at the first invalid pair.
+fn hex_bytes(compact: &str) -> Vec<u8> {
+    (0..compact.len())
+        .step_by(2)
+        .map_while(|i| {
+            compact
+                .get(i..i + 2)
+                .and_then(|h| u8::from_str_radix(h, 16).ok())
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -140,6 +185,32 @@ mod tests {
         }
         assert_eq!(p.check("2"), SafetyVerdict::Malformed);
         assert_eq!(p.check("zz"), SafetyVerdict::Malformed);
+    }
+    #[test]
+    fn short_read_by_id_is_not_a_read() {
+        let p = SafetyPolicy::read_only();
+        for bad in ["22", "22F1", "22 01"] {
+            assert_eq!(
+                p.check(bad),
+                SafetyVerdict::Blocked { service: 0x22 },
+                "{bad}"
+            );
+            assert_eq!(SafetyPolicy::danger_hex(bad), Some(Danger::ShortRead));
+        }
+        assert_eq!(p.check("22F190"), SafetyVerdict::Allowed);
+        assert_eq!(SafetyPolicy::danger_hex("22 F1 90"), None);
+        // a one-byte identifier is normal for 21 and 1A
+        assert_eq!(p.check("2180"), SafetyVerdict::Allowed);
+        assert_eq!(SafetyPolicy::danger_hex("2180"), None);
+    }
+    #[test]
+    fn vendor_reset_needs_confirmation() {
+        for bad in ["1140", "11 40", "11C0", "115F"] {
+            assert_eq!(SafetyPolicy::danger_hex(bad), Some(Danger::VendorReset));
+        }
+        for ok in ["11", "1101", "1102", "1103", "1181", "2EF19040", "", "zz"] {
+            assert_eq!(SafetyPolicy::danger_hex(ok), None, "{ok}");
+        }
     }
     #[test]
     fn expert_allows_all() {

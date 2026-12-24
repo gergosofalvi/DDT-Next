@@ -31,6 +31,8 @@ pub enum Cmd {
     Request {
         tag: u64,
         bytes: Vec<u8>,
+        /// the user confirmed this very request (see `SafetyPolicy::danger`)
+        confirmed: bool,
     },
     Sleep(u64),
     BleScan,
@@ -211,10 +213,18 @@ impl Conn {
                                 flush(s);
                             }
                         }
-                        Cmd::Request { tag, bytes } => {
+                        Cmd::Request {
+                            tag,
+                            bytes,
+                            confirmed,
+                        } => {
                             let result = match session.as_mut() {
                                 Some(s) => {
-                                    let r = s.request(&bytes);
+                                    let r = if confirmed {
+                                        s.request_confirmed(&bytes)
+                                    } else {
+                                        s.request(&bytes)
+                                    };
                                     flush(s);
                                     r
                                 }

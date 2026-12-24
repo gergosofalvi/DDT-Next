@@ -547,6 +547,12 @@ export component AppWindow inherits Window {
     in-out property <bool> show-quit-confirm: false;
     callback confirm-quit();
 
+    // a request that can wipe the module: asked every time, in expert mode too
+    in-out property <bool> show-risky: false;
+    in-out property <bool> risky-accepted: false;
+    in property <string> risky-requests;
+    callback risky-answer(bool);
+
     public function ask-expert() { confirm.show(); }
     public function apply-theme() {
         Palette.color-scheme = Theme.dark ? ColorScheme.dark : ColorScheme.light;
@@ -1218,6 +1224,35 @@ export component AppWindow inherits Window {
                     Button { text: @tr("Cancel"); clicked => { root.expert-mode = false; root.expert-changed(false); confirm.close(); } }
                     Button { text: @tr("Enable"); primary: true; clicked => { root.expert-mode = true; root.expert-changed(true); confirm.close(); } }
                 }
+            }
+        }
+    }
+
+    // ---------- a request that can wipe the module ----------
+    if root.show-risky: Dialog {
+        card-width: 560px; card-height: 400px;
+        VerticalLayout {
+            padding: 20px; spacing: 12px;
+            Text { text: @tr("This can wipe the module"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.danger; }
+            Text { wrap: word-wrap; color: Theme.text; text: @tr("The request below can clear the configuration of the control unit or put it back to its factory state. The car may not start afterwards. Make a backup first."); }
+            Rectangle {
+                vertical-stretch: 1;
+                background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.danger;
+                ScrollView {
+                    content-width: self.visible-width;
+                    content-height: rrt.preferred-height + 20px;
+                    rrt := Text {
+                        x: 10px; y: 10px; width: parent.visible-width - 20px;
+                        text: root.risky-requests; wrap: word-wrap; color: Theme.text;
+                        font-family: "Menlo"; font-size: 12 * Theme.ts;
+                    }
+                }
+            }
+            CheckBox { text: @tr("I have a backup and I want to send this request"); checked <=> root.risky-accepted; }
+            HorizontalLayout {
+                alignment: end; spacing: 10px;
+                Button { text: @tr("Cancel"); clicked => { root.risky-answer(false); } }
+                Button { text: @tr("Send"); enabled: root.risky-accepted; clicked => { root.risky-answer(true); } }
             }
         }
     }

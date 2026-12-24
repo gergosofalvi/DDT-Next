@@ -25,7 +25,8 @@ use ddt_core::layout::{parse_color, Field, Layout, Screen};
 use ddt_core::vehicles::VehicleCatalog;
 use ddt_core::IdentMatch;
 use ddt_core::{
-    EcuDatabase, EcuFile, EcuIdent, EcuRequest, Protocol, SafetyMode, SafetyPolicy, SafetyVerdict,
+    Danger, EcuDatabase, EcuFile, EcuIdent, EcuRequest, Protocol, SafetyMode, SafetyPolicy,
+    SafetyVerdict,
 };
 use ddt_transport::link::{list_serial_ports, PortInfo};
 use ddt_transport::scan::RawIdent;
@@ -119,6 +120,16 @@ struct BackupRun {
     waiting: bool,
 }
 
+/// An action that waits for the user's confirmation, because it sends a
+/// request that can wipe the module.
+#[derive(Clone, Copy)]
+enum Risky {
+    /// a button of the screen (item index)
+    Button(usize),
+    /// "Send" on the Requests tab (request index)
+    Request(usize),
+}
+
 /// What a canvas item refers to.
 enum ItemRef {
     Label,
@@ -187,6 +198,8 @@ struct State {
     backup_list: Vec<backup::Saved>,
     /// folder of the last backup
     backup_dir: Option<PathBuf>,
+    /// shown in the confirmation dialog
+    risky: Option<Risky>,
     /// newest lines shown in the backup dialog
     backup_feed: std::collections::VecDeque<String>,
 }
@@ -1134,7 +1147,7 @@ impl App {
         self.ui().set_focus_info(ss(info));
     }
 
-    fn button_clicked(&self, index: usize) {
+    fn button_clicked(&self, index: usize, confirmed: bool) {
         let (steps, messages, name) = {
             let st = self.st.borrow();
             let Some(o) = st.open.as_ref() else { return };
@@ -1156,23 +1169,24 @@ impl App {
                 b.text.clone(),
             )
         };
+        if !confirmed {
+            // ask before the first step, so the sequence is sent whole or not at all
+            let risky: Vec<String> = steps
+                .iter()
+                .filter_map(|(r, _)| self.risky_request(r, &self.screen_inputs(r)))
+                .collect();
+            if !risky.is_empty() {
+                self.ask_risky(Risky::Button(index), &risky);
+                return;
+            }
+        }
         self.begin(trf("Button “{}”: {} request(s)", &[&name, &steps.len()]));
         for m in messages {
             self.log(0, format!("  ℹ {m}"));
         }
         for (req, delay) in steps {
             // inputs of this screen that belong to the request
-            let inputs: Vec<(String, String)> = {
-                let st = self.st.borrow();
-                let o = st.open.as_ref().unwrap();
-                let si = o.screen.unwrap();
-                o.layout.screens[si]
-                    .inputs
-                    .iter()
-                    .filter(|i| i.request == req)
-                    .filter_map(|i| o.inputs.get(&i.text).map(|v| (i.text.clone(), v.clone())))
-                    .collect()
-            };
+            let inputs = self.screen_inputs(&req);
             for (k, v) in &inputs {
                 self.log(journal::INFO, format!("{req}: {k} = {v}"));
             }
@@ -1184,20 +1198,106 @@ impl App {
                     }
                 }
             }
-            self.simulate_request(&req, &inputs);
+            self.run_request(&req, &inputs, false, confirmed);
         }
+        self.render_screen();
+    }
+
+    /// Values typed on the current screen that belong to a request.
+    fn screen_inputs(&self, request: &str) -> Vec<(String, String)> {
+        let st = self.st.borrow();
+        let Some(o) = st.open.as_ref() else {
+            return Vec::new();
+        };
+        let Some(si) = o.screen else {
+            return Vec::new();
+        };
+        o.layout.screens[si]
+            .inputs
+            .iter()
+            .filter(|i| i.request == request)
+            .filter_map(|i| o.inputs.get(&i.text).map(|v| (i.text.clone(), v.clone())))
+            .collect()
+    }
+
+    /// "name  [bytes]" when this request would be sent now and can wipe the
+    /// module; None when it is harmless, or blocked anyway.
+    fn risky_request(&self, name: &str, inputs: &[(String, String)]) -> Option<String> {
+        let st = self.st.borrow();
+        if st.backup_view.is_some() {
+            return None;
+        }
+        let o = st.open.as_ref()?;
+        let req = o.file.request(name)?;
+        let pairs: Vec<(&str, &str)> = inputs
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        let stream = o.file.build_request_stream(req, &pairs).ok()?.join(" ");
+        if st.policy.check(&stream) != SafetyVerdict::Allowed {
+            return None;
+        }
+        let why = match SafetyPolicy::danger_hex(&stream)? {
+            Danger::VendorReset => tr("manufacturer reset, can clear the configuration"),
+            Danger::ShortRead => tr("incomplete read, resets some modules to factory state"),
+        };
+        Some(format!("{name}  [{stream}]\n{why}"))
+    }
+
+    fn ask_risky(&self, action: Risky, requests: &[String]) {
+        self.st.borrow_mut().risky = Some(action);
+        let ui = self.ui();
+        ui.set_risky_requests(ss(requests.join("\n\n")));
+        ui.set_risky_accepted(false);
+        ui.set_show_risky(true);
+    }
+
+    /// The answer of the confirmation dialog.
+    fn risky_answer(&self, send: bool) {
+        self.ui().set_show_risky(false);
+        let action = self.st.borrow_mut().risky.take();
+        match action {
+            Some(Risky::Button(i)) if send => self.button_clicked(i, true),
+            Some(Risky::Request(i)) if send => self.send_request(i, true),
+            _ => self.log(journal::INFO, tr("Cancelled, nothing was sent.")),
+        }
+    }
+
+    /// "Send" on the Requests tab.
+    fn send_request(&self, index: usize, confirmed: bool) {
+        let name = self
+            .st
+            .borrow()
+            .open
+            .as_ref()
+            .and_then(|o| o.file.requests.get(index).map(|r| r.name.clone()));
+        let Some(n) = name else { return };
+        let (inputs, changes) = self.request_inputs(index);
+        if !confirmed {
+            if let Some(r) = self.risky_request(&n, &inputs) {
+                self.ask_risky(Risky::Request(index), &[r]);
+                return;
+            }
+        }
+        self.begin(trf("Manual request {}", &[&n]));
+        for c in changes {
+            self.log(journal::INFO, format!("  ✎ {c}"));
+        }
+        self.run_request(&n, &inputs, true, confirmed);
+        self.refresh_request_detail();
         self.render_screen();
     }
 
     /// Build a request, check it against the safety policy, then "send" it
     /// to the simulated ECU (its default reply).
     fn simulate_request(&self, name: &str, inputs: &[(String, String)]) {
-        self.run_request(name, inputs, false)
+        self.run_request(name, inputs, false, false)
     }
 
     /// Like [`simulate_request`]; `manual` marks a request sent from the
-    /// Requests tab. With an adapter the request goes to the ECU.
-    fn run_request(&self, name: &str, inputs: &[(String, String)], manual: bool) {
+    /// Requests tab, `confirmed` one the user confirmed in the dialog for
+    /// risky requests. With an adapter the request goes to the ECU.
+    fn run_request(&self, name: &str, inputs: &[(String, String)], manual: bool, confirmed: bool) {
         let outcome = {
             let st = self.st.borrow();
             let Some(o) = st.open.as_ref() else { return };
@@ -1256,6 +1356,17 @@ impl App {
                     );
                     return;
                 }
+                // e.g. a screen that sends it by itself when it opens
+                if !confirmed && SafetyPolicy::danger_hex(&stream).is_some() {
+                    self.log(
+                        journal::BLOCKED,
+                        trf(
+                            "  ⛔ {} [{}] not sent: it can wipe the module and needs its own confirmation",
+                            &[&name, &stream],
+                        ),
+                    );
+                    return;
+                }
                 if self.live() {
                     let Some(bytes) = ddt_transport::parse_hex(&stream) else {
                         return;
@@ -1272,7 +1383,11 @@ impl App {
                         },
                     );
                     drop(st);
-                    self.conn.send(Cmd::Request { tag, bytes });
+                    self.conn.send(Cmd::Request {
+                        tag,
+                        bytes,
+                        confirmed,
+                    });
                     return;
                 }
                 let is_write = !SafetyPolicy::is_read_hex(&stream);
@@ -1367,7 +1482,11 @@ impl App {
         st.next_tag += 1;
         let tag = st.next_tag;
         drop(st);
-        self.conn.send(Cmd::Request { tag, bytes });
+        self.conn.send(Cmd::Request {
+            tag,
+            bytes,
+            confirmed: false,
+        });
     }
 
     fn profile_from_ui(&self) -> AdapterProfile {
@@ -2611,7 +2730,11 @@ impl App {
                 },
             );
             drop(st);
-            self.conn.send(Cmd::Request { tag, bytes });
+            self.conn.send(Cmd::Request {
+                tag,
+                bytes,
+                confirmed: false,
+            });
             return;
         }
         // demo: the default reply of the database
@@ -3422,6 +3545,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             backup_view: None,
             backup_list: Vec::new(),
             backup_dir: None,
+            risky: None,
             backup_feed: Default::default(),
         }),
         journal: RefCell::new(journal),
@@ -3491,7 +3615,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     });
     let a = app.clone();
-    ui.on_button_clicked(move |i| a.button_clicked(i as usize));
+    ui.on_button_clicked(move |i| a.button_clicked(i as usize, false));
     let a = app.clone();
     ui.on_input_changed(move |i, v| a.input_changed(i as usize, v.to_string()));
     let a = app.clone();
@@ -3506,23 +3630,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     ui.on_request_input_changed(move |row, v| a.request_input_changed(row as usize, v.to_string()));
     let a = app.clone();
-    ui.on_send_request(move |i| {
-        let name =
-            a.st.borrow()
-                .open
-                .as_ref()
-                .and_then(|o| o.file.requests.get(i as usize).map(|r| r.name.clone()));
-        if let Some(n) = name {
-            a.begin(trf("Manual request {}", &[&n]));
-            let (inputs, changes) = a.request_inputs(i as usize);
-            for c in changes {
-                a.log(journal::INFO, format!("  ✎ {c}"));
-            }
-            a.run_request(&n, &inputs, true);
-            a.refresh_request_detail();
-            a.render_screen();
-        }
-    });
+    ui.on_send_request(move |i| a.send_request(i as usize, false));
+    let a = app.clone();
+    ui.on_risky_answer(move |send| a.risky_answer(send));
     let a = app.clone();
     ui.on_data_selected(move |i| a.data_selected(i as usize));
     let a = app.clone();

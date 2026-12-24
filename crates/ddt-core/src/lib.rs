@@ -21,4 +21,4 @@ pub use codec::CodecError;
 pub use database::{DatabaseError, EcuDatabase, IdentMatch};
 pub use ident::{EcuIdent, Protocol};
 pub use model::{DataItem, EcuData, EcuDevice, EcuFile, EcuRequest, Endian};
-pub use safety::{SafetyMode, SafetyPolicy, SafetyVerdict};
+pub use safety::{Danger, SafetyMode, SafetyPolicy, SafetyVerdict};

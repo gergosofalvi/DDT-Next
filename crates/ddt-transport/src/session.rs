@@ -30,6 +30,9 @@ pub enum SessionError {
     /// The safety policy refused the request; nothing was sent.
     #[error("blocked by read-only mode (service {service:02X})")]
     Blocked { service: u8 },
+    /// The request can wipe the module and was not confirmed; nothing was sent.
+    #[error("not sent: this request can wipe the module and needs its own confirmation")]
+    Unconfirmed,
     #[error("malformed request")]
     Malformed,
     #[error(transparent)]
@@ -146,8 +149,19 @@ impl DiagSession {
     }
 
     /// Send a request. Refused without touching the adapter unless the policy
-    /// allows it.
+    /// allows it. Requests that can wipe a module ([`SafetyPolicy::danger`])
+    /// are refused here in every mode, see [`request_confirmed`](Self::request_confirmed).
     pub fn request(&mut self, request: &[u8]) -> Result<Vec<u8>, SessionError> {
+        self.send(request, false)
+    }
+
+    /// Like [`request`](Self::request), for a request the user confirmed one
+    /// by one. Read-only mode still applies.
+    pub fn request_confirmed(&mut self, request: &[u8]) -> Result<Vec<u8>, SessionError> {
+        self.send(request, true)
+    }
+
+    fn send(&mut self, request: &[u8], confirmed: bool) -> Result<Vec<u8>, SessionError> {
         let hex = hex_spaced(request);
         match self.policy.check(&hex) {
             SafetyVerdict::Allowed => {}
@@ -159,6 +173,10 @@ impl DiagSession {
                 self.push(TraceKind::Error, format!("malformed: {hex}"));
                 return Err(SessionError::Malformed);
             }
+        }
+        if !confirmed && SafetyPolicy::danger(request).is_some() {
+            self.push(TraceKind::Blocked, hex);
+            return Err(SessionError::Unconfirmed);
         }
         self.push(TraceKind::Sent, hex);
         match self.transport.exchange(request) {
@@ -248,20 +266,39 @@ mod tests {
         assert!(s.request(&[0x22, 0xF1, 0x90]).is_ok());
         for w in [0x2E, 0x31, 0x3B, 0x14, 0x27, 0x34, 0x11] {
             let r = s.request(&[w, 0x01, 0x02]);
-            if ddt_core::SafetyPolicy::is_read_request(w, Some(0x01)) {
+            if ddt_core::SafetyPolicy::is_read_request(&[w, 0x01, 0x02]) {
                 assert!(r.is_ok());
             } else {
                 assert_eq!(r, Err(SessionError::Blocked { service: w }));
             }
         }
         let seen = sent.lock().unwrap().clone();
-        assert!(seen
-            .iter()
-            .all(|r| SafetyPolicy::is_read_request(r[0], r.get(1).copied())));
+        assert!(seen.iter().all(|r| SafetyPolicy::is_read_request(r)));
         assert!(!seen.iter().any(|r| r[0] == 0x14));
         s.set_mode(SafetyMode::Expert);
         assert!(s.request(&[0x2E, 0xF1, 0x90, 0x00]).is_ok());
         assert_eq!(sent.lock().unwrap().last().unwrap()[0], 0x2E);
+    }
+
+    #[test]
+    fn wiping_requests_need_their_own_confirmation() {
+        let sent = Arc::new(Mutex::new(Vec::new()));
+        let mut s = DiagSession::new(Box::new(Spy(sent.clone())));
+        // read-only mode: a confirmation changes nothing
+        for r in [[0x11, 0x40], [0x22, 0x01]] {
+            assert_eq!(
+                s.request_confirmed(&r),
+                Err(SessionError::Blocked { service: r[0] })
+            );
+        }
+        s.set_mode(SafetyMode::Expert);
+        for r in [[0x11, 0x40], [0x22, 0x01]] {
+            assert_eq!(s.request(&r), Err(SessionError::Unconfirmed));
+        }
+        assert!(sent.lock().unwrap().is_empty());
+        assert!(s.request_confirmed(&[0x11, 0x40]).is_ok());
+        assert!(s.request(&[0x11, 0x01]).is_ok());
+        assert_eq!(sent.lock().unwrap().len(), 2);
     }
 
     #[test]
