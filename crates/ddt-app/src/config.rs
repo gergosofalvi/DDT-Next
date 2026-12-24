@@ -29,6 +29,9 @@ pub struct Settings {
     /// Settings: where log files go (None: Documents/DDT4All/logs)
     #[serde(default)]
     pub log_dir: Option<PathBuf>,
+    /// Settings: do not look for a new version at start
+    #[serde(default)]
+    pub no_update_check: bool,
     /// BLE adapters: the device that connected last, by adapter kind
     #[serde(default)]
     pub ble_devices: std::collections::BTreeMap<String, BleDevice>,

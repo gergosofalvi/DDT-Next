@@ -565,6 +565,19 @@ export component AppWindow inherits Window {
     in-out property <bool> show-quit-confirm: false;
     callback confirm-quit();
 
+    // updates
+    in-out property <bool> show-update: false;
+    in property <bool> update-busy;
+    in property <string> update-version;      // "" = none found
+    in property <string> update-notes;
+    in property <string> update-status;
+    in property <float> update-progress;
+    in property <bool> update-installable;
+    in property <bool> auto-update-check: true;
+    callback check-updates();
+    callback install-update();
+    callback open-release-page();
+    callback auto-update-check-changed(bool);
     // supply voltage of the connected adapter ("" = unknown)
     in property <string> voltage;
     in property <bool> voltage-low;
@@ -643,6 +656,7 @@ export component AppWindow inherits Window {
         }
         Menu {
             title: @tr("Help");
+            MenuItem { title: @tr("Check for updates…"); activated => { root.check-updates(); } }
             MenuItem { title: @tr("Report a problem…"); activated => { root.report-problem(); } }
             MenuSeparator { }
             MenuItem { title: @tr("About DDT-Next"); activated => { root.show-about = true; } }
@@ -667,6 +681,12 @@ export component AppWindow inherits Window {
                     }
                 }
                 Rectangle { horizontal-stretch: 1; }
+                if root.update-version != "": Rectangle {
+                    y: 13px; height: 28px; width: ubt.preferred-width + 24px;
+                    border-radius: 14px; background: uba.has-hover ? #2f9e6e : #2f9e6eaa;
+                    ubt := Text { text: @tr("Update: {}", root.update-version); color: white; font-size: 12 * Theme.ts; font-weight: 700; }
+                    uba := TouchArea { clicked => { root.show-update = true; } mouse-cursor: pointer; }
+                }
                 // connection status
                 Rectangle {
                     y: 13px; height: 28px; width: min(ct.preferred-width, 420px) + 34px;
@@ -1511,6 +1531,10 @@ export component AppWindow inherits Window {
                 spacing: 10px;
                 alignment: end;
                 Text { text: root.disclaimer-accepted ? "" : @tr("Accept the statement above to continue."); color: Theme.danger; vertical-alignment: center; font-size: 12 * Theme.ts; horizontal-stretch: 1; }
+                if root.update-version != "": Button {
+                    text: @tr("Update: {}", root.update-version);
+                    clicked => { root.show-update = true; }
+                }
                 if root.connected: Button {
                     text: @tr("Close");
                     clicked => { root.show-start = false; }
@@ -1571,6 +1595,35 @@ export component AppWindow inherits Window {
         }
     }
 
+    // ---------- update ----------
+    if root.show-update: Dialog {
+        card-width: 600px; card-height: 440px;
+        VerticalLayout {
+            padding: 20px; spacing: 10px;
+            Text { text: root.update-version != "" ? @tr("New version: {}", root.update-version) : @tr("Updates"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+            Text { text: @tr("Installed version: {}", root.app-version); color: Theme.muted; font-size: 12 * Theme.ts; }
+            Text { text: root.update-status; color: Theme.text; wrap: word-wrap; }
+            if root.update-busy: ProgressIndicator { height: 6px; indeterminate: root.update-progress <= 0; progress: root.update-progress; }
+            Rectangle {
+                vertical-stretch: 1;
+                visible: root.update-version != "";
+                background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+                ScrollView {
+                    content-width: self.visible-width;
+                    content-height: unt.preferred-height + 20px;
+                    unt := Text { x: 10px; y: 10px; width: parent.visible-width - 20px; text: root.update-notes; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts; }
+                }
+            }
+            HorizontalLayout {
+                spacing: 10px;
+                Button { text: @tr("Release page"); clicked => { root.open-release-page(); } }
+                Rectangle { horizontal-stretch: 1; }
+                if root.update-version != "" && root.update-installable: Button { text: @tr("Install and restart"); primary: true; enabled: !root.update-busy; clicked => { root.install-update(); } }
+                Button { text: @tr("Close"); clicked => { root.show-update = false; } }
+            }
+        }
+    }
+
     // ---------- adapter diagnostics ----------
     if root.show-diagnostics: Dialog {
         card-width: 640px; card-height: 440px;
@@ -1614,7 +1667,7 @@ export component AppWindow inherits Window {
     }
     // ---------- settings ----------
     if root.show-settings: Dialog {
-        card-width: 640px; card-height: 330px;
+        card-width: 640px; card-height: 370px;
         VerticalLayout {
             padding: 20px; spacing: 12px;
             Text { text: @tr("Settings"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
@@ -1641,6 +1694,7 @@ export component AppWindow inherits Window {
                 }
             }
             Text { text: @tr("New log entries go to the new log folder at once. Existing backups and logs stay where they are."); color: Theme.muted; wrap: word-wrap; font-size: 11.5 * Theme.ts; }
+            CheckBox { text: @tr("Look for a new version at start"); checked: root.auto-update-check; toggled => { root.auto-update-check-changed(self.checked); } }
             Rectangle { vertical-stretch: 1; }
             HorizontalLayout { alignment: end; Button { text: @tr("Close"); clicked => { root.show-settings = false; } } }
         }

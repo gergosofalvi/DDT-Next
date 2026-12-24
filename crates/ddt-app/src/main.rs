@@ -15,6 +15,7 @@ mod i18n;
 mod journal;
 mod report;
 mod shot;
+mod update;
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -212,6 +213,8 @@ struct State {
     voltage: Option<f32>,
     /// voltage reads in a row without an answer
     voltage_misses: u32,
+    /// a newer version, once found
+    update: Option<update::Update>,
     /// the result shown in the diagnostics dialog
     diagnostics: Option<Diagnostics>,
     /// shown in the confirmation dialog
@@ -1835,6 +1838,112 @@ impl App {
         }
     }
 
+    // ---------- updates ----------
+
+    /// Look for a newer version. `asked`: from the menu, so say what came out
+    /// of it; at start only a found update is shown.
+    fn check_updates(&self, asked: bool) {
+        let ui = self.ui();
+        if ui.get_update_busy() {
+            ui.set_show_update(asked || ui.get_show_update());
+            return;
+        }
+        ui.set_update_busy(true);
+        ui.set_update_status(ss(tr("Looking for a new version…")));
+        if asked {
+            ui.set_show_update(true);
+        }
+        std::thread::spawn(move || {
+            let r = update::check();
+            let _ =
+                slint::invoke_from_event_loop(move || with_app(|a| a.updates_checked(r, asked)));
+        });
+    }
+
+    fn updates_checked(&self, r: Result<Option<update::Update>, String>, asked: bool) {
+        let ui = self.ui();
+        ui.set_update_busy(false);
+        match r {
+            Ok(Some(u)) => {
+                self.log(
+                    journal::INFO,
+                    trf("New version available: {}", &[&u.version]),
+                );
+                ui.set_update_version(ss(u.version.to_string()));
+                ui.set_update_notes(ss(&u.notes));
+                ui.set_update_installable(u.installable());
+                ui.set_update_status(ss(if u.installable() {
+                    tr("The app downloads and checks the new version, then restarts.")
+                } else {
+                    tr("This copy cannot update itself. Download the new version from the release page.")
+                }));
+                self.st.borrow_mut().update = Some(u);
+            }
+            Ok(None) => {
+                ui.set_update_version(ss(""));
+                ui.set_update_status(ss(tr("You have the newest version.")));
+            }
+            Err(e) => {
+                ui.set_update_status(ss(trf("Could not look for updates: {}", &[&e])));
+                if asked {
+                    self.log(journal::ERROR, trf("Could not look for updates: {}", &[&e]));
+                }
+            }
+        }
+    }
+
+    fn install_update(&self) {
+        let ui = self.ui();
+        if self.busy() {
+            ui.set_update_status(ss(tr("Disconnect from the vehicle first.")));
+            return;
+        }
+        let Some(u) = self.st.borrow().update.clone() else {
+            return;
+        };
+        ui.set_update_busy(true);
+        ui.set_update_progress(0.0);
+        ui.set_update_status(ss(trf("Downloading {}…", &[&u.version])));
+        self.log(journal::INFO, trf("Downloading {}…", &[&u.version]));
+        std::thread::spawn(move || {
+            let shown = std::cell::Cell::new(0.0f32);
+            let r = update::install(&u, &|p| {
+                if p - shown.get() >= 0.01 {
+                    shown.set(p);
+                    let _ = slint::invoke_from_event_loop(move || {
+                        with_app(|a| a.ui().set_update_progress(p))
+                    });
+                }
+            });
+            let _ = slint::invoke_from_event_loop(move || with_app(|a| a.update_installed(r)));
+        });
+    }
+
+    /// Start the new version (or its setup program) and quit.
+    fn update_installed(&self, r: Result<std::process::Command, String>) {
+        let started = r.and_then(|mut c| c.spawn().map(|_| ()).map_err(|e| e.to_string()));
+        match started {
+            Ok(()) => {
+                self.log(journal::OK, tr("Update installed, restarting…"));
+                self.request_quit(true);
+            }
+            Err(e) => {
+                let ui = self.ui();
+                ui.set_update_busy(false);
+                ui.set_update_status(ss(trf("Update failed: {}", &[&e])));
+                self.log(journal::ERROR, trf("Update failed: {}", &[&e]));
+            }
+        }
+    }
+
+    fn open_release_page(&self) {
+        let page = self.st.borrow().update.as_ref().map(|u| u.page.clone());
+        let url = page.unwrap_or_else(|| format!("{}/releases", report::REPOSITORY));
+        if let Err(e) = webbrowser::open(&url) {
+            self.log(journal::ERROR, format!("{url}: {e}"));
+        }
+    }
+
     // ---------- diagnostics and problem reports ----------
 
     /// Tools > Adapter diagnostics: the connected adapter, or the one chosen
@@ -1929,7 +2038,7 @@ impl App {
         let live = st.connected && !st.demo;
         let d = st.diagnostics.as_ref();
         let mut v = vec![
-            ("DDT-Next", env!("CARGO_PKG_VERSION").to_string()),
+            ("DDT-Next", update::VERSION.to_string()),
             ("System", report::os_name()),
             (
                 "Adapter",
@@ -3279,7 +3388,7 @@ impl App {
                 .into(),
                 started: run.started.format("%Y-%m-%d %H:%M:%S").to_string(),
                 finished: finished.format("%Y-%m-%d %H:%M:%S").to_string(),
-                application: format!("DDT-Next {}", env!("CARGO_PKG_VERSION")),
+                application: format!("DDT-Next {}", update::VERSION),
             };
             let mut parts: Vec<&str> = Vec::new();
             if st.demo {
@@ -3831,7 +3940,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let settings = config::Settings::load();
     config::set_folders(settings.backup_dir.clone(), settings.log_dir.clone());
     Theme::get(&ui).set_dark(settings.dark);
-    ui.set_app_version(ss(env!("CARGO_PKG_VERSION")));
+    ui.set_app_version(ss(update::VERSION));
     if let Some(f) = settings.text_scale {
         Theme::get(&ui).set_text_scale(f.clamp(0.8, 2.0));
     }
@@ -3906,6 +4015,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             adapter_link: String::new(),
             voltage: None,
             voltage_misses: 0,
+            update: None,
             diagnostics: None,
             risky: None,
             backup_feed: Default::default(),
@@ -4169,6 +4279,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.on_export_diagnostics(move || a.export_diagnostics());
     let a = app.clone();
     ui.on_report_problem(move || a.report_problem());
+    let a = app.clone();
+    ui.on_check_updates(move || a.check_updates(true));
+    let a = app.clone();
+    ui.on_install_update(move || a.install_update());
+    let a = app.clone();
+    ui.on_open_release_page(move || a.open_release_page());
+    let look = !app.st.borrow().settings.no_update_check;
+    ui.set_auto_update_check(look);
+    let a = app.clone();
+    ui.on_auto_update_check_changed(move |on| {
+        let mut st = a.st.borrow_mut();
+        st.settings.no_update_check = !on;
+        st.settings.save();
+    });
+    if look {
+        later(1500, |a| a.check_updates(false));
+    }
     let voltage_timer = slint::Timer::default();
     voltage_timer.start(
         slint::TimerMode::Repeated,

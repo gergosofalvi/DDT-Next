@@ -71,7 +71,7 @@ impl Journal {
         };
         j.write_raw(&format!(
             "# DDT-Next {} - session started {}\n",
-            env!("CARGO_PKG_VERSION"),
+            crate::update::VERSION,
             now.format("%Y-%m-%d %H:%M:%S %:z")
         ));
         if removed > 0 {
@@ -104,7 +104,7 @@ impl Journal {
         let _ = std::fs::create_dir_all(&dir);
         self.part = 0;
         self.next_part();
-        let v = env!("CARGO_PKG_VERSION");
+        let v = crate::update::VERSION;
         self.write_raw(&format!("# DDT-Next {v} - log continued here\n"));
     }
 
