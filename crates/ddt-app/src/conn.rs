@@ -15,7 +15,7 @@ use ddt_transport::link::{Link, SerialLink, TcpLink};
 use ddt_transport::scan::{scan_can, RawIdent};
 use ddt_transport::session::{CanSpeed, DiagSession, SessionError};
 use ddt_transport::sim::SimTransport;
-use ddt_transport::{AdapterKind, AdapterProfile, Trace};
+use ddt_transport::{AdapterKind, AdapterProfile, Trace, BAUD_AUTO};
 
 pub enum Cmd {
     Open(AdapterProfile),
@@ -81,13 +81,12 @@ fn open_link(p: &AdapterProfile) -> Result<Box<dyn Link>, String> {
         if p.port.is_empty() {
             return Err("no serial port selected".into());
         }
-        let baud = if p.baud == 0 {
-            p.kind.default_baud()
+        let link = if p.baud == BAUD_AUTO {
+            SerialLink::open_auto(&p.port, &p.kind.auto_bauds()).map(|(l, _)| l)
         } else {
-            p.baud
+            SerialLink::open(&p.port, p.baud)
         };
-        SerialLink::open(&p.port, baud)
-            .map(|l| Box::new(l) as Box<dyn Link>)
+        link.map(|l| Box::new(l) as Box<dyn Link>)
             .map_err(|e| e.to_string())
     } else if p.kind.uses_ble() {
         BleLink::open(&p.port)
@@ -142,7 +141,8 @@ impl Conn {
                             match opened {
                                 Ok(mut s) => {
                                     s.set_mode(mode);
-                                    let v = s.version();
+                                    // the port and its speed too: "Auto" found it
+                                    let v = format!("{} ({})", s.version(), s.describe());
                                     session = Some(s);
                                     send(Evt::Opened(Ok(v)));
                                 }
@@ -155,7 +155,7 @@ impl Conn {
                             match r {
                                 Ok(elm) => {
                                     let mut s = DiagSession::new(Box::new(elm));
-                                    let mut parts = vec![s.version()];
+                                    let mut parts = vec![s.version(), s.describe()];
                                     if let Ok(v) = s.adapter_info("AT@1") {
                                         if !v.is_empty() && !v.contains('?') {
                                             parts.push(v);

@@ -31,7 +31,7 @@ use ddt_core::{
 use ddt_transport::link::{list_serial_ports, PortInfo};
 use ddt_transport::scan::RawIdent;
 use ddt_transport::session::{CanSpeed, SessionError};
-use ddt_transport::{AdapterKind, AdapterProfile};
+use ddt_transport::{AdapterKind, AdapterProfile, BAUD_AUTO};
 use i18n::{tr, trf};
 use journal::Journal;
 use slint::{Color, Image, Model, ModelRc, Rgba8Pixel, SharedPixelBuffer, SharedString, VecModel};
@@ -182,7 +182,12 @@ struct State {
     /// the open session is the demo bus
     demo: bool,
     profile: AdapterProfile,
+    /// the serial ports offered in the start dialog
     ports: Vec<PortInfo>,
+    /// every serial port of the system, as last listed
+    all_ports: Vec<PortInfo>,
+    /// the port list is being read in the background
+    listing_ports: bool,
     ble_devices: Vec<ddt_transport::ble::BleDevice>,
     pending: HashMap<u64, Pending>,
     next_tag: u64,
@@ -1513,7 +1518,7 @@ impl App {
             .get_bauds()
             .row_data(ui.get_baud_index().max(0) as usize)
             .and_then(|b| b.parse().ok())
-            .unwrap_or(kind.default_baud());
+            .unwrap_or(BAUD_AUTO);
         AdapterProfile {
             name: ui.get_profile_name().to_string(),
             kind,
@@ -1639,8 +1644,75 @@ impl App {
             return;
         }
         let ports = list_serial_ports();
+        self.st.borrow_mut().all_ports = ports;
+        self.show_ports(None);
+    }
+
+    /// While the start dialog is open: list the ports again in the
+    /// background, so an adapter plugged in later shows up by itself.
+    fn watch_ports(&self) {
         let ui = self.ui();
-        let want = self.st.borrow().profile.port.clone();
+        let serial = AdapterKind::ALL
+            .get(ui.get_adapter_index().max(0) as usize)
+            .is_some_and(|k| k.uses_serial());
+        if !ui.get_show_start() || ui.get_checking() || !serial {
+            return;
+        }
+        if std::mem::replace(&mut self.st.borrow_mut().listing_ports, true) {
+            return;
+        }
+        std::thread::spawn(|| {
+            let ports = list_serial_ports();
+            let _ = slint::invoke_from_event_loop(move || with_app(|a| a.ports_listed(ports)));
+        });
+    }
+
+    fn ports_listed(&self, ports: Vec<PortInfo>) {
+        let selected = {
+            let mut st = self.st.borrow_mut();
+            st.listing_ports = false;
+            if st.all_ports == ports {
+                return;
+            }
+            // the profile's own port was plugged in: take it, otherwise
+            // leave the user's selection alone
+            let want = &st.profile.port;
+            let arrived = ports.iter().any(|p| p.path == *want)
+                && !st.all_ports.iter().any(|p| p.path == *want);
+            let current = st
+                .ports
+                .get(self.ui().get_port_index().max(0) as usize)
+                .map(|p| p.path.clone());
+            st.all_ports = ports;
+            current.filter(|_| !arrived)
+        };
+        self.show_ports(selected);
+    }
+
+    /// Fill the port box: the ports that can be the chosen kind of adapter,
+    /// or all of them. `selected` stays selected, else the profile's port.
+    fn show_ports(&self, selected: Option<String>) {
+        let ui = self.ui();
+        let kind = AdapterKind::ALL
+            .get(ui.get_adapter_index().max(0) as usize)
+            .copied()
+            .unwrap_or_default();
+        if !kind.uses_serial() {
+            return;
+        }
+        let all = ui.get_show_all_ports();
+        let saved = self.st.borrow().profile.port.clone();
+        let ports: Vec<PortInfo> = self
+            .st
+            .borrow()
+            .all_ports
+            .iter()
+            .filter(|p| all || p.fits(kind) || p.path == saved)
+            .cloned()
+            .collect();
+        let want = selected
+            .filter(|s| ports.iter().any(|p| p.path == *s))
+            .unwrap_or(saved);
         let rows: Vec<SharedString> = ports
             .iter()
             .map(|p| {
@@ -1654,7 +1726,7 @@ impl App {
         let idx = ports.iter().position(|p| p.path == want).unwrap_or(0);
         if rows.is_empty() {
             ui.set_ports(ModelRc::new(VecModel::from(vec![ss(tr(
-                "no serial port found",
+                "no adapter found, plug it in",
             ))])));
         } else {
             ui.set_ports(ModelRc::new(VecModel::from(rows)));
@@ -1691,15 +1763,7 @@ impl App {
     fn adapter_changed(&self, index: usize) {
         let kind = AdapterKind::ALL.get(index).copied().unwrap_or_default();
         let ui = self.ui();
-        let bi = (0..ui.get_bauds().row_count())
-            .find(|i| {
-                ui.get_bauds()
-                    .row_data(*i)
-                    .map(|b| b.as_str() == kind.default_baud().to_string())
-                    == Some(true)
-            })
-            .unwrap_or(0);
-        ui.set_baud_index(bi as i32);
+        ui.set_baud_index(0); // Auto
         ui.set_check_result(ss(""));
         if kind.uses_serial() {
             self.refresh_ports();
@@ -3535,6 +3599,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             demo: true,
             profile: AdapterProfile::demo(),
             ports: Vec::new(),
+            all_ports: Vec::new(),
+            listing_ports: false,
             ble_devices: Vec::new(),
             pending: HashMap::new(),
             next_tag: 0,
@@ -3792,6 +3858,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.on_adapter_changed(move |i| a.adapter_changed(i as usize));
     let a = app.clone();
     ui.on_refresh_ports(move || a.refresh_ports_with(true));
+    let a = app.clone();
+    ui.on_show_all_ports_changed(move || {
+        let current =
+            a.st.borrow()
+                .ports
+                .get(a.ui().get_port_index().max(0) as usize)
+                .map(|p| p.path.clone());
+        a.show_ports(current);
+    });
+    let port_timer = slint::Timer::default();
+    port_timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_millis(1500),
+        || with_app(|a| a.watch_ports()),
+    );
     let a = app.clone();
     ui.on_profile_selected(move |i| {
         let p =

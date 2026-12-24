@@ -422,7 +422,7 @@ export component AppWindow inherits Window {
     in property <[string]> ports;
     in-out property <int> port-index: 0;
     in-out property <string> wifi-address: "192.168.0.10:35000";
-    in property <[string]> bauds: ["38400", "57600", "115200", "230400", "500000"];
+    in property <[string]> bauds: ["Auto", "38400", "57600", "115200", "230400", "500000", "1000000", "2000000"];
     in-out property <int> baud-index: 0;
     in property <[string]> profiles;
     in-out property <int> profile-index: -1;
@@ -536,6 +536,8 @@ export component AppWindow inherits Window {
     callback theme-changed(bool);
     callback adapter-changed(int);
     callback refresh-ports();
+    in-out property <bool> show-all-ports: false;
+    callback show-all-ports-changed();
     callback profile-selected(int);
     callback save-profile();
     callback delete-profile();
@@ -1424,6 +1426,12 @@ export component AppWindow inherits Window {
                 Button { text: @tr("Refresh"); clicked => { root.refresh-ports(); } }
                 if root.adapter-index != 5: Text { text: @tr("Speed"); color: Theme.muted; vertical-alignment: center; }
                 if root.adapter-index != 5: ComboBox { width: 110px; model: root.bauds; current-index <=> root.baud-index; }
+            }
+            if root.adapter-index > 0 && root.adapter-index != 3 && root.adapter-index != 5: HorizontalLayout {
+                spacing: 8px;
+                Rectangle { width: 70px; }
+                CheckBox { text: @tr("Show all serial ports"); checked <=> root.show-all-ports; toggled => { root.show-all-ports-changed(); } }
+                Text { text: @tr("The list updates by itself when you plug an adapter in."); color: Theme.muted; font-size: 11 * Theme.ts; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
             }
             if root.adapter-index == 3: HorizontalLayout {
                 spacing: 8px;

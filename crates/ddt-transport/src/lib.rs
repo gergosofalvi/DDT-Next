@@ -22,7 +22,7 @@ pub mod scan;
 pub mod session;
 pub mod sim;
 
-pub use adapter::{AdapterKind, AdapterProfile};
+pub use adapter::{AdapterKind, AdapterProfile, BAUD_AUTO};
 pub use session::{DiagSession, SessionError, Trace, TraceKind, Transport, TransportError};
 
 /// Format bytes as upper-case spaced hex ("22 F1 90").

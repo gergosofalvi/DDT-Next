@@ -2,6 +2,13 @@
 
 use serde::{Deserialize, Serialize};
 
+/// Speeds that ELM327-type adapters use, tried in this order by "Auto"
+/// (after the adapter's usual one).
+pub const BAUD_RATES: [u32; 5] = [38400, 115200, 500000, 1000000, 2000000];
+
+/// [`AdapterProfile::baud`] value for "find the speed when connecting".
+pub const BAUD_AUTO: u32 = 0;
+
 /// The adapters the user can pick. All of them speak the ELM327 command set;
 /// they differ in how the bytes travel and in their default speed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -76,6 +83,14 @@ impl AdapterKind {
         self == AdapterKind::VlinkerMc
     }
 
+    /// The speeds "Auto" tries, the most likely one first.
+    pub fn auto_bauds(self) -> Vec<u32> {
+        let first = self.default_baud();
+        std::iter::once(first)
+            .chain(BAUD_RATES.into_iter().filter(|b| *b != first))
+            .collect()
+    }
+
     pub fn default_baud(self) -> u32 {
         match self {
             AdapterKind::VlinkerFs | AdapterKind::ObdLink => 115200,
@@ -92,6 +107,7 @@ pub struct AdapterProfile {
     /// Serial port path (USB / Bluetooth) or "host:port" (WiFi).
     #[serde(default)]
     pub port: String,
+    /// Serial speed, or [`BAUD_AUTO`].
     #[serde(default)]
     pub baud: u32,
 }
@@ -110,6 +126,16 @@ impl AdapterProfile {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn auto_tries_every_speed_once() {
+        for k in AdapterKind::ALL {
+            let mut b = k.auto_bauds();
+            assert_eq!(b[0], k.default_baud());
+            b.sort();
+            assert_eq!(b, BAUD_RATES);
+        }
+    }
 
     #[test]
     fn old_ble_profiles_load_as_vlinker_mc() {
