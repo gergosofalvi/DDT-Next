@@ -13,6 +13,38 @@ pub struct Vehicle {
     pub code: String,
 }
 
+/// First words in `projects.json` that are not a brand: factory test and
+/// training entries.
+const NOT_A_BRAND: [&str; 3] = ["contrôle", "controle", "ddt_training"];
+
+impl Vehicle {
+    /// The brand, which is the first word of a name like "Brand Model [X1]".
+    /// None when the vehicle has no name, or a name without a brand.
+    pub fn brand(&self) -> Option<&str> {
+        let (brand, model) = self.name.split_once(' ')?;
+        let known = !model.starts_with('[')
+            && brand.chars().any(char::is_alphabetic)
+            && !NOT_A_BRAND.contains(&brand.to_lowercase().as_str());
+        known.then_some(brand)
+    }
+
+    /// The name without the brand.
+    pub fn model(&self) -> &str {
+        match self.brand() {
+            Some(b) => self.name[b.len()..].trim_start(),
+            None => &self.name,
+        }
+    }
+}
+
+/// Is this a project code? The database also has placeholders like "#TEXT".
+pub fn is_project_code(code: &str) -> bool {
+    !code.is_empty()
+        && code
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+}
+
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct VehicleCatalog {
     #[serde(default)]
@@ -113,6 +145,18 @@ impl VehicleCatalog {
             .sort_by_cached_key(|v| (v.name.to_lowercase(), v.code.clone()));
     }
 
+    /// The brands in the list with the number of their vehicles, by name.
+    /// Vehicles without a known brand are counted under None, at the end.
+    pub fn brands(&self) -> Vec<(Option<&str>, usize)> {
+        let mut found: BTreeMap<(bool, String), (Option<&str>, usize)> = BTreeMap::new();
+        for v in &self.vehicles {
+            let brand = v.brand();
+            let key = (brand.is_none(), brand.unwrap_or_default().to_lowercase());
+            found.entry(key).or_insert((brand, 0)).1 += 1;
+        }
+        found.into_values().collect()
+    }
+
     pub fn group_name(&self, addr: &str) -> Option<&str> {
         self.groups.get(addr).map(|(s, _)| s.as_str())
     }
@@ -174,5 +218,40 @@ mod name_tests {
         c.sort_by_name();
         let names: Vec<&str> = c.vehicles.iter().map(|v| v.name.as_str()).collect();
         assert_eq!(names, ["alpha [B2]", "Beta 2 [C3]", "X9", "Zeta [A1]"]);
+    }
+
+    #[test]
+    fn vehicles_are_grouped_by_brand() {
+        let mut c = VehicleCatalog::from_json(
+            br#"{"vehicles":[{"code":"A1","name":"[A1] - Zeta One"},{"code":"X9","name":"X9"},
+                {"code":"B2","name":"[B2] - Acme Van / Bus"},{"code":"C3","name":"[C3] - Acme Two"},
+                {"code":"D4","name":"[D4] - Ddt_Training Bench"},{"code":"E5","name":"[E5] - Solo"}]}"#,
+        )
+        .unwrap();
+        c.sort_by_name();
+        assert_eq!(
+            c.brands(),
+            [(Some("Acme"), 2), (Some("Zeta"), 1), (None, 3)]
+        );
+        let models: Vec<&str> = c.vehicles.iter().map(Vehicle::model).collect();
+        assert_eq!(
+            models,
+            [
+                "Two [C3]",
+                "Van / Bus [B2]",
+                "Ddt_Training Bench [D4]",
+                "Solo [E5]",
+                "X9",
+                "One [A1]"
+            ]
+        );
+    }
+
+    #[test]
+    fn placeholders_are_not_project_codes() {
+        assert!(is_project_code("X79PH2"));
+        assert!(is_project_code("XCOP_C1A"));
+        assert!(!is_project_code("#TEXT"));
+        assert!(!is_project_code(""));
     }
 }
