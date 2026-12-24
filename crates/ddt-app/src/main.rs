@@ -265,7 +265,9 @@ impl App {
 
     // ---------- database ----------
 
-    fn load_database(&self, dir: &Path) {
+    /// `chosen`: the user picked this folder, so it is remembered. A folder
+    /// found by itself is searched for again at the next start.
+    fn load_database(&self, dir: &Path, chosen: bool) {
         let ui = self.ui();
         ui.set_db_summary(ss(tr("Loading database…")));
         match EcuDatabase::load_dir(dir) {
@@ -276,8 +278,10 @@ impl App {
                     st.db = Some(Rc::new(db));
                     st.data_dir = Some(dir.to_path_buf());
                     st.open = None;
-                    st.settings.data_dir = Some(dir.to_path_buf());
-                    st.settings.save();
+                    if chosen {
+                        st.settings.data_dir = Some(dir.to_path_buf());
+                        st.settings.save();
+                    }
                 }
                 self.log(
                     4,
@@ -300,8 +304,8 @@ impl App {
     /// The vehicle list comes from the loaded database itself: one entry per
     /// project code its ECU files name. Nothing about vehicles is built into
     /// the app. Names appear only when the user's own names list (DDT4All's
-    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip and knows
-    /// at least one of those codes; otherwise only the codes are shown.
+    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip or next to
+    /// the app and knows at least one of those codes; otherwise only the codes are shown.
     fn apply_vehicle_names(&self, dir: &Path) {
         let mut st = self.st.borrow_mut();
         let keep = st
@@ -322,17 +326,20 @@ impl App {
                 code,
             })
             .collect();
+        'search: for d in std::iter::once(dir.to_path_buf()).chain(config::candidate_dirs()) {
+            for f in ["vehicles.json", "projects.json", "vehicles/projects.json"] {
+                if let Ok(b) = std::fs::read(d.join(f)) {
+                    if st.catalog.apply_names(&b) > 0 {
+                        break 'search;
+                    }
+                }
+            }
+        }
+        st.catalog.sort_by_name();
         st.vehicle = keep.and_then(|c| {
             let c = c.to_uppercase();
             st.catalog.vehicles.iter().position(|v| v.code == c)
         });
-        for f in ["vehicles.json", "projects.json", "vehicles/projects.json"] {
-            if let Ok(b) = std::fs::read(dir.join(f)) {
-                if st.catalog.apply_names(&b) > 0 {
-                    break;
-                }
-            }
-        }
     }
 
     fn rebuild_entries(&self) {
@@ -3646,7 +3653,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             dlg = dlg.set_directory(s);
         }
         if let Some(dir) = dlg.pick_folder() {
-            a.load_database(&dir);
+            a.load_database(&dir, true);
         }
     });
     let a = app.clone();
@@ -3986,14 +3993,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     slint::Timer::single_shot(std::time::Duration::from_millis(50), move || {
         let arg = std::env::args_os().nth(1).map(PathBuf::from);
+        // the folder the user picked, then the app's own places
         let saved = a.st.borrow().settings.data_dir.clone();
         let dir = arg
             .into_iter()
             .chain(saved)
             .chain(config::candidate_dirs())
-            .find(|d| d.join("ecu.zip").is_file() || d.join("json").is_dir());
+            .find(|d| config::has_database(d));
         match dir {
-            Some(d) => a.load_database(&d),
+            Some(d) => a.load_database(&d, false),
             None => a.log(
                 3,
                 tr("No ecu.zip found yet. Use “Open…” to pick its folder."),

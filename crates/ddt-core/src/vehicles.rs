@@ -95,6 +95,24 @@ impl VehicleCatalog {
         n
     }
 
+    /// Sort the vehicles by name. Names from `projects.json` start with the
+    /// project code ("[X1] - Model"), which would sort by code: the code is
+    /// moved behind the name ("Model [X1]").
+    pub fn sort_by_name(&mut self) {
+        for v in &mut self.vehicles {
+            let moved = v
+                .name
+                .strip_prefix('[')
+                .and_then(|r| r.split_once("] - "))
+                .map(|(code, name)| format!("{} [{code}]", name.trim()));
+            if let Some(name) = moved {
+                v.name = name;
+            }
+        }
+        self.vehicles
+            .sort_by_cached_key(|v| (v.name.to_lowercase(), v.code.clone()));
+    }
+
     pub fn group_name(&self, addr: &str) -> Option<&str> {
         self.groups.get(addr).map(|(s, _)| s.as_str())
     }
@@ -144,5 +162,17 @@ mod name_tests {
         assert_eq!(n, 1);
         assert_eq!(c.vehicles[0].name, "[X1] - Model One");
         assert_eq!(c.vehicles[1].name, "X2");
+    }
+
+    #[test]
+    fn vehicles_are_sorted_by_name() {
+        let mut c = VehicleCatalog::from_json(
+            br#"{"vehicles":[{"code":"A1","name":"[A1] - Zeta"},{"code":"X9","name":"X9"},
+                {"code":"B2","name":"[B2] - alpha"},{"code":"C3","name":"[C3] - Beta 2"}]}"#,
+        )
+        .unwrap();
+        c.sort_by_name();
+        let names: Vec<&str> = c.vehicles.iter().map(|v| v.name.as_str()).collect();
+        assert_eq!(names, ["alpha [B2]", "Beta 2 [C3]", "X9", "Zeta [A1]"]);
     }
 }

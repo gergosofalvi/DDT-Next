@@ -1,6 +1,6 @@
 //! Settings kept between runs (~/Library/Application Support/DDT4All/settings.json on macOS).
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
@@ -143,19 +143,41 @@ impl Settings {
     }
 }
 
-/// Where to look for ecu.zip when nothing was chosen yet.
+/// Does this folder hold an ECU database?
+pub fn has_database(dir: &Path) -> bool {
+    dir.join("ecu.zip").is_file() || dir.join("json").is_dir()
+}
+
+/// Folders that belong to the app: next to the program (on macOS also next
+/// to DDT-Next.app, on Linux next to the AppImage), and `resources` in there.
+fn app_dirs(exe: Option<&Path>, appimage: Option<&Path>) -> Vec<PathBuf> {
+    let mut v = Vec::new();
+    let near = appimage
+        .and_then(Path::parent)
+        .into_iter()
+        .chain(exe.into_iter().flat_map(|e| e.ancestors().skip(1).take(4)));
+    for dir in near {
+        v.push(dir.to_path_buf());
+        v.push(dir.join("resources"));
+        v.push(dir.join("Resources"));
+        // started from a source checkout (target/release)
+        v.push(dir.join("crates/ddt-app/resources"));
+    }
+    v
+}
+
+/// Where to look for ecu.zip and projects.json when nothing was chosen yet.
 pub fn candidate_dirs() -> Vec<PathBuf> {
     let mut v = Vec::new();
     if let Some(d) = std::env::var_os("DDT_NEXT_DATA") {
         v.push(PathBuf::from(d));
     }
-    if let Ok(exe) = std::env::current_exe() {
-        // next to the binary, and next to DDT-Next.app on macOS
-        for anc in exe.ancestors().skip(1).take(4) {
-            v.push(anc.to_path_buf());
-        }
-    }
+    v.extend(app_dirs(
+        std::env::current_exe().ok().as_deref(),
+        std::env::var_os("APPIMAGE").map(PathBuf::from).as_deref(),
+    ));
     if let Ok(cwd) = std::env::current_dir() {
+        v.push(cwd.join("resources"));
         v.push(cwd);
     }
     if let Some(home) = dirs::home_dir() {
@@ -171,4 +193,30 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
         }
     }
     v
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn looks_next_to_the_app_and_in_resources() {
+        let has = |v: &[PathBuf], p: &str| v.iter().any(|d| d == Path::new(p));
+        let v = app_dirs(Some(Path::new("/src/target/release/ddt-next")), None);
+        assert_eq!(v[0], Path::new("/src/target/release"));
+        assert!(has(&v, "/src/target/release/resources"));
+        assert!(has(&v, "/src/resources"));
+        assert!(has(&v, "/src/crates/ddt-app/resources"));
+
+        let mac = "/Applications/DDT-Next.app/Contents/MacOS/ddt-next";
+        let v = app_dirs(Some(Path::new(mac)), None);
+        assert!(has(&v, "/Applications"));
+        assert!(has(&v, "/Applications/DDT-Next.app/Contents/Resources"));
+
+        let v = app_dirs(
+            Some(Path::new("/tmp/.mount_x/usr/bin/ddt-next")),
+            Some(Path::new("/home/me/apps/DDT-Next.AppImage")),
+        );
+        assert_eq!(v[0], Path::new("/home/me/apps"));
+    }
 }
