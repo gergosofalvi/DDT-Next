@@ -48,6 +48,9 @@ msgstr "Поиск ЭБУ"
 msgid "Tools"
 msgstr "Инструменты"
 
+msgid "Adapter diagnostics…"
+msgstr "Диагностика адаптера…"
+
 msgid "VIN CRC calculator"
 msgstr "Калькулятор CRC VIN"
 
@@ -102,11 +105,20 @@ msgstr "Показать журнал"
 msgid "Help"
 msgstr "Справка"
 
+msgid "Check for updates…"
+msgstr "Проверить обновления…"
+
+msgid "Report a problem…"
+msgstr "Сообщить о проблеме…"
+
 msgid "About DDT-Next"
 msgstr "О программе DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "Диагностика блоков"
+
+msgid "Update: {}"
+msgstr "Обновление: {}"
 
 msgid "Close backup"
 msgstr "Закрыть копию"
@@ -234,6 +246,30 @@ msgstr "Отмена"
 msgid "Enable"
 msgstr "Включить"
 
+msgid "Back up this module first?"
+msgstr "Сначала сделать копию этого блока?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Резервной копии этого блока ещё нет. Прежде чем что-то менять, стоит сохранить его текущие значения. После копирования можно продолжить изменение."
+
+msgid "Go on without a backup"
+msgstr "Продолжить без копии"
+
+msgid "Make a backup"
+msgstr "Сделать копию"
+
+msgid "This can seriously damage your car"
+msgstr "Это может серьёзно повредить ваш автомобиль"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Запрос ниже может стереть блок управления или его конфигурацию либо вывести его из строя. После этого автомобиль может не завестись. Вы уверены, что хотите отправить его?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Я понимаю риск и хочу отправить"
+
+msgid "Send"
+msgstr "Отправить"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "CRC-16 (X-25) VIN, как блоки хранят его после VIN."
 
@@ -248,6 +284,9 @@ msgstr "Резервная копия ЭБУ (только чтение)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Каждый читаемый параметр считывается и сохраняется, а каждый экран сохраняется как изображение со считанными значениями. Отправляются только службы чтения (17, 18, 19, 1A, 21, 22): в автомобиль ничего не записывается."
+
+msgid "Go on with the change"
+msgstr "Продолжить изменение"
 
 msgid "Rust edition, version {}"
 msgstr "Версия на Rust, {}"
@@ -294,6 +333,12 @@ msgstr "Порт"
 msgid "Speed"
 msgstr "Скорость"
 
+msgid "Show all serial ports"
+msgstr "Показать все последовательные порты"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "Список обновляется сам при подключении адаптера."
+
 msgid "Address"
 msgstr "Адрес"
 
@@ -302,6 +347,9 @@ msgstr "Проверка…"
 
 msgid "Check connection"
 msgstr "Проверить подключение"
+
+msgid "Diagnostics…"
+msgstr "Диагностика…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Я использую эту программу на свой страх и риск. Её авторы не дают никаких гарантий и не несут ответственности за любой ущерб, травмы или ошибочные действия."
@@ -329,6 +377,36 @@ msgstr "Другая папка…"
 
 msgid "Open"
 msgstr "Открыть"
+
+msgid "New version: {}"
+msgstr "Новая версия: {}"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Installed version: {}"
+msgstr "Установленная версия: {}"
+
+msgid "Release page"
+msgstr "Страница выпуска"
+
+msgid "Install and restart"
+msgstr "Установить и перезапустить"
+
+msgid "Adapter diagnostics"
+msgstr "Диагностика адаптера"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Опрашивается только адаптер, автомобилю ничего не отправляется. Протокол и состояние CAN имеют смысл, когда открыт блок."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Экспортированный файл содержит весь журнал этого сеанса, включая VIN, если он был считан. В сообщении о проблеме VIN скрыт."
+
+msgid "Run again"
+msgstr "Запустить снова"
+
+msgid "Export…"
+msgstr "Экспорт…"
 
 msgid "Quit DDT-Next?"
 msgstr "Выйти из DDT-Next?"
@@ -359,6 +437,9 @@ msgstr "По умолчанию"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Новые записи сразу идут в новую папку. Существующие копии и журналы остаются на месте."
+
+msgid "Look for a new version at start"
+msgstr "Искать новую версию при запуске"
 
 msgid "Loading database…"
 msgstr "Загрузка базы данных…"
@@ -456,6 +537,27 @@ msgstr "Кнопка «{}»: {} запрос(ов)"
 msgid "  wait {} ms"
 msgstr "  ожидание {} мс"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "сброс производителя, может стереть конфигурацию"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "неполное чтение, возвращает некоторые блоки к заводскому состоянию"
+
+msgid "programming mode, the module stops working normally"
+msgstr "режим программирования, блок перестаёт нормально работать"
+
+msgid "writes the memory or the software of the module"
+msgstr "записывает память или программу блока"
+
+msgid "erases the memory of the module"
+msgstr "стирает память блока"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Отменено, ничего не отправлено."
+
+msgid "Manual request {}"
+msgstr "Ручной запрос {}"
+
 msgid "  request {} not found"
 msgstr "  запрос {} не найден"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] заблокирован правилом безопасн
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: просмотр копии, ничего не отправляется (значения из копии)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] не отправлен: может повредить блок и требует отдельного подтверждения"
 
 msgid "simulated"
 msgstr "симуляция"
@@ -510,8 +615,8 @@ msgstr "Поиск устройств Bluetooth LE…"
 msgid "{} (last used)"
 msgstr "{} (последнее)"
 
-msgid "no serial port found"
-msgstr "последовательный порт не найден"
+msgid "no adapter found, plug it in"
+msgstr "адаптер не найден, подключите его"
 
 msgid "Backup: {}"
 msgstr "Копия: {}"
@@ -522,8 +627,77 @@ msgstr "Не подключено"
 msgid "Demo mode – no adapter connected"
 msgstr "Демо-режим – адаптер не подключён"
 
-msgid "Connected: {}"
-msgstr "Подключено: {}"
+msgid "Looking for a new version…"
+msgstr "Поиск новой версии…"
+
+msgid "New version available: {}"
+msgstr "Доступна новая версия: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Приложение скачает и проверит новую версию, затем перезапустится."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Эта копия не может обновить себя. Скачайте новую версию со страницы выпуска."
+
+msgid "You have the newest version."
+msgstr "У вас последняя версия."
+
+msgid "Could not look for updates: {}"
+msgstr "Не удалось проверить обновления: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Сначала отключитесь от автомобиля."
+
+msgid "Downloading {}…"
+msgstr "Загрузка {}…"
+
+msgid "Update installed, restarting…"
+msgstr "Обновление установлено, перезапуск…"
+
+msgid "Update failed: {}"
+msgstr "Не удалось обновить: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Сначала выберите адаптер в окне подключения."
+
+msgid "Asking the adapter…"
+msgstr "Опрос адаптера…"
+
+msgid "not reported by this adapter"
+msgstr "этот адаптер не сообщает"
+
+msgid "low"
+msgstr "низкое"
+
+msgid "no bus errors"
+msgstr "ошибок шины нет"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "ошибки шины: {} при отправке, {} при приёме"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Chip"
+msgstr "Микросхема"
+
+msgid "Voltage"
+msgstr "Напряжение"
+
+msgid "CAN status"
+msgstr "Состояние CAN"
+
+msgid "Save diagnostics"
+msgstr "Сохранить диагностику"
+
+msgid "Diagnostics saved: {}"
+msgstr "Диагностика сохранена: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "Сообщение открыто в браузере. Проверьте его, ничего не отправится, пока вы не подтвердите."
 
 msgid "Connecting: {} {}"
 msgstr "Подключение: {} {}"
@@ -600,11 +774,17 @@ msgstr "Ошибка подключения: {}"
 msgid "Connection check: {}"
 msgstr "Проверка подключения: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Низкое напряжение аккумулятора: {} В. Подключите зарядное устройство, прежде чем продолжить."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Сканирование {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "устройство Bluetooth LE не найдено"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Связь с адаптером потеряна: {}. Проверьте его и подключитесь снова."
 
 msgid "Disconnected"
 msgstr "Отключено"
@@ -764,9 +944,6 @@ msgstr "DDT-Next запущен"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Выберите папку с ecu.zip"
-
-msgid "Manual request {}"
-msgstr "Ручной запрос {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Только чтение: запросы записи блокируются."

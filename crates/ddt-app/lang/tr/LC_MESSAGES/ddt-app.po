@@ -48,6 +48,9 @@ msgstr "ECU'ları tara"
 msgid "Tools"
 msgstr "Araçlar"
 
+msgid "Adapter diagnostics…"
+msgstr "Adaptör tanılama…"
+
 msgid "VIN CRC calculator"
 msgstr "VIN CRC hesaplayıcı"
 
@@ -102,11 +105,20 @@ msgstr "Günlüğü göster"
 msgid "Help"
 msgstr "Yardım"
 
+msgid "Check for updates…"
+msgstr "Güncellemeleri denetle…"
+
+msgid "Report a problem…"
+msgstr "Sorun bildir…"
+
 msgid "About DDT-Next"
 msgstr "DDT-Next hakkında"
 
 msgid "ECU diagnostics"
 msgstr "ECU teşhisi"
+
+msgid "Update: {}"
+msgstr "Güncelleme: {}"
 
 msgid "Close backup"
 msgstr "Yedeği kapat"
@@ -234,6 +246,30 @@ msgstr "İptal"
 msgid "Enable"
 msgstr "Aç"
 
+msgid "Back up this module first?"
+msgstr "Önce bu modül yedeklensin mi?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Bu modülün henüz yedeği yok. Bir şey değiştirmeden önce mevcut değerlerini kaydetmeniz iyi olur. Yedekten sonra değişikliğe devam edebilirsiniz."
+
+msgid "Go on without a backup"
+msgstr "Yedeksiz devam et"
+
+msgid "Make a backup"
+msgstr "Yedek al"
+
+msgid "This can seriously damage your car"
+msgstr "Bu, aracınıza ciddi zarar verebilir"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Aşağıdaki istek kontrol ünitesini veya yapılandırmasını silebilir ya da üniteyi kullanılamaz hale getirebilir. Araç sonrasında çalışmayabilir. Göndermek istediğinizden emin misiniz?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Riski anlıyorum ve göndermek istiyorum"
+
+msgid "Send"
+msgstr "Gönder"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "VIN'in CRC-16 (X-25) değeri, ECU'larının VIN'den sonra sakladığı biçimde."
 
@@ -248,6 +284,9 @@ msgstr "ECU yedeği (salt okunur)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Okunabilen her parametre okunur ve kaydedilir, her ekran da okunan değerlerle resim olarak kaydedilir. Yalnızca okuma servisleri (17, 18, 19, 1A, 21, 22) gönderilir: araca hiçbir şey yazılmaz."
+
+msgid "Go on with the change"
+msgstr "Değişikliğe devam et"
 
 msgid "Rust edition, version {}"
 msgstr "Rust sürümü, {}"
@@ -294,6 +333,12 @@ msgstr "Port"
 msgid "Speed"
 msgstr "Hız"
 
+msgid "Show all serial ports"
+msgstr "Tüm seri portları göster"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "Bir adaptör taktığınızda liste kendiliğinden güncellenir."
+
 msgid "Address"
 msgstr "Adres"
 
@@ -302,6 +347,9 @@ msgstr "Kontrol ediliyor…"
 
 msgid "Check connection"
 msgstr "Bağlantıyı kontrol et"
+
+msgid "Diagnostics…"
+msgstr "Tanılama…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Bu programı kendi sorumluluğumda kullanıyorum. Yazarları hiçbir garanti vermez ve herhangi bir hasar, yaralanma veya hatalı işlemden sorumlu tutulamaz."
@@ -329,6 +377,36 @@ msgstr "Başka klasör…"
 
 msgid "Open"
 msgstr "Aç"
+
+msgid "New version: {}"
+msgstr "Yeni sürüm: {}"
+
+msgid "Updates"
+msgstr "Güncellemeler"
+
+msgid "Installed version: {}"
+msgstr "Yüklü sürüm: {}"
+
+msgid "Release page"
+msgstr "Sürüm sayfası"
+
+msgid "Install and restart"
+msgstr "Yükle ve yeniden başlat"
+
+msgid "Adapter diagnostics"
+msgstr "Adaptör tanılama"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Yalnızca adaptör sorgulanır, araca hiçbir şey gönderilmez. Protokol ve CAN durumu ancak bir modül açıkken anlamlıdır."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Dışa aktarılan dosya, okunduysa VIN dahil bu oturumun tüm günlüğünü içerir. Sorun bildiriminde VIN gizlenir."
+
+msgid "Run again"
+msgstr "Yeniden çalıştır"
+
+msgid "Export…"
+msgstr "Dışa aktar…"
 
 msgid "Quit DDT-Next?"
 msgstr "DDT-Next'ten çıkılsın mı?"
@@ -359,6 +437,9 @@ msgstr "Varsayılan"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Yeni kayıtlar hemen yeni klasöre gider. Mevcut yedekler ve günlükler yerinde kalır."
+
+msgid "Look for a new version at start"
+msgstr "Başlangıçta yeni sürüm ara"
 
 msgid "Loading database…"
 msgstr "Veritabanı yükleniyor…"
@@ -456,6 +537,27 @@ msgstr "“{}” düğmesi: {} istek"
 msgid "  wait {} ms"
 msgstr "  {} ms bekle"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "üretici sıfırlaması, yapılandırmayı silebilir"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "eksik okuma, bazı modülleri fabrika durumuna döndürür"
+
+msgid "programming mode, the module stops working normally"
+msgstr "programlama modu, modül normal çalışmayı bırakır"
+
+msgid "writes the memory or the software of the module"
+msgstr "modülün belleğine veya yazılımına yazar"
+
+msgid "erases the memory of the module"
+msgstr "modülün belleğini siler"
+
+msgid "Cancelled, nothing was sent."
+msgstr "İptal edildi, hiçbir şey gönderilmedi."
+
+msgid "Manual request {}"
+msgstr "Manuel istek {}"
+
 msgid "  request {} not found"
 msgstr "  {} isteği bulunamadı"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] güvenlik kuralı tarafından engellendi"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: yedek görünümü, hiçbir şey gönderilmez (değerler yedekten)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] gönderilmedi: modüle zarar verebilir ve ayrı onay gerektirir"
 
 msgid "simulated"
 msgstr "simüle"
@@ -510,8 +615,8 @@ msgstr "Bluetooth LE cihazları aranıyor…"
 msgid "{} (last used)"
 msgstr "{} (son kullanılan)"
 
-msgid "no serial port found"
-msgstr "seri port bulunamadı"
+msgid "no adapter found, plug it in"
+msgstr "adaptör bulunamadı, takın"
 
 msgid "Backup: {}"
 msgstr "Yedek: {}"
@@ -522,8 +627,77 @@ msgstr "Bağlı değil"
 msgid "Demo mode – no adapter connected"
 msgstr "Demo modu – bağlı adaptör yok"
 
-msgid "Connected: {}"
-msgstr "Bağlı: {}"
+msgid "Looking for a new version…"
+msgstr "Yeni sürüm aranıyor…"
+
+msgid "New version available: {}"
+msgstr "Yeni sürüm var: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Uygulama yeni sürümü indirip denetler, sonra yeniden başlar."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Bu kopya kendini güncelleyemez. Yeni sürümü sürüm sayfasından indirin."
+
+msgid "You have the newest version."
+msgstr "En yeni sürümü kullanıyorsunuz."
+
+msgid "Could not look for updates: {}"
+msgstr "Güncellemeler denetlenemedi: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Önce araçla bağlantıyı kesin."
+
+msgid "Downloading {}…"
+msgstr "{} indiriliyor…"
+
+msgid "Update installed, restarting…"
+msgstr "Güncelleme yüklendi, yeniden başlatılıyor…"
+
+msgid "Update failed: {}"
+msgstr "Güncelleme başarısız: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Önce bağlantı penceresinde bir adaptör seçin."
+
+msgid "Asking the adapter…"
+msgstr "Adaptör sorgulanıyor…"
+
+msgid "not reported by this adapter"
+msgstr "bu adaptör bildirmiyor"
+
+msgid "low"
+msgstr "düşük"
+
+msgid "no bus errors"
+msgstr "veri yolu hatası yok"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "veri yolu hataları: gönderimde {}, alımda {}"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Device"
+msgstr "Cihaz"
+
+msgid "Chip"
+msgstr "Yonga"
+
+msgid "Voltage"
+msgstr "Gerilim"
+
+msgid "CAN status"
+msgstr "CAN durumu"
+
+msgid "Save diagnostics"
+msgstr "Tanılamayı kaydet"
+
+msgid "Diagnostics saved: {}"
+msgstr "Tanılama kaydedildi: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "Bildirim tarayıcıda açıldı. Kontrol edin, siz göndermeden hiçbir şey iletilmez."
 
 msgid "Connecting: {} {}"
 msgstr "Bağlanıyor: {} {}"
@@ -600,11 +774,17 @@ msgstr "Bağlantı başarısız: {}"
 msgid "Connection check: {}"
 msgstr "Bağlantı kontrolü: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Düşük akü gerilimi: {} V. Devam etmeden önce şarj cihazı bağlayın."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Taranıyor {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "Bluetooth LE cihazı bulunamadı"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Adaptör bağlantısı koptu: {}. Kontrol edip yeniden bağlanın."
 
 msgid "Disconnected"
 msgstr "Bağlantı kesildi"
@@ -764,9 +944,6 @@ msgstr "DDT-Next başlatıldı"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "ecu.zip içeren klasörü seçin"
-
-msgid "Manual request {}"
-msgstr "Manuel istek {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Yalnızca okuma: yazma istekleri engellenir."

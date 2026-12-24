@@ -47,6 +47,9 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
+msgid "Adapter diagnostics…"
+msgstr ""
+
 msgid "VIN CRC calculator"
 msgstr ""
 
@@ -101,10 +104,19 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
+msgid "Check for updates…"
+msgstr ""
+
+msgid "Report a problem…"
+msgstr ""
+
 msgid "About DDT-Next"
 msgstr ""
 
 msgid "ECU diagnostics"
+msgstr ""
+
+msgid "Update: {}"
 msgstr ""
 
 msgid "Close backup"
@@ -233,6 +245,30 @@ msgstr ""
 msgid "Enable"
 msgstr ""
 
+msgid "Back up this module first?"
+msgstr ""
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr ""
+
+msgid "Go on without a backup"
+msgstr ""
+
+msgid "Make a backup"
+msgstr ""
+
+msgid "This can seriously damage your car"
+msgstr ""
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr ""
+
+msgid "I understand the risk and I want to send it"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr ""
 
@@ -246,6 +282,9 @@ msgid "ECU backup (read-only)"
 msgstr ""
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
+msgstr ""
+
+msgid "Go on with the change"
 msgstr ""
 
 msgid "Rust edition, version {}"
@@ -293,6 +332,12 @@ msgstr ""
 msgid "Speed"
 msgstr ""
 
+msgid "Show all serial ports"
+msgstr ""
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr ""
+
 msgid "Address"
 msgstr ""
 
@@ -300,6 +345,9 @@ msgid "Checking…"
 msgstr ""
 
 msgid "Check connection"
+msgstr ""
+
+msgid "Diagnostics…"
 msgstr ""
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
@@ -327,6 +375,36 @@ msgid "Other folder…"
 msgstr ""
 
 msgid "Open"
+msgstr ""
+
+msgid "New version: {}"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Installed version: {}"
+msgstr ""
+
+msgid "Release page"
+msgstr ""
+
+msgid "Install and restart"
+msgstr ""
+
+msgid "Adapter diagnostics"
+msgstr ""
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr ""
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr ""
+
+msgid "Run again"
+msgstr ""
+
+msgid "Export…"
 msgstr ""
 
 msgid "Quit DDT-Next?"
@@ -357,6 +435,9 @@ msgid "Default"
 msgstr ""
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
+msgstr ""
+
+msgid "Look for a new version at start"
 msgstr ""
 
 msgid "Loading database…"
@@ -455,6 +536,27 @@ msgstr ""
 msgid "  wait {} ms"
 msgstr ""
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr ""
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr ""
+
+msgid "programming mode, the module stops working normally"
+msgstr ""
+
+msgid "writes the memory or the software of the module"
+msgstr ""
+
+msgid "erases the memory of the module"
+msgstr ""
+
+msgid "Cancelled, nothing was sent."
+msgstr ""
+
+msgid "Manual request {}"
+msgstr ""
+
 msgid "  request {} not found"
 msgstr ""
 
@@ -471,6 +573,9 @@ msgid "  ⛔ {} [{}] blocked by the safety policy"
 msgstr ""
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
+msgstr ""
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
 msgstr ""
 
 msgid "simulated"
@@ -509,7 +614,7 @@ msgstr ""
 msgid "{} (last used)"
 msgstr ""
 
-msgid "no serial port found"
+msgid "no adapter found, plug it in"
 msgstr ""
 
 msgid "Backup: {}"
@@ -521,7 +626,76 @@ msgstr ""
 msgid "Demo mode – no adapter connected"
 msgstr ""
 
-msgid "Connected: {}"
+msgid "Looking for a new version…"
+msgstr ""
+
+msgid "New version available: {}"
+msgstr ""
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr ""
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr ""
+
+msgid "You have the newest version."
+msgstr ""
+
+msgid "Could not look for updates: {}"
+msgstr ""
+
+msgid "Disconnect from the vehicle first."
+msgstr ""
+
+msgid "Downloading {}…"
+msgstr ""
+
+msgid "Update installed, restarting…"
+msgstr ""
+
+msgid "Update failed: {}"
+msgstr ""
+
+msgid "Choose an adapter in the connection window first."
+msgstr ""
+
+msgid "Asking the adapter…"
+msgstr ""
+
+msgid "not reported by this adapter"
+msgstr ""
+
+msgid "low"
+msgstr ""
+
+msgid "no bus errors"
+msgstr ""
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Chip"
+msgstr ""
+
+msgid "Voltage"
+msgstr ""
+
+msgid "CAN status"
+msgstr ""
+
+msgid "Save diagnostics"
+msgstr ""
+
+msgid "Diagnostics saved: {}"
+msgstr ""
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
 msgstr ""
 
 msgid "Connecting: {} {}"
@@ -599,10 +773,16 @@ msgstr ""
 msgid "Connection check: {}"
 msgstr ""
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr ""
+
 msgid "Scanning {}/{}: {} {}"
 msgstr ""
 
 msgid "no Bluetooth LE device found"
+msgstr ""
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
 msgstr ""
 
 msgid "Disconnected"
@@ -762,9 +942,6 @@ msgid "DDT-Next started"
 msgstr ""
 
 msgid "Choose the folder that contains ecu.zip"
-msgstr ""
-
-msgid "Manual request {}"
 msgstr ""
 
 msgid "Read-only mode: write requests are blocked."

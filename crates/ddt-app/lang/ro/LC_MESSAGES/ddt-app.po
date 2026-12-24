@@ -48,6 +48,9 @@ msgstr "Scanează ECU"
 msgid "Tools"
 msgstr "Instrumente"
 
+msgid "Adapter diagnostics…"
+msgstr "Diagnosticul adaptorului…"
+
 msgid "VIN CRC calculator"
 msgstr "Calculator CRC VIN"
 
@@ -102,11 +105,20 @@ msgstr "Arată jurnalul"
 msgid "Help"
 msgstr "Ajutor"
 
+msgid "Check for updates…"
+msgstr "Caută actualizări…"
+
+msgid "Report a problem…"
+msgstr "Raportează o problemă…"
+
 msgid "About DDT-Next"
 msgstr "Despre DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "Diagnoză calculatoare"
+
+msgid "Update: {}"
+msgstr "Actualizare: {}"
 
 msgid "Close backup"
 msgstr "Închide copia"
@@ -234,6 +246,30 @@ msgstr "Anulează"
 msgid "Enable"
 msgstr "Activează"
 
+msgid "Back up this module first?"
+msgstr "Faci mai întâi o copie a acestui modul?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Nu există încă o copie de rezervă a acestui modul. Înainte să modifici ceva, merită să salvezi valorile actuale. După copie poți continua modificarea."
+
+msgid "Go on without a backup"
+msgstr "Continuă fără copie"
+
+msgid "Make a backup"
+msgstr "Fă o copie"
+
+msgid "This can seriously damage your car"
+msgstr "Acest lucru îți poate avaria grav mașina"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Cererea de mai jos poate șterge unitatea de control sau configurația ei ori o poate face inutilizabilă. Este posibil ca mașina să nu mai pornească. Sigur vrei să o trimiți?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Înțeleg riscul și vreau să o trimit"
+
+msgid "Send"
+msgstr "Trimite"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "CRC-16 (X-25) al VIN-ului, așa cum îl stochează ECU-urile după VIN."
 
@@ -248,6 +284,9 @@ msgstr "Backup ECU (doar citire)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Fiecare parametru citibil este citit și salvat, iar fiecare ecran este salvat ca imagine cu valorile citite. Se trimit doar servicii de citire (17, 18, 19, 1A, 21, 22): nimic nu se scrie în vehicul."
+
+msgid "Go on with the change"
+msgstr "Continuă modificarea"
 
 msgid "Rust edition, version {}"
 msgstr "Ediția Rust, versiunea {}"
@@ -294,6 +333,12 @@ msgstr "Port"
 msgid "Speed"
 msgstr "Viteză"
 
+msgid "Show all serial ports"
+msgstr "Arată toate porturile seriale"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "Lista se actualizează singură când conectezi un adaptor."
+
 msgid "Address"
 msgstr "Adresă"
 
@@ -302,6 +347,9 @@ msgstr "Se verifică…"
 
 msgid "Check connection"
 msgstr "Verifică conexiunea"
+
+msgid "Diagnostics…"
+msgstr "Diagnostic…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Folosesc acest program pe propria răspundere. Autorii nu oferă nicio garanție și nu răspund pentru nicio daună, vătămare sau operare greșită."
@@ -329,6 +377,36 @@ msgstr "Alt dosar…"
 
 msgid "Open"
 msgstr "Deschide"
+
+msgid "New version: {}"
+msgstr "Versiune nouă: {}"
+
+msgid "Updates"
+msgstr "Actualizări"
+
+msgid "Installed version: {}"
+msgstr "Versiune instalată: {}"
+
+msgid "Release page"
+msgstr "Pagina versiunii"
+
+msgid "Install and restart"
+msgstr "Instalează și repornește"
+
+msgid "Adapter diagnostics"
+msgstr "Diagnosticul adaptorului"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Este interogat doar adaptorul, nimic nu este trimis vehiculului. Protocolul și starea CAN au sens doar cu un modul deschis."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Fișierul exportat conține tot jurnalul acestei sesiuni, inclusiv VIN-ul dacă a fost citit. Într-un raport de problemă VIN-ul este mascat."
+
+msgid "Run again"
+msgstr "Rulează din nou"
+
+msgid "Export…"
+msgstr "Exportă…"
 
 msgid "Quit DDT-Next?"
 msgstr "Ieșiți din DDT-Next?"
@@ -359,6 +437,9 @@ msgstr "Implicit"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Intrările noi merg imediat în noul dosar. Copiile și jurnalele existente rămân pe loc."
+
+msgid "Look for a new version at start"
+msgstr "Caută o versiune nouă la pornire"
 
 msgid "Loading database…"
 msgstr "Se încarcă baza de date…"
@@ -456,6 +537,27 @@ msgstr "Butonul „{}”: {} cerere(i)"
 msgid "  wait {} ms"
 msgstr "  așteaptă {} ms"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "resetare de producător, poate șterge configurația"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "citire incompletă, readuce unele module la starea din fabrică"
+
+msgid "programming mode, the module stops working normally"
+msgstr "mod de programare, modulul nu mai funcționează normal"
+
+msgid "writes the memory or the software of the module"
+msgstr "scrie memoria sau software-ul modulului"
+
+msgid "erases the memory of the module"
+msgstr "șterge memoria modulului"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Anulat, nu s-a trimis nimic."
+
+msgid "Manual request {}"
+msgstr "Cerere manuală {}"
+
 msgid "  request {} not found"
 msgstr "  cererea {} nu a fost găsită"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] blocată de regula de siguranță"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: vizualizare copie, nimic nu se trimite (valori din copie)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] netrimisă: poate avaria modulul și are nevoie de o confirmare separată"
 
 msgid "simulated"
 msgstr "simulat"
@@ -510,8 +615,8 @@ msgstr "Se caută dispozitive Bluetooth LE…"
 msgid "{} (last used)"
 msgstr "{} (folosit ultima dată)"
 
-msgid "no serial port found"
-msgstr "nu s-a găsit niciun port serial"
+msgid "no adapter found, plug it in"
+msgstr "niciun adaptor găsit, conectează-l"
 
 msgid "Backup: {}"
 msgstr "Copie: {}"
@@ -522,8 +627,77 @@ msgstr "Neconectat"
 msgid "Demo mode – no adapter connected"
 msgstr "Mod demo – niciun adaptor conectat"
 
-msgid "Connected: {}"
-msgstr "Conectat: {}"
+msgid "Looking for a new version…"
+msgstr "Se caută o versiune nouă…"
+
+msgid "New version available: {}"
+msgstr "Versiune nouă disponibilă: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Aplicația descarcă și verifică versiunea nouă, apoi repornește."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Această copie nu se poate actualiza singură. Descarcă versiunea nouă de pe pagina versiunii."
+
+msgid "You have the newest version."
+msgstr "Ai cea mai nouă versiune."
+
+msgid "Could not look for updates: {}"
+msgstr "Nu s-au putut căuta actualizări: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Deconectează-te mai întâi de la vehicul."
+
+msgid "Downloading {}…"
+msgstr "Se descarcă {}…"
+
+msgid "Update installed, restarting…"
+msgstr "Actualizare instalată, se repornește…"
+
+msgid "Update failed: {}"
+msgstr "Actualizarea a eșuat: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Alege mai întâi un adaptor în fereastra de conexiune."
+
+msgid "Asking the adapter…"
+msgstr "Se interoghează adaptorul…"
+
+msgid "not reported by this adapter"
+msgstr "neraportat de acest adaptor"
+
+msgid "low"
+msgstr "scăzută"
+
+msgid "no bus errors"
+msgstr "fără erori de magistrală"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "erori de magistrală: {} la trimitere, {} la recepție"
+
+msgid "Version"
+msgstr "Versiune"
+
+msgid "Device"
+msgstr "Dispozitiv"
+
+msgid "Chip"
+msgstr "Cip"
+
+msgid "Voltage"
+msgstr "Tensiune"
+
+msgid "CAN status"
+msgstr "Stare CAN"
+
+msgid "Save diagnostics"
+msgstr "Salvează diagnosticul"
+
+msgid "Diagnostics saved: {}"
+msgstr "Diagnostic salvat: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "Raportul s-a deschis în browser. Verifică-l, nu se trimite nimic până nu îl confirmi."
 
 msgid "Connecting: {} {}"
 msgstr "Conectare: {} {}"
@@ -600,11 +774,17 @@ msgstr "Conectare eșuată: {}"
 msgid "Connection check: {}"
 msgstr "Verificarea conexiunii: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Tensiune scăzută a bateriei: {} V. Conectează un încărcător înainte să continui."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Scanare {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "nu s-a găsit niciun dispozitiv Bluetooth LE"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Conexiunea cu adaptorul s-a pierdut: {}. Verifică-l, apoi conectează-te din nou."
 
 msgid "Disconnected"
 msgstr "Deconectat"
@@ -764,9 +944,6 @@ msgstr "DDT-Next a pornit"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Alege folderul care conține ecu.zip"
-
-msgid "Manual request {}"
-msgstr "Cerere manuală {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Doar citire: cererile de scriere sunt blocate."

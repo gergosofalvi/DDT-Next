@@ -48,6 +48,9 @@ msgstr "ECU-k keresése"
 msgid "Tools"
 msgstr "Eszközök"
 
+msgid "Adapter diagnostics…"
+msgstr "Adapter diagnosztika…"
+
 msgid "VIN CRC calculator"
 msgstr "VIN CRC kalkulátor"
 
@@ -102,11 +105,20 @@ msgstr "Napló mutatása"
 msgid "Help"
 msgstr "Súgó"
 
+msgid "Check for updates…"
+msgstr "Frissítés keresése…"
+
+msgid "Report a problem…"
+msgstr "Hiba jelentése…"
+
 msgid "About DDT-Next"
 msgstr "A DDT-Next névjegye"
 
 msgid "ECU diagnostics"
 msgstr "ECU diagnosztika"
+
+msgid "Update: {}"
+msgstr "Frissítés: {}"
 
 msgid "Close backup"
 msgstr "Mentés bezárása"
@@ -234,6 +246,30 @@ msgstr "Mégse"
 msgid "Enable"
 msgstr "Bekapcsolás"
 
+msgid "Back up this module first?"
+msgstr "Készüljön előbb mentés erről a vezérlőről?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Erről a vezérlőről még nincs mentés. Mielőtt bármit módosítasz, érdemes elmenteni a jelenlegi értékeit. A mentés után folytathatod a módosítást."
+
+msgid "Go on without a backup"
+msgstr "Folytatás mentés nélkül"
+
+msgid "Make a backup"
+msgstr "Mentés készítése"
+
+msgid "This can seriously damage your car"
+msgstr "Ezzel komoly kárt okozhatsz az autódban"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Az alábbi kérés törölheti a vezérlőt, a konfigurációját, vagy használhatatlanná teheti. Lehet, hogy utána az autó nem indul. Biztosan el szeretnéd küldeni?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Értem a kockázatot, és el szeretném küldeni"
+
+msgid "Send"
+msgstr "Küldés"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "A VIN CRC-16 (X-25) ellenőrzőösszege, ahogy a ECU-k a VIN után tárolják."
 
@@ -248,6 +284,9 @@ msgstr "ECU mentés (csak olvasás)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Minden olvasható paramétert kiolvasunk és elmentünk, és minden screenről kép készül a kiolvasott értékekkel. Csak olvasó szolgáltatások (17, 18, 19, 1A, 21, 22) mennek ki: az autóba semmit nem írunk."
+
+msgid "Go on with the change"
+msgstr "Módosítás folytatása"
 
 msgid "Rust edition, version {}"
 msgstr "Rust kiadás, {}-es verzió"
@@ -294,6 +333,12 @@ msgstr "Port"
 msgid "Speed"
 msgstr "Sebesség"
 
+msgid "Show all serial ports"
+msgstr "Minden soros port mutatása"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "A lista magától frissül, ha bedugsz egy adaptert."
+
 msgid "Address"
 msgstr "Cím"
 
@@ -302,6 +347,9 @@ msgstr "Ellenőrzés…"
 
 msgid "Check connection"
 msgstr "Kapcsolat ellenőrzése"
+
+msgid "Diagnostics…"
+msgstr "Diagnosztika…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Saját felelősségemre használom a programot. A készítői semmilyen garanciát nem vállalnak, és nem felelnek semmiféle kárért, sérülésért vagy hibás műveletért."
@@ -329,6 +377,36 @@ msgstr "Másik mappa…"
 
 msgid "Open"
 msgstr "Megnyitás"
+
+msgid "New version: {}"
+msgstr "Új verzió: {}"
+
+msgid "Updates"
+msgstr "Frissítések"
+
+msgid "Installed version: {}"
+msgstr "Telepített verzió: {}"
+
+msgid "Release page"
+msgstr "Kiadás oldala"
+
+msgid "Install and restart"
+msgstr "Telepítés és újraindítás"
+
+msgid "Adapter diagnostics"
+msgstr "Adapter diagnosztika"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Csak az adaptert kérdezi, a járműnek semmit nem küld. A protokoll és a CAN állapot akkor mond valamit, ha már nyitva van egy vezérlő."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Az exportált fájl a munkamenet teljes naplóját tartalmazza, az alvázszámot is, ha ki lett olvasva. A hibajelentésben az alvázszám ki van takarva."
+
+msgid "Run again"
+msgstr "Futtatás újra"
+
+msgid "Export…"
+msgstr "Exportálás…"
 
 msgid "Quit DDT-Next?"
 msgstr "Kilépsz a DDT-Nextből?"
@@ -359,6 +437,9 @@ msgstr "Alapértelmezett"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Az új log bejegyzések azonnal az új mappába kerülnek. A meglévő mentések és logok a helyükön maradnak."
+
+msgid "Look for a new version at start"
+msgstr "Új verzió keresése induláskor"
 
 msgid "Loading database…"
 msgstr "Adatbázis betöltése…"
@@ -456,6 +537,27 @@ msgstr "„{}” gomb: {} kérés"
 msgid "  wait {} ms"
 msgstr "  várakozás {} ms"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "gyártói reset, törölheti a konfigurációt"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "hiányos olvasás, egyes vezérlőket gyári állapotba állít"
+
+msgid "programming mode, the module stops working normally"
+msgstr "programozási mód, a vezérlő nem működik tovább rendesen"
+
+msgid "writes the memory or the software of the module"
+msgstr "a vezérlő memóriáját vagy szoftverét írja"
+
+msgid "erases the memory of the module"
+msgstr "törli a vezérlő memóriáját"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Megszakítva, semmi nem lett elküldve."
+
+msgid "Manual request {}"
+msgstr "Kézi kérés: {}"
+
 msgid "  request {} not found"
 msgstr "  a(z) {} kérés nem található"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] a biztonsági szabály blokkolta"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: mentés nézet, semmi nem megy ki (az értékek a mentésből jönnek)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] nincs elküldve: kárt tehet a vezérlőben, ezért külön megerősítés kell hozzá"
 
 msgid "simulated"
 msgstr "szimulált"
@@ -510,8 +615,8 @@ msgstr "Bluetooth LE eszközök keresése…"
 msgid "{} (last used)"
 msgstr "{} (legutóbb használt)"
 
-msgid "no serial port found"
-msgstr "nem található soros port"
+msgid "no adapter found, plug it in"
+msgstr "nincs adapter, dugd be"
 
 msgid "Backup: {}"
 msgstr "Mentés: {}"
@@ -522,8 +627,77 @@ msgstr "Nincs kapcsolat"
 msgid "Demo mode – no adapter connected"
 msgstr "Demó mód – nincs adapter csatlakoztatva"
 
-msgid "Connected: {}"
-msgstr "Csatlakoztatva: {}"
+msgid "Looking for a new version…"
+msgstr "Új verzió keresése…"
+
+msgid "New version available: {}"
+msgstr "Új verzió érhető el: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Az alkalmazás letölti és ellenőrzi az új verziót, majd újraindul."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Ez a példány nem tudja frissíteni magát. Töltsd le az új verziót a kiadás oldaláról."
+
+msgid "You have the newest version."
+msgstr "A legújabb verziót használod."
+
+msgid "Could not look for updates: {}"
+msgstr "Nem sikerült frissítést keresni: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Előbb bontsd a kapcsolatot a járművel."
+
+msgid "Downloading {}…"
+msgstr "{} letöltése…"
+
+msgid "Update installed, restarting…"
+msgstr "Frissítés telepítve, újraindítás…"
+
+msgid "Update failed: {}"
+msgstr "A frissítés nem sikerült: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Előbb válassz adaptert a kapcsolat ablakban."
+
+msgid "Asking the adapter…"
+msgstr "Az adapter lekérdezése…"
+
+msgid "not reported by this adapter"
+msgstr "ez az adapter nem közli"
+
+msgid "low"
+msgstr "alacsony"
+
+msgid "no bus errors"
+msgstr "nincs buszhiba"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "buszhibák: {} küldésnél, {} fogadásnál"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "Device"
+msgstr "Eszköz"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Voltage"
+msgstr "Feszültség"
+
+msgid "CAN status"
+msgstr "CAN állapot"
+
+msgid "Save diagnostics"
+msgstr "Diagnosztika mentése"
+
+msgid "Diagnostics saved: {}"
+msgstr "Diagnosztika elmentve: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "A jelentés megnyílt a böngészőben. Nézd át, semmi nem megy el, amíg be nem küldöd."
 
 msgid "Connecting: {} {}"
 msgstr "Csatlakozás: {} {}"
@@ -600,11 +774,17 @@ msgstr "Sikertelen csatlakozás: {}"
 msgid "Connection check: {}"
 msgstr "Kapcsolat ellenőrzése: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Alacsony akkumulátorfeszültség: {} V. Csatlakoztass töltőt, mielőtt folytatod."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Keresés {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "nem található Bluetooth LE eszköz"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Megszakadt a kapcsolat az adapterrel: {}. Ellenőrizd, majd csatlakozz újra."
 
 msgid "Disconnected"
 msgstr "Kapcsolat bontva"
@@ -764,9 +944,6 @@ msgstr "DDT-Next elindult"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Válaszd ki az ecu.zip-et tartalmazó mappát"
-
-msgid "Manual request {}"
-msgstr "Kézi kérés: {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Csak olvasás mód: az írási kérések blokkolva."

@@ -48,6 +48,9 @@ msgstr "扫描 ECU"
 msgid "Tools"
 msgstr "工具"
 
+msgid "Adapter diagnostics…"
+msgstr "适配器诊断…"
+
 msgid "VIN CRC calculator"
 msgstr "VIN CRC 计算器"
 
@@ -102,11 +105,20 @@ msgstr "显示日志"
 msgid "Help"
 msgstr "帮助"
 
+msgid "Check for updates…"
+msgstr "检查更新…"
+
+msgid "Report a problem…"
+msgstr "报告问题…"
+
 msgid "About DDT-Next"
 msgstr "关于 DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "雷诺 ECU 诊断"
+
+msgid "Update: {}"
+msgstr "更新：{}"
 
 msgid "Close backup"
 msgstr "关闭备份"
@@ -234,6 +246,30 @@ msgstr "取消"
 msgid "Enable"
 msgstr "启用"
 
+msgid "Back up this module first?"
+msgstr "先备份此模块吗？"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "此模块还没有备份。在更改任何内容之前，建议先保存当前值。备份完成后可以继续更改。"
+
+msgid "Go on without a backup"
+msgstr "不备份，继续"
+
+msgid "Make a backup"
+msgstr "创建备份"
+
+msgid "This can seriously damage your car"
+msgstr "这可能会严重损坏您的汽车"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "下面的请求可能会擦除控制单元、清除其配置或使其无法使用。之后汽车可能无法启动。确定要发送吗？"
+
+msgid "I understand the risk and I want to send it"
+msgstr "我了解风险并要发送"
+
+msgid "Send"
+msgstr "发送"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "VIN 的 CRC-16 (X-25)，即雷诺 ECU 存储在 VIN 之后的值。"
 
@@ -248,6 +284,9 @@ msgstr "ECU 备份（只读）"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "读取并保存每个可读参数，并将每个界面连同读取的数值保存为图片。只发送读取服务（17、18、19、1A、21、22）：不会向车辆写入任何内容。"
+
+msgid "Go on with the change"
+msgstr "继续更改"
 
 msgid "Rust edition, version {}"
 msgstr "Rust 版，版本 {}"
@@ -294,6 +333,12 @@ msgstr "端口"
 msgid "Speed"
 msgstr "速率"
 
+msgid "Show all serial ports"
+msgstr "显示所有串口"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "插入适配器后，列表会自动更新。"
+
 msgid "Address"
 msgstr "地址"
 
@@ -302,6 +347,9 @@ msgstr "正在检查…"
 
 msgid "Check connection"
 msgstr "检查连接"
+
+msgid "Diagnostics…"
+msgstr "诊断…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "我自行承担使用本程序的风险。作者不提供任何担保，对任何损坏、伤害或错误操作概不负责。"
@@ -329,6 +377,36 @@ msgstr "其他文件夹…"
 
 msgid "Open"
 msgstr "打开"
+
+msgid "New version: {}"
+msgstr "新版本：{}"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Installed version: {}"
+msgstr "已安装版本：{}"
+
+msgid "Release page"
+msgstr "发布页面"
+
+msgid "Install and restart"
+msgstr "安装并重启"
+
+msgid "Adapter diagnostics"
+msgstr "适配器诊断"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "只查询适配器，不会向车辆发送任何内容。打开模块后，协议和 CAN 状态才有意义。"
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "导出的文件包含本次会话的完整日志，如果读取过 VIN 也会包含在内。在问题报告中 VIN 会被隐藏。"
+
+msgid "Run again"
+msgstr "再次运行"
+
+msgid "Export…"
+msgstr "导出…"
 
 msgid "Quit DDT-Next?"
 msgstr "退出 DDT-Next？"
@@ -359,6 +437,9 @@ msgstr "默认"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "新的日志立即写入新文件夹。已有的备份和日志保留在原处。"
+
+msgid "Look for a new version at start"
+msgstr "启动时检查新版本"
 
 msgid "Loading database…"
 msgstr "正在加载数据库…"
@@ -456,6 +537,27 @@ msgstr "按钮“{}”：{} 个请求"
 msgid "  wait {} ms"
 msgstr "  等待 {} 毫秒"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "制造商复位，可能会清除配置"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "不完整的读取，会使某些模块恢复出厂状态"
+
+msgid "programming mode, the module stops working normally"
+msgstr "编程模式，模块将停止正常工作"
+
+msgid "writes the memory or the software of the module"
+msgstr "写入模块的内存或软件"
+
+msgid "erases the memory of the module"
+msgstr "擦除模块的内存"
+
+msgid "Cancelled, nothing was sent."
+msgstr "已取消，未发送任何内容。"
+
+msgid "Manual request {}"
+msgstr "手动请求 {}"
+
 msgid "  request {} not found"
 msgstr "  未找到请求 {}"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] 被安全规则阻止"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}：备份视图，不发送任何内容（数值来自备份）"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] 未发送：可能会损坏模块，需要单独确认"
 
 msgid "simulated"
 msgstr "模拟"
@@ -510,8 +615,8 @@ msgstr "正在搜索蓝牙 LE 设备…"
 msgid "{} (last used)"
 msgstr "{}（上次使用）"
 
-msgid "no serial port found"
-msgstr "未找到串口"
+msgid "no adapter found, plug it in"
+msgstr "未找到适配器，请插入"
 
 msgid "Backup: {}"
 msgstr "备份：{}"
@@ -522,8 +627,77 @@ msgstr "未连接"
 msgid "Demo mode – no adapter connected"
 msgstr "演示模式 – 未连接适配器"
 
-msgid "Connected: {}"
-msgstr "已连接：{}"
+msgid "Looking for a new version…"
+msgstr "正在查找新版本…"
+
+msgid "New version available: {}"
+msgstr "有新版本可用：{}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "应用会下载并校验新版本，然后重启。"
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "此副本无法自动更新。请从发布页面下载新版本。"
+
+msgid "You have the newest version."
+msgstr "您使用的是最新版本。"
+
+msgid "Could not look for updates: {}"
+msgstr "无法检查更新：{}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "请先断开与车辆的连接。"
+
+msgid "Downloading {}…"
+msgstr "正在下载 {}…"
+
+msgid "Update installed, restarting…"
+msgstr "更新已安装，正在重启…"
+
+msgid "Update failed: {}"
+msgstr "更新失败：{}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "请先在连接窗口中选择适配器。"
+
+msgid "Asking the adapter…"
+msgstr "正在查询适配器…"
+
+msgid "not reported by this adapter"
+msgstr "此适配器未提供"
+
+msgid "low"
+msgstr "偏低"
+
+msgid "no bus errors"
+msgstr "无总线错误"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "总线错误：发送 {}，接收 {}"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "Chip"
+msgstr "芯片"
+
+msgid "Voltage"
+msgstr "电压"
+
+msgid "CAN status"
+msgstr "CAN 状态"
+
+msgid "Save diagnostics"
+msgstr "保存诊断"
+
+msgid "Diagnostics saved: {}"
+msgstr "诊断已保存：{}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "报告已在浏览器中打开。请检查，提交之前不会发送任何内容。"
 
 msgid "Connecting: {} {}"
 msgstr "正在连接：{} {}"
@@ -600,11 +774,17 @@ msgstr "连接失败：{}"
 msgid "Connection check: {}"
 msgstr "连接检查：{}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "电池电压过低：{} V。继续之前请连接充电器。"
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "正在扫描 {}/{}：{} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "未找到蓝牙 LE 设备"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "与适配器的连接已断开：{}。请检查后重新连接。"
 
 msgid "Disconnected"
 msgstr "已断开"
@@ -764,9 +944,6 @@ msgstr "DDT-Next 已启动"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "选择包含 ecu.zip 的文件夹"
-
-msgid "Manual request {}"
-msgstr "手动请求 {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "只读模式：写入请求被阻止。"

@@ -48,6 +48,9 @@ msgstr "ECUs suchen"
 msgid "Tools"
 msgstr "Werkzeuge"
 
+msgid "Adapter diagnostics…"
+msgstr "Adapterdiagnose…"
+
 msgid "VIN CRC calculator"
 msgstr "VIN-CRC-Rechner"
 
@@ -102,11 +105,20 @@ msgstr "Protokoll anzeigen"
 msgid "Help"
 msgstr "Hilfe"
 
+msgid "Check for updates…"
+msgstr "Nach Updates suchen…"
+
+msgid "Report a problem…"
+msgstr "Problem melden…"
+
 msgid "About DDT-Next"
 msgstr "Über DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "-Steuergerätediagnose"
+
+msgid "Update: {}"
+msgstr "Update: {}"
 
 msgid "Close backup"
 msgstr "Sicherung schließen"
@@ -234,6 +246,30 @@ msgstr "Abbrechen"
 msgid "Enable"
 msgstr "Aktivieren"
 
+msgid "Back up this module first?"
+msgstr "Dieses Steuergerät zuerst sichern?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Von diesem Steuergerät gibt es noch keine Sicherung. Bevor Sie etwas ändern, sollten Sie die aktuellen Werte sichern. Danach können Sie mit der Änderung fortfahren."
+
+msgid "Go on without a backup"
+msgstr "Ohne Sicherung fortfahren"
+
+msgid "Make a backup"
+msgstr "Sicherung erstellen"
+
+msgid "This can seriously damage your car"
+msgstr "Das kann Ihr Auto schwer beschädigen"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Die folgende Anfrage kann das Steuergerät oder seine Konfiguration löschen oder es unbrauchbar machen. Das Auto startet danach möglicherweise nicht mehr. Möchten Sie sie wirklich senden?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Ich verstehe das Risiko und möchte sie senden"
+
+msgid "Send"
+msgstr "Senden"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "CRC-16 (X-25) der VIN, wie -Steuergeräte sie nach der VIN speichern."
 
@@ -248,6 +284,9 @@ msgstr "ECU-Sicherung (nur lesen)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Jeder lesbare Parameter wird gelesen und gespeichert, und jeder Bildschirm wird mit den gelesenen Werten als Bild gespeichert. Es werden nur Lesedienste (17, 18, 19, 1A, 21, 22) gesendet: nichts wird ins Fahrzeug geschrieben."
+
+msgid "Go on with the change"
+msgstr "Mit der Änderung fortfahren"
 
 msgid "Rust edition, version {}"
 msgstr "Rust-Ausgabe, Version {}"
@@ -294,6 +333,12 @@ msgstr "Port"
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
+msgid "Show all serial ports"
+msgstr "Alle seriellen Ports anzeigen"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "Die Liste aktualisiert sich selbst, wenn Sie einen Adapter anschließen."
+
 msgid "Address"
 msgstr "Adresse"
 
@@ -302,6 +347,9 @@ msgstr "Prüfe…"
 
 msgid "Check connection"
 msgstr "Verbindung prüfen"
+
+msgid "Diagnostics…"
+msgstr "Diagnose…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Ich verwende dieses Programm auf eigene Gefahr. Die Autoren geben keine Garantie und haften nicht für Schäden, Verletzungen oder Fehlbedienungen."
@@ -329,6 +377,36 @@ msgstr "Anderer Ordner…"
 
 msgid "Open"
 msgstr "Öffnen"
+
+msgid "New version: {}"
+msgstr "Neue Version: {}"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Installed version: {}"
+msgstr "Installierte Version: {}"
+
+msgid "Release page"
+msgstr "Release-Seite"
+
+msgid "Install and restart"
+msgstr "Installieren und neu starten"
+
+msgid "Adapter diagnostics"
+msgstr "Adapterdiagnose"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Nur der Adapter wird abgefragt, an das Fahrzeug wird nichts gesendet. Protokoll und CAN-Status sind erst aussagekräftig, wenn ein Steuergerät geöffnet ist."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Die exportierte Datei enthält das ganze Protokoll dieser Sitzung, auch die FIN, falls sie gelesen wurde. In einer Problemmeldung wird die FIN unkenntlich gemacht."
+
+msgid "Run again"
+msgstr "Erneut ausführen"
+
+msgid "Export…"
+msgstr "Exportieren…"
 
 msgid "Quit DDT-Next?"
 msgstr "DDT-Next beenden?"
@@ -359,6 +437,9 @@ msgstr "Standard"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Neue Logeinträge gehen sofort in den neuen Ordner. Vorhandene Sicherungen und Logs bleiben, wo sie sind."
+
+msgid "Look for a new version at start"
+msgstr "Beim Start nach einer neuen Version suchen"
 
 msgid "Loading database…"
 msgstr "Datenbank wird geladen…"
@@ -456,6 +537,27 @@ msgstr "Schaltfläche „{}“: {} Anfrage(n)"
 msgid "  wait {} ms"
 msgstr "  {} ms warten"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "Hersteller-Reset, kann die Konfiguration löschen"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "unvollständige Leseanfrage, setzt manche Steuergeräte auf Werkszustand zurück"
+
+msgid "programming mode, the module stops working normally"
+msgstr "Programmiermodus, das Steuergerät arbeitet nicht mehr normal"
+
+msgid "writes the memory or the software of the module"
+msgstr "schreibt in den Speicher oder die Software des Steuergeräts"
+
+msgid "erases the memory of the module"
+msgstr "löscht den Speicher des Steuergeräts"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Abgebrochen, nichts wurde gesendet."
+
+msgid "Manual request {}"
+msgstr "Manuelle Anfrage {}"
+
 msgid "  request {} not found"
 msgstr "  Anfrage {} nicht gefunden"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] durch die Sicherheitsregel blockiert"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: Sicherungsansicht, nichts wird gesendet (Werte aus der Sicherung)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] nicht gesendet: kann das Steuergerät beschädigen und braucht eine eigene Bestätigung"
 
 msgid "simulated"
 msgstr "simuliert"
@@ -510,8 +615,8 @@ msgstr "Suche nach Bluetooth-LE-Geräten…"
 msgid "{} (last used)"
 msgstr "{} (zuletzt verwendet)"
 
-msgid "no serial port found"
-msgstr "kein serieller Port gefunden"
+msgid "no adapter found, plug it in"
+msgstr "kein Adapter gefunden, bitte anschließen"
 
 msgid "Backup: {}"
 msgstr "Sicherung: {}"
@@ -522,8 +627,77 @@ msgstr "Nicht verbunden"
 msgid "Demo mode – no adapter connected"
 msgstr "Demo-Modus – kein Adapter verbunden"
 
-msgid "Connected: {}"
-msgstr "Verbunden: {}"
+msgid "Looking for a new version…"
+msgstr "Suche nach einer neuen Version…"
+
+msgid "New version available: {}"
+msgstr "Neue Version verfügbar: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Die App lädt die neue Version herunter, prüft sie und startet neu."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Diese Kopie kann sich nicht selbst aktualisieren. Laden Sie die neue Version von der Release-Seite herunter."
+
+msgid "You have the newest version."
+msgstr "Sie haben die neueste Version."
+
+msgid "Could not look for updates: {}"
+msgstr "Updates konnten nicht gesucht werden: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Trennen Sie zuerst die Verbindung zum Fahrzeug."
+
+msgid "Downloading {}…"
+msgstr "{} wird heruntergeladen…"
+
+msgid "Update installed, restarting…"
+msgstr "Update installiert, Neustart…"
+
+msgid "Update failed: {}"
+msgstr "Update fehlgeschlagen: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Wählen Sie zuerst im Verbindungsfenster einen Adapter."
+
+msgid "Asking the adapter…"
+msgstr "Adapter wird abgefragt…"
+
+msgid "not reported by this adapter"
+msgstr "von diesem Adapter nicht gemeldet"
+
+msgid "low"
+msgstr "niedrig"
+
+msgid "no bus errors"
+msgstr "keine Busfehler"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "Busfehler: {} beim Senden, {} beim Empfangen"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Device"
+msgstr "Gerät"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Voltage"
+msgstr "Spannung"
+
+msgid "CAN status"
+msgstr "CAN-Status"
+
+msgid "Save diagnostics"
+msgstr "Diagnose speichern"
+
+msgid "Diagnostics saved: {}"
+msgstr "Diagnose gespeichert: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "Die Meldung wurde im Browser geöffnet. Prüfen Sie sie, nichts wird gesendet, bevor Sie sie abschicken."
 
 msgid "Connecting: {} {}"
 msgstr "Verbinde: {} {}"
@@ -600,11 +774,17 @@ msgstr "Verbindung fehlgeschlagen: {}"
 msgid "Connection check: {}"
 msgstr "Verbindungsprüfung: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Niedrige Batteriespannung: {} V. Schließen Sie ein Ladegerät an, bevor Sie weitermachen."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Suche {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "kein Bluetooth-LE-Gerät gefunden"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Verbindung zum Adapter verloren: {}. Prüfen Sie ihn und verbinden Sie sich erneut."
 
 msgid "Disconnected"
 msgstr "Getrennt"
@@ -764,9 +944,6 @@ msgstr "DDT-Next gestartet"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Wähle den Ordner mit ecu.zip"
-
-msgid "Manual request {}"
-msgstr "Manuelle Anfrage {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Nur-Lesen-Modus: Schreibanfragen werden blockiert."

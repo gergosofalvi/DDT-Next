@@ -48,6 +48,9 @@ msgstr "ECU's zoeken"
 msgid "Tools"
 msgstr "Hulpmiddelen"
 
+msgid "Adapter diagnostics…"
+msgstr "Adapterdiagnose…"
+
 msgid "VIN CRC calculator"
 msgstr "VIN-CRC-calculator"
 
@@ -102,11 +105,20 @@ msgstr "Log tonen"
 msgid "Help"
 msgstr "Help"
 
+msgid "Check for updates…"
+msgstr "Zoeken naar updates…"
+
+msgid "Report a problem…"
+msgstr "Probleem melden…"
+
 msgid "About DDT-Next"
 msgstr "Over DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "ECU-diagnose"
+
+msgid "Update: {}"
+msgstr "Update: {}"
 
 msgid "Close backup"
 msgstr "Back-up sluiten"
@@ -234,6 +246,30 @@ msgstr "Annuleren"
 msgid "Enable"
 msgstr "Inschakelen"
 
+msgid "Back up this module first?"
+msgstr "Eerst een back-up van deze module maken?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Er is nog geen back-up van deze module. Bewaar de huidige waarden voordat u iets wijzigt. Na de back-up kunt u verdergaan met de wijziging."
+
+msgid "Go on without a backup"
+msgstr "Doorgaan zonder back-up"
+
+msgid "Make a backup"
+msgstr "Back-up maken"
+
+msgid "This can seriously damage your car"
+msgstr "Dit kan uw auto ernstig beschadigen"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Het onderstaande verzoek kan de regeleenheid of de configuratie wissen, of de eenheid onbruikbaar maken. De auto start daarna misschien niet meer. Weet u zeker dat u het wilt verzenden?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Ik begrijp het risico en wil het verzenden"
+
+msgid "Send"
+msgstr "Verzenden"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "CRC-16 (X-25) van het VIN, zoals -ECU's het na het VIN opslaan."
 
@@ -248,6 +284,9 @@ msgstr "ECU-back-up (alleen lezen)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Elke leesbare parameter wordt gelezen en opgeslagen, en elk scherm wordt als afbeelding met de gelezen waarden opgeslagen. Alleen leesdiensten (17, 18, 19, 1A, 21, 22) worden verzonden: er wordt niets naar het voertuig geschreven."
+
+msgid "Go on with the change"
+msgstr "Doorgaan met de wijziging"
 
 msgid "Rust edition, version {}"
 msgstr "Rust-editie, versie {}"
@@ -294,6 +333,12 @@ msgstr "Poort"
 msgid "Speed"
 msgstr "Snelheid"
 
+msgid "Show all serial ports"
+msgstr "Alle seriële poorten tonen"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "De lijst wordt vanzelf bijgewerkt als u een adapter aansluit."
+
 msgid "Address"
 msgstr "Adres"
 
@@ -302,6 +347,9 @@ msgstr "Controleren…"
 
 msgid "Check connection"
 msgstr "Verbinding controleren"
+
+msgid "Diagnostics…"
+msgstr "Diagnose…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Ik gebruik dit programma op eigen risico. De makers geven geen garantie en zijn niet aansprakelijk voor schade, letsel of foutieve handelingen."
@@ -329,6 +377,36 @@ msgstr "Andere map…"
 
 msgid "Open"
 msgstr "Openen"
+
+msgid "New version: {}"
+msgstr "Nieuwe versie: {}"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Installed version: {}"
+msgstr "Geïnstalleerde versie: {}"
+
+msgid "Release page"
+msgstr "Releasepagina"
+
+msgid "Install and restart"
+msgstr "Installeren en herstarten"
+
+msgid "Adapter diagnostics"
+msgstr "Adapterdiagnose"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Alleen de adapter wordt bevraagd, er wordt niets naar het voertuig gestuurd. Protocol en CAN-status zeggen pas iets als een module open is."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Het geëxporteerde bestand bevat het hele logboek van deze sessie, ook het VIN als dat is gelezen. In een probleemmelding wordt het VIN gemaskeerd."
+
+msgid "Run again"
+msgstr "Opnieuw uitvoeren"
+
+msgid "Export…"
+msgstr "Exporteren…"
 
 msgid "Quit DDT-Next?"
 msgstr "DDT-Next afsluiten?"
@@ -359,6 +437,9 @@ msgstr "Standaard"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Nieuwe logregels gaan meteen naar de nieuwe map. Bestaande back-ups en logs blijven staan."
+
+msgid "Look for a new version at start"
+msgstr "Bij het starten naar een nieuwe versie zoeken"
 
 msgid "Loading database…"
 msgstr "Database laden…"
@@ -456,6 +537,27 @@ msgstr "Knop “{}”: {} verzoek(en)"
 msgid "  wait {} ms"
 msgstr "  {} ms wachten"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "fabrikantreset, kan de configuratie wissen"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "onvolledige leesopdracht, zet sommige modules terug naar de fabrieksstand"
+
+msgid "programming mode, the module stops working normally"
+msgstr "programmeermodus, de module werkt niet meer normaal"
+
+msgid "writes the memory or the software of the module"
+msgstr "schrijft naar het geheugen of de software van de module"
+
+msgid "erases the memory of the module"
+msgstr "wist het geheugen van de module"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Geannuleerd, er is niets verzonden."
+
+msgid "Manual request {}"
+msgstr "Handmatig verzoek {}"
+
 msgid "  request {} not found"
 msgstr "  verzoek {} niet gevonden"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] geblokkeerd door de veiligheidsregel"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: back-upweergave, er wordt niets verzonden (waarden uit de back-up)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] niet verzonden: kan de module beschadigen en heeft een eigen bevestiging nodig"
 
 msgid "simulated"
 msgstr "gesimuleerd"
@@ -510,8 +615,8 @@ msgstr "Zoeken naar Bluetooth LE-apparaten…"
 msgid "{} (last used)"
 msgstr "{} (laatst gebruikt)"
 
-msgid "no serial port found"
-msgstr "geen seriële poort gevonden"
+msgid "no adapter found, plug it in"
+msgstr "geen adapter gevonden, sluit hem aan"
 
 msgid "Backup: {}"
 msgstr "Back-up: {}"
@@ -522,8 +627,77 @@ msgstr "Niet verbonden"
 msgid "Demo mode – no adapter connected"
 msgstr "Demomodus – geen adapter verbonden"
 
-msgid "Connected: {}"
-msgstr "Verbonden: {}"
+msgid "Looking for a new version…"
+msgstr "Zoeken naar een nieuwe versie…"
+
+msgid "New version available: {}"
+msgstr "Nieuwe versie beschikbaar: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "De app downloadt en controleert de nieuwe versie en start daarna opnieuw."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Deze kopie kan zichzelf niet bijwerken. Download de nieuwe versie van de releasepagina."
+
+msgid "You have the newest version."
+msgstr "U hebt de nieuwste versie."
+
+msgid "Could not look for updates: {}"
+msgstr "Kan niet naar updates zoeken: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Verbreek eerst de verbinding met het voertuig."
+
+msgid "Downloading {}…"
+msgstr "{} downloaden…"
+
+msgid "Update installed, restarting…"
+msgstr "Update geïnstalleerd, opnieuw starten…"
+
+msgid "Update failed: {}"
+msgstr "Update mislukt: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Kies eerst een adapter in het verbindingsvenster."
+
+msgid "Asking the adapter…"
+msgstr "De adapter wordt bevraagd…"
+
+msgid "not reported by this adapter"
+msgstr "niet gemeld door deze adapter"
+
+msgid "low"
+msgstr "laag"
+
+msgid "no bus errors"
+msgstr "geen busfouten"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "busfouten: {} bij verzenden, {} bij ontvangen"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Voltage"
+msgstr "Spanning"
+
+msgid "CAN status"
+msgstr "CAN-status"
+
+msgid "Save diagnostics"
+msgstr "Diagnose opslaan"
+
+msgid "Diagnostics saved: {}"
+msgstr "Diagnose opgeslagen: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "De melding is geopend in de browser. Controleer hem, er wordt niets verstuurd voordat u hem indient."
 
 msgid "Connecting: {} {}"
 msgstr "Verbinden: {} {}"
@@ -600,11 +774,17 @@ msgstr "Verbinding mislukt: {}"
 msgid "Connection check: {}"
 msgstr "Verbindingscontrole: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Lage accuspanning: {} V. Sluit een lader aan voordat u verdergaat."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Scannen {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "geen Bluetooth LE-apparaat gevonden"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Verbinding met de adapter verbroken: {}. Controleer hem en maak opnieuw verbinding."
 
 msgid "Disconnected"
 msgstr "Verbinding verbroken"
@@ -764,9 +944,6 @@ msgstr "DDT-Next gestart"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Kies de map met ecu.zip"
-
-msgid "Manual request {}"
-msgstr "Handmatig verzoek {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Alleen-lezen: schrijfverzoeken worden geblokkeerd."

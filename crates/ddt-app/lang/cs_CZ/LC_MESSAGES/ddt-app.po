@@ -48,6 +48,9 @@ msgstr "Hledat ECU"
 msgid "Tools"
 msgstr "Nástroje"
 
+msgid "Adapter diagnostics…"
+msgstr "Diagnostika adaptéru…"
+
 msgid "VIN CRC calculator"
 msgstr "Kalkulačka CRC VIN"
 
@@ -102,11 +105,20 @@ msgstr "Zobrazit protokol"
 msgid "Help"
 msgstr "Nápověda"
 
+msgid "Check for updates…"
+msgstr "Zkontrolovat aktualizace…"
+
+msgid "Report a problem…"
+msgstr "Nahlásit problém…"
+
 msgid "About DDT-Next"
 msgstr "O programu DDT-Next"
 
 msgid "ECU diagnostics"
 msgstr "Diagnostika řídicích jednotek"
+
+msgid "Update: {}"
+msgstr "Aktualizace: {}"
 
 msgid "Close backup"
 msgstr "Zavřít zálohu"
@@ -234,6 +246,30 @@ msgstr "Zrušit"
 msgid "Enable"
 msgstr "Zapnout"
 
+msgid "Back up this module first?"
+msgstr "Nejdřív zálohovat tento modul?"
+
+msgid "There is no backup of this module yet. Before you change anything, it is worth saving its current values. You can go on with your change after the backup."
+msgstr "Tento modul ještě nemá zálohu. Než něco změníte, vyplatí se uložit jeho současné hodnoty. Po záloze můžete ve změně pokračovat."
+
+msgid "Go on without a backup"
+msgstr "Pokračovat bez zálohy"
+
+msgid "Make a backup"
+msgstr "Vytvořit zálohu"
+
+msgid "This can seriously damage your car"
+msgstr "Tohle může vážně poškodit vaše auto"
+
+msgid "The request below can erase the control unit, clear its configuration or make it unusable. The car may not start afterwards. Are you sure you want to send it?"
+msgstr "Následující požadavek může smazat řídicí jednotku nebo její konfiguraci, případně ji vyřadit z provozu. Auto pak nemusí nastartovat. Opravdu ho chcete odeslat?"
+
+msgid "I understand the risk and I want to send it"
+msgstr "Rozumím riziku a chci ho odeslat"
+
+msgid "Send"
+msgstr "Odeslat"
+
 msgid "CRC-16 (X-25) of the VIN, as the ECUs store it after the VIN."
 msgstr "CRC-16 (X-25) čísla VIN, jak ho jednotky ukládají za VIN."
 
@@ -248,6 +284,9 @@ msgstr "Záloha ECU (jen čtení)"
 
 msgid "Every readable parameter is read and saved, and every screen is saved as a picture with the values read. Only read services (17, 18, 19, 1A, 21, 22) are sent: nothing is written to the vehicle."
 msgstr "Každý čitelný parametr se přečte a uloží a každá obrazovka se uloží jako obrázek s přečtenými hodnotami. Odesílají se jen čtecí služby (17, 18, 19, 1A, 21, 22): do vozidla se nic nezapisuje."
+
+msgid "Go on with the change"
+msgstr "Pokračovat ve změně"
 
 msgid "Rust edition, version {}"
 msgstr "Vydání v Rustu, verze {}"
@@ -294,6 +333,12 @@ msgstr "Port"
 msgid "Speed"
 msgstr "Rychlost"
 
+msgid "Show all serial ports"
+msgstr "Zobrazit všechny sériové porty"
+
+msgid "The list updates by itself when you plug an adapter in."
+msgstr "Seznam se po připojení adaptéru sám aktualizuje."
+
 msgid "Address"
 msgstr "Adresa"
 
@@ -302,6 +347,9 @@ msgstr "Kontroluji…"
 
 msgid "Check connection"
 msgstr "Zkontrolovat připojení"
+
+msgid "Diagnostics…"
+msgstr "Diagnostika…"
 
 msgid "I use this program at my own risk. Its authors give no warranty and accept no liability for any damage, injury or faulty operation."
 msgstr "Program používám na vlastní riziko. Jeho autoři neposkytují žádnou záruku a neodpovídají za žádnou škodu, zranění ani chybnou operaci."
@@ -329,6 +377,36 @@ msgstr "Jiná složka…"
 
 msgid "Open"
 msgstr "Otevřít"
+
+msgid "New version: {}"
+msgstr "Nová verze: {}"
+
+msgid "Updates"
+msgstr "Aktualizace"
+
+msgid "Installed version: {}"
+msgstr "Nainstalovaná verze: {}"
+
+msgid "Release page"
+msgstr "Stránka vydání"
+
+msgid "Install and restart"
+msgstr "Nainstalovat a restartovat"
+
+msgid "Adapter diagnostics"
+msgstr "Diagnostika adaptéru"
+
+msgid "Only the adapter is asked, nothing is sent to the vehicle. Protocol and CAN status are meaningful once a module is open."
+msgstr "Dotazuje se jen adaptér, do vozidla se nic neposílá. Protokol a stav CAN mají smysl až při otevřeném modulu."
+
+msgid "The exported file holds the whole log of this session, including the VIN if it was read. In a problem report the VIN is masked."
+msgstr "Exportovaný soubor obsahuje celý protokol této relace včetně VIN, pokud byl přečten. V hlášení problému je VIN skrytý."
+
+msgid "Run again"
+msgstr "Spustit znovu"
+
+msgid "Export…"
+msgstr "Exportovat…"
 
 msgid "Quit DDT-Next?"
 msgstr "Ukončit DDT-Next?"
@@ -359,6 +437,9 @@ msgstr "Výchozí"
 
 msgid "New log entries go to the new log folder at once. Existing backups and logs stay where they are."
 msgstr "Nové záznamy jdou hned do nové složky. Stávající zálohy a logy zůstanou na místě."
+
+msgid "Look for a new version at start"
+msgstr "Při spuštění hledat novou verzi"
 
 msgid "Loading database…"
 msgstr "Načítání databáze…"
@@ -456,6 +537,27 @@ msgstr "Tlačítko „{}“: {} požadavků"
 msgid "  wait {} ms"
 msgstr "  čekat {} ms"
 
+msgid "manufacturer reset, can clear the configuration"
+msgstr "reset výrobce, může smazat konfiguraci"
+
+msgid "incomplete read, resets some modules to factory state"
+msgstr "neúplné čtení, některé moduly vrátí do továrního stavu"
+
+msgid "programming mode, the module stops working normally"
+msgstr "programovací režim, modul přestane normálně fungovat"
+
+msgid "writes the memory or the software of the module"
+msgstr "zapisuje do paměti nebo softwaru modulu"
+
+msgid "erases the memory of the module"
+msgstr "maže paměť modulu"
+
+msgid "Cancelled, nothing was sent."
+msgstr "Zrušeno, nic nebylo odesláno."
+
+msgid "Manual request {}"
+msgstr "Ruční požadavek {}"
+
 msgid "  request {} not found"
 msgstr "  požadavek {} nenalezen"
 
@@ -473,6 +575,9 @@ msgstr "  ⛔ {} [{}] zablokováno bezpečnostním pravidlem"
 
 msgid "  {}: backup view, nothing is sent (values come from the backup)"
 msgstr "  {}: zobrazení zálohy, nic se neposílá (hodnoty ze zálohy)"
+
+msgid "  ⛔ {} [{}] not sent: it can damage the module and needs its own confirmation"
+msgstr "  ⛔ {} [{}] neodesláno: může poškodit modul a vyžaduje samostatné potvrzení"
 
 msgid "simulated"
 msgstr "simulace"
@@ -510,8 +615,8 @@ msgstr "Hledám zařízení Bluetooth LE…"
 msgid "{} (last used)"
 msgstr "{} (naposledy použité)"
 
-msgid "no serial port found"
-msgstr "nenalezen žádný sériový port"
+msgid "no adapter found, plug it in"
+msgstr "adaptér nenalezen, připojte ho"
 
 msgid "Backup: {}"
 msgstr "Záloha: {}"
@@ -522,8 +627,77 @@ msgstr "Nepřipojeno"
 msgid "Demo mode – no adapter connected"
 msgstr "Demo režim – není připojen adaptér"
 
-msgid "Connected: {}"
-msgstr "Připojeno: {}"
+msgid "Looking for a new version…"
+msgstr "Hledá se nová verze…"
+
+msgid "New version available: {}"
+msgstr "K dispozici je nová verze: {}"
+
+msgid "The app downloads and checks the new version, then restarts."
+msgstr "Aplikace novou verzi stáhne, ověří a restartuje se."
+
+msgid "This copy cannot update itself. Download the new version from the release page."
+msgstr "Tato kopie se nemůže sama aktualizovat. Stáhněte novou verzi ze stránky vydání."
+
+msgid "You have the newest version."
+msgstr "Máte nejnovější verzi."
+
+msgid "Could not look for updates: {}"
+msgstr "Aktualizace se nepodařilo zkontrolovat: {}"
+
+msgid "Disconnect from the vehicle first."
+msgstr "Nejdřív se odpojte od vozidla."
+
+msgid "Downloading {}…"
+msgstr "Stahování {}…"
+
+msgid "Update installed, restarting…"
+msgstr "Aktualizace nainstalována, restartuje se…"
+
+msgid "Update failed: {}"
+msgstr "Aktualizace selhala: {}"
+
+msgid "Choose an adapter in the connection window first."
+msgstr "Nejdřív vyberte adaptér v okně připojení."
+
+msgid "Asking the adapter…"
+msgstr "Dotazování adaptéru…"
+
+msgid "not reported by this adapter"
+msgstr "tento adaptér neuvádí"
+
+msgid "low"
+msgstr "nízké"
+
+msgid "no bus errors"
+msgstr "žádné chyby sběrnice"
+
+msgid "bus errors: {} sending, {} receiving"
+msgstr "chyby sběrnice: {} při odesílání, {} při příjmu"
+
+msgid "Version"
+msgstr "Verze"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Chip"
+msgstr "Čip"
+
+msgid "Voltage"
+msgstr "Napětí"
+
+msgid "CAN status"
+msgstr "Stav CAN"
+
+msgid "Save diagnostics"
+msgstr "Uložit diagnostiku"
+
+msgid "Diagnostics saved: {}"
+msgstr "Diagnostika uložena: {}"
+
+msgid "The report opened in the browser. Check it, nothing is sent until you submit it."
+msgstr "Hlášení se otevřelo v prohlížeči. Zkontrolujte ho, nic se neodešle, dokud ho nepotvrdíte."
 
 msgid "Connecting: {} {}"
 msgstr "Připojuji: {} {}"
@@ -600,11 +774,17 @@ msgstr "Připojení selhalo: {}"
 msgid "Connection check: {}"
 msgstr "Kontrola připojení: {}"
 
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Nízké napětí baterie: {} V. Než budete pokračovat, připojte nabíječku."
+
 msgid "Scanning {}/{}: {} {}"
 msgstr "Hledám {}/{}: {} {}"
 
 msgid "no Bluetooth LE device found"
 msgstr "nenalezeno žádné zařízení Bluetooth LE"
+
+msgid "Connection to the adapter lost: {}. Check it, then connect again."
+msgstr "Spojení s adaptérem ztraceno: {}. Zkontrolujte ho a připojte se znovu."
 
 msgid "Disconnected"
 msgstr "Odpojeno"
@@ -764,9 +944,6 @@ msgstr "DDT-Next spuštěn"
 
 msgid "Choose the folder that contains ecu.zip"
 msgstr "Vyberte složku, která obsahuje ecu.zip"
-
-msgid "Manual request {}"
-msgstr "Ruční požadavek {}"
 
 msgid "Read-only mode: write requests are blocked."
 msgstr "Pouze čtení: požadavky na zápis jsou blokovány."
