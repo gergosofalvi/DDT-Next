@@ -14,7 +14,7 @@ use btleplug::api::{
     ScanFilter, ValueNotification, WriteType,
 };
 use btleplug::platform::{Adapter, Manager, Peripheral};
-use futures::{Stream, StreamExt};
+use futures::{FutureExt, Stream, StreamExt};
 use tokio::runtime::Runtime;
 use uuid::Uuid;
 
@@ -58,6 +58,10 @@ fn ble_err(e: impl std::fmt::Display) -> TransportError {
     TransportError::Open(format!("Bluetooth: {e}"))
 }
 
+fn gone() -> TransportError {
+    TransportError::Disconnected("Bluetooth LE device disconnected".into())
+}
+
 async fn first_adapter() -> Result<Adapter, TransportError> {
     let manager = Manager::new().await.map_err(ble_err)?;
     manager
@@ -67,13 +71,6 @@ async fn first_adapter() -> Result<Adapter, TransportError> {
         .into_iter()
         .next()
         .ok_or_else(|| TransportError::Open("no Bluetooth adapter on this computer".into()))
-}
-
-async fn scan(
-    adapter: &Adapter,
-    secs: u64,
-) -> Result<Vec<(Peripheral, BleDevice)>, TransportError> {
-    scan_until(adapter, secs, |_| false).await
 }
 
 /// Scan for up to `secs` seconds; stop as soon as `done` accepts a device
@@ -131,17 +128,44 @@ async fn collect(adapter: &Adapter) -> Result<Vec<(Peripheral, BleDevice)>, Tran
     Ok(out)
 }
 
-/// Scan for BLE devices for `secs` seconds (blocking).
+/// Scan for BLE devices for `secs` seconds (blocking), and once more when no
+/// OBD adapter showed up: some advertise only every few seconds.
 pub fn scan_devices(secs: u64) -> Result<Vec<BleDevice>, TransportError> {
     let rt = runtime()?;
     rt.block_on(async {
         let adapter = first_adapter().await?;
-        Ok(scan(&adapter, secs)
-            .await?
-            .into_iter()
-            .map(|(_, d)| d)
-            .collect())
+        let mut found = scan_until(&adapter, secs, |_| false).await?;
+        if !found.iter().any(|(_, d)| looks_like_adapter(&d.name)) {
+            found = scan_until(&adapter, secs, |d| looks_like_adapter(&d.name)).await?;
+        }
+        Ok(found.into_iter().map(|(_, d)| d).collect())
     })
+}
+
+/// Cut the text up to the prompt out of `buf`; what follows it stays there.
+fn take_answer(buf: &mut Vec<u8>) -> Option<String> {
+    let end = buf.iter().position(|b| *b == b'>')?;
+    let rest = buf.split_off(end + 1);
+    let answer = std::mem::replace(buf, rest);
+    Some(String::from_utf8_lossy(&answer[..end]).replace('\r', "\n"))
+}
+
+/// Connect, and try once more: the first attempt often fails right after
+/// another program let go of the adapter.
+async fn connect(p: &Peripheral) -> Result<(), TransportError> {
+    let mut last = TransportError::Open("BLE connect timeout".into());
+    for attempt in 0..2 {
+        if attempt > 0 {
+            let _ = p.disconnect().await;
+            tokio::time::sleep(Duration::from_millis(500)).await;
+        }
+        match tokio::time::timeout(Duration::from_secs(10), p.connect()).await {
+            Ok(Ok(())) => return Ok(()),
+            Ok(Err(e)) => last = ble_err(e),
+            Err(_) => last = TransportError::Open("BLE connect timeout".into()),
+        }
+    }
+    Err(last)
 }
 
 type Notifications = Pin<Box<dyn Stream<Item = ValueNotification> + Send>>;
@@ -208,34 +232,25 @@ impl BleLink {
         let (peripheral, name, write, write_type, notifications) = rt.block_on(async {
             let adapter = first_adapter().await?;
             let tl = target.to_lowercase();
-            // a known id: stop searching as soon as it shows up
-            let found = scan_until(&adapter, 10, |d| {
+            let wanted = |d: &BleDevice| {
                 if tl.is_empty() {
                     looks_like_adapter(&d.name)
                 } else {
                     d.id == target || d.name.to_lowercase().contains(&tl)
                 }
-            })
-            .await?;
-            let (p, dev) = found
-                .into_iter()
-                .find(|(_, d)| {
-                    if tl.is_empty() {
-                        looks_like_adapter(&d.name)
-                    } else {
-                        d.id == target || d.name.to_lowercase().contains(&tl)
-                    }
-                })
-                .ok_or_else(|| {
-                    TransportError::Open(format!(
-                        "BLE adapter not found ({}) – is it plugged in and not connected to a phone?",
-                        if target.is_empty() { "OBD" } else { &target }
-                    ))
-                })?;
-            tokio::time::timeout(Duration::from_secs(10), p.connect())
-                .await
-                .map_err(|_| TransportError::Open("BLE connect timeout".into()))?
-                .map_err(ble_err)?;
+            };
+            // stops searching as soon as the adapter shows up
+            let mut found = scan_until(&adapter, 10, wanted).await?;
+            if !found.iter().any(|(_, d)| wanted(d)) {
+                found = scan_until(&adapter, 10, wanted).await?;
+            }
+            let (p, dev) = found.into_iter().find(|(_, d)| wanted(d)).ok_or_else(|| {
+                TransportError::Open(format!(
+                    "BLE adapter not found ({}) – is it plugged in and not connected to a phone?",
+                    if target.is_empty() { "OBD" } else { &target }
+                ))
+            })?;
+            connect(&p).await?;
             p.discover_services().await.map_err(ble_err)?;
             let chars: Vec<Characteristic> = p.characteristics().into_iter().collect();
             let (notify, write) = pick(&chars).ok_or_else(|| {
@@ -267,15 +282,25 @@ impl BleLink {
 
 impl Link for BleLink {
     fn send_line(&mut self, line: &str) -> Result<(), TransportError> {
+        // late notifications of the previous command are not our answer
         self.pending.clear();
         let data = format!("{line}\r").into_bytes();
         let (p, c, wt) = (&self.peripheral, &self.write, self.write_type);
+        let stream = &mut self.notifications;
         self.rt.block_on(async {
+            while let Some(n) = stream.next().now_or_never() {
+                if n.is_none() {
+                    return Err(gone());
+                }
+            }
             // 20 bytes fits the smallest BLE MTU
             for chunk in data.chunks(20) {
-                p.write(c, chunk, wt)
-                    .await
-                    .map_err(|e| TransportError::Io(e.to_string()))?;
+                if let Err(e) = p.write(c, chunk, wt).await {
+                    return Err(match p.is_connected().await {
+                        Ok(true) => TransportError::Io(e.to_string()),
+                        _ => gone(),
+                    });
+                }
             }
             Ok(())
         })
@@ -283,30 +308,29 @@ impl Link for BleLink {
 
     fn read_prompt(&mut self, timeout: Duration) -> Result<String, TransportError> {
         let start = Instant::now();
-        let mut out = std::mem::take(&mut self.pending);
-        let stream = &mut self.notifications;
-        let complete = self.rt.block_on(async {
+        let (p, stream, buf) = (&self.peripheral, &mut self.notifications, &mut self.pending);
+        self.rt.block_on(async {
             loop {
-                if out.contains(&b'>') {
-                    return true;
+                if let Some(answer) = take_answer(buf) {
+                    return Ok(answer);
                 }
                 let left = timeout.saturating_sub(start.elapsed());
                 if left.is_zero() {
-                    return false;
+                    let text = String::from_utf8_lossy(&std::mem::take(buf)).replace('\r', "\n");
+                    return Ok(format!("{text}TIMEOUT"));
                 }
-                match tokio::time::timeout(left, stream.next()).await {
-                    Ok(Some(n)) => out.extend_from_slice(&n.value),
-                    Ok(None) | Err(_) => return false,
+                // wake up every second to see if the adapter is still there
+                match tokio::time::timeout(left.min(Duration::from_secs(1)), stream.next()).await {
+                    Ok(Some(n)) => buf.extend_from_slice(&n.value),
+                    Ok(None) => return Err(gone()),
+                    Err(_) => {
+                        if matches!(p.is_connected().await, Ok(false)) {
+                            return Err(gone());
+                        }
+                    }
                 }
             }
-        });
-        let text = String::from_utf8_lossy(&out).replace('\r', "\n");
-        if complete {
-            let cut = text.find('>').unwrap_or(text.len());
-            Ok(text[..cut].to_string())
-        } else {
-            Ok(format!("{text}TIMEOUT"))
-        }
+        })
     }
 
     fn describe(&self) -> String {
@@ -318,5 +342,21 @@ impl Drop for BleLink {
     fn drop(&mut self) {
         let p = self.peripheral.clone();
         let _ = self.rt.block_on(async move { p.disconnect().await });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn data_after_the_prompt_is_kept() {
+        let mut buf = b"12.4V\r\r>ELM3".to_vec();
+        assert_eq!(take_answer(&mut buf).as_deref(), Some("12.4V\n\n"));
+        assert_eq!(buf, b"ELM3");
+        assert_eq!(take_answer(&mut buf), None);
+        buf.extend_from_slice(b"27\r>");
+        assert_eq!(take_answer(&mut buf).as_deref(), Some("ELM327\n"));
+        assert!(buf.is_empty());
     }
 }

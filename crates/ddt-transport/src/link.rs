@@ -17,15 +17,25 @@ pub trait Link: Send {
     fn describe(&self) -> String;
 }
 
+/// A read or write that failed for good: the adapter is gone.
+fn lost(e: std::io::Error) -> TransportError {
+    TransportError::Disconnected(e.to_string())
+}
+
+/// `eof`: a read of 0 bytes means that the other end closed the link (TCP).
 fn read_until_prompt<R: Read + ?Sized>(
     r: &mut R,
     timeout: Duration,
+    eof: bool,
 ) -> Result<String, TransportError> {
     let start = Instant::now();
     let mut out = Vec::new();
     let mut buf = [0u8; 256];
     loop {
         match r.read(&mut buf) {
+            Ok(0) if eof => {
+                return Err(TransportError::Disconnected("closed by the adapter".into()));
+            }
             Ok(0) => {
                 if start.elapsed() > timeout {
                     break;
@@ -48,7 +58,8 @@ fn read_until_prompt<R: Read + ?Sized>(
                     break;
                 }
             }
-            Err(e) => return Err(TransportError::Io(e.to_string())),
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(lost(e)),
         }
         if start.elapsed() > timeout {
             break;
@@ -131,13 +142,11 @@ impl Link for SerialLink {
         let _ = self.port.clear(serialport::ClearBuffer::Input);
         self.port
             .write_all(format!("{line}\r").as_bytes())
-            .map_err(|e| TransportError::Io(e.to_string()))?;
-        self.port
-            .flush()
-            .map_err(|e| TransportError::Io(e.to_string()))
+            .map_err(lost)?;
+        self.port.flush().map_err(lost)
     }
     fn read_prompt(&mut self, timeout: Duration) -> Result<String, TransportError> {
-        read_until_prompt(&mut *self.port, timeout)
+        read_until_prompt(&mut *self.port, timeout, false)
     }
     fn describe(&self) -> String {
         self.name.clone()
@@ -174,10 +183,10 @@ impl Link for TcpLink {
     fn send_line(&mut self, line: &str) -> Result<(), TransportError> {
         self.stream
             .write_all(format!("{line}\r").as_bytes())
-            .map_err(|e| TransportError::Io(e.to_string()))
+            .map_err(lost)
     }
     fn read_prompt(&mut self, timeout: Duration) -> Result<String, TransportError> {
-        read_until_prompt(&mut self.stream, timeout)
+        read_until_prompt(&mut self.stream, timeout, true)
     }
     fn describe(&self) -> String {
         self.name.clone()
@@ -365,6 +374,22 @@ mod tests {
         });
         assert!(matches!(got, Err(TransportError::NotElm(_))));
         assert!(f.sent.iter().all(|(b, _)| *b == 38400));
+    }
+
+    #[test]
+    fn a_closed_tcp_link_is_a_disconnect() {
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = server.local_addr().unwrap().to_string();
+        let mut link = TcpLink::open(&addr, Duration::from_secs(1)).unwrap();
+        let (mut peer, _) = server.accept().unwrap();
+        peer.write_all(b"ELM327 v1.5\r\r>").unwrap();
+        let text = link.read_prompt(Duration::from_secs(1)).unwrap();
+        assert!(text.starts_with("ELM327 v1.5"));
+        drop(peer);
+        assert!(matches!(
+            link.read_prompt(Duration::from_secs(1)),
+            Err(TransportError::Disconnected(_))
+        ));
     }
 
     fn usb(path: &str, vid: u16, pid: u16, product: &str) -> PortInfo {

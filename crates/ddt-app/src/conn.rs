@@ -58,6 +58,8 @@ pub enum Evt {
         result: Result<Vec<u8>, SessionError>,
     },
     BleDevices(Result<Vec<BleDevice>, String>),
+    /// the adapter went away; the session is over
+    Lost(String),
     Closed,
 }
 
@@ -197,7 +199,7 @@ impl Conn {
                                     addr: addr.to_string(),
                                 });
                                 notify();
-                                !stop2.load(Ordering::SeqCst)
+                                !stop2.load(Ordering::SeqCst) && s.lost().is_none()
                             });
                             flush(s);
                             send(Evt::ScanDone(found));
@@ -251,6 +253,10 @@ impl Conn {
                             }
                             send(Evt::Closed);
                         }
+                    }
+                    if let Some(why) = session.as_ref().and_then(|s| s.lost()).map(String::from) {
+                        session = None;
+                        send(Evt::Lost(why));
                     }
                 }
             })

@@ -17,6 +17,9 @@ pub enum TransportError {
     Io(String),
     #[error("adapter did not answer as an ELM327: {0}")]
     NotElm(String),
+    /// The adapter is gone: unplugged, out of range or switched off.
+    #[error("connection to the adapter lost: {0}")]
+    Disconnected(String),
     #[error("no answer from the ECU")]
     NoAnswer,
     #[error("bad answer: {0}")]
@@ -87,6 +90,7 @@ pub struct DiagSession {
     policy: SafetyPolicy,
     ecu: String,
     trace: Vec<Trace>,
+    lost: Option<String>,
 }
 
 impl DiagSession {
@@ -96,7 +100,21 @@ impl DiagSession {
             policy: SafetyPolicy::read_only(),
             ecu: String::new(),
             trace: Vec::new(),
+            lost: None,
         }
+    }
+
+    /// Why the adapter is gone, once a command found out.
+    pub fn lost(&self) -> Option<&str> {
+        self.lost.as_deref()
+    }
+
+    /// Remember a lost adapter.
+    fn seen(&mut self, e: TransportError) -> TransportError {
+        if let TransportError::Disconnected(why) = &e {
+            self.lost.get_or_insert_with(|| why.clone());
+        }
+        e
     }
 
     pub fn describe(&self) -> String {
@@ -143,7 +161,7 @@ impl DiagSession {
             Ok(()) => Ok(()),
             Err(e) => {
                 self.push(TraceKind::Error, e.to_string());
-                Err(e.into())
+                Err(self.seen(e).into())
             }
         }
     }
@@ -195,7 +213,7 @@ impl DiagSession {
             }
             Err(e) => {
                 self.push(TraceKind::Error, e.to_string());
-                Err(e.into())
+                Err(self.seen(e).into())
             }
         }
     }
@@ -220,7 +238,10 @@ impl DiagSession {
             return Err(SessionError::Malformed);
         }
         self.push(TraceKind::Sent, up.clone());
-        let r = self.transport.adapter_command(&up)?;
+        let r = match self.transport.adapter_command(&up) {
+            Ok(r) => r,
+            Err(e) => return Err(self.seen(e).into()),
+        };
         self.push(TraceKind::Received, r.clone());
         Ok(r)
     }
@@ -299,6 +320,37 @@ mod tests {
         assert!(s.request_confirmed(&[0x11, 0x40]).is_ok());
         assert!(s.request(&[0x11, 0x01]).is_ok());
         assert_eq!(sent.lock().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn a_lost_adapter_is_remembered() {
+        struct Gone;
+        impl Transport for Gone {
+            fn describe(&self) -> String {
+                "gone".into()
+            }
+            fn version(&self) -> String {
+                "gone".into()
+            }
+            fn select_can(&mut self, _: &str, _: &str, _: CanSpeed) -> Result<(), TransportError> {
+                Ok(())
+            }
+            fn exchange(&mut self, r: &[u8]) -> Result<Vec<u8>, TransportError> {
+                Err(match r[0] {
+                    0x21 => TransportError::NoAnswer,
+                    _ => TransportError::Disconnected("unplugged".into()),
+                })
+            }
+            fn adapter_command(&mut self, _: &str) -> Result<String, TransportError> {
+                Ok(String::new())
+            }
+            fn close(&mut self) {}
+        }
+        let mut s = DiagSession::new(Box::new(Gone));
+        assert!(s.request(&[0x21, 0x80]).is_err());
+        assert_eq!(s.lost(), None);
+        assert!(s.request(&[0x22, 0xF1, 0x90]).is_err());
+        assert_eq!(s.lost(), Some("unplugged"));
     }
 
     #[test]

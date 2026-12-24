@@ -2290,6 +2290,21 @@ impl App {
                         }
                     }
                 }
+                Evt::Lost(why) => {
+                    self.st.borrow_mut().connected = false;
+                    self.update_connection_text();
+                    self.log(
+                        journal::ERROR,
+                        trf(
+                            "Connection to the adapter lost: {}. Check it, then connect again.",
+                            &[&why],
+                        ),
+                    );
+                    // a running backup ends here, with what it has read
+                    if self.st.borrow().backup.is_some() {
+                        self.end_backup();
+                    }
+                }
                 Evt::Closed => {
                     self.st.borrow_mut().connected = false;
                     self.update_connection_text();
@@ -2936,10 +2951,15 @@ impl App {
     }
 
     fn stop_backup(&self) {
+        self.log(journal::INFO, tr("Backup stopped by the user"));
+        self.end_backup();
+    }
+
+    /// Finish the backup with what has been read, once the last reply is in.
+    fn end_backup(&self) {
         if let Some(b) = self.st.borrow_mut().backup.as_mut() {
             b.stop = true;
         }
-        self.log(journal::INFO, tr("Backup stopped by the user"));
         let waiting = self.st.borrow().backup.as_ref().is_some_and(|b| b.waiting);
         if !waiting {
             self.finish_backup();
