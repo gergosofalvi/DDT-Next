@@ -108,6 +108,8 @@ pub struct Meta {
     pub address: String,
     pub protocol: String,
     pub adapter: String,
+    /// battery voltage at the adapter (not in backups before 0.5.2)
+    pub voltage: Option<f64>,
     /// "vehicle" or "demo"
     pub source: String,
     pub started: String,
@@ -246,6 +248,9 @@ pub fn report_text(meta: &Meta, rep: &Report, plan: &Plan, folder: &Path) -> Str
     let _ = writeln!(t, "ECU file    : {}", meta.ecu_file);
     let _ = writeln!(t, "Address     : {}  {}", meta.address, meta.protocol);
     let _ = writeln!(t, "Adapter     : {}", meta.adapter);
+    if let Some(v) = meta.voltage {
+        let _ = writeln!(t, "Voltage     : {v:.1} V");
+    }
     let _ = writeln!(t, "Source      : {}", meta.source);
     let _ = writeln!(t, "Started     : {}", meta.started);
     let _ = writeln!(t, "Finished    : {}", meta.finished);
@@ -433,6 +438,40 @@ pub struct Loaded {
     pub failed: std::collections::HashSet<String>,
 }
 
+/// Parameters with the voltage of the 12 V battery, best first; compared
+/// without case, spaces and punctuation.
+const BATTERY_VOLTAGE: [&str; 5] = [
+    "batteryvoltage",
+    "referencebatteryvoltage",
+    "electricalenergymanagementbatteryvoltage",
+    "noloadbatteryvoltage",
+    "tensionbatterie",
+];
+
+impl Loaded {
+    /// The battery voltage when the backup was made: what the adapter
+    /// measured, else what the module itself reported.
+    pub fn voltage(&self) -> Option<f64> {
+        self.meta.voltage.or_else(|| {
+            BATTERY_VOLTAGE.iter().find_map(|wanted| {
+                self.values.values().flatten().find_map(|(name, value)| {
+                    let plain: String = name
+                        .chars()
+                        .filter(|c| c.is_alphanumeric())
+                        .flat_map(char::to_lowercase)
+                        .collect();
+                    if plain != *wanted {
+                        return None;
+                    }
+                    let v = value.as_ref()?.split_whitespace().next()?.replace(',', ".");
+                    // anything else is an "invalid" code of the module
+                    v.parse().ok().filter(|v| (6.0..=16.5).contains(v))
+                })
+            })
+        })
+    }
+}
+
 pub fn load(folder: &Path) -> Result<Loaded, String> {
     let f = read_saved(folder).ok_or_else(|| "no readable backup.json".to_string())?;
     let mut l = Loaded {
@@ -453,6 +492,26 @@ pub fn load(folder: &Path) -> Result<Loaded, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn voltage_of_a_backup() {
+        let with = |name: &str, value: &str| {
+            let mut l = Loaded::default();
+            l.values.insert(
+                "Read".into(),
+                BTreeMap::from([(name.to_string(), Some(value.to_string()))]),
+            );
+            l
+        };
+        assert_eq!(with("Battery voltage", "12.4").voltage(), Some(12.4));
+        assert_eq!(with("BatteryVoltage", "12,4 V").voltage(), Some(12.4));
+        assert_eq!(with("Battery voltage", "25.5").voltage(), None);
+        assert_eq!(with("Battery voltage set-point", "14.2").voltage(), None);
+        // the adapter's own reading comes first
+        let mut l = with("Battery voltage", "12.4");
+        l.meta.voltage = Some(12.7);
+        assert_eq!(l.voltage(), Some(12.7));
+    }
 
     #[test]
     fn a_written_backup_can_be_opened_again() {

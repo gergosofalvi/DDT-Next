@@ -22,6 +22,11 @@ pub struct Settings {
     /// View > Text size (None: the default, 1.15)
     #[serde(default)]
     pub text_scale: Option<f32>,
+    /// width of the left side and height of the log, as dragged
+    #[serde(default)]
+    pub side_width: Option<f32>,
+    #[serde(default)]
+    pub log_height: Option<f32>,
     /// the vehicle and its ECUs as last used (restored at start)
     #[serde(default)]
     pub last_vehicle: VehicleState,

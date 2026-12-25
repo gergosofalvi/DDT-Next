@@ -1967,9 +1967,15 @@ impl App {
             let name = st.adapter_name.as_str();
             join_parts(&[kind, if name == kind { "" } else { name }])
         }));
-        let v = st.voltage.filter(|_| st.connected && !st.demo);
+        // a backup shows the voltage of the time it was made
+        let live = st.backup_view.is_none() && st.connected && !st.demo;
+        let v = match &st.backup_view {
+            Some(b) => b.voltage().map(|v| v as f32),
+            None if st.connected && st.demo => Some(demo::VOLTAGE),
+            None => st.voltage.filter(|_| live),
+        };
         ui.set_voltage(ss(v.map(|v| format!("{v:.1} V")).unwrap_or_default()));
-        ui.set_voltage_low(v.is_some_and(low_voltage));
+        ui.set_voltage_low(live && v.is_some_and(low_voltage));
     }
 
     /// Every few seconds while a real adapter is connected. It also notices
@@ -3510,6 +3516,12 @@ impl App {
                 } else {
                     format!("{} {}", st.profile.kind.label(), st.profile.port)
                 },
+                voltage: if st.demo {
+                    Some(demo::VOLTAGE)
+                } else {
+                    st.voltage
+                }
+                .map(|v| (f64::from(v) * 10.0).round() / 10.0),
                 source: if st.demo {
                     "demo (database default replies)"
                 } else {
@@ -4087,6 +4099,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Some(f) = settings.text_scale {
         Theme::get(&ui).set_text_scale(f.clamp(0.8, 2.0));
     }
+    if let Some(w) = settings.side_width {
+        ui.set_side_wanted(w.clamp(280.0, 900.0));
+    }
+    if let Some(h) = settings.log_height {
+        ui.set_log_height(h.clamp(80.0, 900.0));
+    }
     ui.invoke_apply_theme();
 
     // language: saved choice, else the system's
@@ -4302,6 +4320,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.on_stop_backup(move || a.stop_backup());
     let a = app.clone();
     ui.on_open_backup_folder(move || a.open_backup_folder());
+    let a = app.clone();
+    ui.on_layout_changed(move |side, log| {
+        let mut st = a.st.borrow_mut();
+        st.settings.side_width = Some(side);
+        st.settings.log_height = Some(log);
+        st.settings.save();
+    });
     let a = app.clone();
     ui.on_text_scale_changed(move |f| {
         Theme::get(&a.ui()).set_text_scale(f);

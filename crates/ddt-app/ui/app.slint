@@ -183,6 +183,7 @@ component SafetyBadge inherits Rectangle {
 component VoltageBadge inherits Rectangle {
     in property <string> text;
     in property <bool> low;
+    in property <bool> enabled: true;
     callback clicked;
     property <int> tick: 0;
     property <bool> flash: low && tick < 6 && mod(tick, 2) == 0;
@@ -192,7 +193,7 @@ component VoltageBadge inherits Rectangle {
     background: flash ? #e53e3e : (ta.has-hover ? #ffffff24 : #ffffff14);
     Timer { interval: 300ms; running: root.low; triggered => { root.tick = mod(root.tick + 1, 14); } }
     t := Text { text: (root.low ? "⚠ " : "") + root.text; color: white; font-size: 12 * Theme.ts; font-weight: 700; }
-    ta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } mouse-cursor: pointer; }
 }
 
 component TabButton inherits Rectangle {
@@ -478,6 +479,13 @@ export component AppWindow inherits Window {
     in-out property <bool> fit-width: true;
     in-out property <bool> show-log: true;
     in-out property <length> log-height: 190px;
+    in-out property <length> side-wanted: 340px; // as dragged
+    property <length> side-width: 340px;         // as it fits the window
+    // a smaller window: leave room for the screens
+    function fit-side() { root.side-width = max(280px, min(root.side-wanted, root.width - 640px)); }
+    changed width => { root.fit-side(); }
+    changed side-wanted => { root.fit-side(); }
+    callback layout-changed(length, length); // side width, log height: dragged
     in-out property <string> request-filter;
     in-out property <string> data-filter;
     // tools
@@ -704,10 +712,12 @@ export component AppWindow inherits Window {
                     ct := Text { x: 26px; width: parent.width - 34px; overflow: elide; text: root.connection-text; color: Theme.nav-text; font-size: 12 * Theme.ts; }
                     cta := TouchArea { clicked => { root.show-start = true; } mouse-cursor: pointer; }
                 }
-                if root.voltage != "" && !root.backup-view: VoltageBadge {
+                if root.voltage != "": VoltageBadge {
                     y: 13px;
                     text: root.voltage;
                     low: root.voltage-low;
+                    // only a real adapter can be asked
+                    enabled: !root.demo && !root.backup-view;
                     clicked => { root.diagnose(); }
                 }
                 if root.backup-view: Rectangle {
@@ -733,7 +743,7 @@ export component AppWindow inherits Window {
         HorizontalLayout {
             // ---------- sidebar ----------
             Rectangle {
-                width: 340px;
+                width: root.side-width;
                 background: Theme.panel;
                 VerticalLayout {
                     padding: 12px;
@@ -754,7 +764,7 @@ export component AppWindow inherits Window {
                         // first the brand, then the model
                         vpop := PopupWindow {
                             y: parent.height + 4px;
-                            width: 360px; height: 460px;
+                            width: max(360px, parent.width); height: 460px;
                             close-policy: close-on-click-outside;
                             Rectangle {
                                 background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
@@ -926,6 +936,22 @@ export component AppWindow inherits Window {
                     }
                 }
                 Rectangle { x: parent.width - 1px; width: 1px; background: Theme.border; }
+                // drag handle: resize the left side
+                Rectangle {
+                    x: parent.width - 7px; width: 7px;
+                    background: sideta.has-hover || sideta.pressed ? Theme.accent : transparent;
+                    Rectangle { x: 2px; width: 3px; height: 40px; border-radius: 2px; background: Theme.border; }
+                    sideta := TouchArea {
+                        mouse-cursor: ew-resize;
+                        moved => {
+                            root.side-wanted = max(280px, min(root.width - 640px, root.side-width + (self.mouse-x - self.pressed-x)));
+                            root.fit-side();
+                        }
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.up) { root.layout-changed(root.side-wanted, root.log-height); }
+                        }
+                    }
+                }
             }
 
             // ---------- main area ----------
@@ -1226,6 +1252,9 @@ export component AppWindow inherits Window {
                                 if (root.show-log) {
                                     root.log-height = max(80px, min(root.height - 260px, root.log-height - (self.mouse-y - self.pressed-y)));
                                 }
+                            }
+                            pointer-event(e) => {
+                                if (e.kind == PointerEventKind.up) { root.layout-changed(root.side-wanted, root.log-height); }
                             }
                         }
                     }

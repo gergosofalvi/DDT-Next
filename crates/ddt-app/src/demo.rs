@@ -11,6 +11,9 @@ use std::collections::HashMap;
 
 use ddt_core::{EcuData, EcuFile, EcuRequest};
 
+/// Battery voltage shown in demo mode: a healthy battery at rest.
+pub const VOLTAGE: f32 = 12.6;
+
 /// Stable small hash (FNV-1a), so a value stays the same between reads.
 fn hash(parts: &[&str]) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
