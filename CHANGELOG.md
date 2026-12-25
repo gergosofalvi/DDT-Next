@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2
+
+- The left side (vehicle and module lists) can be resized by dragging its edge,
+  like the log. Both sizes are kept for the next start.
+- The battery voltage is shown in demo mode and for an opened backup too. A
+  backup now saves the voltage measured by the adapter; for older backups the
+  battery voltage read from the module is shown, if there is one.
+
 ## 0.5.1
 
 - One folder for everything: `ecu.zip` is expected in `Documents/DDT-Next`, and
