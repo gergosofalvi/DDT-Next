@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "MODE EXPERT – écriture autorisée"
 
+msgid "CLIP mode: read only"
+msgstr "Mode CLIP : lecture seule"
+
 msgid "Read only (safe)"
 msgstr "Lecture seule (sûr)"
 
@@ -62,6 +65,9 @@ msgstr "Mode expert (autoriser l'écriture)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "Sauvegarde ECU (lecture seule)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Restaurer une sauvegarde dans le calculateur…"
 
 msgid "Open backup folder"
 msgstr "Ouvrir le dossier des sauvegardes"
@@ -123,6 +129,9 @@ msgstr "Mise à jour : {}"
 msgid "Close backup"
 msgstr "Fermer la sauvegarde"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Mode expert : ce que vous envoyez maintenant peut modifier la voiture."
+
 msgid "Vehicle"
 msgstr "Véhicule"
 
@@ -177,8 +186,14 @@ msgstr "Ouvrir le dossier"
 msgid "Backup"
 msgstr "Sauvegarde"
 
+msgid "Restore…"
+msgstr "Restaurer…"
+
 msgid "Screens"
 msgstr "Écrans"
+
+msgid "Fault codes"
+msgstr "Codes défaut"
 
 msgid "Requests"
 msgstr "Requêtes"
@@ -441,6 +456,420 @@ msgstr "ecu.zip est attendu dans ce dossier, et les sauvegardes et journaux y so
 msgid "Look for a new version at start"
 msgstr "Rechercher une nouvelle version au démarrage"
 
+msgid "Reading the CLIP folder…"
+msgstr "Lecture du dossier CLIP…"
+
+msgid "No CLIP folder found"
+msgstr "Aucun dossier CLIP trouvé"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Copiez votre propre dossier CLIP dans le dossier de données, sous le nom CLIP. DDT-Next ne contient aucune de ses données."
+
+msgid "Look again"
+msgstr "Chercher à nouveau"
+
+msgid "Choose a vehicle"
+msgstr "Choisir un véhicule"
+
+msgid "Found"
+msgstr "Trouvés"
+
+msgid "All of the vehicle"
+msgstr "Tous ceux du véhicule"
+
+msgid "Search control units"
+msgstr "Rechercher les calculateurs"
+
+msgid "Search name, number, address…"
+msgstr "Rechercher un nom, un numéro, une adresse…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Choisissez le véhicule, puis recherchez ses calculateurs. Seules des lectures sont envoyées."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Connectez un adaptateur (ou lancez le mode démo) pour rechercher les calculateurs de la voiture."
+
+msgid "Read fault codes"
+msgstr "Lire les codes défaut"
+
+msgid "Clear fault codes…"
+msgstr "Effacer les codes défaut…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "L'effacement modifie le calculateur : il nécessite le mode expert."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Désactivé : le mode CLIP est en lecture seule dans cette version."
+
+msgid "All known fault codes"
+msgstr "Tous les codes défaut connus"
+
+msgid "Search fault…"
+msgstr "Rechercher un défaut…"
+
+msgid "Select a fault"
+msgstr "Sélectionnez un défaut"
+
+msgid "Values that belong to it"
+msgstr "Valeurs associées"
+
+msgid "The data has no values for this fault."
+msgstr "Les données n'ont aucune valeur pour ce défaut."
+
+msgid "Keep reading"
+msgstr "Lire en continu"
+
+msgid "Search in all values…"
+msgstr "Rechercher dans toutes les valeurs…"
+
+msgid "Search command…"
+msgstr "Rechercher une commande…"
+
+msgid "Select a command to see what it would send."
+msgstr "Sélectionnez une commande pour voir ce qu'elle enverrait."
+
+msgid "Now in the module"
+msgstr "Actuellement dans le calculateur"
+
+msgid "New value"
+msgstr "Nouvelle valeur"
+
+msgid "The present settings could not be read yet."
+msgstr "Les réglages actuels n'ont pas encore pu être lus."
+
+msgid "New VIN, 17 characters"
+msgstr "Nouveau VIN, 17 caractères"
+
+msgid "The same VIN again"
+msgstr "Le même VIN encore une fois"
+
+msgid "hex bytes"
+msgstr "octets hex"
+
+msgid "number"
+msgstr "nombre"
+
+msgid "text"
+msgstr "texte"
+
+msgid "What would be sent"
+msgstr "Ce qui serait envoyé"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Les commandes ne sont envoyées qu'à un calculateur qui s'est identifié comme étant celui-ci."
+
+msgid "Start…"
+msgstr "Démarrer…"
+
+msgid "Send…"
+msgstr "Envoyer…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Bêta. Le mode CLIP est en lecture seule dans cette version : vous voyez ce qui pourrait être modifié et ce qui serait envoyé, mais rien n'est écrit dans la voiture."
+
+msgid "Choose a control unit on the left"
+msgstr "Choisissez un calculateur à gauche"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Recherchez les calculateurs de la voiture, ou regardez-en un dans la liste du véhicule. En lecture seule, rien ne peut être modifié ici."
+
+msgid "Identification"
+msgstr "Identification"
+
+msgid "Values"
+msgstr "Valeurs"
+
+msgid "Commands"
+msgstr "Commandes"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Le calculateur de la voiture est d'une autre version que celui-ci. Les valeurs peuvent être fausses et les commandes sont désactivées."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Ce calculateur ne répond pas. Les commandes sont désactivées."
+
+msgid "Close procedure"
+msgstr "Fermer la procédure"
+
+msgid "present"
+msgstr "présent"
+
+msgid "stored"
+msgstr "mémorisé"
+
+msgid "unknown code"
+msgstr "code inconnu"
+
+msgid "not active"
+msgstr "inactif"
+
+msgid "Reading…"
+msgstr "Lecture…"
+
+msgid "Not active ones too"
+msgstr "Aussi les inactifs"
+
+msgid "Clear the fault codes?"
+msgstr "Effacer les codes défaut ?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Tous les codes défaut de ce calculateur et les données enregistrées avec eux sont supprimés définitivement. Réparez d'abord la cause : un défaut toujours présent revient. Les codes affichés maintenant restent dans le journal."
+
+msgid "Request: {}"
+msgstr "Requête : {}"
+
+msgid "Clear fault codes"
+msgstr "Effacer les codes défaut"
+
+msgid "identity or anti-theft"
+msgstr "identité ou antivol"
+
+msgid "First question: write these values?"
+msgstr "Première question : écrire ces valeurs ?"
+
+msgid "Last question: are you really sure?"
+msgstr "Dernière question : êtes-vous vraiment sûr ?"
+
+msgid "Restore a backup into the module"
+msgstr "Restaurer une sauvegarde dans le calculateur"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "C'est une opération dangereuse : les valeurs de la sauvegarde sont écrites dans le calculateur. Avec une mauvaise sauvegarde, une batterie faible ou une connexion perdue, le calculateur et la voiture peuvent cesser de fonctionner. Vous verrez d'abord exactement ce qui changerait ; rien n'est écrit avant que vous ayez confirmé deux fois."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Ne coupez pas le contact et ne débranchez pas l'adaptateur."
+
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+msgid "Select none"
+msgstr "Ne rien sélectionner"
+
+msgid "{} selected"
+msgstr "{} sélectionnées"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} valeurs sont écrites dans le calculateur, exactement comme dans la liste. Les valeurs actuelles sont d'abord enregistrées dans une nouvelle sauvegarde, afin de pouvoir être réécrites."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Cela modifie la voiture. En cas de problème, le calculateur peut cesser de fonctionner et la voiture peut ne plus démarrer. Mettez le contact, arrêtez le moteur et branchez un chargeur si la batterie est faible."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Je comprends le risque et je veux écrire ces valeurs"
+
+msgid "Writing needs expert mode."
+msgstr "L'écriture nécessite le mode expert."
+
+msgid "Show what would change"
+msgstr "Montrer ce qui changerait"
+
+msgid "Expert mode…"
+msgstr "Mode expert…"
+
+msgid "Go on…"
+msgstr "Continuer…"
+
+msgid "Yes, go on"
+msgstr "Oui, continuer"
+
+msgid "Write into the module"
+msgstr "Écrire dans le calculateur"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "Le mode CLIP est en lecture seule dans cette version."
+
+msgid "no answer"
+msgstr "pas de réponse"
+
+msgid "guided procedure, not available yet"
+msgstr "procédure guidée, pas encore disponible"
+
+msgid "the data has no request for it"
+msgstr "les données n'ont pas de requête pour cela"
+
+msgid "Choose or type the new value."
+msgstr "Choisissez ou saisissez la nouvelle valeur."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "La valeur a {} octets, le calculateur en attend {}."
+
+msgid "The value does not fit."
+msgstr "La valeur ne convient pas."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "La valeur actuelle n'a pas pu être lue, le reste serait donc perdu."
+
+msgid "needs a security code or another parameter"
+msgstr "nécessite un code de sécurité ou un autre paramètre"
+
+msgid "Not a valid value: {}"
+msgstr "Valeur non valide : {}"
+
+msgid "Actuator tests"
+msgstr "Tests des actionneurs"
+
+msgid "Configuration"
+msgstr "Configuration"
+
+msgid "Vehicle parameters"
+msgstr "Paramètres du véhicule"
+
+msgid "Resets"
+msgstr "Réinitialisations"
+
+msgid "Guided procedures"
+msgstr "Procédures guidées"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Impossible de lire le dossier CLIP : {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "Dossier CLIP lu : {} calculateurs, {} véhicules, langue {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "{} calculateurs de ce véhicule utilisent l'ancienne ligne à un fil, que DDT-Next ne peut pas atteindre."
+
+msgid "Unknown control unit"
+msgstr "Calculateur inconnu"
+
+msgid "Not connected"
+msgstr "Non connecté"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP : recherche sur {} adresses"
+
+msgid "The connection to the adapter was lost."
+msgstr "La connexion à l'adaptateur a été perdue."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Recherche {}/{} : {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "{} calculateurs trouvés, {} inconnus, {} défauts"
+
+msgid "stopped"
+msgstr "arrêté"
+
+msgid "Cannot open {}: {}"
+msgstr "Impossible d'ouvrir {} : {}"
+
+msgid "Main values"
+msgstr "Valeurs principales"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP : {} ouvert"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Aucun identifiant CAN connu pour cet ECU"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP : test automatique de {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Test automatique et sauvegarde : {} sur {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Test automatique : lecture des codes défaut…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Le test automatique a échoué, aucune sauvegarde n'a été faite : {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Le test automatique a été arrêté, aucune sauvegarde n'a été faite."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Test automatique : {} valeurs lues sur {}"
+
+msgid "{} outside of its limits"
+msgstr "{} hors limites"
+
+msgid "backup saved"
+msgstr "sauvegarde enregistrée"
+
+msgid "Backup saved to {}"
+msgstr "Sauvegarde enregistrée dans {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "la sauvegarde n'a pas pu être enregistrée : {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP : lecture de {}"
+
+msgid "The module reports no fault."
+msgstr "Le calculateur ne signale aucun défaut."
+
+msgid "{} present and {} stored faults"
+msgstr "{} défauts présents et {} mémorisés"
+
+msgid "{} codes that are not in the data"
+msgstr "{} codes qui ne sont pas dans les données"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Les codes défaut n'ont pas pu être lus : {}"
+
+msgid "This code is not in the data"
+msgstr "Ce code n'est pas dans les données"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Cette procédure envoie des commandes, elle ne peut donc pas être lancée dans cette version."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Cette procédure ne fait que lire le calculateur. Elle s'ouvre dans sa propre fenêtre."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Saisissez le même VIN dans le second champ."
+
+msgid "Nothing is changed yet."
+msgstr "Rien n'est encore modifié."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Tension de batterie faible : {} V. Branchez un chargeur avant de continuer."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Le calculateur ne s'est pas identifié comme étant celui-ci. Rien n'a été envoyé."
+
+msgid "« Back"
+msgstr "« Retour"
+
+msgid "Next »"
+msgstr "Suivant »"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Finish"
+msgstr "Terminer"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "Abort"
+msgstr "Abandonner"
+
+msgid "Try again"
+msgstr "Réessayer"
+
+msgid "Ignore"
+msgstr "Ignorer"
+
+msgid "Guided procedure: {}"
+msgstr "Procédure guidée : {}"
+
+msgid "The procedure ended."
+msgstr "La procédure est terminée."
+
+msgid "The procedure was closed."
+msgstr "La procédure a été fermée."
+
+msgid "The procedure cannot go on: {}"
+msgstr "La procédure ne peut pas continuer : {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Base chargée : {} fichiers calculateur depuis {}"
 
@@ -461,9 +890,6 @@ msgstr "Autres"
 
 msgid "All categories"
 msgstr "Toutes les catégories"
-
-msgid "Cannot open {}: {}"
-msgstr "Impossible d'ouvrir {} : {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "{} ouvert : {} écrans, {} requêtes, {} données"
@@ -537,6 +963,36 @@ msgstr "Bouton « {} » : {} requête(s)"
 msgid "  wait {} ms"
 msgstr "  attendre {} ms"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Annulé, rien n'a été envoyé."
+
+msgid "Another task is still running."
+msgstr "Une autre tâche est encore en cours."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {} : relecture impossible, on ne sait donc pas ce que contient maintenant le calculateur"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {} : relu, le calculateur contient exactement ce qui a été envoyé"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {} : le calculateur contient autre chose que ce qui a été envoyé. Envoyé : {}  Maintenant : {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Rien n'a été envoyé : {} écraserait aussi {}, et le calculateur ne donne pas sa valeur actuelle. Vous pouvez la remplir dans l'onglet Requêtes et l'envoyer de là."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Rien n'a été envoyé : {} écraserait aussi des bits sans nom dans la base de données, et on ne sait pas avec certitude ce que le calculateur y contient."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Rien n'a été envoyé : la base de données décrit {} différemment pour la lecture et pour l'écriture, on ne sait donc pas avec certitude ce qui serait écrasé."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {} : impossible de construire la requête : {}"
+
+msgid "Nothing was sent."
+msgstr "Rien n'a été envoyé."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "réinitialisation constructeur, peut effacer la configuration"
 
@@ -552,17 +1008,14 @@ msgstr "écrit dans la mémoire ou le logiciel du calculateur"
 msgid "erases the memory of the module"
 msgstr "efface la mémoire du calculateur"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Annulé, rien n'a été envoyé."
-
 msgid "Manual request {}"
 msgstr "Requête manuelle {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} non envoyé : un écran n'écrit pas de valeurs de lui-même"
+
 msgid "  request {} not found"
 msgstr "  requête {} introuvable"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {} : impossible de construire la requête : {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] bloquée : le service {} écrit dans le calculateur (mode lecture seule)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] non envoyée : elle peut endommager le calculateur et dema
 msgid "simulated"
 msgstr "simulé"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Mode lecture seule : les requêtes d'écriture sont bloquées."
+
+msgid "Open an ECU first."
+msgstr "Ouvrez d'abord un ECU."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "Les ECU {} ne sont pas encore pris en charge par le pilote d'adaptateur (CAN uniquement dans cette version)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Aucun identifiant CAN connu pour cet ECU"
 
 msgid "Demo (no car)"
 msgstr "Démo (sans voiture)"
@@ -629,9 +1085,6 @@ msgstr "aucun adaptateur trouvé, branchez-le"
 
 msgid "Backup: {}"
 msgstr "Sauvegarde : {}"
-
-msgid "Not connected"
-msgstr "Non connecté"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Mode démo – aucun adaptateur connecté"
@@ -782,9 +1235,6 @@ msgstr "Échec de la connexion : {}"
 
 msgid "Connection check: {}"
 msgstr "Vérification de la connexion : {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Tension de batterie faible : {} V. Branchez un chargeur avant de continuer."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Scan {}/{} : {} {}"
@@ -939,14 +1389,8 @@ msgstr "Description"
 msgid "Used by"
 msgstr "Utilisé par"
 
-msgid "Values"
-msgstr "Valeurs"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next démarré"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Mode lecture seule : les requêtes d'écriture sont bloquées."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Mode expert activé : les requêtes d'écriture sont autorisées."
@@ -965,4 +1409,118 @@ msgstr "La fenêtre a été réduite. Quittez avec Fichier > Quitter."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Aucun ecu.zip trouvé pour l’instant. Copiez-le dans {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Les codes défaut n'ont pas encore été lus."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip n'a pas de requête pour les codes défaut de ce calculateur."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Code sans nom dans ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Lecture des codes défaut"
+
+msgid "Clearing fault codes"
+msgstr "Effacement des codes défaut"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Codes défaut effacés, nouvelle lecture"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Les codes défaut n'ont pas été effacés : {}"
+
+msgid "{} values"
+msgstr "{} valeurs"
+
+msgid "There is no backup of this module yet."
+msgstr "Il n'y a pas encore de sauvegarde de ce calculateur."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} sauvegardes conviennent à ce calculateur, {} appartiennent à d'autres calculateurs ou au mode démo et ne sont pas proposées."
+
+msgid "Reading the backup…"
+msgstr "Lecture de la sauvegarde…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Impossible de lire la sauvegarde : {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Cette sauvegarde n'appartient pas au calculateur ouvert."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Restauration, aperçu : {} ({} valeurs peuvent être écrites)"
+
+msgid "Stopped. Nothing was written."
+msgstr "Arrêté. Rien n'a été écrit."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "La sauvegarde vient d'un autre véhicule : {} dans la sauvegarde, {} dans le calculateur."
+
+msgid "Not offered:"
+msgstr "Non proposé :"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "Le calculateur a déjà les valeurs de la sauvegarde ({} comparées). Il n'y a rien à écrire."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} valeurs diffèrent de la sauvegarde, {} sont identiques. Choisissez ce qui doit être réécrit. Chaque ligne montre la valeur actuelle et celle de la sauvegarde."
+
+msgid "Saving the present values first…"
+msgstr "Enregistrement préalable des valeurs actuelles…"
+
+msgid "Restore: writing {} values"
+msgstr "Restauration : écriture de {} valeurs"
+
+msgid "Nothing was written."
+msgstr "Rien n'a été écrit."
+
+msgid "the module refused it: {}"
+msgstr "le calculateur a refusé : {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "pas de réponse, on ne sait donc pas si l'écriture a eu lieu : {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "le calculateur a accepté mais n'a pas la valeur"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "la valeur a changé depuis l'aperçu, elle n'a pas été écrite"
+
+msgid "{} of {} values written and checked."
+msgstr "{} valeurs écrites et vérifiées sur {}."
+
+msgid "The restore stopped there."
+msgstr "La restauration s'est arrêtée là."
+
+msgid "It was stopped."
+msgstr "Elle a été arrêtée."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Certains calculateurs n'utilisent les nouvelles valeurs qu'après avoir coupé puis remis le contact."
+
+msgid "The values from before are saved in {}"
+msgstr "Les valeurs précédentes sont enregistrées dans {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Les valeurs actuelles n'ont pas pu être enregistrées, la restauration n'a donc pas commencé : {}."
+
+msgid "not in the backup"
+msgstr "absent de la sauvegarde"
+
+msgid "cannot be written back safely"
+msgstr "ne peut pas être réécrit en toute sécurité"
+
+msgid "the module does not give it now"
+msgstr "le calculateur ne le donne pas maintenant"
+
+msgid "the module gives another length now"
+msgstr "le calculateur donne maintenant une autre longueur"
+
+msgid "Reading the present value {} of {}"
+msgstr "Lecture de la valeur actuelle {} sur {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Écriture et vérification de la valeur {} sur {}"
 

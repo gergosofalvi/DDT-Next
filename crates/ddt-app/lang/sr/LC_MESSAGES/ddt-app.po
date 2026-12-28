@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "EKSPERTSKI REŽIM – upis dozvoljen"
 
+msgid "CLIP mode: read only"
+msgstr "CLIP režim: samo čitanje"
+
 msgid "Read only (safe)"
 msgstr "Samo čitanje (bezbedno)"
 
@@ -62,6 +65,9 @@ msgstr "Ekspertski režim (dozvoli upis)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "Rezervna kopija ECU (samo čitanje)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Vrati rezervnu kopiju u modul…"
 
 msgid "Open backup folder"
 msgstr "Otvori fasciklu kopija"
@@ -123,6 +129,9 @@ msgstr "Ажурирање: {}"
 msgid "Close backup"
 msgstr "Zatvori kopiju"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Ekspertski režim: ono što sada pošaljete može da promeni automobil."
+
 msgid "Vehicle"
 msgstr "Vozilo"
 
@@ -177,8 +186,14 @@ msgstr "Otvori fasciklu"
 msgid "Backup"
 msgstr "Kopija"
 
+msgid "Restore…"
+msgstr "Vrati kopiju…"
+
 msgid "Screens"
 msgstr "Ekrani"
+
+msgid "Fault codes"
+msgstr "Kodovi grešaka"
 
 msgid "Requests"
 msgstr "Zahtevi"
@@ -441,6 +456,420 @@ msgstr "ecu.zip se očekuje u ovoj fascikli, a u njoj se čuvaju i rezervne kopi
 msgid "Look for a new version at start"
 msgstr "Тражи нову верзију при покретању"
 
+msgid "Reading the CLIP folder…"
+msgstr "Čitanje fascikle CLIP…"
+
+msgid "No CLIP folder found"
+msgstr "Fascikla CLIP nije pronađena"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Kopirajte svoju fasciklu CLIP u fasciklu sa podacima, pod imenom CLIP. DDT-Next ne sadrži nijedan od tih podataka."
+
+msgid "Look again"
+msgstr "Traži ponovo"
+
+msgid "Choose a vehicle"
+msgstr "Izaberite vozilo"
+
+msgid "Found"
+msgstr "Pronađene"
+
+msgid "All of the vehicle"
+msgstr "Sve za vozilo"
+
+msgid "Search control units"
+msgstr "Traži upravljačke jedinice"
+
+msgid "Search name, number, address…"
+msgstr "Traži ime, broj, adresu…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Izaberite vozilo, pa potražite njegove upravljačke jedinice. Šalju se samo čitanja."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Povežite adapter (ili pokrenite demo režim) da biste potražili upravljačke jedinice automobila."
+
+msgid "Read fault codes"
+msgstr "Čitaj kodove grešaka"
+
+msgid "Clear fault codes…"
+msgstr "Obriši kodove grešaka…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Brisanje menja modul: potreban je ekspertski režim."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Isključeno: u ovoj verziji CLIP režim samo čita."
+
+msgid "All known fault codes"
+msgstr "Svi poznati kodovi grešaka"
+
+msgid "Search fault…"
+msgstr "Traži grešku…"
+
+msgid "Select a fault"
+msgstr "Izaberite grešku"
+
+msgid "Values that belong to it"
+msgstr "Povezane vrednosti"
+
+msgid "The data has no values for this fault."
+msgstr "Podaci nemaju vrednosti za ovu grešku."
+
+msgid "Keep reading"
+msgstr "Čitaj neprekidno"
+
+msgid "Search in all values…"
+msgstr "Traži u svim vrednostima…"
+
+msgid "Search command…"
+msgstr "Traži komandu…"
+
+msgid "Select a command to see what it would send."
+msgstr "Izaberite komandu da vidite šta bi poslala."
+
+msgid "Now in the module"
+msgstr "Sada u modulu"
+
+msgid "New value"
+msgstr "Nova vrednost"
+
+msgid "The present settings could not be read yet."
+msgstr "Sadašnja podešavanja još nisu mogla da se pročitaju."
+
+msgid "New VIN, 17 characters"
+msgstr "Novi VIN, 17 znakova"
+
+msgid "The same VIN again"
+msgstr "Isti VIN još jednom"
+
+msgid "hex bytes"
+msgstr "hex bajtovi"
+
+msgid "number"
+msgstr "broj"
+
+msgid "text"
+msgstr "tekst"
+
+msgid "What would be sent"
+msgstr "Šta bi se poslalo"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Komande se šalju samo upravljačkoj jedinici koja se identifikovala kao ova."
+
+msgid "Start…"
+msgstr "Pokreni…"
+
+msgid "Send…"
+msgstr "Pošalji…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Beta. U ovoj verziji CLIP režim samo čita: vidite šta bi moglo da se promeni i šta bi se poslalo, ali se u automobil ništa ne upisuje."
+
+msgid "Choose a control unit on the left"
+msgstr "Izaberite upravljačku jedinicu levo"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Potražite upravljačke jedinice automobila ili pogledajte neku sa liste vozila. U režimu samo za čitanje ovde ništa ne može da se promeni."
+
+msgid "Identification"
+msgstr "Identifikacija"
+
+msgid "Values"
+msgstr "Vrednosti"
+
+msgid "Commands"
+msgstr "Komande"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Modul u automobilu je druge verzije nego ovaj. Vrednosti mogu biti pogrešne, a komande su isključene."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Ova upravljačka jedinica ne odgovara. Komande su isključene."
+
+msgid "Close procedure"
+msgstr "Zatvori postupak"
+
+msgid "present"
+msgstr "prisutna"
+
+msgid "stored"
+msgstr "zapamćena"
+
+msgid "unknown code"
+msgstr "nepoznat kod"
+
+msgid "not active"
+msgstr "nije aktivna"
+
+msgid "Reading…"
+msgstr "Čitanje…"
+
+msgid "Not active ones too"
+msgstr "I neaktivne"
+
+msgid "Clear the fault codes?"
+msgstr "Obrisati kodove grešaka?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Svi kodovi grešaka ovog modula i podaci sačuvani uz njih brišu se trajno. Prvo otklonite uzrok: greška koja je još prisutna vraća se. Kodovi koji su sada prikazani ostaju u dnevniku."
+
+msgid "Request: {}"
+msgstr "Zahtev: {}"
+
+msgid "Clear fault codes"
+msgstr "Obriši kodove grešaka"
+
+msgid "identity or anti-theft"
+msgstr "identitet ili zaštita od krađe"
+
+msgid "First question: write these values?"
+msgstr "Prvo pitanje: upisati ove vrednosti?"
+
+msgid "Last question: are you really sure?"
+msgstr "Poslednje pitanje: da li ste zaista sigurni?"
+
+msgid "Restore a backup into the module"
+msgstr "Vrati rezervnu kopiju u modul"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Ovo je opasna radnja: vrednosti iz kopije upisuju se u modul. Uz pogrešnu kopiju, slab akumulator ili prekid veze, modul i automobil mogu prestati da rade. Prvo ćete tačno videti šta bi se promenilo; ništa se ne upisuje dok ne potvrdite dva puta."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Ne isključujte kontakt i ne vadite adapter."
+
+msgid "Select all"
+msgstr "Izaberi sve"
+
+msgid "Select none"
+msgstr "Poništi izbor"
+
+msgid "{} selected"
+msgstr "Izabrano: {}"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "Broj vrednosti koje se upisuju u modul tačno kao na listi: {}. Sadašnje vrednosti se prvo čuvaju kao nova kopija, da bi mogle da se vrate."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Ovo menja automobil. Ako ne uspe, modul može prestati da radi, a automobil možda neće upaliti. Uključite kontakt, ugasite motor i priključite punjač ako je akumulator slab."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Razumem rizik i želim da upišem ove vrednosti"
+
+msgid "Writing needs expert mode."
+msgstr "Za upis je potreban ekspertski režim."
+
+msgid "Show what would change"
+msgstr "Pokaži šta bi se promenilo"
+
+msgid "Expert mode…"
+msgstr "Ekspertski režim…"
+
+msgid "Go on…"
+msgstr "Nastavi…"
+
+msgid "Yes, go on"
+msgstr "Da, nastavi"
+
+msgid "Write into the module"
+msgstr "Upiši u modul"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "U ovoj verziji CLIP režim samo čita."
+
+msgid "no answer"
+msgstr "nema odgovora"
+
+msgid "guided procedure, not available yet"
+msgstr "vođeni postupak, još nije dostupan"
+
+msgid "the data has no request for it"
+msgstr "podaci nemaju zahtev za ovo"
+
+msgid "Choose or type the new value."
+msgstr "Izaberite ili upišite novu vrednost."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Vrednost ima {} bajtova, modul očekuje {}."
+
+msgid "The value does not fit."
+msgstr "Vrednost ne odgovara."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "Sadašnja vrednost nije mogla da se pročita, pa bi se ostatak izgubio."
+
+msgid "needs a security code or another parameter"
+msgstr "potreban je sigurnosni kod ili drugi parametar"
+
+msgid "Not a valid value: {}"
+msgstr "Vrednost nije ispravna: {}"
+
+msgid "Actuator tests"
+msgstr "Testovi aktuatora"
+
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+msgid "Vehicle parameters"
+msgstr "Parametri vozila"
+
+msgid "Resets"
+msgstr "Resetovanja"
+
+msgid "Guided procedures"
+msgstr "Vođeni postupci"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Fascikla CLIP ne može da se pročita: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "Fascikla CLIP pročitana: upravljačke jedinice: {}, vozila: {}, jezik {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "Upravljačke jedinice ovog vozila na staroj jednožičnoj liniji, do koje DDT-Next ne može da dođe: {}."
+
+msgid "Unknown control unit"
+msgstr "Nepoznata upravljačka jedinica"
+
+msgid "Not connected"
+msgstr "Nije povezano"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: broj adresa koje se pretražuju: {}"
+
+msgid "The connection to the adapter was lost."
+msgstr "Veza sa adapterom je izgubljena."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Pretraga {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "Pronađene upravljačke jedinice: {}, nepoznate: {}, greške: {}"
+
+msgid "stopped"
+msgstr "zaustavljeno"
+
+msgid "Cannot open {}: {}"
+msgstr "Nije moguće otvoriti {}: {}"
+
+msgid "Main values"
+msgstr "Glavne vrednosti"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: otvoreno {}"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Za ovaj ECU nisu poznati CAN identifikatori"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: automatski test {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Automatski test i kopija: {} od {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Automatski test: čitanje kodova grešaka…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Automatski test nije uspeo, kopija nije napravljena: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Automatski test je zaustavljen, kopija nije napravljena."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Automatski test: pročitano {} od {} vrednosti"
+
+msgid "{} outside of its limits"
+msgstr "van granica: {}"
+
+msgid "backup saved"
+msgstr "kopija sačuvana"
+
+msgid "Backup saved to {}"
+msgstr "Kopija sačuvana u {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "kopija nije mogla da se sačuva: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: čitanje {}"
+
+msgid "The module reports no fault."
+msgstr "Modul ne prijavljuje nijednu grešku."
+
+msgid "{} present and {} stored faults"
+msgstr "Prisutne greške: {}, zapamćene: {}"
+
+msgid "{} codes that are not in the data"
+msgstr "kodovi kojih nema u podacima: {}"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Kodovi grešaka nisu mogli da se pročitaju: {}"
+
+msgid "This code is not in the data"
+msgstr "Ovog koda nema u podacima"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Ovaj postupak šalje komande, pa u ovoj verziji ne može da se pokrene."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Ovaj postupak samo čita iz modula. Otvara se u svom prozoru."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Upišite isti VIN u drugo polje."
+
+msgid "Nothing is changed yet."
+msgstr "Još ništa nije promenjeno."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Низак напон акумулатора: {} V. Прикључите пуњач пре него што наставите."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Upravljačka jedinica se nije identifikovala kao ova. Ništa nije poslato."
+
+msgid "« Back"
+msgstr "« Nazad"
+
+msgid "Next »"
+msgstr "Dalje »"
+
+msgid "Confirm"
+msgstr "Potvrdi"
+
+msgid "Finish"
+msgstr "Završi"
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Abort"
+msgstr "Prekini"
+
+msgid "Try again"
+msgstr "Pokušaj ponovo"
+
+msgid "Ignore"
+msgstr "Zanemari"
+
+msgid "Guided procedure: {}"
+msgstr "Vođeni postupak: {}"
+
+msgid "The procedure ended."
+msgstr "Postupak je završen."
+
+msgid "The procedure was closed."
+msgstr "Postupak je zatvoren."
+
+msgid "The procedure cannot go on: {}"
+msgstr "Postupak ne može da se nastavi: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Baza učitana: {} datoteka računara iz {}"
 
@@ -461,9 +890,6 @@ msgstr "Ostalo"
 
 msgid "All categories"
 msgstr "Sve kategorije"
-
-msgid "Cannot open {}: {}"
-msgstr "Nije moguće otvoriti {}: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "Otvoren {}: {} ekrana, {} zahteva, {} podataka"
@@ -537,6 +963,36 @@ msgstr "Dugme „{}”: {} zahtev(a)"
 msgid "  wait {} ms"
 msgstr "  čekaj {} ms"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Отказано, ништа није послато."
+
+msgid "Another task is still running."
+msgstr "Drugi zadatak još traje."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: nije moglo ponovo da se pročita, pa se ne zna šta je sada u modulu"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: ponovo pročitano, u modulu je tačno ono što je poslato"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: u modulu je nešto drugo nego što je poslato. Poslato: {}  Sada: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Ništa nije poslato: {} bi prepisao i {}, a modul ne daje sadašnju vrednost. Možete je popuniti na kartici Zahtevi i odatle poslati."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Ništa nije poslato: {} bi prepisao i bitove koji nemaju ime u bazi podataka, a nije sigurno šta modul tu ima."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Ništa nije poslato: baza podataka opisuje {} različito za čitanje i za upis, pa nije sigurno šta bi se prepisalo."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: zahtev se ne može sastaviti: {}"
+
+msgid "Nothing was sent."
+msgstr "Ništa nije poslato."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "ресет произвођача, може обрисати конфигурацију"
 
@@ -552,17 +1008,14 @@ msgstr "уписује меморију или софтвер модула"
 msgid "erases the memory of the module"
 msgstr "брише меморију модула"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Отказано, ништа није послато."
-
 msgid "Manual request {}"
 msgstr "Ručni zahtev {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} nije poslato: ekran sam od sebe ne upisuje vrednosti"
+
 msgid "  request {} not found"
 msgstr "  zahtev {} nije pronađen"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: zahtev se ne može sastaviti: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] blokiran: servis {} upisuje u računar (samo čitanje)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] није послато: може оштетити мод�
 msgid "simulated"
 msgstr "simulirano"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Samo čitanje: zahtevi za upis su blokirani."
+
+msgid "Open an ECU first."
+msgstr "Prvo otvorite ECU."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "{} ECU još nisu podržani u drajveru adaptera (u ovoj verziji samo CAN)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Za ovaj ECU nisu poznati CAN identifikatori"
 
 msgid "Demo (no car)"
 msgstr "Demo (bez automobila)"
@@ -629,9 +1085,6 @@ msgstr "адаптер није пронађен, прикључите га"
 
 msgid "Backup: {}"
 msgstr "Kopija: {}"
-
-msgid "Not connected"
-msgstr "Nije povezano"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Demo režim – adapter nije povezan"
@@ -782,9 +1235,6 @@ msgstr "Povezivanje nije uspelo: {}"
 
 msgid "Connection check: {}"
 msgstr "Provera veze: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Низак напон акумулатора: {} V. Прикључите пуњач пре него што наставите."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Skeniranje {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Opis"
 msgid "Used by"
 msgstr "Koristi"
 
-msgid "Values"
-msgstr "Vrednosti"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next pokrenut"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Samo čitanje: zahtevi za upis su blokirani."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Ekspertski režim uključen: zahtevi za upis su dozvoljeni."
@@ -965,4 +1409,118 @@ msgstr "Prozor je umanjen. Izlaz: Datoteka > Izlaz."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "ecu.zip još nije pronađen. Kopirajte ga u {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Kodovi grešaka još nisu pročitani."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip nema zahtev za kodove grešaka ovog modula."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Kod bez imena u ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Čitanje kodova grešaka"
+
+msgid "Clearing fault codes"
+msgstr "Brisanje kodova grešaka"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Kodovi grešaka obrisani, čitaju se ponovo"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Kodovi grešaka nisu obrisani: {}"
+
+msgid "{} values"
+msgstr "Vrednosti: {}"
+
+msgid "There is no backup of this module yet."
+msgstr "Za ovaj modul još nema rezervne kopije."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "Kopije koje odgovaraju ovom modulu: {}. Kopije drugih modula ili iz demo režima, koje se ne nude: {}."
+
+msgid "Reading the backup…"
+msgstr "Čitanje kopije…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Kopija ne može da se pročita: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Ova kopija ne pripada otvorenom modulu."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Vraćanje, pregled: {} (vrednosti koje mogu da se upišu: {})"
+
+msgid "Stopped. Nothing was written."
+msgstr "Zaustavljeno. Ništa nije upisano."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "Kopija je iz drugog vozila: {} u kopiji, {} u modulu."
+
+msgid "Not offered:"
+msgstr "Ne nudi se:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "Modul već ima vrednosti iz kopije (upoređeno: {}). Nema šta da se upiše."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "Vrednosti koje se razlikuju od kopije: {}, iste: {}. Izaberite šta da se vrati. Svaki red pokazuje sadašnju vrednost i vrednost iz kopije."
+
+msgid "Saving the present values first…"
+msgstr "Prvo se čuvaju sadašnje vrednosti…"
+
+msgid "Restore: writing {} values"
+msgstr "Vraćanje: broj vrednosti koje se upisuju: {}"
+
+msgid "Nothing was written."
+msgstr "Ništa nije upisano."
+
+msgid "the module refused it: {}"
+msgstr "modul je odbio: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "nema odgovora, pa se ne zna da li je upisano: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "modul je prihvatio, ali nema tu vrednost"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "vrednost se promenila od pregleda, nije upisana"
+
+msgid "{} of {} values written and checked."
+msgstr "Upisano i provereno {} od {} vrednosti."
+
+msgid "The restore stopped there."
+msgstr "Vraćanje je tu stalo."
+
+msgid "It was stopped."
+msgstr "Zaustavljeno je."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Neki moduli koriste nove vrednosti tek kada se kontakt isključi i ponovo uključi."
+
+msgid "The values from before are saved in {}"
+msgstr "Prethodne vrednosti su sačuvane u {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Sadašnje vrednosti nisu mogle da se sačuvaju, pa vraćanje nije počelo: {}."
+
+msgid "not in the backup"
+msgstr "nema u kopiji"
+
+msgid "cannot be written back safely"
+msgstr "ne može bezbedno da se vrati"
+
+msgid "the module does not give it now"
+msgstr "modul ga sada ne daje"
+
+msgid "the module gives another length now"
+msgstr "modul sada daje drugu dužinu"
+
+msgid "Reading the present value {} of {}"
+msgstr "Čitanje sadašnje vrednosti {} od {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Upis i provera vrednosti {} od {}"
 

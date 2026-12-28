@@ -3,7 +3,9 @@
 in the sources (@tr("...") in .slint, tr("...")/trf("...") in Rust) and the
 translation tables in this folder:
 every *.json here maps language -> {English text: translation}.
-Checks that every language has every string with the same {} placeholders."""
+Checks that every language has every string with the same {} placeholders.
+later.json lists English texts that cannot be reached while CLIP mode is
+read-only; they may stay untranslated until its writing is switched on."""
 import glob, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
@@ -20,13 +22,14 @@ for f in sorted(glob.glob(os.path.join(root, "crates/ddt-app/src/*.rs"))):
         add(m.group(1))
 T = {}
 for f in sorted(os.listdir(here)):
-    if f.endswith(".json"):
+    if f.endswith(".json") and f != "later.json":
         for lang, table in json.load(open(os.path.join(here, f), encoding="utf-8")).items():
             T.setdefault(lang, {}).update(table)
+later = json.load(open(os.path.join(here, "later.json"), encoding="utf-8"))
 def esc(s): return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 ok = True
 for lang, tr in sorted(T.items()):
-    missing = [s for s in strings if s not in tr]
+    missing = [s for s in strings if s not in tr and s not in later]
     if missing:
         ok = False
         print(f"{lang}: {len(missing)} missing, e.g. {missing[:3]}")

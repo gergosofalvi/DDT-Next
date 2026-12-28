@@ -28,6 +28,11 @@ fn hash(parts: &[&str]) -> u64 {
     h
 }
 
+fn compact(hex: &str) -> String {
+    let c = hex.chars().filter(|c| !c.is_whitespace());
+    c.collect::<String>().to_uppercase()
+}
+
 /// A value for `data`, in the form `codec::set_value` takes.
 fn plausible(ecu: &str, data: &EcuData) -> Option<String> {
     let h = hash(&[ecu, &data.name]);
@@ -82,7 +87,11 @@ fn plausible(ecu: &str, data: &EcuData) -> Option<String> {
 #[derive(Default)]
 pub struct DemoEcu {
     written: HashMap<(String, String), String>,
+    /// whole answers put back by a restore: (ECU, request bytes) -> reply
+    restored: HashMap<(String, String), String>,
     rng: u64,
+    /// ECUs whose fault codes were cleared
+    cleared: std::collections::HashSet<String>,
 }
 
 impl DemoEcu {
@@ -103,21 +112,79 @@ impl DemoEcu {
         x
     }
 
+    /// Answer a request of a job (fault codes, restore) like a module would.
+    pub fn exchange(&mut self, ecu: &str, file: &EcuFile, q: &[u8]) -> Result<Vec<u8>, String> {
+        let hex = |b: &[u8]| ddt_transport::hex_spaced(b);
+        let head = match q {
+            [0x17..=0x19, ..] => return Ok(self.faults(ecu, file, q)),
+            [0x14, ..] => {
+                self.cleared.insert(ecu.into());
+                return Ok(vec![0x54]);
+            }
+            [0x2E, _, _, _, ..] => 3,
+            [0x3B, _, _, ..] => 2,
+            _ => {
+                let same = |r: &&EcuRequest| compact(&r.sentbytes) == compact(&hex(q));
+                let r = file.requests.iter().find(same).ok_or("no answer")?;
+                return ddt_transport::parse_hex(&self.reply(ecu, file, r))
+                    .ok_or_else(|| "no answer".into());
+            }
+        };
+        let mut read = q[..head].to_vec();
+        read[0] = if head == 3 { 0x22 } else { 0x21 };
+        let mut now = self.exchange(ecu, file, &read)?;
+        if now.len() < q.len() {
+            return Ok(vec![0x7F, q[0], 0x13]);
+        }
+        now[head..q.len()].copy_from_slice(&q[head..]);
+        self.restored
+            .insert((ecu.into(), compact(&hex(&read))), hex(&now));
+        let mut ok = q[..head].to_vec();
+        ok[0] += 0x40;
+        Ok(ok)
+    }
+
+    /// Two or three faults the file knows.
+    fn faults(&self, ecu: &str, file: &EcuFile, q: &[u8]) -> Vec<u8> {
+        let mut codes: Vec<u16> = file
+            .devices
+            .iter()
+            .filter_map(|d| u16::try_from(d.dtc).ok())
+            .filter(|c| *c != 0)
+            .collect();
+        if codes.is_empty() {
+            codes = vec![0x0120, 0x9560, 0xC121];
+        }
+        let h = hash(&[ecu, "faults"]) as usize;
+        let picks = (0..3usize).map(|i| codes[(h + i * 7) % codes.len()]);
+        let on = !self.cleared.contains(ecu);
+        let l = picks.zip([(0x11, 0x09), (0x13, 0x08), (0x00, 0x50)]);
+        if q[0] == 0x19 {
+            let mut out = vec![0x59, 0x02, 0xFF];
+            for (c, (kind, status)) in l.filter(|_| on) {
+                out.extend([(c >> 8) as u8, c as u8, kind, status]);
+            }
+            return out;
+        }
+        let l: Vec<_> = l.filter(|_| on).take(2).collect();
+        let mut out = vec![q[0] + 0x40, l.len() as u8];
+        for (c, _) in l {
+            out.extend([(c >> 8) as u8, c as u8, 0xC0]);
+        }
+        out
+    }
+
     /// Reply of a read request, as spaced hex.
     pub fn reply(&self, ecu: &str, file: &EcuFile, req: &EcuRequest) -> String {
-        let mut frame: Vec<String> = req
-            .replybytes
-            .split_whitespace()
-            .map(str::to_string)
-            .collect();
-        if frame.is_empty() {
-            frame = req
-                .replybytes
-                .as_bytes()
-                .chunks(2)
-                .map(|c| String::from_utf8_lossy(c).into_owned())
-                .collect();
+        if let Some(r) = self.restored.get(&(ecu.into(), compact(&req.sentbytes))) {
+            return r.clone();
         }
+        // with or without spaces, as the file has it
+        let mut frame: Vec<String> = ddt_transport::parse_hex(&req.replybytes)
+            .unwrap_or_default()
+            .iter()
+            .map(|b| format!("{b:02X}"))
+            .collect();
         // long enough for every item
         let need = req
             .dataitems
@@ -176,6 +243,7 @@ impl DemoEcu {
     pub fn write(
         &mut self,
         ecu: &str,
+        file: &EcuFile,
         stream: &str,
         inputs: &[(String, String)],
     ) -> Result<String, (u8, String)> {
@@ -185,6 +253,18 @@ impl DemoEcu {
         if r % 8 == 0 {
             let code = [0x22u8, 0x31, 0x33, 0x72][((r >> 8) % 4) as usize];
             return Err((code, format!("7F {sid:02X} {code:02X}")));
+        }
+        let bytes = ddt_transport::parse_hex(stream).unwrap_or_default();
+        if ddt_core::stored::read_for(&bytes).is_some() {
+            // the whole value, as a real module keeps it
+            if let Ok(r) = self.exchange(ecu, file, &bytes) {
+                if r.first() == Some(&0x7F) {
+                    return Err((r[2], ddt_transport::hex_spaced(&r)));
+                }
+            }
+        } else if !inputs.is_empty() {
+            // the values typed now count more than the restored answer
+            self.restored.retain(|(e, _), _| e != ecu);
         }
         for (k, v) in inputs {
             self.written.insert((ecu.to_string(), k.clone()), v.clone());
@@ -242,7 +322,7 @@ mod tests {
         let mut demo = DemoEcu::default();
         let (mut ok, mut refused) = (0, 0);
         for _ in 0..200 {
-            match demo.write("x", "2E 01 02 03", &[]) {
+            match demo.write("x", &f, "2E 01 02 03", &[]) {
                 Ok(r) => {
                     assert_eq!(r, "6E 01 02");
                     ok += 1
@@ -273,7 +353,7 @@ mod tests {
             let label = f.data[k].lists[1].1.clone();
             loop {
                 if demo
-                    .write("x", "2E 00 00", &[(k.clone(), label.clone())])
+                    .write("x", &f, "2E 00 00", &[(k.clone(), label.clone())])
                     .is_ok()
                 {
                     break;

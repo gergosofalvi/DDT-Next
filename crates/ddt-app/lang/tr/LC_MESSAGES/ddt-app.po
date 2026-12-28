@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "UZMAN MODU – yazmaya izin var"
 
+msgid "CLIP mode: read only"
+msgstr "CLIP modu: salt okunur"
+
 msgid "Read only (safe)"
 msgstr "Yalnızca okuma (güvenli)"
 
@@ -62,6 +65,9 @@ msgstr "Uzman modu (yazmaya izin ver)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "ECU yedeği (salt okunur)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Yedeği modüle geri yükle…"
 
 msgid "Open backup folder"
 msgstr "Yedek klasörünü aç"
@@ -123,6 +129,9 @@ msgstr "Güncelleme: {}"
 msgid "Close backup"
 msgstr "Yedeği kapat"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Uzman modu: şimdi gönderdikleriniz aracı değiştirebilir."
+
 msgid "Vehicle"
 msgstr "Araç"
 
@@ -177,8 +186,14 @@ msgstr "Klasörü aç"
 msgid "Backup"
 msgstr "Yedek"
 
+msgid "Restore…"
+msgstr "Geri yükle…"
+
 msgid "Screens"
 msgstr "Ekranlar"
+
+msgid "Fault codes"
+msgstr "Arıza kodları"
 
 msgid "Requests"
 msgstr "İstekler"
@@ -441,6 +456,420 @@ msgstr "ecu.zip bu klasörde beklenir; yedekler ve günlükler de buraya kaydedi
 msgid "Look for a new version at start"
 msgstr "Başlangıçta yeni sürüm ara"
 
+msgid "Reading the CLIP folder…"
+msgstr "CLIP klasörü okunuyor…"
+
+msgid "No CLIP folder found"
+msgstr "CLIP klasörü bulunamadı"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Kendi CLIP klasörünüzü veri klasörüne CLIP adıyla kopyalayın. DDT-Next bu verilerin hiçbirini içermez."
+
+msgid "Look again"
+msgstr "Yeniden ara"
+
+msgid "Choose a vehicle"
+msgstr "Araç seçin"
+
+msgid "Found"
+msgstr "Bulunanlar"
+
+msgid "All of the vehicle"
+msgstr "Aracın tümü"
+
+msgid "Search control units"
+msgstr "Kontrol ünitelerini ara"
+
+msgid "Search name, number, address…"
+msgstr "Ad, numara, adres ara…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Aracı seçin, sonra kontrol ünitelerini arayın. Yalnızca okuma istekleri gönderilir."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Aracın kontrol ünitelerini aramak için bir adaptör bağlayın (veya demo modunu başlatın)."
+
+msgid "Read fault codes"
+msgstr "Arıza kodlarını oku"
+
+msgid "Clear fault codes…"
+msgstr "Arıza kodlarını sil…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Silmek modülü değiştirir: uzman modu gerekir."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Kapalı: bu sürümde CLIP modu salt okunurdur."
+
+msgid "All known fault codes"
+msgstr "Bilinen tüm arıza kodları"
+
+msgid "Search fault…"
+msgstr "Arıza ara…"
+
+msgid "Select a fault"
+msgstr "Bir arıza seçin"
+
+msgid "Values that belong to it"
+msgstr "İlgili değerler"
+
+msgid "The data has no values for this fault."
+msgstr "Verilerde bu arıza için değer yok."
+
+msgid "Keep reading"
+msgstr "Sürekli oku"
+
+msgid "Search in all values…"
+msgstr "Tüm değerlerde ara…"
+
+msgid "Search command…"
+msgstr "Komut ara…"
+
+msgid "Select a command to see what it would send."
+msgstr "Ne göndereceğini görmek için bir komut seçin."
+
+msgid "Now in the module"
+msgstr "Şu an modülde"
+
+msgid "New value"
+msgstr "Yeni değer"
+
+msgid "The present settings could not be read yet."
+msgstr "Şimdiki ayarlar henüz okunamadı."
+
+msgid "New VIN, 17 characters"
+msgstr "Yeni VIN, 17 karakter"
+
+msgid "The same VIN again"
+msgstr "Aynı VIN bir kez daha"
+
+msgid "hex bytes"
+msgstr "hex baytlar"
+
+msgid "number"
+msgstr "sayı"
+
+msgid "text"
+msgstr "metin"
+
+msgid "What would be sent"
+msgstr "Ne gönderilirdi"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Komutlar yalnızca kendini bu olarak tanıtan kontrol ünitesine gönderilir."
+
+msgid "Start…"
+msgstr "Başlat…"
+
+msgid "Send…"
+msgstr "Gönder…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Beta. Bu sürümde CLIP modu salt okunurdur: nelerin değiştirilebileceğini ve ne gönderileceğini görebilirsiniz, ama araca hiçbir şey yazılmaz."
+
+msgid "Choose a control unit on the left"
+msgstr "Soldan bir kontrol ünitesi seçin"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Aracın kontrol ünitelerini arayın veya aracın listesinden birine bakın. Salt okunur modda burada hiçbir şey değiştirilemez."
+
+msgid "Identification"
+msgstr "Kimlik"
+
+msgid "Values"
+msgstr "Değerler"
+
+msgid "Commands"
+msgstr "Komutlar"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Araçtaki modül bundan farklı bir sürüm. Değerler yanlış olabilir ve komutlar kapalıdır."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Bu kontrol ünitesi yanıt vermiyor. Komutlar kapalıdır."
+
+msgid "Close procedure"
+msgstr "İşlemi kapat"
+
+msgid "present"
+msgstr "mevcut"
+
+msgid "stored"
+msgstr "kayıtlı"
+
+msgid "unknown code"
+msgstr "bilinmeyen kod"
+
+msgid "not active"
+msgstr "etkin değil"
+
+msgid "Reading…"
+msgstr "Okunuyor…"
+
+msgid "Not active ones too"
+msgstr "Etkin olmayanlar da"
+
+msgid "Clear the fault codes?"
+msgstr "Arıza kodları silinsin mi?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Bu modülün tüm arıza kodları ve onlarla kaydedilen veriler kalıcı olarak silinir. Önce nedeni giderin: hâlâ var olan arıza geri gelir. Şu an gösterilen kodlar günlükte kalır."
+
+msgid "Request: {}"
+msgstr "İstek: {}"
+
+msgid "Clear fault codes"
+msgstr "Arıza kodlarını sil"
+
+msgid "identity or anti-theft"
+msgstr "kimlik veya hırsızlık koruması"
+
+msgid "First question: write these values?"
+msgstr "İlk soru: bu değerler yazılsın mı?"
+
+msgid "Last question: are you really sure?"
+msgstr "Son soru: gerçekten emin misiniz?"
+
+msgid "Restore a backup into the module"
+msgstr "Yedeği modüle geri yükle"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Bu tehlikeli bir işlemdir: yedekteki değerler modüle yazılır. Yanlış yedek, zayıf akü veya kopan bağlantı durumunda modül ve araç çalışmaz hale gelebilir. Önce tam olarak neyin değişeceğini görürsünüz; iki kez onaylamadan hiçbir şey yazılmaz."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Kontağı kapatmayın ve adaptörü çıkarmayın."
+
+msgid "Select all"
+msgstr "Tümünü seç"
+
+msgid "Select none"
+msgstr "Hiçbirini seçme"
+
+msgid "{} selected"
+msgstr "{} seçildi"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} değer, tam listede olduğu gibi modüle yazılır. Şimdiki değerler geri yazılabilmeleri için önce yeni bir yedek olarak kaydedilir."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Bu, aracı değiştirir. Ters giderse modül çalışmayabilir ve araç marş almayabilir. Kontağı açın, motoru durdurun ve akü zayıfsa şarj cihazı bağlayın."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Riski anlıyorum ve bu değerleri yazmak istiyorum"
+
+msgid "Writing needs expert mode."
+msgstr "Yazmak için uzman modu gerekir."
+
+msgid "Show what would change"
+msgstr "Neyin değişeceğini göster"
+
+msgid "Expert mode…"
+msgstr "Uzman modu…"
+
+msgid "Go on…"
+msgstr "Devam…"
+
+msgid "Yes, go on"
+msgstr "Evet, devam et"
+
+msgid "Write into the module"
+msgstr "Modüle yaz"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "Bu sürümde CLIP modu salt okunurdur."
+
+msgid "no answer"
+msgstr "yanıt yok"
+
+msgid "guided procedure, not available yet"
+msgstr "yönlendirmeli işlem, henüz kullanılamıyor"
+
+msgid "the data has no request for it"
+msgstr "verilerde bunun için istek yok"
+
+msgid "Choose or type the new value."
+msgstr "Yeni değeri seçin veya yazın."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Değer {} bayt, modül {} bayt bekliyor."
+
+msgid "The value does not fit."
+msgstr "Değer uymuyor."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "Şimdiki değer okunamadı, bu yüzden geri kalanı kaybolurdu."
+
+msgid "needs a security code or another parameter"
+msgstr "güvenlik kodu veya başka bir parametre gerekiyor"
+
+msgid "Not a valid value: {}"
+msgstr "Geçerli bir değer değil: {}"
+
+msgid "Actuator tests"
+msgstr "Aktüatör testleri"
+
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+msgid "Vehicle parameters"
+msgstr "Araç parametreleri"
+
+msgid "Resets"
+msgstr "Sıfırlamalar"
+
+msgid "Guided procedures"
+msgstr "Yönlendirmeli işlemler"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "CLIP klasörü okunamıyor: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "CLIP klasörü okundu: {} kontrol ünitesi, {} araç, dil {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "Bu aracın {} kontrol ünitesi, DDT-Next'in erişemediği eski tek telli hattı kullanıyor."
+
+msgid "Unknown control unit"
+msgstr "Bilinmeyen kontrol ünitesi"
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: {} adres taranıyor"
+
+msgid "The connection to the adapter was lost."
+msgstr "Adaptörle bağlantı koptu."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Aranıyor {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "{} kontrol ünitesi bulundu, {} bilinmiyor, {} arıza"
+
+msgid "stopped"
+msgstr "durduruldu"
+
+msgid "Cannot open {}: {}"
+msgstr "{} açılamıyor: {}"
+
+msgid "Main values"
+msgstr "Ana değerler"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: {} açıldı"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Bu ECU için bilinen CAN kimliği yok"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: {} otomatik testi"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Otomatik test ve yedek: {} / {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Otomatik test: arıza kodları okunuyor…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Otomatik test başarısız oldu, yedek alınmadı: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Otomatik test durduruldu, yedek alınmadı."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Otomatik test: okunan değerler {} / {}"
+
+msgid "{} outside of its limits"
+msgstr "{} sınırların dışında"
+
+msgid "backup saved"
+msgstr "yedek kaydedildi"
+
+msgid "Backup saved to {}"
+msgstr "Yedek şuraya kaydedildi: {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "yedek kaydedilemedi: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: {} okunuyor"
+
+msgid "The module reports no fault."
+msgstr "Modül arıza bildirmiyor."
+
+msgid "{} present and {} stored faults"
+msgstr "{} mevcut ve {} kayıtlı arıza"
+
+msgid "{} codes that are not in the data"
+msgstr "verilerde olmayan {} kod"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Arıza kodları okunamadı: {}"
+
+msgid "This code is not in the data"
+msgstr "Bu kod verilerde yok"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Bu işlem komut gönderdiği için bu sürümde başlatılamaz."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Bu işlem modülden yalnızca okur. Kendi penceresinde açılır."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Aynı VIN'i ikinci alana yazın."
+
+msgid "Nothing is changed yet."
+msgstr "Henüz hiçbir şey değişmedi."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Düşük akü gerilimi: {} V. Devam etmeden önce şarj cihazı bağlayın."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Kontrol ünitesi kendini bu olarak tanıtmadı. Hiçbir şey gönderilmedi."
+
+msgid "« Back"
+msgstr "« Geri"
+
+msgid "Next »"
+msgstr "İleri »"
+
+msgid "Confirm"
+msgstr "Onayla"
+
+msgid "Finish"
+msgstr "Bitir"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Abort"
+msgstr "İptal et"
+
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgid "Ignore"
+msgstr "Yok say"
+
+msgid "Guided procedure: {}"
+msgstr "Yönlendirmeli işlem: {}"
+
+msgid "The procedure ended."
+msgstr "İşlem sona erdi."
+
+msgid "The procedure was closed."
+msgstr "İşlem kapatıldı."
+
+msgid "The procedure cannot go on: {}"
+msgstr "İşlem devam edemiyor: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Veritabanı yüklendi: {} ECU dosyası, kaynak: {}"
 
@@ -461,9 +890,6 @@ msgstr "Diğer"
 
 msgid "All categories"
 msgstr "Tüm kategoriler"
-
-msgid "Cannot open {}: {}"
-msgstr "{} açılamıyor: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "{} açıldı: {} ekran, {} istek, {} veri"
@@ -537,6 +963,36 @@ msgstr "“{}” düğmesi: {} istek"
 msgid "  wait {} ms"
 msgstr "  {} ms bekle"
 
+msgid "Cancelled, nothing was sent."
+msgstr "İptal edildi, hiçbir şey gönderilmedi."
+
+msgid "Another task is still running."
+msgstr "Başka bir görev hâlâ çalışıyor."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: geri okunamadı, bu yüzden modülde şu an ne olduğu bilinmiyor"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: geri okundu, modülde tam olarak gönderilen var"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: modülde gönderilenden farklı bir şey var. Gönderilen: {}  Şimdi: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Hiçbir şey gönderilmedi: {} şunun da üzerine yazardı: {}, ve modül şimdiki değerini bildirmiyor. Değeri İstekler sekmesinde doldurup oradan gönderebilirsiniz."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Hiçbir şey gönderilmedi: {} veritabanında adı olmayan bitlerin de üzerine yazardı ve modülde orada ne olduğu kesin değil."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Hiçbir şey gönderilmedi: veritabanı {} için okuma ve yazmayı farklı tanımlıyor, bu yüzden neyin üzerine yazılacağı kesin değil."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: istek oluşturulamıyor: {}"
+
+msgid "Nothing was sent."
+msgstr "Hiçbir şey gönderilmedi."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "üretici sıfırlaması, yapılandırmayı silebilir"
 
@@ -552,17 +1008,14 @@ msgstr "modülün belleğine veya yazılımına yazar"
 msgid "erases the memory of the module"
 msgstr "modülün belleğini siler"
 
-msgid "Cancelled, nothing was sent."
-msgstr "İptal edildi, hiçbir şey gönderilmedi."
-
 msgid "Manual request {}"
 msgstr "Manuel istek {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} gönderilmedi: ekran kendiliğinden değer yazmaz"
+
 msgid "  request {} not found"
 msgstr "  {} isteği bulunamadı"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: istek oluşturulamıyor: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] engellendi: {} servisi ECU'ya yazar (yalnızca okuma)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] gönderilmedi: modüle zarar verebilir ve ayrı onay gerek
 msgid "simulated"
 msgstr "simüle"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Yalnızca okuma: yazma istekleri engellenir."
+
+msgid "Open an ECU first."
+msgstr "Önce bir ECU açın."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "{} ECU'ları adaptör sürücüsünde henüz desteklenmiyor (bu sürümde yalnızca CAN)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Bu ECU için bilinen CAN kimliği yok"
 
 msgid "Demo (no car)"
 msgstr "Demo (araçsız)"
@@ -629,9 +1085,6 @@ msgstr "adaptör bulunamadı, takın"
 
 msgid "Backup: {}"
 msgstr "Yedek: {}"
-
-msgid "Not connected"
-msgstr "Bağlı değil"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Demo modu – bağlı adaptör yok"
@@ -782,9 +1235,6 @@ msgstr "Bağlantı başarısız: {}"
 
 msgid "Connection check: {}"
 msgstr "Bağlantı kontrolü: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Düşük akü gerilimi: {} V. Devam etmeden önce şarj cihazı bağlayın."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Taranıyor {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Açıklama"
 msgid "Used by"
 msgstr "Kullanan"
 
-msgid "Values"
-msgstr "Değerler"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next başlatıldı"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Yalnızca okuma: yazma istekleri engellenir."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Uzman modu açık: yazma isteklerine izin verilir."
@@ -965,4 +1409,118 @@ msgstr "Pencere küçültüldü. Çıkmak için Dosya > Çıkış."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Henüz ecu.zip bulunamadı. Şuraya kopyalayın: {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Arıza kodları henüz okunmadı."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip içinde bu modülün arıza kodları için istek yok."
+
+msgid "Code without a name in ecu.zip"
+msgstr "ecu.zip içinde adı olmayan kod"
+
+msgid "Reading fault codes"
+msgstr "Arıza kodları okunuyor"
+
+msgid "Clearing fault codes"
+msgstr "Arıza kodları siliniyor"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Arıza kodları silindi, yeniden okunuyor"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Arıza kodları silinmedi: {}"
+
+msgid "{} values"
+msgstr "{} değer"
+
+msgid "There is no backup of this module yet."
+msgstr "Bu modül için henüz yedek yok."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} yedek bu modüle uyuyor, {} yedek başka modüllere veya demo moduna ait ve sunulmuyor."
+
+msgid "Reading the backup…"
+msgstr "Yedek okunuyor…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Yedek okunamıyor: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Bu yedek açık olan modüle ait değil."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Geri yükleme, önizleme: {} ({} değer yazılabilir)"
+
+msgid "Stopped. Nothing was written."
+msgstr "Durduruldu. Hiçbir şey yazılmadı."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "Yedek başka bir araçtan: yedekte {}, modülde {}."
+
+msgid "Not offered:"
+msgstr "Sunulmayanlar:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "Modülde zaten yedekteki değerler var ({} karşılaştırıldı). Yazılacak bir şey yok."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} değer yedekten farklı, {} değer aynı. Neyin geri yazılacağını seçin. Her satır şimdiki değeri ve yedekteki değeri gösterir."
+
+msgid "Saving the present values first…"
+msgstr "Önce şimdiki değerler kaydediliyor…"
+
+msgid "Restore: writing {} values"
+msgstr "Geri yükleme: {} değer yazılıyor"
+
+msgid "Nothing was written."
+msgstr "Hiçbir şey yazılmadı."
+
+msgid "the module refused it: {}"
+msgstr "modül reddetti: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "yanıt yok, bu yüzden yazılıp yazılmadığı bilinmiyor: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "modül kabul etti ama değer modülde yok"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "değer önizlemeden sonra değişti, yazılmadı"
+
+msgid "{} of {} values written and checked."
+msgstr "Yazılan ve denetlenen değerler: {} / {}."
+
+msgid "The restore stopped there."
+msgstr "Geri yükleme orada durdu."
+
+msgid "It was stopped."
+msgstr "Durduruldu."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Bazı modüller yeni değerleri ancak kontak kapatılıp yeniden açıldıktan sonra kullanır."
+
+msgid "The values from before are saved in {}"
+msgstr "Önceki değerler şuraya kaydedildi: {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Şimdiki değerler kaydedilemedi, bu yüzden geri yükleme başlamadı: {}."
+
+msgid "not in the backup"
+msgstr "yedekte yok"
+
+msgid "cannot be written back safely"
+msgstr "güvenle geri yazılamaz"
+
+msgid "the module does not give it now"
+msgstr "modül şu an vermiyor"
+
+msgid "the module gives another length now"
+msgstr "modül şu an farklı bir uzunluk veriyor"
+
+msgid "Reading the present value {} of {}"
+msgstr "Şimdiki değer okunuyor {} / {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Değer yazılıyor ve denetleniyor {} / {}"
 

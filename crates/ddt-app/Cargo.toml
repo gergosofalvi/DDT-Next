@@ -12,6 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 ddt-core = { path = "../ddt-core" }
+ddt-clip = { path = "../ddt-clip" }
 ddt-transport = { path = "../ddt-transport" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 slint = "1.19"

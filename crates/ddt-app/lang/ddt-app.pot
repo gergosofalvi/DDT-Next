@@ -5,6 +5,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr ""
 
+msgid "CLIP mode: read only"
+msgstr ""
+
 msgid "Read only (safe)"
 msgstr ""
 
@@ -60,6 +63,9 @@ msgid "Expert mode (enable writing)…"
 msgstr ""
 
 msgid "ECU backup (read-only)…"
+msgstr ""
+
+msgid "Restore a backup into the module…"
 msgstr ""
 
 msgid "Open backup folder"
@@ -122,6 +128,9 @@ msgstr ""
 msgid "Close backup"
 msgstr ""
 
+msgid "Expert mode: what you send now can change the car."
+msgstr ""
+
 msgid "Vehicle"
 msgstr ""
 
@@ -176,7 +185,13 @@ msgstr ""
 msgid "Backup"
 msgstr ""
 
+msgid "Restore…"
+msgstr ""
+
 msgid "Screens"
+msgstr ""
+
+msgid "Fault codes"
 msgstr ""
 
 msgid "Requests"
@@ -440,6 +455,528 @@ msgstr ""
 msgid "Look for a new version at start"
 msgstr ""
 
+msgid "Reading the CLIP folder…"
+msgstr ""
+
+msgid "No CLIP folder found"
+msgstr ""
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr ""
+
+msgid "Look again"
+msgstr ""
+
+msgid "Choose a vehicle"
+msgstr ""
+
+msgid "Found"
+msgstr ""
+
+msgid "All of the vehicle"
+msgstr ""
+
+msgid "Search control units"
+msgstr ""
+
+msgid "Search name, number, address…"
+msgstr ""
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr ""
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr ""
+
+msgid "Read fault codes"
+msgstr ""
+
+msgid "Clear fault codes…"
+msgstr ""
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr ""
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr ""
+
+msgid "All known fault codes"
+msgstr ""
+
+msgid "Search fault…"
+msgstr ""
+
+msgid "Select a fault"
+msgstr ""
+
+msgid "Values that belong to it"
+msgstr ""
+
+msgid "The data has no values for this fault."
+msgstr ""
+
+msgid "Keep reading"
+msgstr ""
+
+msgid "Search in all values…"
+msgstr ""
+
+msgid "Search command…"
+msgstr ""
+
+msgid "Select a command. Nothing is sent before you confirm it."
+msgstr ""
+
+msgid "Select a command to see what it would send."
+msgstr ""
+
+msgid "Now in the module"
+msgstr ""
+
+msgid "New value"
+msgstr ""
+
+msgid "The present settings could not be read yet."
+msgstr ""
+
+msgid "New VIN, 17 characters"
+msgstr ""
+
+msgid "The same VIN again"
+msgstr ""
+
+msgid "hex bytes"
+msgstr ""
+
+msgid "number"
+msgstr ""
+
+msgid "text"
+msgstr ""
+
+msgid "What would be sent"
+msgstr ""
+
+msgid "Commands change the module or move parts of the car: they need expert mode."
+msgstr ""
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr ""
+
+msgid "Start…"
+msgstr ""
+
+msgid "Send…"
+msgstr ""
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr ""
+
+msgid "Choose a control unit on the left"
+msgstr ""
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr ""
+
+msgid "Beta: writing a VIN and sending other commands is still being tested on real cars. Everything you send is at your own risk."
+msgstr ""
+
+msgid "Identification"
+msgstr ""
+
+msgid "Values"
+msgstr ""
+
+msgid "Commands"
+msgstr ""
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr ""
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr ""
+
+msgid "Close procedure"
+msgstr ""
+
+msgid "Start this procedure?"
+msgstr ""
+
+msgid "Send this to the car?"
+msgstr ""
+
+msgid "I understand the risk and I want to start it"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "present"
+msgstr ""
+
+msgid "stored"
+msgstr ""
+
+msgid "unknown code"
+msgstr ""
+
+msgid "not active"
+msgstr ""
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Not active ones too"
+msgstr ""
+
+msgid "Clear the fault codes?"
+msgstr ""
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr ""
+
+msgid "Request: {}"
+msgstr ""
+
+msgid "Clear fault codes"
+msgstr ""
+
+msgid "identity or anti-theft"
+msgstr ""
+
+msgid "First question: write these values?"
+msgstr ""
+
+msgid "Last question: are you really sure?"
+msgstr ""
+
+msgid "Restore a backup into the module"
+msgstr ""
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr ""
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select none"
+msgstr ""
+
+msgid "{} selected"
+msgstr ""
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr ""
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr ""
+
+msgid "I understand the risk and I want to write these values"
+msgstr ""
+
+msgid "Writing needs expert mode."
+msgstr ""
+
+msgid "Show what would change"
+msgstr ""
+
+msgid "Expert mode…"
+msgstr ""
+
+msgid "Go on…"
+msgstr ""
+
+msgid "Yes, go on"
+msgstr ""
+
+msgid "Write into the module"
+msgstr ""
+
+msgid "CLIP mode is read-only in this version."
+msgstr ""
+
+msgid "no answer"
+msgstr ""
+
+msgid "guided procedure, not available yet"
+msgstr ""
+
+msgid "the data has no request for it"
+msgstr ""
+
+msgid "Choose or type the new value."
+msgstr ""
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr ""
+
+msgid "The value does not fit."
+msgstr ""
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr ""
+
+msgid "needs a security code or another parameter"
+msgstr ""
+
+msgid "Not a valid value: {}"
+msgstr ""
+
+msgid "Actuator tests"
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "Vehicle parameters"
+msgstr ""
+
+msgid "Resets"
+msgstr ""
+
+msgid "Guided procedures"
+msgstr ""
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr ""
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr ""
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr ""
+
+msgid "Unknown control unit"
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "CLIP: searching {} addresses"
+msgstr ""
+
+msgid "The connection to the adapter was lost."
+msgstr ""
+
+msgid "Searching {}/{}: {} {}"
+msgstr ""
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr ""
+
+msgid "stopped"
+msgstr ""
+
+msgid "Cannot open {}: {}"
+msgstr ""
+
+msgid "Main values"
+msgstr ""
+
+msgid "CLIP: opened {}"
+msgstr ""
+
+msgid "No CAN identifiers known for this ECU"
+msgstr ""
+
+msgid "CLIP: automatic test of {}"
+msgstr ""
+
+msgid "Automatic test and backup: {} of {}"
+msgstr ""
+
+msgid "Automatic test: reading the fault codes…"
+msgstr ""
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr ""
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr ""
+
+msgid "Automatic test: {} of {} values read"
+msgstr ""
+
+msgid "{} outside of its limits"
+msgstr ""
+
+msgid "backup saved"
+msgstr ""
+
+msgid "Backup saved to {}"
+msgstr ""
+
+msgid "the backup could not be saved: {}"
+msgstr ""
+
+msgid "CLIP: reading {}"
+msgstr ""
+
+msgid "The module reports no fault."
+msgstr ""
+
+msgid "{} present and {} stored faults"
+msgstr ""
+
+msgid "{} codes that are not in the data"
+msgstr ""
+
+msgid "The fault codes could not be read: {}"
+msgstr ""
+
+msgid "This code is not in the data"
+msgstr ""
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr ""
+
+msgid "This procedure goes step by step in its own window. Before every command it shows what would be sent, and you decide."
+msgstr ""
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr ""
+
+msgid "Type the same VIN again in the second field."
+msgstr ""
+
+msgid "Nothing is changed yet."
+msgstr ""
+
+msgid "CLIP mode is in beta: commands were not tried on every car. You send this at your own risk."
+msgstr ""
+
+msgid "This moves or switches a part of the car. Keep hands, clothes and tools away, and stop the engine unless the text below says otherwise."
+msgstr ""
+
+msgid "This guided procedure can change the configuration of the module or move parts of the car. Read every step. If you close it half way, what was already sent stays in the module."
+msgstr ""
+
+msgid "This changes the configuration of the control unit. With a wrong value the car may not work or not start. The present value is in the log."
+msgstr ""
+
+msgid "This deletes or resets data in the control unit. It cannot be taken back."
+msgstr ""
+
+msgid "One of these requests can erase the control unit or make it unusable."
+msgstr ""
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr ""
+
+msgid "The VIN in the module now: {}"
+msgstr ""
+
+msgid "The check sum stored with the present VIN is not the one DDT-Next would write. The module may count it in another way: better not write it."
+msgstr ""
+
+msgid "The present VIN could not be read, so it cannot be written back later."
+msgstr ""
+
+msgid "Write only the VIN of the car this module is fitted in. Some modules accept a VIN only once."
+msgstr ""
+
+msgid "The module restarts at the end. It can take a minute or two; leave the ignition on."
+msgstr ""
+
+msgid "CLIP command: {}"
+msgstr ""
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr ""
+
+msgid "The present value changed since the preview. Nothing was sent, look at it again."
+msgstr ""
+
+msgid "The new settings are in the module."
+msgstr ""
+
+msgid "The module accepted it, but does not give back all of the new settings. Some modules use them only after the ignition was switched off and on."
+msgstr ""
+
+msgid "The module accepted it, but still gives the old value: {}. Some modules use a new value only after the ignition was switched off and on."
+msgstr ""
+
+msgid "The new VIN is in the module: {}"
+msgstr ""
+
+msgid "The module accepted it, but reading it back gives another VIN: {}"
+msgstr ""
+
+msgid "The control unit carried it out."
+msgstr ""
+
+msgid "The control unit refused it: {}"
+msgstr ""
+
+msgid "Unexpected answer: {}"
+msgstr ""
+
+msgid "Stopped. What it had started was switched off where the data has a request for it."
+msgstr ""
+
+msgid "⚠  The module did not accept the request that switches it off ({}). Something can still be running: switch the ignition off."
+msgstr ""
+
+msgid "The control unit is still working after a long time."
+msgstr ""
+
+msgid "No answer, so it is not known whether it was carried out: {}"
+msgstr ""
+
+msgid "The procedure wants to send this to the car"
+msgstr ""
+
+msgid "Stop the procedure"
+msgstr ""
+
+msgid "Sending: {}"
+msgstr ""
+
+msgid "« Back"
+msgstr ""
+
+msgid "Next »"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Finish"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Abort"
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Guided procedure: {}"
+msgstr ""
+
+msgid "The procedure ended."
+msgstr ""
+
+msgid "The procedure was closed."
+msgstr ""
+
+msgid "The procedure cannot go on: {}"
+msgstr ""
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr ""
 
@@ -459,9 +996,6 @@ msgid "Other"
 msgstr ""
 
 msgid "All categories"
-msgstr ""
-
-msgid "Cannot open {}: {}"
 msgstr ""
 
 msgid "Opened {}: {} screens, {} requests, {} data"
@@ -536,6 +1070,36 @@ msgstr ""
 msgid "  wait {} ms"
 msgstr ""
 
+msgid "Cancelled, nothing was sent."
+msgstr ""
+
+msgid "Another task is still running."
+msgstr ""
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr ""
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr ""
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr ""
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr ""
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr ""
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr ""
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr ""
+
+msgid "Nothing was sent."
+msgstr ""
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr ""
 
@@ -551,16 +1115,13 @@ msgstr ""
 msgid "erases the memory of the module"
 msgstr ""
 
-msgid "Cancelled, nothing was sent."
-msgstr ""
-
 msgid "Manual request {}"
 msgstr ""
 
-msgid "  request {} not found"
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
 msgstr ""
 
-msgid "  ✗ {}: cannot build request: {}"
+msgid "  request {} not found"
 msgstr ""
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
@@ -581,10 +1142,13 @@ msgstr ""
 msgid "simulated"
 msgstr ""
 
-msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
+msgid "Read-only mode: write requests are blocked."
 msgstr ""
 
-msgid "No CAN identifiers known for this ECU"
+msgid "Open an ECU first."
+msgstr ""
+
+msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr ""
 
 msgid "Demo (no car)"
@@ -627,9 +1191,6 @@ msgid "no adapter found, plug it in"
 msgstr ""
 
 msgid "Backup: {}"
-msgstr ""
-
-msgid "Not connected"
 msgstr ""
 
 msgid "Demo mode – no adapter connected"
@@ -780,9 +1341,6 @@ msgid "Connection failed: {}"
 msgstr ""
 
 msgid "Connection check: {}"
-msgstr ""
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
 msgstr ""
 
 msgid "Scanning {}/{}: {} {}"
@@ -938,13 +1496,7 @@ msgstr ""
 msgid "Used by"
 msgstr ""
 
-msgid "Values"
-msgstr ""
-
 msgid "DDT-Next started"
-msgstr ""
-
-msgid "Read-only mode: write requests are blocked."
 msgstr ""
 
 msgid "Expert mode enabled: write requests are allowed."
@@ -963,5 +1515,119 @@ msgid "The window was minimized. Use File > Exit to quit."
 msgstr ""
 
 msgid "No ecu.zip found yet. Copy it to {}"
+msgstr ""
+
+msgid "The fault codes have not been read yet."
+msgstr ""
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr ""
+
+msgid "Code without a name in ecu.zip"
+msgstr ""
+
+msgid "Reading fault codes"
+msgstr ""
+
+msgid "Clearing fault codes"
+msgstr ""
+
+msgid "Fault codes cleared, reading them again"
+msgstr ""
+
+msgid "The fault codes were not cleared: {}"
+msgstr ""
+
+msgid "{} values"
+msgstr ""
+
+msgid "There is no backup of this module yet."
+msgstr ""
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr ""
+
+msgid "Reading the backup…"
+msgstr ""
+
+msgid "Cannot read the backup: {}"
+msgstr ""
+
+msgid "This backup does not belong to the open module."
+msgstr ""
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr ""
+
+msgid "Stopped. Nothing was written."
+msgstr ""
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr ""
+
+msgid "Not offered:"
+msgstr ""
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr ""
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr ""
+
+msgid "Saving the present values first…"
+msgstr ""
+
+msgid "Restore: writing {} values"
+msgstr ""
+
+msgid "Nothing was written."
+msgstr ""
+
+msgid "the module refused it: {}"
+msgstr ""
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr ""
+
+msgid "the module accepted it but does not have the value"
+msgstr ""
+
+msgid "the value changed since the preview, it was not written"
+msgstr ""
+
+msgid "{} of {} values written and checked."
+msgstr ""
+
+msgid "The restore stopped there."
+msgstr ""
+
+msgid "It was stopped."
+msgstr ""
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr ""
+
+msgid "The values from before are saved in {}"
+msgstr ""
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr ""
+
+msgid "not in the backup"
+msgstr ""
+
+msgid "cannot be written back safely"
+msgstr ""
+
+msgid "the module does not give it now"
+msgstr ""
+
+msgid "the module gives another length now"
+msgstr ""
+
+msgid "Reading the present value {} of {}"
+msgstr ""
+
+msgid "Writing and checking value {} of {}"
 msgstr ""
 

@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "РЕЖИМ ЕКСПЕРТА – запис дозволено"
 
+msgid "CLIP mode: read only"
+msgstr "Режим CLIP: лише читання"
+
 msgid "Read only (safe)"
 msgstr "Лише читання (безпечно)"
 
@@ -62,6 +65,9 @@ msgstr "Експертний режим (дозволити запис)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "Резервна копія ЕБК (лише читання)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Відновити копію в блок…"
 
 msgid "Open backup folder"
 msgstr "Відкрити теку копій"
@@ -123,6 +129,9 @@ msgstr "Оновлення: {}"
 msgid "Close backup"
 msgstr "Закрити копію"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Експертний режим: те, що ви зараз надішлете, може змінити автомобіль."
+
 msgid "Vehicle"
 msgstr "Автомобіль"
 
@@ -177,8 +186,14 @@ msgstr "Відкрити теку"
 msgid "Backup"
 msgstr "Копія"
 
+msgid "Restore…"
+msgstr "Відновити…"
+
 msgid "Screens"
 msgstr "Екрани"
+
+msgid "Fault codes"
+msgstr "Коди несправностей"
 
 msgid "Requests"
 msgstr "Запити"
@@ -441,6 +456,420 @@ msgstr "ecu.zip має бути в цій папці, у ній також зб�
 msgid "Look for a new version at start"
 msgstr "Шукати нову версію під час запуску"
 
+msgid "Reading the CLIP folder…"
+msgstr "Читання папки CLIP…"
+
+msgid "No CLIP folder found"
+msgstr "Папку CLIP не знайдено"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Скопіюйте власну папку CLIP у папку даних під назвою CLIP. DDT-Next не містить цих даних."
+
+msgid "Look again"
+msgstr "Шукати знову"
+
+msgid "Choose a vehicle"
+msgstr "Виберіть автомобіль"
+
+msgid "Found"
+msgstr "Знайдені"
+
+msgid "All of the vehicle"
+msgstr "Усі для автомобіля"
+
+msgid "Search control units"
+msgstr "Знайти блоки керування"
+
+msgid "Search name, number, address…"
+msgstr "Пошук за назвою, номером, адресою…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Виберіть автомобіль, а потім знайдіть його блоки керування. Надсилаються лише запити на читання."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Підключіть адаптер (або запустіть деморежим), щоб знайти блоки керування автомобіля."
+
+msgid "Read fault codes"
+msgstr "Прочитати коди несправностей"
+
+msgid "Clear fault codes…"
+msgstr "Стерти коди несправностей…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Стирання змінює блок: потрібен експертний режим."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Вимкнено: у цій версії режим CLIP лише читає."
+
+msgid "All known fault codes"
+msgstr "Усі відомі коди несправностей"
+
+msgid "Search fault…"
+msgstr "Пошук несправності…"
+
+msgid "Select a fault"
+msgstr "Виберіть несправність"
+
+msgid "Values that belong to it"
+msgstr "Пов'язані значення"
+
+msgid "The data has no values for this fault."
+msgstr "У даних немає значень для цієї несправності."
+
+msgid "Keep reading"
+msgstr "Читати безперервно"
+
+msgid "Search in all values…"
+msgstr "Пошук серед усіх значень…"
+
+msgid "Search command…"
+msgstr "Пошук команди…"
+
+msgid "Select a command to see what it would send."
+msgstr "Виберіть команду, щоб побачити, що вона надіслала б."
+
+msgid "Now in the module"
+msgstr "Зараз у блоці"
+
+msgid "New value"
+msgstr "Нове значення"
+
+msgid "The present settings could not be read yet."
+msgstr "Поточні налаштування поки не вдалося прочитати."
+
+msgid "New VIN, 17 characters"
+msgstr "Новий VIN, 17 символів"
+
+msgid "The same VIN again"
+msgstr "Той самий VIN ще раз"
+
+msgid "hex bytes"
+msgstr "байти hex"
+
+msgid "number"
+msgstr "число"
+
+msgid "text"
+msgstr "текст"
+
+msgid "What would be sent"
+msgstr "Що було б надіслано"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Команди надсилаються лише блоку керування, який підтвердив, що він саме цей."
+
+msgid "Start…"
+msgstr "Запустити…"
+
+msgid "Send…"
+msgstr "Надіслати…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Бета. У цій версії режим CLIP лише читає: видно, що можна було б змінити і що було б надіслано, але в автомобіль нічого не записується."
+
+msgid "Choose a control unit on the left"
+msgstr "Виберіть блок керування ліворуч"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Знайдіть блоки керування автомобіля або перегляньте один зі списку для автомобіля. У режимі лише читання тут нічого не можна змінити."
+
+msgid "Identification"
+msgstr "Ідентифікація"
+
+msgid "Values"
+msgstr "Значення"
+
+msgid "Commands"
+msgstr "Команди"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Блок в автомобілі іншої версії, ніж цей. Значення можуть бути хибними, а команди вимкнені."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Цей блок керування не відповідає. Команди вимкнені."
+
+msgid "Close procedure"
+msgstr "Закрити процедуру"
+
+msgid "present"
+msgstr "присутня"
+
+msgid "stored"
+msgstr "збережена"
+
+msgid "unknown code"
+msgstr "невідомий код"
+
+msgid "not active"
+msgstr "не активна"
+
+msgid "Reading…"
+msgstr "Читання…"
+
+msgid "Not active ones too"
+msgstr "Також неактивні"
+
+msgid "Clear the fault codes?"
+msgstr "Стерти коди несправностей?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Усі коди несправностей цього блока та збережені з ними дані видаляються назавжди. Спершу усуньте причину: несправність, яка ще є, повернеться. Показані зараз коди залишаться в журналі."
+
+msgid "Request: {}"
+msgstr "Запит: {}"
+
+msgid "Clear fault codes"
+msgstr "Стерти коди несправностей"
+
+msgid "identity or anti-theft"
+msgstr "ідентифікація або захист від викрадення"
+
+msgid "First question: write these values?"
+msgstr "Перше запитання: записати ці значення?"
+
+msgid "Last question: are you really sure?"
+msgstr "Останнє запитання: ви справді впевнені?"
+
+msgid "Restore a backup into the module"
+msgstr "Відновити копію в блок"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Це небезпечна операція: значення з копії записуються в блок. За неправильної копії, слабкої батареї або втрати зв'язку блок і автомобіль можуть перестати працювати. Спершу ви побачите, що саме зміниться; нічого не записується, доки ви не підтвердите двічі."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Не вимикайте запалювання і не від'єднуйте адаптер."
+
+msgid "Select all"
+msgstr "Вибрати все"
+
+msgid "Select none"
+msgstr "Зняти вибір"
+
+msgid "{} selected"
+msgstr "Вибрано: {}"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "Кількість значень, які буде записано в блок точно за списком: {}. Поточні значення спершу зберігаються як нова копія, щоб їх можна було повернути."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Це змінює автомобіль. У разі збою блок може перестати працювати, а автомобіль може не завестися. Увімкніть запалювання, заглушіть двигун і підключіть зарядний пристрій, якщо батарея слабка."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Я розумію ризик і хочу записати ці значення"
+
+msgid "Writing needs expert mode."
+msgstr "Для запису потрібен експертний режим."
+
+msgid "Show what would change"
+msgstr "Показати, що зміниться"
+
+msgid "Expert mode…"
+msgstr "Експертний режим…"
+
+msgid "Go on…"
+msgstr "Продовжити…"
+
+msgid "Yes, go on"
+msgstr "Так, продовжити"
+
+msgid "Write into the module"
+msgstr "Записати в блок"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "У цій версії режим CLIP лише читає."
+
+msgid "no answer"
+msgstr "немає відповіді"
+
+msgid "guided procedure, not available yet"
+msgstr "покрокова процедура, поки недоступна"
+
+msgid "the data has no request for it"
+msgstr "у даних немає запиту для цього"
+
+msgid "Choose or type the new value."
+msgstr "Виберіть або введіть нове значення."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Розмір значення: {} байт, блок очікує {}."
+
+msgid "The value does not fit."
+msgstr "Значення не підходить."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "Поточне значення не вдалося прочитати, тож решту його було б втрачено."
+
+msgid "needs a security code or another parameter"
+msgstr "потрібен код безпеки або інший параметр"
+
+msgid "Not a valid value: {}"
+msgstr "Неприпустиме значення: {}"
+
+msgid "Actuator tests"
+msgstr "Перевірка виконавчих пристроїв"
+
+msgid "Configuration"
+msgstr "Конфігурація"
+
+msgid "Vehicle parameters"
+msgstr "Параметри автомобіля"
+
+msgid "Resets"
+msgstr "Скидання"
+
+msgid "Guided procedures"
+msgstr "Покрокові процедури"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Не вдається прочитати папку CLIP: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "Папку CLIP прочитано: блоків: {}, автомобілів: {}, мова {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "Блоки цього автомобіля на старій однопровідній лінії, недоступній для DDT-Next: {}."
+
+msgid "Unknown control unit"
+msgstr "Невідомий блок керування"
+
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: пошук, адрес: {}"
+
+msgid "The connection to the adapter was lost."
+msgstr "Зв'язок з адаптером втрачено."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Пошук {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "Знайдено блоків: {}, невідомих: {}, несправностей: {}"
+
+msgid "stopped"
+msgstr "зупинено"
+
+msgid "Cannot open {}: {}"
+msgstr "Не вдалося відкрити {}: {}"
+
+msgid "Main values"
+msgstr "Основні значення"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: {} відкрито"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Для цього ЕБУ не відомі ідентифікатори CAN"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: автоматичний тест {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Автоматичний тест і копія: {} з {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Автоматичний тест: читання кодів несправностей…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Автоматичний тест не вдався, копію не створено: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Автоматичний тест зупинено, копію не створено."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Автоматичний тест: прочитано значень {} з {}"
+
+msgid "{} outside of its limits"
+msgstr "поза межами: {}"
+
+msgid "backup saved"
+msgstr "копію збережено"
+
+msgid "Backup saved to {}"
+msgstr "Копію збережено в {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "не вдалося зберегти копію: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: читання {}"
+
+msgid "The module reports no fault."
+msgstr "Блок не повідомляє про несправності."
+
+msgid "{} present and {} stored faults"
+msgstr "Несправностей: присутніх {}, збережених {}"
+
+msgid "{} codes that are not in the data"
+msgstr "кодів, яких немає в даних: {}"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Не вдалося прочитати коди несправностей: {}"
+
+msgid "This code is not in the data"
+msgstr "Цього коду немає в даних"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Ця процедура надсилає команди, тому в цій версії її не можна запустити."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Ця процедура лише читає з блока. Вона відкривається в окремому вікні."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Введіть той самий VIN у друге поле."
+
+msgid "Nothing is changed yet."
+msgstr "Поки нічого не змінено."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Низька напруга акумулятора: {} В. Підключіть зарядний пристрій, перш ніж продовжити."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Блок керування не підтвердив, що він саме цей. Нічого не надіслано."
+
+msgid "« Back"
+msgstr "« Назад"
+
+msgid "Next »"
+msgstr "Далі »"
+
+msgid "Confirm"
+msgstr "Підтвердити"
+
+msgid "Finish"
+msgstr "Готово"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "No"
+msgstr "Ні"
+
+msgid "Abort"
+msgstr "Перервати"
+
+msgid "Try again"
+msgstr "Повторити"
+
+msgid "Ignore"
+msgstr "Ігнорувати"
+
+msgid "Guided procedure: {}"
+msgstr "Покрокова процедура: {}"
+
+msgid "The procedure ended."
+msgstr "Процедуру завершено."
+
+msgid "The procedure was closed."
+msgstr "Процедуру закрито."
+
+msgid "The procedure cannot go on: {}"
+msgstr "Процедура не може продовжуватися: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Базу завантажено: {} файлів блоків з {}"
 
@@ -461,9 +890,6 @@ msgstr "Інші"
 
 msgid "All categories"
 msgstr "Усі категорії"
-
-msgid "Cannot open {}: {}"
-msgstr "Не вдалося відкрити {}: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "Відкрито {}: {} екранів, {} запитів, {} даних"
@@ -537,6 +963,36 @@ msgstr "Кнопка «{}»: {} запит(ів)"
 msgid "  wait {} ms"
 msgstr "  очікування {} мс"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Скасовано, нічого не надіслано."
+
+msgid "Another task is still running."
+msgstr "Інше завдання ще виконується."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: не вдалося прочитати назад, тож невідомо, що зараз у блоці"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: прочитано назад, у блоці саме те, що було надіслано"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: у блоці не те, що було надіслано. Надіслано: {}  Зараз: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Нічого не надіслано: {} перезаписав би також {}, а блок не повідомляє поточне значення. Ви можете заповнити його на вкладці «Запити» і надіслати звідти."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Нічого не надіслано: {} перезаписав би також біти, які не мають назви в базі даних, і невідомо напевно, що там у блоці."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Нічого не надіслано: база даних описує {} по-різному для читання і для запису, тож невідомо напевно, що було б перезаписано."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: не вдається зібрати запит: {}"
+
+msgid "Nothing was sent."
+msgstr "Нічого не надіслано."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "скидання виробника, може стерти конфігурацію"
 
@@ -552,17 +1008,14 @@ msgstr "записує пам'ять або програму блока"
 msgid "erases the memory of the module"
 msgstr "стирає пам'ять блока"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Скасовано, нічого не надіслано."
-
 msgid "Manual request {}"
 msgstr "Ручний запит {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} не надіслано: екран не записує значення сам по собі"
+
 msgid "  request {} not found"
 msgstr "  запит {} не знайдено"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: не вдається зібрати запит: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] заблоковано: сервіс {} пише в блок (лише читання)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] не надіслано: може пошкодити бл�
 msgid "simulated"
 msgstr "симуляція"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Лише читання: запити запису блокуються."
+
+msgid "Open an ECU first."
+msgstr "Спершу відкрийте ЕБК."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "ЕБУ {} ще не підтримуються драйвером адаптера (у цій версії лише CAN)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Для цього ЕБУ не відомі ідентифікатори CAN"
 
 msgid "Demo (no car)"
 msgstr "Демо (без автомобіля)"
@@ -629,9 +1085,6 @@ msgstr "адаптер не знайдено, підключіть його"
 
 msgid "Backup: {}"
 msgstr "Копія: {}"
-
-msgid "Not connected"
-msgstr "Не підключено"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Демо-режим – адаптер не підключено"
@@ -782,9 +1235,6 @@ msgstr "Помилка підключення: {}"
 
 msgid "Connection check: {}"
 msgstr "Перевірка підключення: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Низька напруга акумулятора: {} В. Підключіть зарядний пристрій, перш ніж продовжити."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Сканування {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Опис"
 msgid "Used by"
 msgstr "Використовується в"
 
-msgid "Values"
-msgstr "Значення"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next запущено"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Лише читання: запити запису блокуються."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Режим експерта увімкнено: запити запису дозволено."
@@ -965,4 +1409,118 @@ msgstr "Вікно згорнуто. Вихід: Файл > Вихід."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Файл ecu.zip ще не знайдено. Скопіюйте його до {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Коди несправностей ще не прочитано."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "В ecu.zip немає запиту кодів несправностей цього блока."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Код без назви в ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Читання кодів несправностей"
+
+msgid "Clearing fault codes"
+msgstr "Стирання кодів несправностей"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Коди несправностей стерто, читаються знову"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Коди несправностей не стерто: {}"
+
+msgid "{} values"
+msgstr "Значень: {}"
+
+msgid "There is no backup of this module yet."
+msgstr "Копії цього блока поки немає."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "Копій, що підходять до цього блока: {}. Копій інших блоків або деморежиму, які не пропонуються: {}."
+
+msgid "Reading the backup…"
+msgstr "Читання копії…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Не вдається прочитати копію: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Ця копія не від відкритого блока."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Відновлення, попередній перегляд: {} (можна записати значень: {})"
+
+msgid "Stopped. Nothing was written."
+msgstr "Зупинено. Нічого не записано."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "Копія від іншого автомобіля: {} у копії, {} у блоці."
+
+msgid "Not offered:"
+msgstr "Не пропонується:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "У блоці вже значення з копії (порівняно: {}). Записувати нічого."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "Значень, що відрізняються від копії: {}, однакових: {}. Виберіть, що записати назад. У кожному рядку показано поточне значення і значення з копії."
+
+msgid "Saving the present values first…"
+msgstr "Спершу зберігаються поточні значення…"
+
+msgid "Restore: writing {} values"
+msgstr "Відновлення: записується значень: {}"
+
+msgid "Nothing was written."
+msgstr "Нічого не записано."
+
+msgid "the module refused it: {}"
+msgstr "блок відмовив: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "немає відповіді, тож невідомо, чи записано: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "блок прийняв, але значення в ньому немає"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "значення змінилося після попереднього перегляду і не записане"
+
+msgid "{} of {} values written and checked."
+msgstr "Записано і перевірено значень: {} з {}."
+
+msgid "The restore stopped there."
+msgstr "Відновлення зупинилося на цьому місці."
+
+msgid "It was stopped."
+msgstr "Зупинено."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Деякі блоки використовують нові значення лише після вимкнення й увімкнення запалювання."
+
+msgid "The values from before are saved in {}"
+msgstr "Попередні значення збережено в {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Не вдалося зберегти поточні значення, тож відновлення не почалося: {}."
+
+msgid "not in the backup"
+msgstr "немає в копії"
+
+msgid "cannot be written back safely"
+msgstr "не можна безпечно записати назад"
+
+msgid "the module does not give it now"
+msgstr "блок зараз його не видає"
+
+msgid "the module gives another length now"
+msgstr "блок зараз видає іншу довжину"
+
+msgid "Reading the present value {} of {}"
+msgstr "Читання поточного значення {} з {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Запис і перевірка значення {} з {}"
 

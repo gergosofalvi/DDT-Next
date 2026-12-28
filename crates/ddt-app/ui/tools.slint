@@ -1,0 +1,284 @@
+import { Button, ListView, ScrollView, CheckBox, ProgressIndicator } from "std-widgets.slint";
+import { Theme, Chip, Card, Dialog } from "common.slint";
+
+// ---------- fault codes of the open ECU ----------
+
+export struct FaultRow {
+    number: string,
+    obd: string,
+    title: string,
+    detail: string,
+    state: int,         // 0 present, 1 stored, 2 not active, 3 not in the data
+}
+
+export global Faults {
+    in property <[FaultRow]> rows;
+    in property <string> status;
+    in property <bool> busy;
+    in property <bool> can-read;
+    in property <bool> can-clear;
+    in property <int> hidden;               // faults that are not active
+    in-out property <bool> show-inactive: false;
+    in-out property <bool> show-clear: false;
+    in property <string> clear-request;
+    callback read();
+    callback ask-clear();
+    callback clear();
+    callback filter-changed();
+
+    pure public function tint(state: int) -> color {
+        state == 0 ? Theme.danger : (state == 1 ? Theme.approx : (state == 3 ? Theme.info : Theme.muted))
+    }
+    pure public function name(state: int) -> string {
+        state == 0 ? @tr("present") : (state == 1 ? @tr("stored") : (state == 3 ? @tr("unknown code") : @tr("not active")))
+    }
+}
+
+export component FaultLine inherits Rectangle {
+    in property <FaultRow> fault;
+    in property <bool> active;
+    in property <bool> pickable;
+    callback clicked;
+    height: 52px * Theme.text-scale;
+    background: active ? Theme.select : (pickable && ta.has-hover ? Theme.hover : transparent);
+    Rectangle { x: 0; width: 4px; background: Faults.tint(fault.state); }
+    HorizontalLayout {
+        padding-left: 16px; padding-right: 12px; spacing: 12px;
+        VerticalLayout {
+            width: 84px * Theme.text-scale; alignment: center;
+            Text { text: fault.number; font-family: "Menlo"; font-weight: 700; font-size: 13 * Theme.ts; color: Theme.text; overflow: elide; }
+            if fault.obd != "": Text { text: fault.obd; font-family: "Menlo"; font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+        }
+        VerticalLayout {
+            alignment: center; horizontal-stretch: 1; spacing: 2px;
+            Text { text: fault.title; font-weight: 600; font-size: 13 * Theme.ts; color: Theme.text; overflow: elide; }
+            if fault.detail != "": Text { text: fault.detail; font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+        }
+        VerticalLayout { alignment: center; Chip { text: Faults.name(fault.state); tint: Faults.tint(fault.state); } }
+    }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    ta := TouchArea { enabled: root.pickable; clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+export component FaultsView inherits VerticalLayout {
+    in property <bool> connected;
+    in property <bool> expert;
+    spacing: 10px;
+    HorizontalLayout {
+        spacing: 10px;
+        Button {
+            text: Faults.busy ? @tr("Reading…") : @tr("Read fault codes"); primary: true;
+            enabled: root.connected && Faults.can-read && !Faults.busy;
+            clicked => { Faults.read(); }
+        }
+        Button {
+            text: @tr("Clear fault codes…");
+            enabled: root.connected && root.expert && Faults.can-clear && !Faults.busy;
+            clicked => { Faults.ask-clear(); }
+        }
+        if !root.expert && Faults.can-clear: Text { text: @tr("Clearing changes the module: it needs expert mode."); color: Theme.muted; font-size: 11.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
+        Rectangle { horizontal-stretch: 1; }
+        CheckBox { text: @tr("Not active ones too") + " (" + Faults.hidden + ")"; checked <=> Faults.show-inactive; toggled => { Faults.filter-changed(); } }
+    }
+    Text { text: Faults.status; color: Theme.text; wrap: word-wrap; font-size: 12 * Theme.ts; }
+    Card {
+        vertical-stretch: 1;
+        ListView { for r in Faults.rows: FaultLine { fault: r; } }
+    }
+}
+
+export component ClearDialog inherits Dialog {
+    in property <string> ecu;
+    card-width: 560px; card-height: 330px;
+    VerticalLayout {
+        padding: 20px; spacing: 12px;
+        Text { text: @tr("Clear the fault codes?"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.danger; }
+        Text { text: root.ecu; font-weight: 700; color: Theme.text; overflow: elide; }
+        Text { wrap: word-wrap; color: Theme.text; text: @tr("All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."); }
+        Text { text: @tr("Request: {}", Faults.clear-request); color: Theme.muted; font-family: "Menlo"; font-size: 12 * Theme.ts; }
+        Rectangle { vertical-stretch: 1; }
+        HorizontalLayout {
+            alignment: end; spacing: 10px;
+            Button { text: @tr("Cancel"); primary: true; clicked => { Faults.show-clear = false; } }
+            Button { text: @tr("Clear fault codes"); clicked => { Faults.show-clear = false; Faults.clear(); } }
+        }
+    }
+}
+
+// ---------- writing a backup back ----------
+
+export struct RestoreBackup {
+    title: string,
+    detail: string,
+}
+
+export struct RestoreRow {
+    name: string,
+    fields: string,     // one line for each value: now → saved
+    lines: int,
+    bytes: string,
+    sensitive: bool,
+    chosen: bool,
+    result: int,        // 0 not written, 1 written, 2 failed
+}
+
+export global Restore {
+    // 0 closed, 1 pick a backup, 2 reading, 3 what would change,
+    // 4 first question, 5 second question, 6 writing, 7 result
+    in-out property <int> step: 0;
+    in property <[RestoreBackup]> backups;
+    in-out property <int> backup: -1;
+    in property <string> note;              // about the list of backups
+    in property <string> from;              // the chosen backup
+    in property <[RestoreRow]> rows;
+    in property <int> chosen;
+    in property <string> warning;           // another vehicle and the like
+    in property <string> left-out;
+    in property <string> status;
+    in property <float> progress;
+    in property <bool> ok;
+    in-out property <bool> understood: false;
+    callback open();
+    callback read();
+    callback toggle(int, bool);
+    callback toggle-all(bool);
+    callback write();
+    callback stop();
+    callback close();
+}
+
+component Title inherits Text { font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; }
+component Body inherits Text { color: Theme.text; wrap: word-wrap; }
+
+component Changes inherits Rectangle {
+    in property <bool> editable;
+    in property <bool> only-chosen;
+    background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+    clip: true;
+    ListView {
+        for r[i] in Restore.rows: Rectangle {
+            property <bool> shown: !root.only-chosen || r.chosen;
+            visible: shown;
+            height: shown ? (r.lines * 17px + 46px) * Theme.text-scale : 0px;
+            clip: true;
+            HorizontalLayout {
+                padding-left: 10px; padding-right: 10px; padding-top: 6px; padding-bottom: 6px; spacing: 10px;
+                if root.editable: CheckBox { checked: r.chosen; toggled => { Restore.toggle(i, self.checked); } }
+                if !root.editable && r.result > 0: Text { width: 16px; text: r.result == 1 ? "✓" : "✗"; color: r.result == 1 ? Theme.ok : Theme.danger; font-weight: 800; }
+                VerticalLayout {
+                    horizontal-stretch: 1; spacing: 2px; alignment: start;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: r.name; font-weight: 700; font-size: 12 * Theme.ts; color: Theme.text; overflow: elide; horizontal-stretch: 1; }
+                        if r.sensitive: Chip { text: @tr("identity or anti-theft"); tint: Theme.danger; }
+                    }
+                    Text { text: r.fields; font-size: 12 * Theme.ts; color: Theme.value; overflow: elide; }
+                    Text { text: r.bytes; font-family: "Menlo"; font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+                }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        }
+    }
+}
+
+export component RestoreDialog inherits Dialog {
+    in property <string> ecu;
+    in property <bool> expert;
+    callback ask-expert();
+    card-width: 860px; card-height: 680px;
+    VerticalLayout {
+        padding: 20px; spacing: 10px;
+
+        Title {
+            text: Restore.step == 4 ? @tr("First question: write these values?")
+                : (Restore.step == 5 ? @tr("Last question: are you really sure?")
+                : @tr("Restore a backup into the module"));
+            color: Restore.step == 4 || Restore.step == 5 ? Theme.danger : Theme.text;
+        }
+        Text { text: root.ecu + (Restore.from != "" ? "   ←   " + Restore.from : ""); font-weight: 700; color: Theme.text; overflow: elide; }
+
+        // ----- pick a backup -----
+        if Restore.step == 1: VerticalLayout {
+            vertical-stretch: 1; spacing: 10px;
+            Rectangle {
+                height: danger.preferred-height + 20px; border-radius: 8px;
+                background: Theme.danger.with-alpha(0.12); border-width: 1px; border-color: Theme.danger;
+                danger := Body { x: 10px; width: parent.width - 20px; text: @tr("This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."); }
+            }
+            Text { text: Restore.note; color: Theme.muted; wrap: word-wrap; font-size: 12 * Theme.ts; }
+            Rectangle {
+                vertical-stretch: 1; clip: true;
+                background: Theme.field; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+                ListView {
+                    for b[i] in Restore.backups: Rectangle {
+                        height: 48px * Theme.text-scale;
+                        background: i == Restore.backup ? Theme.select : (bta.has-hover ? Theme.hover : transparent);
+                        VerticalLayout {
+                            padding-left: 12px; padding-right: 12px; alignment: center; spacing: 2px;
+                            Text { text: b.title; font-weight: 700; color: Theme.text; font-size: 13 * Theme.ts; overflow: elide; }
+                            Text { text: b.detail; color: Theme.muted; font-size: 11 * Theme.ts; overflow: elide; }
+                        }
+                        bta := TouchArea { clicked => { Restore.backup = i; } mouse-cursor: pointer; }
+                    }
+                }
+            }
+        }
+
+        // ----- reading and writing -----
+        if Restore.step == 2 || Restore.step == 6: VerticalLayout {
+            vertical-stretch: 1; spacing: 10px; alignment: center;
+            Body { text: Restore.status; horizontal-alignment: center; }
+            ProgressIndicator { height: 6px; progress: Restore.progress; }
+            if Restore.step == 6: Body { text: @tr("Do not switch the ignition off and do not unplug the adapter."); font-weight: 700; color: Theme.danger; horizontal-alignment: center; }
+        }
+
+        // ----- what would change -----
+        if Restore.step == 3: VerticalLayout {
+            vertical-stretch: 1; spacing: 8px;
+            Body { text: Restore.status; }
+            if Restore.warning != "": Body { text: "⚠  " + Restore.warning; color: Theme.danger; font-weight: 700; }
+            if Restore.rows.length > 0: HorizontalLayout {
+                spacing: 8px; alignment: start;
+                Button { text: @tr("Select all"); clicked => { Restore.toggle-all(true); } }
+                Button { text: @tr("Select none"); clicked => { Restore.toggle-all(false); } }
+                Text { text: @tr("{} selected", Restore.chosen); color: Theme.muted; vertical-alignment: center; }
+            }
+            Changes { vertical-stretch: 1; editable: true; }
+            if Restore.left-out != "": Text { text: Restore.left-out; color: Theme.muted; wrap: word-wrap; font-size: 11 * Theme.ts; }
+        }
+
+        // ----- the two questions -----
+        if Restore.step == 4 || Restore.step == 5: VerticalLayout {
+            vertical-stretch: 1; spacing: 8px;
+            if Restore.step == 4: Body { text: @tr("{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back.", Restore.chosen); }
+            if Restore.step == 5: Body { text: @tr("This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."); }
+            if Restore.warning != "": Body { text: "⚠  " + Restore.warning; color: Theme.danger; font-weight: 700; }
+            Changes { vertical-stretch: 1; only-chosen: true; }
+            if Restore.step == 5: CheckBox { text: @tr("I understand the risk and I want to write these values"); checked <=> Restore.understood; }
+        }
+
+        // ----- result -----
+        if Restore.step == 7: VerticalLayout {
+            vertical-stretch: 1; spacing: 8px;
+            Body { text: Restore.status; font-weight: 700; color: Restore.ok ? Theme.ok : Theme.danger; }
+            Changes { vertical-stretch: 1; only-chosen: true; }
+        }
+
+        HorizontalLayout {
+            spacing: 10px;
+            if Restore.step == 3 && !root.expert: Text { text: @tr("Writing needs expert mode."); color: Theme.danger; vertical-alignment: center; font-size: 12 * Theme.ts; }
+            Rectangle { horizontal-stretch: 1; }
+            if Restore.step == 2 || Restore.step == 6: Button { text: @tr("Stop"); clicked => { Restore.stop(); } }
+            if Restore.step != 2 && Restore.step != 6: Button {
+                text: Restore.step == 7 || Restore.step == 1 ? @tr("Close") : @tr("Cancel");
+                primary: Restore.step == 4 || Restore.step == 5;
+                clicked => { Restore.close(); }
+            }
+            if Restore.step == 1: Button { text: @tr("Show what would change"); primary: true; enabled: Restore.backup >= 0; clicked => { Restore.read(); } }
+            if Restore.step == 3 && !root.expert: Button { text: @tr("Expert mode…"); clicked => { root.ask-expert(); } }
+            if Restore.step == 3: Button { text: @tr("Go on…"); enabled: root.expert && Restore.chosen > 0; clicked => { Restore.step = 4; } }
+            if Restore.step == 4: Button { text: @tr("Yes, go on"); enabled: root.expert; clicked => { Restore.understood = false; Restore.step = 5; } }
+            if Restore.step == 5: Button { text: @tr("Write into the module"); enabled: root.expert && Restore.understood; clicked => { Restore.write(); } }
+        }
+    }
+}

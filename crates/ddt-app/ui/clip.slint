@@ -1,0 +1,593 @@
+import { Button, LineEdit, ListView, ScrollView, ComboBox, CheckBox, ProgressIndicator } from "std-widgets.slint";
+import { Theme, KeyValue, Chip, Card, TabButton, Segment, Dialog } from "common.slint";
+import { Faults, FaultRow, FaultLine } from "tools.slint";
+
+// ---------- CLIP mode: vehicles, control units, faults, values, commands ----------
+
+export struct ClipUnitRow {
+    name: string,
+    detail: string,
+    state: int,         // 0 found, 1 answered but unknown, 2 from the list of the vehicle
+    faults: int,        // -1: not known
+    index: int,
+}
+
+export struct ClipVehicleRow { name: string, code: string, index: int, }
+
+export struct ClipValueRow {
+    code: string,
+    label: string,
+    value: string,
+    alert: bool,        // outside of its limits
+}
+
+export struct ClipCommandRow {
+    header: bool,
+    code: string,
+    label: string,
+    note: string,       // why it cannot be sent
+    index: int,
+}
+
+// a list of a form
+export struct ClipField { label: string, choices: [string], choice: int, }
+
+// a line of a guided procedure
+export struct ClipStepRow {
+    id: string,
+    kind: int,          // 0 text, 1 text to fill in, 2 list, 3 button, 4 progress, 5 lamp
+    text: string,
+    enabled: bool,
+    items: [string],
+    choice: int,
+    level: float,
+}
+export struct ClipStepButton { id: int, label: string, enabled: bool, }
+
+export global Clip {
+    in property <bool> writes;              // false: this version only reads
+    // the CLIP folder
+    in property <bool> ready;
+    in property <bool> loading;
+    in property <string> problem;
+    in property <[string]> languages;
+    in-out property <int> language: 0;
+    // vehicle
+    in property <[ClipVehicleRow]> vehicles;
+    in property <string> vehicle;
+    in property <string> vehicle-note;
+    // control units
+    in-out property <int> side-tab: 0;      // 0 found, 1 all of the vehicle
+    in property <[ClipUnitRow]> found;
+    in property <[ClipUnitRow]> all;
+    in property <int> selected: -1;
+    in-out property <string> unit-filter;
+    // work on the bus
+    in property <bool> busy;
+    in property <bool> scanning;
+    in property <float> progress;
+    in property <string> status;
+    // open control unit
+    in property <bool> open;
+    in property <string> title;
+    in property <string> subtitle;
+    in property <int> identity;             // 0 not checked, 1 it is this one, 2 another one, 3 no answer
+    in-out property <int> tab: 0;           // 0 faults, 1 identification, 2 values, 3 commands
+    // the automatic test and backup on entering
+    in property <bool> testing;
+    in property <float> test-progress;
+    in property <string> test-status;
+    in property <bool> test-saved;
+    // faults
+    in property <[FaultRow]> faults;
+    in property <int> fault: -1;
+    in property <string> fault-status;
+    in property <string> fault-help;
+    in property <string> fault-title;
+    in property <[KeyValue]> fault-values;
+    in-out property <bool> known: false;    // every fault the data knows
+    in-out property <string> fault-filter;
+    in property <bool> can-clear;
+    // identification
+    in property <[KeyValue]> idents;
+    // values
+    in property <[string]> groups;
+    in property <int> group: 0;
+    in property <[ClipValueRow]> values;
+    in-out property <string> value-filter;
+    in-out property <bool> live: false;
+    // commands
+    in property <[ClipCommandRow]> commands;
+    in-out property <string> command-filter;
+    in property <int> command: -1;
+    in property <string> command-title;
+    in property <string> command-before;
+    in property <string> command-after;
+    in property <[KeyValue]> command-now;
+    in property <int> command-input;        // 0 nothing, 1 choice, 2 typed
+    in property <[string]> choices;
+    in-out property <int> choice: -1;
+    in-out property <string> typed;
+    in property <bool> command-vin;         // typed twice, always as a VIN
+    in-out property <string> typed-again;
+    in-out property <int> format: 0;
+    in property <string> preview;
+    in property <string> command-problem;
+    in property <bool> sendable;
+    in property <string> outcome;
+    in property <bool> outcome-ok;
+    // question before every command
+    in-out property <bool> show-confirm: false;
+    in-out property <bool> understood: false;
+    in property <string> confirm-title;
+    in property <string> confirm-text;
+    in property <string> confirm-bytes;
+
+    in property <[ClipField]> fields;
+    in property <int> command-script;       // 0 no script, 1 it can send commands, 2 it only reads
+    callback field-changed(int, int);
+
+    // the window of a running guided procedure
+    in property <bool> procedure;
+    in property <string> procedure-title;
+    in property <[ClipStepRow]> procedure-rows;
+    in property <[ClipStepButton]> procedure-buttons;
+    in property <string> procedure-note;
+    in property <int> procedure-ask;        // 0 nothing, 1 a question of the script, 2 a command
+    in property <string> ask-title;
+    in property <string> ask-text;
+    in property <string> ask-bytes;
+    in property <[ClipStepButton]> ask-buttons;
+    callback procedure-button(int);
+    callback procedure-edit(string, string, bool);
+    callback procedure-choose(string, int);
+    callback procedure-push(string);
+    callback procedure-answer(int);
+    callback procedure-close();
+
+    callback reload();
+    callback language-changed(int);
+    callback vehicle-search(string);
+    callback vehicle-picked(int);
+    callback scan();
+    callback stop();
+    callback unit-picked(int);
+    callback units-changed();
+    callback read-tab();
+    callback tab-changed();
+    callback fault-picked(int);
+    callback faults-changed();
+    callback ask-clear();
+    callback group-picked(int);
+    callback values-changed();
+    callback live-changed();
+    callback commands-changed();
+    callback command-picked(int);
+    callback input-changed();
+    callback ask-send();
+    callback send();
+    callback open-backup();
+}
+
+export component ClipSide inherits VerticalLayout {
+    in property <bool> connected;
+    in property <string> data-folder;
+    callback open-data-folder();
+    padding: 12px; spacing: 10px;
+
+    if !Clip.ready: VerticalLayout {
+        spacing: 10px; alignment: start;
+        Text { text: Clip.loading ? @tr("Reading the CLIP folder…") : @tr("No CLIP folder found"); font-weight: 700; color: Theme.text; wrap: word-wrap; }
+        if !Clip.loading: Text { text: @tr("Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."); color: Theme.muted; wrap: word-wrap; font-size: 12 * Theme.ts; }
+        if !Clip.loading: Text { text: root.data-folder; color: Theme.text; wrap: word-wrap; font-size: 12 * Theme.ts; font-weight: 600; }
+        if Clip.problem != "": Text { text: Clip.problem; color: Theme.danger; wrap: word-wrap; font-size: 12 * Theme.ts; }
+        if !Clip.loading: HorizontalLayout {
+            spacing: 8px; alignment: start;
+            Button { text: @tr("Open folder"); clicked => { root.open-data-folder(); } }
+            Button { text: @tr("Look again"); primary: true; clicked => { Clip.reload(); } }
+        }
+    }
+
+    if Clip.ready: HorizontalLayout {
+        spacing: 8px;
+        Text { text: @tr("Vehicle"); font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; vertical-alignment: center; horizontal-stretch: 1; }
+        if Clip.languages.length > 1: ComboBox { width: 90px; enabled: !Clip.busy; model: Clip.languages; current-index <=> Clip.language; selected => { Clip.language-changed(self.current-index); } }
+    }
+    if Clip.ready: Rectangle {
+        height: 36px; border-radius: 8px; border-width: 1px; border-color: Theme.border;
+        background: vta.has-hover ? Theme.bg : Theme.field;
+        HorizontalLayout {
+            padding-left: 10px; padding-right: 10px;
+            Text { text: Clip.vehicle == "" ? @tr("Choose a vehicle") : Clip.vehicle; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-weight: 600; color: Theme.text; }
+            Text { text: "▾"; vertical-alignment: center; color: Theme.muted; }
+        }
+        vta := TouchArea { enabled: !Clip.busy; clicked => { Clip.vehicle-search(""); vpop.show(); } mouse-cursor: pointer; }
+        vpop := PopupWindow {
+            y: parent.height + 4px; width: max(360px, parent.width); height: 460px;
+            close-policy: close-on-click-outside;
+            Rectangle {
+                background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
+                drop-shadow-blur: 16px; drop-shadow-color: #0004;
+                VerticalLayout {
+                    padding: 10px; spacing: 8px;
+                    LineEdit { placeholder-text: @tr("Search vehicle…"); edited(t) => { Clip.vehicle-search(t); } }
+                    ListView {
+                        for v in Clip.vehicles: Rectangle {
+                            height: 30px; border-radius: 6px;
+                            background: vvta.has-hover ? Theme.select : transparent;
+                            HorizontalLayout {
+                                padding-left: 8px; padding-right: 14px; spacing: 8px;
+                                Text { text: v.name; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-size: 12 * Theme.ts; font-weight: 600; color: Theme.text; }
+                                Text { text: v.code; vertical-alignment: center; font-size: 11 * Theme.ts; color: Theme.muted; }
+                            }
+                            vvta := TouchArea { clicked => { vpop.close(); Clip.vehicle-picked(v.index); } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if Clip.ready && Clip.vehicle-note != "": Text { text: Clip.vehicle-note; color: Theme.muted; wrap: word-wrap; font-size: 11 * Theme.ts; }
+    if Clip.ready: HorizontalLayout {
+        spacing: 4px;
+        Segment { text: @tr("Found") + " (" + Clip.found.length + ")"; active: Clip.side-tab == 0; clicked => { Clip.side-tab = 0; } }
+        Segment { text: @tr("All of the vehicle"); active: Clip.side-tab == 1; clicked => { Clip.side-tab = 1; } }
+    }
+    if Clip.ready && Clip.side-tab == 0: HorizontalLayout {
+        alignment: start;
+        Button {
+            text: Clip.scanning ? @tr("Stop") : @tr("Search control units"); primary: !Clip.scanning;
+            enabled: Clip.scanning || (root.connected && !Clip.busy && Clip.vehicle != "");
+            clicked => { if (Clip.scanning) { Clip.stop(); } else { Clip.scan(); } }
+        }
+    }
+    if Clip.ready && Clip.side-tab == 1: LineEdit { placeholder-text: @tr("Search name, number, address…"); text <=> Clip.unit-filter; edited => { Clip.units-changed(); } }
+    if Clip.scanning: ProgressIndicator { height: 6px; progress: Clip.progress; }
+    if Clip.ready && Clip.status != "": Text { text: Clip.status; font-size: 11 * Theme.ts; color: Theme.muted; wrap: word-wrap; }
+    if Clip.ready: Rectangle {
+        vertical-stretch: 1; clip: true;
+        border-radius: 8px; border-width: 1px; border-color: Theme.border; background: Theme.field;
+        if Clip.side-tab == 0 && Clip.found.length == 0: Text {
+            x: 12px; width: parent.width - 24px; wrap: word-wrap; color: Theme.muted; font-size: 12 * Theme.ts; horizontal-alignment: center;
+            text: root.connected ? @tr("Choose the vehicle, then search its control units. Only reads are sent.") : @tr("Connect an adapter (or start demo mode) to search the control units of the car.");
+        }
+        ListView {
+            for u in (Clip.side-tab == 0 ? Clip.found : Clip.all): Rectangle {
+                height: 50px;
+                property <color> tint: u.state == 0 ? Theme.exact : (u.state == 1 ? Theme.danger : Theme.text);
+                background: u.index >= 0 && u.index == Clip.selected ? Theme.select : (uta.has-hover ? Theme.hover : transparent);
+                Rectangle { x: 0; width: 4px; background: tint; }
+                HorizontalLayout {
+                    padding-left: 14px; padding-right: 8px; spacing: 6px;
+                    VerticalLayout {
+                        alignment: center; horizontal-stretch: 1;
+                        Text { text: u.name; color: tint; font-weight: 700; font-size: 12 * Theme.ts; overflow: elide; }
+                        Text { text: u.detail; font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+                    }
+                    if u.faults >= 0: VerticalLayout { alignment: center; Chip { text: u.faults == 0 ? "✓" : "⚠ " + u.faults; tint: u.faults == 0 ? Theme.exact : Theme.danger; } }
+                }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                uta := TouchArea { enabled: u.index >= 0 && (!Clip.busy || Clip.testing); clicked => { Clip.unit-picked(u.index); } mouse-cursor: pointer; }
+            }
+        }
+    }
+}
+
+component Table inherits ListView {
+    in property <[KeyValue]> rows;
+    for kv in root.rows: Rectangle {
+        height: max(30px, v.preferred-height + 10px);
+        HorizontalLayout {
+            padding-left: 12px; padding-right: 12px; spacing: 12px;
+            Text { text: kv.key; width: 45%; color: Theme.muted; vertical-alignment: center; font-size: 12 * Theme.ts; overflow: elide; }
+            v := Text { text: kv.value; wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; color: Theme.value; font-weight: 600; font-size: 12 * Theme.ts; }
+        }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+}
+
+component Head inherits Text { font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; }
+
+component FaultsTab inherits VerticalLayout {
+    in property <bool> connected;
+    in property <bool> expert;
+    spacing: 10px;
+    HorizontalLayout {
+        spacing: 10px;
+        Button { text: @tr("Read fault codes"); primary: true; enabled: root.connected && !Clip.busy; clicked => { Clip.known = false; Clip.read-tab(); } }
+        Button { text: @tr("Clear fault codes…"); enabled: Clip.writes && root.connected && root.expert && Clip.can-clear && Clip.identity == 1 && !Clip.busy; clicked => { Clip.ask-clear(); } }
+        if !root.expert && Clip.can-clear: Text { text: Clip.writes ? @tr("Clearing changes the module: it needs expert mode.") : @tr("Switched off: CLIP mode is read-only in this version."); color: Theme.muted; font-size: 11.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
+        Rectangle { horizontal-stretch: 1; }
+        CheckBox { text: @tr("All known fault codes"); checked <=> Clip.known; toggled => { Clip.faults-changed(); } }
+        LineEdit { width: 200px; placeholder-text: @tr("Search fault…"); text <=> Clip.fault-filter; edited => { Clip.faults-changed(); } }
+    }
+    Text { text: Clip.fault-status; color: Theme.text; wrap: word-wrap; font-size: 12 * Theme.ts; }
+    HorizontalLayout {
+        vertical-stretch: 1; spacing: 12px;
+        Card {
+            width: 56%;
+            ListView { for f[i] in Clip.faults: FaultLine { fault: f; pickable: !Clip.busy; active: i == Clip.fault; clicked => { Clip.fault-picked(i); } } }
+        }
+        Card {
+            horizontal-stretch: 1;
+            if Clip.fault < 0: Text { text: @tr("Select a fault"); color: Theme.muted; }
+            if Clip.fault >= 0: VerticalLayout {
+                padding: 12px; spacing: 8px;
+                Text { text: Clip.fault-title; font-size: 14 * Theme.ts; font-weight: 800; color: Theme.text; wrap: word-wrap; }
+                if Clip.fault-help != "": Head { text: @tr("Help"); }
+                if Clip.fault-help != "": Text { text: Clip.fault-help; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts; }
+                Head { text: @tr("Values that belong to it"); }
+                if Clip.fault-values.length == 0: Text { text: @tr("The data has no values for this fault."); color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+                Table { vertical-stretch: 1; rows: Clip.fault-values; }
+            }
+        }
+    }
+}
+
+component ValuesTab inherits HorizontalLayout {
+    in property <bool> connected;
+    spacing: 12px;
+    Card {
+        width: 270px;
+        ListView {
+            for g[i] in Clip.groups: Rectangle {
+                height: 32px * Theme.text-scale;
+                background: i == Clip.group ? Theme.accent : (gta.has-hover ? Theme.hover : transparent);
+                Text { x: 12px; width: parent.width - 20px; text: g; font-size: 12.5 * Theme.ts; font-weight: i == Clip.group ? 700 : 400; color: i == Clip.group ? #1f2933 : Theme.text; vertical-alignment: center; overflow: elide; }
+                gta := TouchArea { enabled: !Clip.busy || Clip.live; clicked => { Clip.group-picked(i); } mouse-cursor: pointer; }
+            }
+        }
+    }
+    VerticalLayout {
+        horizontal-stretch: 1; spacing: 10px;
+        HorizontalLayout {
+            spacing: 10px;
+            Button { text: @tr("Refresh"); enabled: root.connected && !Clip.busy; clicked => { Clip.read-tab(); } }
+            CheckBox { text: @tr("Keep reading"); enabled: root.connected; checked <=> Clip.live; toggled => { Clip.live-changed(); } }
+            LineEdit { horizontal-stretch: 1; placeholder-text: @tr("Search in all values…"); text <=> Clip.value-filter; edited => { Clip.values-changed(); } }
+        }
+        Card {
+            vertical-stretch: 1;
+            ListView {
+                for v in Clip.values: Rectangle {
+                    height: 34px * Theme.text-scale;
+                    background: v.alert ? Theme.danger.with-alpha(0.12) : transparent;
+                    HorizontalLayout {
+                        padding-left: 12px; padding-right: 12px; spacing: 10px;
+                        Text { text: v.code; width: 64px * Theme.text-scale; color: Theme.muted; font-size: 11 * Theme.ts; vertical-alignment: center; overflow: elide; }
+                        Text { text: v.label; horizontal-stretch: 1; color: Theme.text; font-size: 12.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
+                        Text { text: (v.alert ? "⚠ " : "") + v.value; width: 38%; horizontal-alignment: right; color: v.alert ? Theme.danger : Theme.value; font-weight: 700; font-size: 12.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
+                    }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                }
+            }
+        }
+    }
+}
+
+component CommandsTab inherits HorizontalLayout {
+    in property <bool> connected;
+    in property <bool> expert;
+    spacing: 12px;
+    VerticalLayout {
+        width: 44%; spacing: 8px;
+        LineEdit { enabled: !Clip.busy || Clip.testing; placeholder-text: @tr("Search command…"); text <=> Clip.command-filter; edited => { Clip.commands-changed(); } }
+        Card {
+            vertical-stretch: 1;
+            ListView {
+                for c in Clip.commands: Rectangle {
+                    height: (c.header ? 30px : 44px) * Theme.text-scale;
+                    background: c.header ? Theme.subtle : (c.index == Clip.command ? Theme.select : (cta.has-hover ? Theme.hover : transparent));
+                    if c.header: Text { x: 10px; text: c.label; font-weight: 700; font-size: 12 * Theme.ts; color: Theme.text; vertical-alignment: center; }
+                    if !c.header: VerticalLayout {
+                        padding-left: 14px; padding-right: 8px; alignment: center;
+                        Text { text: c.label; font-size: 12 * Theme.ts; font-weight: 600; color: c.note == "" ? Theme.text : Theme.muted; overflow: elide; }
+                        Text { text: c.code + (c.note != "" ? "   ·   " + c.note : ""); font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+                    }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                    cta := TouchArea { enabled: !c.header && !Clip.busy; clicked => { Clip.command-picked(c.index); } mouse-cursor: pointer; }
+                }
+            }
+        }
+    }
+    Card {
+        horizontal-stretch: 1;
+        if Clip.command < 0: Text { text: Clip.writes ? @tr("Select a command. Nothing is sent before you confirm it.") : @tr("Select a command to see what it would send."); wrap: word-wrap; color: Theme.muted; }
+        if Clip.command >= 0: VerticalLayout {
+            padding: 14px; spacing: 8px;
+            sv := ScrollView {
+                vertical-stretch: 1;
+                content-width: self.visible-width;
+                content-height: cmd.preferred-height;
+                cmd := VerticalLayout {
+                    width: sv.visible-width; padding-right: 12px; spacing: 8px; alignment: start;
+                    Text { text: Clip.command-title; font-size: 15 * Theme.ts; font-weight: 800; color: Theme.text; wrap: word-wrap; }
+                    if Clip.command-before != "": Rectangle {
+                        height: bf.preferred-height + 16px; border-radius: 8px; background: Theme.note-bg;
+                        bf := Text { x: 10px; width: parent.width - 20px; text: Clip.command-before; color: Theme.note-text; wrap: word-wrap; font-size: 12 * Theme.ts; }
+                    }
+                    if Clip.command-now.length > 0: Head { text: @tr("Now in the module"); }
+                    if Clip.command-now.length > 0: Rectangle { height: min(150px, Clip.command-now.length * 34px); clip: true; Table { rows: Clip.command-now; } }
+                    if Clip.command-input > 0: Head { text: Clip.command-input == 3 ? @tr("Settings") : @tr("New value"); }
+                    if Clip.command-input == 3 && Clip.fields.length == 0: Text { text: @tr("The present settings could not be read yet."); color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+                    if Clip.command-input == 3: VerticalLayout {
+                        spacing: 6px;
+                        for f[i] in Clip.fields: HorizontalLayout {
+                            spacing: 10px;
+                            Text { text: f.label; width: 50%; wrap: word-wrap; vertical-alignment: center; color: Theme.text; font-size: 12 * Theme.ts; }
+                            fc := ComboBox { enabled: !Clip.busy; model: f.choices; current-index: f.choice; selected => { Clip.field-changed(i, fc.current-index); } }
+                        }
+                    }
+                    if Clip.command-input == 1: ComboBox { model: Clip.choices; current-index <=> Clip.choice; selected => { Clip.input-changed(); } }
+                    if Clip.command-vin: LineEdit { placeholder-text: @tr("New VIN, 17 characters"); text <=> Clip.typed; edited => { Clip.input-changed(); } }
+                    if Clip.command-vin: LineEdit { placeholder-text: @tr("The same VIN again"); text <=> Clip.typed-again; edited => { Clip.input-changed(); } }
+                    if Clip.command-input == 2 && !Clip.command-vin: HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit { horizontal-stretch: 1; text <=> Clip.typed; edited => { Clip.input-changed(); } }
+                        ComboBox { width: 130px; model: [@tr("hex bytes"), @tr("number"), @tr("text"), "VIN"]; current-index <=> Clip.format; selected => { Clip.input-changed(); } }
+                    }
+                    Head { text: @tr("What would be sent"); }
+                    Text { text: Clip.preview != "" ? Clip.preview : Clip.command-problem; font-family: Clip.preview != "" ? "Menlo" : ""; wrap: word-wrap; color: Clip.preview != "" ? Theme.text : Theme.muted; font-size: 12 * Theme.ts; }
+                }
+            }
+            if Clip.outcome != "": Text { text: Clip.outcome; wrap: word-wrap; font-weight: 700; color: Clip.outcome-ok ? Theme.ok : Theme.danger; }
+            if Clip.outcome != "" && Clip.command-after != "": Text { text: Clip.command-after; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts; }
+            if !root.expert && Clip.command-script != 2: Text { text: Clip.writes ? @tr("Commands change the module or move parts of the car: they need expert mode.") : @tr("Switched off: CLIP mode is read-only in this version."); color: Theme.danger; wrap: word-wrap; font-size: 12 * Theme.ts; }
+            if (root.expert || Clip.command-script == 2) && Clip.identity != 1: Text { text: @tr("Commands are only sent to a control unit that identified itself as this one."); color: Theme.danger; wrap: word-wrap; font-size: 12 * Theme.ts; }
+            HorizontalLayout {
+                alignment: end; spacing: 10px;
+                if Clip.busy: Button { text: @tr("Stop"); clicked => { Clip.stop(); } }
+                Button { text: Clip.command-script > 0 ? @tr("Start…") : @tr("Send…"); enabled: root.connected && ((Clip.writes && root.expert) || Clip.command-script == 2) && Clip.sendable && Clip.identity == 1 && !Clip.busy; clicked => { Clip.understood = false; Clip.ask-send(); } }
+            }
+        }
+    }
+}
+
+export component ClipView inherits VerticalLayout {
+    in property <bool> connected;
+    in property <bool> expert;
+    spacing: 10px;
+    if !Clip.writes: Rectangle {
+        height: rot.preferred-height + 16px; border-radius: 8px; background: Theme.note-bg;
+        rot := Text {
+            x: 10px; width: parent.width - 20px; wrap: word-wrap; color: Theme.note-text; font-size: 12 * Theme.ts; font-weight: 600;
+            text: @tr("Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car.");
+        }
+    }
+    if !Clip.open: Card {
+        vertical-stretch: 1;
+        VerticalLayout {
+            alignment: center; spacing: 10px; padding: 24px;
+            Text { text: @tr("Choose a control unit on the left"); font-size: 18 * Theme.ts; font-weight: 700; color: Theme.text; horizontal-alignment: center; }
+            Text { text: @tr("Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."); color: Theme.muted; wrap: word-wrap; horizontal-alignment: center; }
+            if Clip.writes: Text { text: @tr("Beta: writing a VIN and sending other commands is still being tested on real cars. Everything you send is at your own risk."); color: Theme.danger; wrap: word-wrap; horizontal-alignment: center; }
+        }
+    }
+    if Clip.open: HorizontalLayout {
+        height: 44px; spacing: 12px;
+        VerticalLayout {
+            alignment: center; horizontal-stretch: 1;
+            Text { text: Clip.title; font-size: 18 * Theme.ts; font-weight: 800; overflow: elide; color: Theme.text; }
+            Text { text: Clip.subtitle; color: Theme.muted; font-size: 12 * Theme.ts; overflow: elide; }
+        }
+        HorizontalLayout {
+            spacing: 4px; alignment: end;
+            for t[i] in [@tr("Fault codes"), @tr("Identification"), @tr("Values"), @tr("Commands")]: TabButton {
+                y: 5px; text: t; active: Clip.tab == i;
+                clicked => { if (!Clip.busy || Clip.live || Clip.testing) { Clip.tab = i; Clip.tab-changed(); } }
+            }
+        }
+    }
+    if Clip.open && Clip.identity > 1: Rectangle {
+        height: idt.preferred-height + 16px; border-radius: 8px; background: Theme.danger.with-alpha(0.12); border-width: 1px; border-color: Theme.danger;
+        idt := Text {
+            x: 10px; width: parent.width - 20px; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts;
+            text: Clip.identity == 2 ? @tr("The module in the car is another version than this one. The values can be wrong, and commands are switched off.") : @tr("This control unit does not answer. Commands are switched off.");
+        }
+    }
+    if Clip.open && Clip.test-status != "": HorizontalLayout {
+        height: 30px; spacing: 10px;
+        Text { text: Clip.test-status; color: Theme.muted; font-size: 12 * Theme.ts; vertical-alignment: center; overflow: elide; horizontal-stretch: Clip.testing ? 0 : 1; }
+        if Clip.testing: VerticalLayout { alignment: center; horizontal-stretch: 1; ProgressIndicator { progress: Clip.test-progress; } }
+        if Clip.testing: Button { text: @tr("Stop"); clicked => { Clip.stop(); } }
+        if Clip.test-saved: Button { text: @tr("Open backup folder"); clicked => { Clip.open-backup(); } }
+    }
+    if Clip.open && Clip.tab == 0: FaultsTab { vertical-stretch: 1; connected: root.connected; expert: root.expert; }
+    if Clip.open && Clip.tab == 1: Card { vertical-stretch: 1; Table { rows: Clip.idents; } }
+    if Clip.open && Clip.tab == 2: ValuesTab { vertical-stretch: 1; connected: root.connected; }
+    if Clip.open && Clip.tab == 3: CommandsTab { vertical-stretch: 1; connected: root.connected; expert: root.expert; }
+}
+
+component StepRow inherits VerticalLayout {
+    in property <ClipStepRow> line;
+    in property <bool> locked;
+    if line.kind == 0: Text { text: line.text; wrap: word-wrap; color: Theme.text; }
+    if line.kind == 1: LineEdit {
+        in property <string> given: line.text;
+        changed given => { if (self.text != self.given) { self.text = self.given; } }
+        init => { self.text = self.given; }
+        enabled: line.enabled && !root.locked;
+        edited(t) => { Clip.procedure-edit(line.id, t, false); }
+        accepted(t) => { Clip.procedure-edit(line.id, t, true); }
+    }
+    if line.kind == 2: HorizontalLayout {
+        alignment: start;
+        rc := ComboBox {
+            width: 360px; enabled: line.enabled && !root.locked; model: line.items; current-index: line.choice;
+            selected => { Clip.procedure-choose(line.id, self.current-index); }
+        }
+    }
+    if line.kind == 3: HorizontalLayout { alignment: start; Button { text: line.text; enabled: line.enabled && !root.locked; clicked => { Clip.procedure-push(line.id); } } }
+    if line.kind == 4: ProgressIndicator { progress: line.level; }
+    if line.kind == 5: HorizontalLayout {
+        alignment: start;
+        Rectangle { width: 16px; height: 16px; border-radius: 8px; background: line.level > 0 ? Theme.exact : Theme.line; border-width: 1px; border-color: Theme.border; }
+    }
+}
+
+// a guided procedure: its screen, and in front of it what it asks
+export component ClipProcedure inherits Dialog {
+    card-width: 760px; card-height: 620px;
+    VerticalLayout {
+        padding: 20px; spacing: 12px;
+        Text { text: Clip.procedure-title; font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; wrap: word-wrap; }
+        sv := ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width; content-height: rows.preferred-height;
+            rows := VerticalLayout {
+                width: sv.visible-width; padding-right: 12px; spacing: 10px; alignment: start;
+                for r in Clip.procedure-rows: StepRow { line: r; locked: Clip.procedure-ask > 0; }
+            }
+        }
+        if Clip.procedure-ask > 0: Rectangle {
+            height: ask.preferred-height; border-radius: 10px;
+            background: Clip.procedure-ask == 2 ? Theme.danger.with-alpha(0.12) : Theme.note-bg;
+            border-width: 1px; border-color: Clip.procedure-ask == 2 ? Theme.danger : Theme.border;
+            ask := VerticalLayout {
+                width: parent.width; padding: 14px; spacing: 8px;
+                Text { text: Clip.ask-title; font-weight: 800; color: Clip.procedure-ask == 2 ? Theme.danger : Theme.text; wrap: word-wrap; }
+                av := ScrollView {
+                    height: min(260px, at.preferred-height);
+                    content-width: self.visible-width; content-height: at.preferred-height;
+                    at := VerticalLayout {
+                        width: av.visible-width; padding-right: 10px; spacing: 8px;
+                        Text { text: Clip.ask-text; color: Theme.text; wrap: word-wrap; }
+                        if Clip.ask-bytes != "": Text { text: Clip.ask-bytes; font-family: "Menlo"; font-size: 12 * Theme.ts; color: Theme.muted; wrap: word-wrap; }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end; spacing: 10px;
+                    for b in Clip.ask-buttons: Button { text: b.label; clicked => { Clip.procedure-answer(b.id); } }
+                }
+            }
+        }
+        if Clip.procedure-note != "": Text { text: Clip.procedure-note; color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+        HorizontalLayout {
+            spacing: 10px;
+            Button { text: @tr("Close procedure"); clicked => { Clip.procedure-close(); } }
+            Rectangle { horizontal-stretch: 1; }
+            for b in Clip.procedure-buttons: Button { text: b.label; enabled: b.enabled && Clip.procedure-ask == 0; clicked => { Clip.procedure-button(b.id); } }
+        }
+    }
+}
+
+export component ClipConfirm inherits Dialog {
+    card-width: 600px; card-height: 480px;
+    VerticalLayout {
+        padding: 20px; spacing: 12px;
+        Text { text: Clip.command-script > 0 ? @tr("Start this procedure?") : @tr("Send this to the car?"); font-size: 18 * Theme.ts; font-weight: 800; color: Theme.danger; }
+        Text { text: Clip.confirm-title; font-weight: 700; color: Theme.text; wrap: word-wrap; }
+        ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width; content-height: ct.preferred-height;
+            ct := Text { width: parent.visible-width; wrap: word-wrap; color: Theme.text; text: Clip.confirm-text; }
+        }
+        Text { text: Clip.confirm-bytes; font-family: "Menlo"; font-size: 12 * Theme.ts; color: Theme.muted; wrap: word-wrap; }
+        CheckBox { text: Clip.command-script > 0 ? @tr("I understand the risk and I want to start it") : @tr("I understand the risk and I want to send it"); checked <=> Clip.understood; }
+        HorizontalLayout {
+            alignment: end; spacing: 10px;
+            Button { text: @tr("Cancel"); primary: true; clicked => { Clip.show-confirm = false; } }
+            Button { text: Clip.command-script > 0 ? @tr("Start") : @tr("Send"); enabled: Clip.understood; clicked => { Clip.show-confirm = false; Clip.send(); } }
+        }
+    }
+}

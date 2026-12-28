@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.7.0
+
+**If you write with 0.6.0 or older, please update.** A write there could reset
+other settings of the module to their defaults, see "Fixed".
+
+New:
+
+- **CLIP mode** (beta, read-only): a second mode that uses your own `CLIP`
+  folder. Vehicle list, search for control units, fault codes with help,
+  identification, and values with continuous reading. The README says what to
+  copy where.
+- **CLIP mode writes nothing in this version.** It shows what could be changed
+  (actuator tests, configuration, resets, system settings, VIN) and the exact
+  bytes that would be sent, but sends none of it, and it does not clear fault
+  codes. Writing is being tested on real cars and comes in a later version.
+- CLIP mode tests every control unit it opens and saves everything it could
+  read as a backup.
+- **Fault codes** of the open module in DDT mode: read them with their names,
+  and clear them in expert mode after a confirmation (beta).
+- **Restore a backup** in DDT mode (beta): choose a backup of the open module,
+  see what would change and choose the values to write back. Needs expert mode,
+  asks twice, saves the present values first, checks each value and stops at
+  the first problem.
+- Expert mode has a red frame, and it ends by itself on connecting,
+  disconnecting and changing between DDT and CLIP.
+
+Fixed:
+
+- A write sent the defaults of the database for everything in the same request
+  that was not changed, such as the other settings of a radio. The present
+  value is now read right before each write and only your changes differ, also
+  for parameters the screen does not show. If a present value is not known,
+  nothing is sent. After the write it is read again and compared.
+- After a scan with an open module, requests could go to the address scanned
+  last.
+- Long answers of control units that do not pad their last CAN frame were
+  refused.
+
+Fault clearing, restoring and CLIP mode were tried in demo mode and with a
+simulated adapter so far, not on real cars. Use them at your own risk, and
+please report how they do.
+
 ## 0.6.0
 
 - **J2534 (PassThru) interfaces** on Windows: choose "J2534 PassThru" as the

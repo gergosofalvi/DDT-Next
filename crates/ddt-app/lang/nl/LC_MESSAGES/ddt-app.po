@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERTMODUS – schrijven toegestaan"
 
+msgid "CLIP mode: read only"
+msgstr "CLIP-modus: alleen lezen"
+
 msgid "Read only (safe)"
 msgstr "Alleen lezen (veilig)"
 
@@ -62,6 +65,9 @@ msgstr "Expertmodus (schrijven toestaan)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "ECU-back-up (alleen lezen)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Back-up in de module terugzetten…"
 
 msgid "Open backup folder"
 msgstr "Back-upmap openen"
@@ -123,6 +129,9 @@ msgstr "Update: {}"
 msgid "Close backup"
 msgstr "Back-up sluiten"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Expertmodus: wat u nu verzendt, kan de auto veranderen."
+
 msgid "Vehicle"
 msgstr "Voertuig"
 
@@ -177,8 +186,14 @@ msgstr "Map openen"
 msgid "Backup"
 msgstr "Back-up"
 
+msgid "Restore…"
+msgstr "Terugzetten…"
+
 msgid "Screens"
 msgstr "Schermen"
+
+msgid "Fault codes"
+msgstr "Foutcodes"
 
 msgid "Requests"
 msgstr "Verzoeken"
@@ -441,6 +456,420 @@ msgstr "ecu.zip wordt in deze map verwacht, en back-ups en logboeken worden erin
 msgid "Look for a new version at start"
 msgstr "Bij het starten naar een nieuwe versie zoeken"
 
+msgid "Reading the CLIP folder…"
+msgstr "CLIP-map wordt gelezen…"
+
+msgid "No CLIP folder found"
+msgstr "Geen CLIP-map gevonden"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Kopieer uw eigen CLIP-map naar de gegevensmap, onder de naam CLIP. DDT-Next bevat niets van die gegevens."
+
+msgid "Look again"
+msgstr "Opnieuw zoeken"
+
+msgid "Choose a vehicle"
+msgstr "Kies een voertuig"
+
+msgid "Found"
+msgstr "Gevonden"
+
+msgid "All of the vehicle"
+msgstr "Alle van het voertuig"
+
+msgid "Search control units"
+msgstr "Regeleenheden zoeken"
+
+msgid "Search name, number, address…"
+msgstr "Naam, nummer, adres zoeken…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Kies het voertuig en zoek dan de regeleenheden. Er wordt alleen gelezen."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Verbind een adapter (of start de demomodus) om de regeleenheden van de auto te zoeken."
+
+msgid "Read fault codes"
+msgstr "Foutcodes lezen"
+
+msgid "Clear fault codes…"
+msgstr "Foutcodes wissen…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Wissen verandert de module: daarvoor is de expertmodus nodig."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Uitgeschakeld: de CLIP-modus is in deze versie alleen-lezen."
+
+msgid "All known fault codes"
+msgstr "Alle bekende foutcodes"
+
+msgid "Search fault…"
+msgstr "Fout zoeken…"
+
+msgid "Select a fault"
+msgstr "Selecteer een fout"
+
+msgid "Values that belong to it"
+msgstr "Bijbehorende waarden"
+
+msgid "The data has no values for this fault."
+msgstr "De gegevens hebben geen waarden voor deze fout."
+
+msgid "Keep reading"
+msgstr "Blijven lezen"
+
+msgid "Search in all values…"
+msgstr "In alle waarden zoeken…"
+
+msgid "Search command…"
+msgstr "Opdracht zoeken…"
+
+msgid "Select a command to see what it would send."
+msgstr "Selecteer een opdracht om te zien wat die zou verzenden."
+
+msgid "Now in the module"
+msgstr "Nu in de module"
+
+msgid "New value"
+msgstr "Nieuwe waarde"
+
+msgid "The present settings could not be read yet."
+msgstr "De huidige instellingen konden nog niet worden gelezen."
+
+msgid "New VIN, 17 characters"
+msgstr "Nieuw VIN, 17 tekens"
+
+msgid "The same VIN again"
+msgstr "Nog eens hetzelfde VIN"
+
+msgid "hex bytes"
+msgstr "hex-bytes"
+
+msgid "number"
+msgstr "getal"
+
+msgid "text"
+msgstr "tekst"
+
+msgid "What would be sent"
+msgstr "Wat verzonden zou worden"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Opdrachten worden alleen verzonden naar een regeleenheid die zich als deze heeft geïdentificeerd."
+
+msgid "Start…"
+msgstr "Starten…"
+
+msgid "Send…"
+msgstr "Verzenden…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Bèta. De CLIP-modus is in deze versie alleen-lezen: u ziet wat gewijzigd zou kunnen worden en wat verzonden zou worden, maar er wordt niets naar de auto geschreven."
+
+msgid "Choose a control unit on the left"
+msgstr "Kies links een regeleenheid"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Zoek de regeleenheden van de auto, of bekijk er een uit de lijst van het voertuig. In de alleen-lezenmodus kan hier niets worden gewijzigd."
+
+msgid "Identification"
+msgstr "Identificatie"
+
+msgid "Values"
+msgstr "Waarden"
+
+msgid "Commands"
+msgstr "Opdrachten"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "De module in de auto is een andere versie dan deze. De waarden kunnen onjuist zijn en opdrachten zijn uitgeschakeld."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Deze regeleenheid antwoordt niet. Opdrachten zijn uitgeschakeld."
+
+msgid "Close procedure"
+msgstr "Procedure sluiten"
+
+msgid "present"
+msgstr "aanwezig"
+
+msgid "stored"
+msgstr "opgeslagen"
+
+msgid "unknown code"
+msgstr "onbekende code"
+
+msgid "not active"
+msgstr "niet actief"
+
+msgid "Reading…"
+msgstr "Bezig met lezen…"
+
+msgid "Not active ones too"
+msgstr "Ook niet-actieve"
+
+msgid "Clear the fault codes?"
+msgstr "De foutcodes wissen?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Alle foutcodes van deze module en de daarbij opgeslagen gegevens worden definitief verwijderd. Verhelp eerst de oorzaak: een fout die er nog is, komt terug. De codes die nu worden getoond, blijven in het logboek."
+
+msgid "Request: {}"
+msgstr "Verzoek: {}"
+
+msgid "Clear fault codes"
+msgstr "Foutcodes wissen"
+
+msgid "identity or anti-theft"
+msgstr "identiteit of diefstalbeveiliging"
+
+msgid "First question: write these values?"
+msgstr "Eerste vraag: deze waarden schrijven?"
+
+msgid "Last question: are you really sure?"
+msgstr "Laatste vraag: weet u het echt zeker?"
+
+msgid "Restore a backup into the module"
+msgstr "Back-up in de module terugzetten"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Dit is een gevaarlijke handeling: de waarden van de back-up worden in de module geschreven. Met de verkeerde back-up, een zwakke accu of een verbroken verbinding kunnen de module en de auto uitvallen. Eerst ziet u precies wat er zou veranderen; er wordt niets geschreven voordat u het twee keer bevestigt."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Zet het contact niet uit en koppel de adapter niet los."
+
+msgid "Select all"
+msgstr "Alles selecteren"
+
+msgid "Select none"
+msgstr "Niets selecteren"
+
+msgid "{} selected"
+msgstr "{} geselecteerd"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} waarden worden in de module geschreven, precies zoals in de lijst. De huidige waarden worden eerst als nieuwe back-up opgeslagen, zodat ze teruggezet kunnen worden."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Dit verandert de auto. Als het misgaat, kan de module uitvallen en start de auto misschien niet. Zet het contact aan, zet de motor uit en sluit een lader aan als de accu zwak is."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Ik begrijp het risico en wil deze waarden schrijven"
+
+msgid "Writing needs expert mode."
+msgstr "Voor schrijven is de expertmodus nodig."
+
+msgid "Show what would change"
+msgstr "Tonen wat er zou veranderen"
+
+msgid "Expert mode…"
+msgstr "Expertmodus…"
+
+msgid "Go on…"
+msgstr "Verder…"
+
+msgid "Yes, go on"
+msgstr "Ja, ga verder"
+
+msgid "Write into the module"
+msgstr "In de module schrijven"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "De CLIP-modus is in deze versie alleen-lezen."
+
+msgid "no answer"
+msgstr "geen antwoord"
+
+msgid "guided procedure, not available yet"
+msgstr "begeleide procedure, nog niet beschikbaar"
+
+msgid "the data has no request for it"
+msgstr "de gegevens hebben hier geen verzoek voor"
+
+msgid "Choose or type the new value."
+msgstr "Kies of typ de nieuwe waarde."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "De waarde heeft {} bytes, de module verwacht er {}."
+
+msgid "The value does not fit."
+msgstr "De waarde past niet."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "De huidige waarde kon niet worden gelezen, dus de rest ervan zou verloren gaan."
+
+msgid "needs a security code or another parameter"
+msgstr "vereist een beveiligingscode of een andere parameter"
+
+msgid "Not a valid value: {}"
+msgstr "Geen geldige waarde: {}"
+
+msgid "Actuator tests"
+msgstr "Actuatortests"
+
+msgid "Configuration"
+msgstr "Configuratie"
+
+msgid "Vehicle parameters"
+msgstr "Voertuigparameters"
+
+msgid "Resets"
+msgstr "Resets"
+
+msgid "Guided procedures"
+msgstr "Begeleide procedures"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Kan de CLIP-map niet lezen: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "CLIP-map gelezen: {} regeleenheden, {} voertuigen, taal {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "{} regeleenheden van dit voertuig gebruiken de oude eendraadsleiding, die DDT-Next niet kan bereiken."
+
+msgid "Unknown control unit"
+msgstr "Onbekende regeleenheid"
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: {} adressen doorzoeken"
+
+msgid "The connection to the adapter was lost."
+msgstr "De verbinding met de adapter is verbroken."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Zoeken {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "{} regeleenheden gevonden, {} onbekend, {} fouten"
+
+msgid "stopped"
+msgstr "gestopt"
+
+msgid "Cannot open {}: {}"
+msgstr "Kan {} niet openen: {}"
+
+msgid "Main values"
+msgstr "Hoofdwaarden"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: {} geopend"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Geen CAN-ID's bekend voor deze ECU"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: automatische test van {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Automatische test en back-up: {} van {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Automatische test: foutcodes worden gelezen…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "De automatische test is mislukt, er is geen back-up gemaakt: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "De automatische test is gestopt, er is geen back-up gemaakt."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Automatische test: {} van {} waarden gelezen"
+
+msgid "{} outside of its limits"
+msgstr "{} buiten de grenzen"
+
+msgid "backup saved"
+msgstr "back-up opgeslagen"
+
+msgid "Backup saved to {}"
+msgstr "Back-up opgeslagen in {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "de back-up kon niet worden opgeslagen: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: {} wordt gelezen"
+
+msgid "The module reports no fault."
+msgstr "De module meldt geen fouten."
+
+msgid "{} present and {} stored faults"
+msgstr "{} aanwezige en {} opgeslagen fouten"
+
+msgid "{} codes that are not in the data"
+msgstr "{} codes die niet in de gegevens staan"
+
+msgid "The fault codes could not be read: {}"
+msgstr "De foutcodes konden niet worden gelezen: {}"
+
+msgid "This code is not in the data"
+msgstr "Deze code staat niet in de gegevens"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Deze procedure verzendt opdrachten en kan daarom in deze versie niet worden gestart."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Deze procedure leest alleen uit de module. Ze opent in een eigen venster."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Typ hetzelfde VIN nog eens in het tweede veld."
+
+msgid "Nothing is changed yet."
+msgstr "Er is nog niets gewijzigd."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Lage accuspanning: {} V. Sluit een lader aan voordat u verdergaat."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "De regeleenheid heeft zich niet als deze geïdentificeerd. Er is niets verzonden."
+
+msgid "« Back"
+msgstr "« Terug"
+
+msgid "Next »"
+msgstr "Volgende »"
+
+msgid "Confirm"
+msgstr "Bevestigen"
+
+msgid "Finish"
+msgstr "Voltooien"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Abort"
+msgstr "Afbreken"
+
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgid "Ignore"
+msgstr "Negeren"
+
+msgid "Guided procedure: {}"
+msgstr "Begeleide procedure: {}"
+
+msgid "The procedure ended."
+msgstr "De procedure is beëindigd."
+
+msgid "The procedure was closed."
+msgstr "De procedure is gesloten."
+
+msgid "The procedure cannot go on: {}"
+msgstr "De procedure kan niet verder: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Database geladen: {} ECU-bestanden uit {}"
 
@@ -461,9 +890,6 @@ msgstr "Overige"
 
 msgid "All categories"
 msgstr "Alle categorieën"
-
-msgid "Cannot open {}: {}"
-msgstr "Kan {} niet openen: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "{} geopend: {} schermen, {} verzoeken, {} data"
@@ -537,6 +963,36 @@ msgstr "Knop “{}”: {} verzoek(en)"
 msgid "  wait {} ms"
 msgstr "  {} ms wachten"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Geannuleerd, er is niets verzonden."
+
+msgid "Another task is still running."
+msgstr "Er loopt nog een andere taak."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: kon niet worden teruggelezen, dus het is niet bekend wat er nu in de module staat"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: teruggelezen, in de module staat precies wat is verzonden"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: in de module staat iets anders dan is verzonden. Verzonden: {}  Nu: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Er is niets verzonden: {} zou ook {} overschrijven, en de module geeft de huidige waarde niet. U kunt die invullen op het tabblad Verzoeken en van daaruit verzenden."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Er is niets verzonden: {} zou ook bits overschrijven die in de database geen naam hebben, en het is niet zeker wat daar in de module staat."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Er is niets verzonden: de database beschrijft {} voor lezen anders dan voor schrijven, dus het is niet zeker wat overschreven zou worden."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: verzoek kan niet worden opgebouwd: {}"
+
+msgid "Nothing was sent."
+msgstr "Er is niets verzonden."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "fabrikantreset, kan de configuratie wissen"
 
@@ -552,17 +1008,14 @@ msgstr "schrijft naar het geheugen of de software van de module"
 msgid "erases the memory of the module"
 msgstr "wist het geheugen van de module"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Geannuleerd, er is niets verzonden."
-
 msgid "Manual request {}"
 msgstr "Handmatig verzoek {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} niet verzonden: een scherm schrijft niet uit zichzelf waarden"
+
 msgid "  request {} not found"
 msgstr "  verzoek {} niet gevonden"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: verzoek kan niet worden opgebouwd: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] geblokkeerd: dienst {} schrijft naar de ECU (alleen-lezen)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] niet verzonden: kan de module beschadigen en heeft een eig
 msgid "simulated"
 msgstr "gesimuleerd"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Alleen-lezen: schrijfverzoeken worden geblokkeerd."
+
+msgid "Open an ECU first."
+msgstr "Open eerst een ECU."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "{}-ECU's worden nog niet ondersteund door het adapterstuurprogramma (alleen CAN in deze versie)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Geen CAN-ID's bekend voor deze ECU"
 
 msgid "Demo (no car)"
 msgstr "Demo (zonder auto)"
@@ -629,9 +1085,6 @@ msgstr "geen adapter gevonden, sluit hem aan"
 
 msgid "Backup: {}"
 msgstr "Back-up: {}"
-
-msgid "Not connected"
-msgstr "Niet verbonden"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Demomodus – geen adapter verbonden"
@@ -782,9 +1235,6 @@ msgstr "Verbinding mislukt: {}"
 
 msgid "Connection check: {}"
 msgstr "Verbindingscontrole: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Lage accuspanning: {} V. Sluit een lader aan voordat u verdergaat."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Scannen {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Beschrijving"
 msgid "Used by"
 msgstr "Gebruikt door"
 
-msgid "Values"
-msgstr "Waarden"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next gestart"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Alleen-lezen: schrijfverzoeken worden geblokkeerd."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Expertmodus aan: schrijfverzoeken zijn toegestaan."
@@ -965,4 +1409,118 @@ msgstr "Het venster is geminimaliseerd. Afsluiten via Bestand > Afsluiten."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Nog geen ecu.zip gevonden. Kopieer het naar {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "De foutcodes zijn nog niet gelezen."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip heeft geen verzoek voor de foutcodes van deze module."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Code zonder naam in ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Foutcodes lezen"
+
+msgid "Clearing fault codes"
+msgstr "Foutcodes wissen"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Foutcodes gewist, ze worden opnieuw gelezen"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "De foutcodes zijn niet gewist: {}"
+
+msgid "{} values"
+msgstr "{} waarden"
+
+msgid "There is no backup of this module yet."
+msgstr "Er is nog geen back-up van deze module."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} back-ups passen bij deze module, {} horen bij andere modules of bij de demomodus en worden niet aangeboden."
+
+msgid "Reading the backup…"
+msgstr "Back-up wordt gelezen…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Kan de back-up niet lezen: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Deze back-up hoort niet bij de geopende module."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Terugzetten, voorbeeld: {} ({} waarden kunnen worden geschreven)"
+
+msgid "Stopped. Nothing was written."
+msgstr "Gestopt. Er is niets geschreven."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "De back-up is van een ander voertuig: {} in de back-up, {} in de module."
+
+msgid "Not offered:"
+msgstr "Niet aangeboden:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "De module heeft de waarden van de back-up al ({} vergeleken). Er valt niets te schrijven."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} waarden wijken af van de back-up, {} zijn gelijk. Kies wat u wilt terugschrijven. Elke regel toont de huidige waarde en die van de back-up."
+
+msgid "Saving the present values first…"
+msgstr "Eerst worden de huidige waarden opgeslagen…"
+
+msgid "Restore: writing {} values"
+msgstr "Terugzetten: {} waarden worden geschreven"
+
+msgid "Nothing was written."
+msgstr "Er is niets geschreven."
+
+msgid "the module refused it: {}"
+msgstr "de module weigerde het: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "geen antwoord, dus het is niet bekend of het is geschreven: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "de module accepteerde het maar heeft de waarde niet"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "de waarde is sinds het voorbeeld veranderd en is niet geschreven"
+
+msgid "{} of {} values written and checked."
+msgstr "{} van {} waarden geschreven en gecontroleerd."
+
+msgid "The restore stopped there."
+msgstr "Het terugzetten is daar gestopt."
+
+msgid "It was stopped."
+msgstr "Het is gestopt."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Sommige modules gebruiken nieuwe waarden pas nadat het contact is uit- en weer ingeschakeld."
+
+msgid "The values from before are saved in {}"
+msgstr "De waarden van daarvoor zijn opgeslagen in {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "De huidige waarden konden niet worden opgeslagen, dus het terugzetten is niet begonnen: {}."
+
+msgid "not in the backup"
+msgstr "niet in de back-up"
+
+msgid "cannot be written back safely"
+msgstr "kan niet veilig worden teruggeschreven"
+
+msgid "the module does not give it now"
+msgstr "de module geeft het nu niet"
+
+msgid "the module gives another length now"
+msgstr "de module geeft nu een andere lengte"
+
+msgid "Reading the present value {} of {}"
+msgstr "Huidige waarde {} van {} wordt gelezen"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Waarde {} van {} wordt geschreven en gecontroleerd"
 

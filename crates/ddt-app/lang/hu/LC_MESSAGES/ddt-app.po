@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERT MÓD – írás engedélyezve"
 
+msgid "CLIP mode: read only"
+msgstr "CLIP mód: csak olvasás"
+
 msgid "Read only (safe)"
 msgstr "Csak olvasás (biztonságos)"
 
@@ -62,6 +65,9 @@ msgstr "Expert mód (írás engedélyezése)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "ECU mentés (csak olvasás)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Mentés visszaállítása a modulba…"
 
 msgid "Open backup folder"
 msgstr "Mentések mappája"
@@ -123,6 +129,9 @@ msgstr "Frissítés: {}"
 msgid "Close backup"
 msgstr "Mentés bezárása"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Expert mód: amit most elküldesz, megváltoztathatja az autót."
+
 msgid "Vehicle"
 msgstr "Jármű"
 
@@ -177,8 +186,14 @@ msgstr "Mappa megnyitása"
 msgid "Backup"
 msgstr "Mentés"
 
+msgid "Restore…"
+msgstr "Visszaállítás…"
+
 msgid "Screens"
 msgstr "Képernyők"
+
+msgid "Fault codes"
+msgstr "Hibakódok"
 
 msgid "Requests"
 msgstr "Kérések"
@@ -441,6 +456,528 @@ msgstr "Az ecu.zip fájlt ebben a mappában keresi az app, és ide kerülnek a m
 msgid "Look for a new version at start"
 msgstr "Új verzió keresése induláskor"
 
+msgid "Reading the CLIP folder…"
+msgstr "A CLIP mappa beolvasása…"
+
+msgid "No CLIP folder found"
+msgstr "Nincs CLIP mappa"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Másold a saját CLIP mappádat az adatmappába, CLIP néven. A DDT-Next semmit nem tartalmaz az adataiból."
+
+msgid "Look again"
+msgstr "Keresés újra"
+
+msgid "Choose a vehicle"
+msgstr "Válassz járművet"
+
+msgid "Found"
+msgstr "Megtalált"
+
+msgid "All of the vehicle"
+msgstr "A jármű összes egysége"
+
+msgid "Search control units"
+msgstr "Vezérlőegységek keresése"
+
+msgid "Search name, number, address…"
+msgstr "Keresés név, szám, cím szerint…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Válaszd ki a járművet, aztán keresd meg a vezérlőegységeit. Csak olvasás történik."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Csatlakoztass egy adaptert (vagy indítsd a demó módot) az autó vezérlőegységeinek kereséséhez."
+
+msgid "Read fault codes"
+msgstr "Hibakódok olvasása"
+
+msgid "Clear fault codes…"
+msgstr "Hibakódok törlése…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "A törlés módosítja a modult: expert mód kell hozzá."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Kikapcsolva: a CLIP mód ebben a verzióban csak olvas."
+
+msgid "All known fault codes"
+msgstr "Minden ismert hibakód"
+
+msgid "Search fault…"
+msgstr "Hiba keresése…"
+
+msgid "Select a fault"
+msgstr "Válassz egy hibát"
+
+msgid "Values that belong to it"
+msgstr "Hozzá tartozó értékek"
+
+msgid "The data has no values for this fault."
+msgstr "Az adatokban ehhez a hibához nincs érték."
+
+msgid "Keep reading"
+msgstr "Folyamatos olvasás"
+
+msgid "Search in all values…"
+msgstr "Keresés az összes értékben…"
+
+msgid "Search command…"
+msgstr "Parancs keresése…"
+
+msgid "Select a command. Nothing is sent before you confirm it."
+msgstr "Válassz egy parancsot. Semmi nem megy ki, amíg meg nem erősíted."
+
+msgid "Select a command to see what it would send."
+msgstr "Válassz egy parancsot, hogy lásd, mit küldene."
+
+msgid "Now in the module"
+msgstr "Most a modulban"
+
+msgid "New value"
+msgstr "Új érték"
+
+msgid "The present settings could not be read yet."
+msgstr "A jelenlegi beállításokat még nem sikerült kiolvasni."
+
+msgid "New VIN, 17 characters"
+msgstr "Új alvázszám (VIN), 17 karakter"
+
+msgid "The same VIN again"
+msgstr "Ugyanaz a VIN még egyszer"
+
+msgid "hex bytes"
+msgstr "hexa bájtok"
+
+msgid "number"
+msgstr "szám"
+
+msgid "text"
+msgstr "szöveg"
+
+msgid "What would be sent"
+msgstr "Ez menne ki"
+
+msgid "Commands change the module or move parts of the car: they need expert mode."
+msgstr "A parancsok módosítják a modult vagy mozgatják az autó részeit: expert mód kell hozzájuk."
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Parancs csak olyan vezérlőegységnek megy ki, amelyik ennek azonosította magát."
+
+msgid "Start…"
+msgstr "Indítás…"
+
+msgid "Send…"
+msgstr "Küldés…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Béta. A CLIP mód ebben a verzióban csak olvas: látod, mit lehetne módosítani és mi menne ki, de az autóba semmit nem ír."
+
+msgid "Choose a control unit on the left"
+msgstr "Válassz egy vezérlőegységet a bal oldalon"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Keresd meg az autó vezérlőegységeit, vagy nézz meg egyet a jármű listájából. Olvasó módban itt semmit nem lehet módosítani."
+
+msgid "Beta: writing a VIN and sending other commands is still being tested on real cars. Everything you send is at your own risk."
+msgstr "Béta: a VIN írását és a többi parancs küldését még teszteljük valódi autókon. Mindent a saját felelősségedre küldesz el."
+
+msgid "Identification"
+msgstr "Azonosítás"
+
+msgid "Values"
+msgstr "Értékek"
+
+msgid "Commands"
+msgstr "Parancsok"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Az autóban lévő modul más változat, mint ez. Az értékek hibásak lehetnek, a parancsok ki vannak kapcsolva."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Ez a vezérlőegység nem válaszol. A parancsok ki vannak kapcsolva."
+
+msgid "Close procedure"
+msgstr "Eljárás bezárása"
+
+msgid "Start this procedure?"
+msgstr "Elindítod ezt az eljárást?"
+
+msgid "Send this to the car?"
+msgstr "Elküldöd ezt az autónak?"
+
+msgid "I understand the risk and I want to start it"
+msgstr "Értem a kockázatot, és el szeretném indítani"
+
+msgid "Start"
+msgstr "Indítás"
+
+msgid "present"
+msgstr "jelen van"
+
+msgid "stored"
+msgstr "tárolt"
+
+msgid "unknown code"
+msgstr "ismeretlen kód"
+
+msgid "not active"
+msgstr "nem aktív"
+
+msgid "Reading…"
+msgstr "Olvasás…"
+
+msgid "Not active ones too"
+msgstr "A nem aktívak is"
+
+msgid "Clear the fault codes?"
+msgstr "Törlöd a hibakódokat?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "A modul összes hibakódja és a velük tárolt adatok véglegesen törlődnek. Előbb javítsd ki az okot: a még meglévő hiba visszajön. A most látható kódok a naplóban megmaradnak."
+
+msgid "Request: {}"
+msgstr "Kérés: {}"
+
+msgid "Clear fault codes"
+msgstr "Hibakódok törlése"
+
+msgid "identity or anti-theft"
+msgstr "azonosító vagy lopásgátló"
+
+msgid "First question: write these values?"
+msgstr "Első kérdés: beírjuk ezeket az értékeket?"
+
+msgid "Last question: are you really sure?"
+msgstr "Utolsó kérdés: biztosan ezt akarod?"
+
+msgid "Restore a backup into the module"
+msgstr "Mentés visszaállítása a modulba"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Ez veszélyes művelet: a mentés értékei bekerülnek a modulba. Rossz mentéssel, gyenge akkumulátorral vagy megszakadt kapcsolattal a modul és az autó is működésképtelenné válhat. Előbb pontosan látni fogod, mi változna; semmit nem írunk, amíg kétszer meg nem erősíted."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Ne vedd le a gyújtást, és ne húzd ki az adaptert."
+
+msgid "Select all"
+msgstr "Mindet kijelöli"
+
+msgid "Select none"
+msgstr "Egyiket sem"
+
+msgid "{} selected"
+msgstr "{} kijelölve"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} érték kerül a modulba, pontosan a lista szerint. A mostani értékeket előbb új mentésbe tesszük, így vissza lehet őket írni."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Ez megváltoztatja az autót. Ha félremegy, a modul működésképtelenné válhat, és az autó lehet, hogy nem indul. Add rá a gyújtást, állítsd le a motort, és gyenge akkumulátornál csatlakoztass töltőt."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Értem a kockázatot, és be akarom írni ezeket az értékeket"
+
+msgid "Writing needs expert mode."
+msgstr "Az íráshoz expert mód kell."
+
+msgid "Show what would change"
+msgstr "Mutasd, mi változna"
+
+msgid "Expert mode…"
+msgstr "Expert mód…"
+
+msgid "Go on…"
+msgstr "Tovább…"
+
+msgid "Yes, go on"
+msgstr "Igen, tovább"
+
+msgid "Write into the module"
+msgstr "Beírás a modulba"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "A CLIP mód ebben a verzióban csak olvas."
+
+msgid "no answer"
+msgstr "nincs válasz"
+
+msgid "guided procedure, not available yet"
+msgstr "vezetett eljárás, még nem elérhető"
+
+msgid "the data has no request for it"
+msgstr "az adatokban nincs hozzá kérés"
+
+msgid "Choose or type the new value."
+msgstr "Válaszd ki vagy írd be az új értéket."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Az érték {} bájt, a modul {} bájtot vár."
+
+msgid "The value does not fit."
+msgstr "Az érték nem fér el."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "A mostani értéket nem sikerült kiolvasni, ezért a többi része elveszne."
+
+msgid "needs a security code or another parameter"
+msgstr "biztonsági kód vagy más paraméter kell hozzá"
+
+msgid "Not a valid value: {}"
+msgstr "Érvénytelen érték: {}"
+
+msgid "Actuator tests"
+msgstr "Beavatkozók tesztje"
+
+msgid "Configuration"
+msgstr "Konfiguráció"
+
+msgid "Vehicle parameters"
+msgstr "Járműparaméterek"
+
+msgid "Resets"
+msgstr "Visszaállítások, törlések"
+
+msgid "Guided procedures"
+msgstr "Vezetett eljárások"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "A CLIP mappa nem olvasható: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "CLIP mappa beolvasva: {} vezérlőegység, {} jármű, nyelv: {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "A jármű {} vezérlőegysége a régi egyvezetékes vonalat használja, ezt a DDT-Next nem éri el."
+
+msgid "Unknown control unit"
+msgstr "Ismeretlen vezérlőegység"
+
+msgid "Not connected"
+msgstr "Nincs kapcsolat"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: {} cím keresése"
+
+msgid "The connection to the adapter was lost."
+msgstr "Megszakadt a kapcsolat az adapterrel."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Keresés {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "{} vezérlőegység, {} ismeretlen, {} hiba"
+
+msgid "stopped"
+msgstr "leállítva"
+
+msgid "Cannot open {}: {}"
+msgstr "Nem nyitható meg: {}: {}"
+
+msgid "Main values"
+msgstr "Fő értékek"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: megnyitva: {}"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Ehhez az ECU-hoz nem ismertek CAN azonosítók"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: automatikus teszt: {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Automatikus teszt és mentés: {} / {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Automatikus teszt: hibakódok olvasása…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Az automatikus teszt nem sikerült, nem készült mentés: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Az automatikus teszt leállt, nem készült mentés."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Automatikus teszt: {} / {} érték kiolvasva"
+
+msgid "{} outside of its limits"
+msgstr "{} érték a határain kívül"
+
+msgid "backup saved"
+msgstr "mentés kész"
+
+msgid "Backup saved to {}"
+msgstr "Mentés helye: {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "a mentést nem sikerült kiírni: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: olvasás: {}"
+
+msgid "The module reports no fault."
+msgstr "A modul nem jelez hibát."
+
+msgid "{} present and {} stored faults"
+msgstr "{} jelen lévő és {} tárolt hiba"
+
+msgid "{} codes that are not in the data"
+msgstr "{} olyan kód, ami nincs az adatokban"
+
+msgid "The fault codes could not be read: {}"
+msgstr "A hibakódokat nem sikerült kiolvasni: {}"
+
+msgid "This code is not in the data"
+msgstr "Ez a kód nincs az adatokban"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Ez az eljárás parancsokat küld, ezért ebben a verzióban nem indítható el."
+
+msgid "This procedure goes step by step in its own window. Before every command it shows what would be sent, and you decide."
+msgstr "Ez az eljárás lépésről lépésre halad, saját ablakban. Minden parancs előtt megmutatja, mi menne ki, és te döntesz."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Ez az eljárás csak olvas a modulból. Saját ablakban nyílik meg."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Írd be ugyanazt a VIN-t a második mezőbe is."
+
+msgid "Nothing is changed yet."
+msgstr "Még nem változtattál semmit."
+
+msgid "CLIP mode is in beta: commands were not tried on every car. You send this at your own risk."
+msgstr "A CLIP mód béta állapotú: a parancsok nincsenek minden autón kipróbálva. A saját felelősségedre küldöd el."
+
+msgid "This moves or switches a part of the car. Keep hands, clothes and tools away, and stop the engine unless the text below says otherwise."
+msgstr "Ez az autó egy részét mozgatja vagy kapcsolja. Tartsd távol a kezed, a ruhád és a szerszámokat, és állítsd le a motort, hacsak az alábbi szöveg mást nem mond."
+
+msgid "This guided procedure can change the configuration of the module or move parts of the car. Read every step. If you close it half way, what was already sent stays in the module."
+msgstr "Ez a vezetett eljárás módosíthatja a modul konfigurációját, vagy megmozdíthatja az autó részeit. Olvass el minden lépést. Ha félúton bezárod, amit már elküldött, az a modulban marad."
+
+msgid "This changes the configuration of the control unit. With a wrong value the car may not work or not start. The present value is in the log."
+msgstr "Ez a vezérlőegység konfigurációját módosítja. Rossz értékkel az autó hibásan működhet vagy nem indul. A mostani érték a naplóban van."
+
+msgid "This deletes or resets data in the control unit. It cannot be taken back."
+msgstr "Ez adatokat töröl vagy állít vissza a vezérlőegységben. Nem vonható vissza."
+
+msgid "One of these requests can erase the control unit or make it unusable."
+msgstr "Az egyik kérés törölheti a vezérlőegységet vagy használhatatlanná teheti."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Alacsony akkumulátorfeszültség: {} V. Csatlakoztass töltőt, mielőtt folytatod."
+
+msgid "The VIN in the module now: {}"
+msgstr "A modulban most lévő VIN: {}"
+
+msgid "The check sum stored with the present VIN is not the one DDT-Next would write. The module may count it in another way: better not write it."
+msgstr "A mostani VIN mellett tárolt ellenőrző összeg nem az, amit a DDT-Next írna. Lehet, hogy a modul máshogy számolja: inkább ne írd át."
+
+msgid "The present VIN could not be read, so it cannot be written back later."
+msgstr "A mostani VIN-t nem sikerült kiolvasni, ezért később nem lehet visszaírni."
+
+msgid "Write only the VIN of the car this module is fitted in. Some modules accept a VIN only once."
+msgstr "Csak annak az autónak a VIN-jét írd be, amelyikben a modul van. Néhány modul csak egyszer fogad el VIN-t."
+
+msgid "The module restarts at the end. It can take a minute or two; leave the ignition on."
+msgstr "A modul a végén újraindul. Ez egy-két percig tarthat, addig hagyd rajta a gyújtást."
+
+msgid "CLIP command: {}"
+msgstr "CLIP parancs: {}"
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "A vezérlőegység nem ennek azonosította magát. Semmi nem ment ki."
+
+msgid "The present value changed since the preview. Nothing was sent, look at it again."
+msgstr "A mostani érték megváltozott az előnézet óta. Semmi nem ment ki, nézd meg újra."
+
+msgid "The new settings are in the module."
+msgstr "Az új beállítások a modulban vannak."
+
+msgid "The module accepted it, but does not give back all of the new settings. Some modules use them only after the ignition was switched off and on."
+msgstr "A modul elfogadta, de nem minden új beállítást ad vissza. Egyes modulok csak gyújtás le- és felkapcsolás után használják őket."
+
+msgid "The module accepted it, but still gives the old value: {}. Some modules use a new value only after the ignition was switched off and on."
+msgstr "A modul elfogadta, de még a régi értéket adja: {}. Néhány modul csak gyújtáslevétel és -ráadás után használja az új értéket."
+
+msgid "The new VIN is in the module: {}"
+msgstr "Az új VIN a modulban van: {}"
+
+msgid "The module accepted it, but reading it back gives another VIN: {}"
+msgstr "A modul elfogadta, de visszaolvasva más VIN van benne: {}"
+
+msgid "The control unit carried it out."
+msgstr "A vezérlőegység végrehajtotta."
+
+msgid "The control unit refused it: {}"
+msgstr "A vezérlőegység elutasította: {}"
+
+msgid "Unexpected answer: {}"
+msgstr "Váratlan válasz: {}"
+
+msgid "Stopped. What it had started was switched off where the data has a request for it."
+msgstr "Leállítva. Amit elindított, azt kikapcsoltuk ott, ahol az adatokban van rá kérés."
+
+msgid "⚠  The module did not accept the request that switches it off ({}). Something can still be running: switch the ignition off."
+msgstr "⚠  A modul nem fogadta el a kikapcsoló kérést ({}). Valami még működhet: vedd le a gyújtást."
+
+msgid "The control unit is still working after a long time."
+msgstr "A vezérlőegység hosszú idő után is dolgozik."
+
+msgid "No answer, so it is not known whether it was carried out: {}"
+msgstr "Nincs válasz, ezért nem tudni, végrehajtotta-e: {}"
+
+msgid "The procedure wants to send this to the car"
+msgstr "Az eljárás ezt küldené az autónak"
+
+msgid "Stop the procedure"
+msgstr "Eljárás leállítása"
+
+msgid "Sending: {}"
+msgstr "Küldés: {}"
+
+msgid "« Back"
+msgstr "« Vissza"
+
+msgid "Next »"
+msgstr "Tovább »"
+
+msgid "Confirm"
+msgstr "Megerősítés"
+
+msgid "Finish"
+msgstr "Befejezés"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "Abort"
+msgstr "Megszakítás"
+
+msgid "Try again"
+msgstr "Újra"
+
+msgid "Ignore"
+msgstr "Kihagyás"
+
+msgid "Guided procedure: {}"
+msgstr "Vezetett eljárás: {}"
+
+msgid "The procedure ended."
+msgstr "Az eljárás véget ért."
+
+msgid "The procedure was closed."
+msgstr "Az eljárás bezárva."
+
+msgid "The procedure cannot go on: {}"
+msgstr "Az eljárás nem folytatható: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Adatbázis betöltve: {} ECU fájl innen: {}"
 
@@ -461,9 +998,6 @@ msgstr "Egyéb"
 
 msgid "All categories"
 msgstr "Összes kategória"
-
-msgid "Cannot open {}: {}"
-msgstr "Nem nyitható meg: {}: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "Megnyitva: {}: {} képernyő, {} kérés, {} adat"
@@ -537,6 +1071,36 @@ msgstr "„{}” gomb: {} kérés"
 msgid "  wait {} ms"
 msgstr "  várakozás {} ms"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Megszakítva, semmi nem lett elküldve."
+
+msgid "Another task is still running."
+msgstr "Még fut egy másik feladat."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: nem sikerült visszaolvasni, ezért nem tudni, mi van most a modulban"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: visszaolvasva, pontosan az van a modulban, ami kiment"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: nem az van a modulban, ami kiment. Kiment: {}  Most: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Semmi nem ment ki: a(z) {} ezt is felülírná: {}, de a modul nem árulja el a mostani értékét. A Kérések lapon kitöltheted, és onnan elküldheted."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Semmi nem ment ki: a(z) {} olyan biteket is felülírna, amiknek az adatbázisban nincs neve, és nem biztos, mi van ott a modulban."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Semmi nem ment ki: az adatbázis a(z) {} értékeit olvasáskor és íráskor máshogy írja le, ezért nem biztos, mi íródna felül."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: a kérés nem állítható össze: {}"
+
+msgid "Nothing was sent."
+msgstr "Semmi nem ment ki."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "gyártói reset, törölheti a konfigurációt"
 
@@ -552,17 +1116,14 @@ msgstr "a vezérlő memóriáját vagy szoftverét írja"
 msgid "erases the memory of the module"
 msgstr "törli a vezérlő memóriáját"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Megszakítva, semmi nem lett elküldve."
-
 msgid "Manual request {}"
 msgstr "Kézi kérés: {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} nem ment ki: egy képernyő magától nem ír értéket"
+
 msgid "  request {} not found"
 msgstr "  a(z) {} kérés nem található"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: a kérés nem állítható össze: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] blokkolva: a(z) {} szolgáltatás az ECU-ra ír (csak olvasás mód)"
@@ -582,11 +1143,14 @@ msgstr "  ⛔ {} [{}] nincs elküldve: kárt tehet a vezérlőben, ezért külö
 msgid "simulated"
 msgstr "szimulált"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Csak olvasás mód: az írási kérések blokkolva."
+
+msgid "Open an ECU first."
+msgstr "Előbb nyiss meg egy ECU-t."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "A(z) {} ECU-kat az adapter-meghajtó még nem támogatja (ebben a verzióban csak CAN)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Ehhez az ECU-hoz nem ismertek CAN azonosítók"
 
 msgid "Demo (no car)"
 msgstr "Demó (autó nélkül)"
@@ -629,9 +1193,6 @@ msgstr "nincs adapter, dugd be"
 
 msgid "Backup: {}"
 msgstr "Mentés: {}"
-
-msgid "Not connected"
-msgstr "Nincs kapcsolat"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Demó mód – nincs adapter csatlakoztatva"
@@ -782,9 +1343,6 @@ msgstr "Sikertelen csatlakozás: {}"
 
 msgid "Connection check: {}"
 msgstr "Kapcsolat ellenőrzése: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Alacsony akkumulátorfeszültség: {} V. Csatlakoztass töltőt, mielőtt folytatod."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Keresés {}/{}: {} {}"
@@ -939,14 +1497,8 @@ msgstr "Leírás"
 msgid "Used by"
 msgstr "Használja"
 
-msgid "Values"
-msgstr "Értékek"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next elindult"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Csak olvasás mód: az írási kérések blokkolva."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Expert mód bekapcsolva: az írási kérések engedélyezettek."
@@ -965,4 +1517,118 @@ msgstr "Az ablak a Dockba került. Kilépés: File > Exit."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Még nincs ecu.zip. Másold ide: {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "A hibakódok még nincsenek kiolvasva."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "Az ecu.zip-ben nincs kérés ennek a modulnak a hibakódjaihoz."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Olyan kód, aminek az ecu.zip-ben nincs neve"
+
+msgid "Reading fault codes"
+msgstr "Hibakódok olvasása"
+
+msgid "Clearing fault codes"
+msgstr "Hibakódok törlése"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Hibakódok törölve, újraolvasás"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "A hibakódok nem törlődtek: {}"
+
+msgid "{} values"
+msgstr "{} érték"
+
+msgid "There is no backup of this module yet."
+msgstr "Ehhez a modulhoz még nincs mentés."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} mentés illik ehhez a modulhoz, {} más modulé vagy a demó módé, azokat nem ajánljuk fel."
+
+msgid "Reading the backup…"
+msgstr "A mentés beolvasása…"
+
+msgid "Cannot read the backup: {}"
+msgstr "A mentés nem olvasható: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Ez a mentés nem a megnyitott modulé."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Visszaállítás, előnézet: {} ({} érték írható vissza)"
+
+msgid "Stopped. Nothing was written."
+msgstr "Leállítva. Semmi nem lett beírva."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "A mentés másik járműé: {} a mentésben, {} a modulban."
+
+msgid "Not offered:"
+msgstr "Nem felajánlott:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "A modulban már a mentés értékei vannak ({} összehasonlítva). Nincs mit beírni."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} érték eltér a mentéstől, {} azonos. Válaszd ki, mit írjunk vissza. Minden sor a mostani és a mentett értéket mutatja."
+
+msgid "Saving the present values first…"
+msgstr "Előbb a mostani értékek mentése…"
+
+msgid "Restore: writing {} values"
+msgstr "Visszaállítás: {} érték írása"
+
+msgid "Nothing was written."
+msgstr "Semmi nem lett beírva."
+
+msgid "the module refused it: {}"
+msgstr "a modul elutasította: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "nincs válasz, ezért nem tudni, beíródott-e: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "a modul elfogadta, de nem ez az érték van benne"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "az érték megváltozott az előnézet óta, nem írtuk be"
+
+msgid "{} of {} values written and checked."
+msgstr "{} / {} érték beírva és ellenőrizve."
+
+msgid "The restore stopped there."
+msgstr "A visszaállítás itt megállt."
+
+msgid "It was stopped."
+msgstr "Leállítottad."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Néhány modul csak gyújtáslevétel és -ráadás után használja az új értékeket."
+
+msgid "The values from before are saved in {}"
+msgstr "A korábbi értékek mentése: {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "A mostani értékeket nem sikerült elmenteni, ezért a visszaállítás nem indult el: {}."
+
+msgid "not in the backup"
+msgstr "nincs a mentésben"
+
+msgid "cannot be written back safely"
+msgstr "nem írható vissza biztonságosan"
+
+msgid "the module does not give it now"
+msgstr "a modul most nem adja meg"
+
+msgid "the module gives another length now"
+msgstr "a modul most más hosszúságban adja"
+
+msgid "Reading the present value {} of {}"
+msgstr "Mostani értékek olvasása: {} / {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Írás és ellenőrzés: {} / {}"
 

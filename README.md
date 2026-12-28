@@ -29,6 +29,10 @@ demo mode, with more to come.
 Tested on macOS (Apple Silicon) on a real vehicle: ECU scan, reading parameters and screens,
 writing parameters in expert mode, and read-only module backups all worked as with DDT4All.
 Bluetooth LE adapters (Vlinker MC+) were tested on macOS as well.
+**CLIP mode, clearing fault codes and restoring a backup are new and in beta**: so far they were
+only tried in demo mode and with a simulated adapter. **CLIP mode is read-only for now**: it shows
+what could be changed, but writes nothing to the car. Tests on real cars, including writing a VIN
+and sending other commands, are under way, and the results will be published here.
 Windows and Linux builds are produced for every release but have had less testing so far.
 
 <p align="center">
@@ -50,6 +54,9 @@ Windows and Linux builds are produced for every release but have had less testin
   module (manufacturer resets, programming, memory writes) need their own confirmation even then.
 - **Backup before the first write**: when a module has no backup yet, the app offers to make one
   before it sends a change.
+- **Only what you change is written**: one request often carries many settings. DDT-Next reads the
+  present values right before the write, changes only yours and leaves the rest as it is. If a
+  present value is not known, nothing is sent. After the write it is read back and compared.
 - **Changed values in red**: the value that will be written is highlighted against the value read.
 - **Fields without an answer in orange**: you see at once which values the ECU did not return.
 - **ECU scan** (CAN): exact matches in green, approximate matches in yellow, hand-added ECUs in
@@ -57,6 +64,14 @@ Windows and Linux builds are produced for every release but have had less testin
 - **Read-only module backup**: every readable parameter is read and saved (`backup.json`,
   `values.csv`, `report.txt`) together with a vector (SVG) and a full-resolution PNG picture of
   every screen. Only pure read services are used.
+- **Fault codes**: read them with their names from the ECU database, and clear them in expert mode
+  after a confirmation. *Beta.*
+- **Restore a backup**: choose a backup of the open module, see exactly which values would change,
+  choose the ones to write back. Needs expert mode and two confirmations, saves the present values
+  first, checks every value after writing it and stops at the first problem. *Beta.*
+- **CLIP mode**: a second, workshop-style way to look at the car: faults with help, identification,
+  values, and an automatic test with a backup. Read-only in this version. See
+  [CLIP mode](#7-clip-mode-beta). *Beta.*
 - **Backup browser**: open a saved backup without a car; its module opens and the screens show the
   saved values.
 - **Requests tab**: every request of the ECU, with editable input values.
@@ -83,7 +98,7 @@ Windows and Linux builds are produced for every release but have had less testin
 - Closing the window only minimizes it; quitting while a vehicle is connected asks first and
   closes the adapter cleanly.
 
-Planned: KWP2000 / ISO 9141 ECUs, a DTC dialog, backup restore, plugins and more.
+Planned: writing in CLIP mode once it is tested on real cars, KWP2000 / ISO 9141 ECUs, plugins and more.
 
 ## How it works
 
@@ -144,6 +159,38 @@ everything sent to and received from each ECU.
 
 <p align="center"><img src="docs/media/settings-dark.png" width="60%" alt="Settings"></p>
 
+### 7. CLIP mode (beta)
+
+The **DDT / CLIP** switch in the top bar changes between the two ways of working:
+
+| | DDT | CLIP |
+|---|---|---|
+| Data | `ecu.zip` | your own `CLIP` folder |
+| Shows | the engineers' screens with every parameter | the workshop's view: faults, values, tests, configuration |
+| Writes to the car | in expert mode | **no, read-only in this version** |
+
+1. Copy the data first: [What to copy where](#what-to-copy-where).
+2. Choose the vehicle and press **Search control units**. Only reads are sent.
+3. Open a control unit. An **automatic test** runs every time: fault codes, identification and every
+   value that can be read. The result is saved as a **backup** in the `backups` folder. It only
+   reads, and it can be stopped.
+4. **Fault codes** shows the faults with their help texts and the values that belong to them.
+   **Identification** and **Values** show what the control unit tells about itself; values can be
+   read continuously.
+5. **Commands** shows what the control unit could be told to do: tests of lamps, relays and motors,
+   configuration, resets, writing the VIN, system settings. You can fill in a new value and see the
+   exact bytes that would be sent. **Nothing is sent.**
+
+> **Read-only for now.** In this version CLIP mode writes nothing to the car: no fault clearing, no
+> commands, no settings, no VIN. Expert mode cannot be switched on there, and such requests are also
+> refused where they would leave the app. Writing is being tested on real cars and will be switched
+> on in a later version; test results will follow. As with everything in DDT-Next, you use it at
+> your own risk.
+
+Not there yet: writing, guided procedures without a description of their steps in the folder
+(learning keys, injector codes and more), restoring a backup made in CLIP mode, and control units on
+the old one-wire line.
+
 ## Install
 
 Download the installer for your system from the
@@ -155,8 +202,39 @@ Download the installer for your system from the
 | Windows | `-setup.exe` |
 | Linux | `.AppImage` or `.deb` |
 
-The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Next`, or the
-folder chosen in **File → Settings…**: the app looks nowhere else.
+### What to copy where
+
+DDT-Next contains no vehicle data. You bring your own, and it all goes into **one folder**:
+`Documents/DDT-Next`, or the one chosen in **File → Settings…**. The app looks nowhere else. The
+start page shows the folder and opens it with one click.
+
+```text
+Documents/DDT-Next/
+├── ecu.zip                     for DDT mode: copy it as it is, do not unpack it
+├── CLIP/                       for CLIP mode: the folder, unpacked
+│   ├── Ecu…/                   the folder whose name starts with "Ecu"
+│   │   ├── Uces.Xml            list of the control units
+│   │   ├── StaticData.Xml
+│   │   ├── Sessions/           FG….xml and SG….xml, two files for each control unit
+│   │   └── Scenarios/          needed to show the VIN command
+│   ├── Vehicles/               TCOM_….Xml, one for each vehicle
+│   └── Location/               DiagOnCAN_XX.bqm, the texts of each language
+├── backups/                    made by the app
+└── logs/                       made by the app
+```
+
+1. Start DDT-Next once, so that the folder is there, and open it from the start page.
+2. **DDT mode:** copy `ecu.zip` into it. This is the database DDT4All users know. It is found by
+   itself. An unpacked folder of many `.xml` files is not read and not needed: `ecu.zip` has the
+   same kind of data in one file.
+3. **CLIP mode:** make a folder named `CLIP` and copy your own three folders shown above into it.
+   Keep the names of the files and folders. Nothing else is needed.
+4. Switch to CLIP mode, or press **Look again** there.
+
+You need only the data of the mode you want to use. Which cars is it for? If there is a diamond on
+the grille, or a sister make from the same family, you are in the right place. We do not provide
+this data and cannot help you find it: use only what you may use.
+
 Vehicles are listed by the project codes found in the database, with their names: "Model / CODE".
 The search finds both. To use other names, put your own list next to `ecu.zip` as
 `vehicles.json` (`{"vehicles": [{"code": "X1", "name": "Brand Model"}]}`): its names come first. A
@@ -202,6 +280,7 @@ release. Tags with a suffix (for example `v0.4.0-beta.1`) are marked as pre-rele
 | `crates/ddt-core` | ECU database, ECU file model, data codec, safety policy. No hardware I/O. |
 | `crates/ddt-j2534` | J2534 interfaces: driver list, driver calls, the helper process that runs a driver. |
 | `crates/ddt-transport` | Adapters (ELM327 family, Bluetooth LE, J2534), ISO-TP, ECU scan. Every request passes the safety policy before it reaches the adapter. |
+| `crates/ddt-clip` | Reader for the data of CLIP mode: vehicles, control units, faults, values, commands. |
 | `crates/ddt-app` | The desktop application (Slint UI) and installer configuration. |
 | `tools/i18n` | Translation tables; `build_po.py` regenerates the language files. |
 | `tools/make_sample_db.py` | Builds the small made-up sample database used for the screenshots. |
@@ -210,8 +289,9 @@ release. Tags with a suffix (for example `v0.4.0-beta.1`) are marked as pre-rele
 
 DDT-Next talks to the control units of a vehicle. Wrong use, faulty adapters or software bugs can
 damage a vehicle or make it unsafe. You use this software entirely at your own risk; it comes
-without any warranty. Keep the battery charged, do not use it while driving, and back up a module
-before you change anything.
+without any warranty. This is true above all for expert mode, clearing fault codes and restoring
+backups. CLIP mode is in beta and read-only: its values can be wrong or missing. Keep the battery
+charged, do not use it while driving, and back up a module before you change anything.
 
 DDT-Next is not affiliated with, endorsed by or sponsored by any vehicle or adapter manufacturer.
 All product names and trademarks are the property of their owners and are used only to describe

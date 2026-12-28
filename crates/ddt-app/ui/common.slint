@@ -1,0 +1,139 @@
+import { ListView } from "std-widgets.slint";
+
+export struct KeyValue {
+    key: string,
+    value: string,
+}
+
+// ---------- theme ----------
+
+export global Theme {
+    in-out property <bool> dark: false;
+    // text size factor (View > Text size); 1.0 = the old fixed sizes
+    in-out property <float> text-scale: 1.15;
+    out property <length> ts: 1px * text-scale;
+    out property <color> bg: dark ? #11151a : #f4f6f9;
+    out property <color> panel: dark ? #1a2027 : #ffffff;
+    out property <color> field: dark ? #222a33 : #ffffff;
+    out property <color> border: dark ? #2d3742 : #e2e6ec;
+    out property <color> text: dark ? #e6edf3 : #1f2933;
+    out property <color> muted: dark ? #8b98a5 : #66788a;
+    out property <color> accent: #2ec4a6;
+    out property <color> accent-dark: dark ? #2ec4a6 : #1f2933;
+    out property <color> accent-text: dark ? #11151a : #ffffff;
+    out property <color> nav: dark ? #0b0e12 : #161b22;
+    out property <color> nav-text: #c9d1d9;
+    out property <color> select: dark ? #12352f : #d9f5ee;
+    out property <color> hover: dark ? #222a33 : #fafbfc;
+    out property <color> subtle: dark ? #232b35 : #eef1f5;
+    out property <color> line: dark ? #232b35 : #f0f2f5;
+    out property <color> canvas-bg: dark ? #0f1318 : #e9edf2;
+    out property <color> value: dark ? #8cc4ff : #0b3d91;
+    out property <color> note-bg: dark ? #17283a : #eaf2fb;
+    out property <color> note-text: dark ? #bcd7f5 : #1a365d;
+    out property <color> ok: #2f855a;
+    out property <color> danger: #c53030;
+    out property <color> info: dark ? #63b3ed : #2b6cb0;
+    out property <color> exact: dark ? #48bb78 : #1f8a4c;
+    out property <color> approx: dark ? #ecc94b : #b7791f;
+}
+
+// ---------- small components ----------
+
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <color> tint: Theme.muted;
+    height: 20px;
+    width: t.preferred-width + 14px;
+    border-radius: 10px;
+    background: tint.with-alpha(0.14);
+    t := Text { text: root.text; color: tint; font-size: 11 * Theme.ts; font-weight: 600; }
+}
+
+export component TabButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked;
+    height: 34px;
+    width: t.preferred-width + 28px;
+    border-radius: 6px;
+    background: active ? Theme.accent-dark : (ta.has-hover ? Theme.subtle : transparent);
+    t := Text { text: root.text; color: active ? Theme.accent-text : Theme.text; font-size: 13 * Theme.ts; font-weight: active ? 700 : 500; }
+    ta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+export component Card inherits Rectangle {
+    background: Theme.panel;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.border;
+    clip: true;
+}
+
+// Dropdown used for list inputs on DDT screens (no minimum size, scales with zoom).
+export component MiniDropdown inherits Rectangle {
+    in property <[string]> options;
+    in-out property <string> value;
+    in property <length> font-px;
+    in property <color> fg;
+    in property <bool> changed;
+    in property <bool> missing;
+    callback selected(string);
+    border-radius: 3px;
+    border-width: changed || missing ? 2px : 1px;
+    border-color: changed ? #d00000 : (missing ? #e06c00 : #9aa5b1);
+    background: changed ? #ffe8e8 : (missing ? #ff9f1a : white);
+    clip: true;
+    HorizontalLayout {
+        padding-left: 4px; padding-right: 4px;
+        Text { text: root.value; font-size: root.font-px; color: root.fg; font-weight: root.changed ? 800 : 400; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+        Text { text: "▾"; font-size: root.font-px; color: #66788a; vertical-alignment: center; }
+    }
+    TouchArea { clicked => { popup.show(); } mouse-cursor: pointer; }
+    popup := PopupWindow {
+        x: 0; y: root.height;
+        width: max(root.width, 220px);
+        height: min(options.length * 26 * Theme.ts + 8px, 360px);
+        Rectangle {
+            background: Theme.panel; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+            drop-shadow-blur: 8px; drop-shadow-color: #0003;
+            ListView {
+                for opt in root.options: Rectangle {
+                    height: 26 * Theme.ts;
+                    background: ota.has-hover ? Theme.select : transparent;
+                    Text { x: 8px; text: opt; font-size: 12 * Theme.ts; vertical-alignment: center; color: Theme.text; }
+                    ota := TouchArea { clicked => { root.value = opt; root.selected(opt); popup.close(); } }
+                }
+            }
+        }
+    }
+}
+
+// Segmented choice used in the start dialog.
+export component Segment inherits Rectangle {
+    in property <string> text;
+    in property <bool> active;
+    callback clicked;
+    height: 30px;
+    border-radius: 6px;
+    background: active ? Theme.accent : (sta.has-hover ? Theme.subtle : transparent);
+    t := Text { text: root.text; color: active ? #1f2933 : Theme.text; font-weight: active ? 700 : 500; font-size: 12 * Theme.ts; }
+    sta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
+export component Dialog inherits Rectangle {
+    in property <length> card-width: 640px;
+    in property <length> card-height: 600px;
+    background: #000a;
+    TouchArea { }  // swallow clicks behind the card
+    card := Rectangle {
+        width: min(root.width - 40px, root.card-width);
+        height: min(root.height - 40px, root.card-height);
+        background: Theme.panel;
+        border-radius: 14px;
+        border-width: 1px; border-color: Theme.border;
+        drop-shadow-blur: 30px; drop-shadow-color: #0008;
+        clip: true;
+        @children
+    }
+}

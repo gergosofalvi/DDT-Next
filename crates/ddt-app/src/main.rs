@@ -8,12 +8,18 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod backup;
+mod clip;
+mod clip_backup;
+mod clip_demo;
+mod clip_procedure;
 mod config;
 mod conn;
 mod demo;
 mod i18n;
 mod journal;
+mod module;
 mod report;
+mod restore;
 mod shot;
 mod update;
 
@@ -24,6 +30,7 @@ use std::rc::Rc;
 
 use conn::{Cmd, Conn, Evt};
 use ddt_core::layout::{parse_color, Field, Layout, Screen};
+use ddt_core::stored;
 use ddt_core::vehicles::VehicleCatalog;
 use ddt_core::IdentMatch;
 use ddt_core::{
@@ -133,6 +140,54 @@ enum Waiting {
     Request(usize),
 }
 
+/// A parameter and its value as shown.
+type Input = (String, String);
+
+/// Present answers of the module, by the request that reads them.
+type Present = HashMap<Vec<u8>, Vec<u8>>;
+
+/// A request with its final bytes.
+struct Ready {
+    name: String,
+    /// values the user typed
+    typed: Vec<Input>,
+    /// None: the ECU file has no such request
+    stream: Option<String>,
+}
+
+/// Writes stored values, so the ones left alone must be kept.
+fn keeps(r: &EcuRequest) -> bool {
+    !r.sendbyte_dataitems.is_empty()
+        && ddt_transport::parse_hex(&r.sentbytes).is_some_and(|b| stored::read_for(&b).is_some())
+}
+
+/// Read a value. Some modules answer only in the extended session, which the
+/// buttons of their screens open first: `opened` tells that it was needed.
+fn read_present(
+    s: &mut ddt_transport::DiagSession,
+    q: &[u8],
+    opened: &mut bool,
+) -> Result<Vec<u8>, String> {
+    let first = s.request(q).map_err(|e| e.to_string());
+    if *opened || matches!(&first, Ok(r) if r.first() != Some(&0x7F)) {
+        return first;
+    }
+    match s.request(&[0x10, 0x03]) {
+        Ok(r) if r.first() == Some(&0x50) => *opened = true,
+        _ => return first,
+    }
+    s.request(q).map_err(|e| e.to_string())
+}
+
+/// How an ECU is reached on CAN.
+#[derive(Clone)]
+struct Target {
+    label: String,
+    tx: String,
+    rx: String,
+    speed: CanSpeed,
+}
+
 /// What a canvas item refers to.
 enum ItemRef {
     Label,
@@ -234,6 +289,14 @@ struct State {
     backup_settled: HashSet<String>,
     /// newest lines shown in the backup dialog
     backup_feed: std::collections::VecDeque<String>,
+    /// a job (fault codes, restore, CLIP) is running on the connection thread
+    job: bool,
+    /// fault codes of the open ECU, as last read
+    dtcs: Vec<ddt_core::dtc::Dtc>,
+    /// writing a backup back
+    restore: module::RestoreRun,
+    /// CLIP mode
+    clip: clip::ClipState,
 }
 
 struct App {
@@ -259,9 +322,9 @@ impl App {
 
     fn log(&self, level: i32, text: String) {
         let ecu = self.ecu_label();
-        self.journal
-            .borrow_mut()
-            .line(level, &ecu, text.trim_start());
+        for l in text.trim_start().lines() {
+            self.journal.borrow_mut().line(level, &ecu, l);
+        }
         self.log_changed();
     }
 
@@ -779,6 +842,7 @@ impl App {
                 .and_then(|(_, s)| s.first().cloned())
         });
         self.refresh_open_ecu();
+        self.reset_faults();
         self.refresh_ecu_list();
         if live {
             self.select_live_ecu();
@@ -1015,12 +1079,12 @@ impl App {
         // a backup is only shown: nothing is sent
         if !self.backup_view_open() {
             for r in presend {
-                self.simulate_request(&r, &[]);
+                self.simulate_request(&r);
             }
         }
         if live {
             for r in reads {
-                self.simulate_request(&r, &[]);
+                self.simulate_request(&r);
             }
         }
         self.render_screen();
@@ -1304,25 +1368,45 @@ impl App {
                 b.text.clone(),
             )
         };
-        if !confirmed {
-            // ask before the first step, so the sequence is sent whole or not at all
-            let requests: Vec<(String, Vec<(String, String)>)> = steps
-                .iter()
-                .map(|(r, _)| (r.clone(), self.screen_inputs(r)))
-                .collect();
-            if self.must_ask(Waiting::Button(index), &requests) {
-                return;
-            }
+        let names: Vec<String> = steps.iter().map(|(r, _)| r.clone()).collect();
+        self.with_present(&names, move |a, now| {
+            a.press_button(
+                &name,
+                steps,
+                messages,
+                now,
+                Waiting::Button(index),
+                confirmed,
+            )
+        });
+    }
+
+    /// Send the requests of a button; `now` has the module's present values.
+    fn press_button(
+        &self,
+        name: &str,
+        steps: Vec<(String, String)>,
+        messages: Vec<String>,
+        now: Present,
+        waiting: Waiting,
+        confirmed: bool,
+    ) {
+        // all of them are built before the first one is sent, so the
+        // sequence is sent whole or not at all
+        let names = steps.iter().map(|(r, _)| r.clone()).collect::<Vec<_>>();
+        let Some(ready) = self.prepare(&names, now, |r| self.screen_inputs(r)) else {
+            return;
+        };
+        if !confirmed && self.must_ask(waiting, &ready) {
+            return;
         }
         self.begin(trf("Button “{}”: {} request(s)", &[&name, &steps.len()]));
         for m in messages {
             self.log(0, format!("  ℹ {m}"));
         }
-        for (req, delay) in steps {
-            // inputs of this screen that belong to the request
-            let inputs = self.screen_inputs(&req);
-            for (k, v) in &inputs {
-                self.log(journal::INFO, format!("{req}: {k} = {v}"));
+        for (r, (_, delay)) in ready.iter().zip(steps) {
+            for (k, v) in &r.typed {
+                self.log(journal::INFO, format!("{}: {k} = {v}", r.name));
             }
             if delay.trim() != "0" && !delay.trim().is_empty() {
                 self.log(0, trf("  wait {} ms", &[&delay]));
@@ -1332,51 +1416,350 @@ impl App {
                     }
                 }
             }
-            self.run_request(&req, &inputs, false, confirmed);
+            self.run_request(r, false, confirmed);
         }
+        self.read_back(&ready);
         self.render_screen();
     }
 
-    /// Values typed on the current screen that belong to a request.
-    fn screen_inputs(&self, request: &str) -> Vec<(String, String)> {
+    /// Read what the writes among `requests` would replace, then go on. The
+    /// values shown on the screen can be old, and never have all of it.
+    fn with_present(&self, requests: &[String], next: impl FnOnce(&App, Present) + Send + 'static) {
+        let (reads, place) = {
+            let st = self.st.borrow();
+            let Some(o) = st.open.as_ref() else { return };
+            let mut reads: Vec<Vec<u8>> = Vec::new();
+            for r in requests.iter().filter_map(|r| o.file.request(r)) {
+                if r.sendbyte_dataitems.is_empty()
+                    || st.backup_view.is_some()
+                    || st.policy.check(&r.sentbytes) != SafetyVerdict::Allowed
+                {
+                    continue;
+                }
+                let q = ddt_transport::parse_hex(&r.sentbytes)
+                    .and_then(|b| stored::read_for(&b))
+                    .map(|(q, _)| q);
+                if let Some(q) = q.filter(|q| !reads.contains(q)) {
+                    reads.push(q);
+                }
+            }
+            (reads, (o.entry, o.screen))
+        };
+        if reads.is_empty() {
+            return next(self, Present::new());
+        }
+        if !self.live() {
+            let now = reads
+                .into_iter()
+                .filter_map(|q| Some((q.clone(), self.demo_exchange(&q).ok()?)))
+                .collect();
+            return next(self, now);
+        }
+        let started = self.job(
+            move |s, _| {
+                let s = s.ok_or_else(|| tr("Not connected"))?;
+                let mut now = Present::new();
+                let mut opened = false;
+                for q in reads {
+                    if let Ok(r) = read_present(s, &q, &mut opened) {
+                        now.insert(q, r);
+                    }
+                }
+                Ok(now)
+            },
+            move |a, now| {
+                // another ECU or screen was opened meanwhile
+                let same = a.st.borrow().open.as_ref().map(|o| (o.entry, o.screen)) == Some(place);
+                match now {
+                    Ok(now) if same => next(a, now),
+                    Ok(_) => a.log(journal::INFO, tr("Cancelled, nothing was sent.")),
+                    Err(e) => a.log(journal::ERROR, e),
+                }
+            },
+        );
+        if !started {
+            self.log(journal::ERROR, tr("Another task is still running."));
+        }
+    }
+
+    /// Read the written values again and compare them bit for bit.
+    fn read_back(&self, sent: &[Ready]) {
+        // the last write of a value counts
+        let mut want: Vec<(String, Vec<u8>, Vec<u8>)> = Vec::new();
+        {
+            let st = self.st.borrow();
+            let Some(o) = st.open.as_ref() else { return };
+            for r in sent {
+                let Some(stream) = self.stream_to_send(r) else {
+                    continue;
+                };
+                if !o.file.request(&r.name).is_some_and(keeps) {
+                    continue;
+                }
+                let Some(b) = ddt_transport::parse_hex(stream) else {
+                    continue;
+                };
+                let Some((q, _)) = stored::read_for(&b) else {
+                    continue;
+                };
+                want.retain(|(_, w, _)| w != &q);
+                want.push((r.name.clone(), q, b));
+            }
+        }
+        if want.is_empty() {
+            return;
+        }
+        if !self.live() {
+            for (name, q, b) in want {
+                let now = self.demo_exchange(&q);
+                self.compare_written(&name, &q, &b, now);
+            }
+            return;
+        }
+        let started = self.job(
+            move |s, _| {
+                let s = s.ok_or_else(|| tr("Not connected"))?;
+                let mut opened = false;
+                let read: Vec<_> = want
+                    .into_iter()
+                    .map(|(name, q, b)| {
+                        let now = read_present(s, &q, &mut opened);
+                        (name, q, b, now)
+                    })
+                    .collect();
+                if opened {
+                    // as the buttons of the screens do at their end
+                    let _ = s.request(&[0x10, 0x01]);
+                }
+                Ok(read)
+            },
+            move |a, r| match r {
+                Ok(l) => {
+                    for (name, q, b, now) in l {
+                        a.compare_written(&name, &q, &b, now);
+                    }
+                    a.render_screen();
+                }
+                Err(e) => a.log(journal::ERROR, e),
+            },
+        );
+        if !started {
+            self.log(journal::ERROR, tr("Another task is still running."));
+        }
+    }
+
+    fn compare_written(&self, name: &str, q: &[u8], sent: &[u8], now: Result<Vec<u8>, String>) {
+        let now = now
+            .ok()
+            .filter(|n| n.first() == Some(&(q[0] + 0x40)) && n.get(1..q.len()) == Some(&q[1..]));
+        let Some(now) = now else {
+            self.log(
+                journal::ERROR,
+                trf(
+                    "  {}: could not be read back, so it is not known what the module holds now",
+                    &[&name],
+                ),
+            );
+            return;
+        };
+        if now.get(q.len()..sent.len()) == Some(&sent[q.len()..]) {
+            self.log(
+                journal::OK,
+                trf(
+                    "  ✓ {}: read back, the module holds exactly what was sent",
+                    &[&name],
+                ),
+            );
+        } else {
+            let hex = ddt_transport::hex_spaced;
+            self.log(
+                journal::ERROR,
+                trf(
+                    "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}",
+                    &[&name, &hex(&sent[q.len()..]), &hex(&now[q.len()..])],
+                ),
+            );
+        }
+        // the screen shows what the module has now
+        let hex = ddt_transport::hex_spaced(&now);
+        let mut st = self.st.borrow_mut();
+        let Some(o) = st.open.as_mut() else { return };
+        let mut fresh = Vec::new();
+        for r in &o.file.requests {
+            if ddt_transport::parse_hex(&r.sentbytes).as_deref() == Some(q) {
+                if let Ok(v) = o.file.decode_reply(r, &hex) {
+                    fresh.push((r.name.clone(), v));
+                }
+            }
+        }
+        for (r, v) in fresh {
+            o.mark(&r, true);
+            o.values.insert(r, v);
+        }
+    }
+
+    /// The bytes of each request. `inputs` gives the values typed for a
+    /// request and those read earlier. None, with the reason in the log, when
+    /// a write would replace a value nobody knows.
+    fn prepare(
+        &self,
+        requests: &[String],
+        mut now: Present,
+        inputs: impl Fn(&str) -> (Vec<Input>, Vec<Input>),
+    ) -> Option<Vec<Ready>> {
+        let mut out = Vec::new();
+        for name in requests {
+            let (typed, known) = inputs(name);
+            let made = {
+                let st = self.st.borrow();
+                let o = st.open.as_ref()?;
+                match o.file.request(name) {
+                    None => Ok(None),
+                    Some(r) if keeps(r) => {
+                        if st.policy.check(&r.sentbytes) != SafetyVerdict::Allowed
+                            || st.backup_view.is_some()
+                        {
+                            // refused further on, with its own message
+                            Ok(Some(spaced_hex(&r.sentbytes)))
+                        } else {
+                            let read = ddt_transport::parse_hex(&r.sentbytes)
+                                .and_then(|b| stored::read_for(&b));
+                            let answer = read.as_ref().and_then(|(q, _)| now.get(q));
+                            let answer = answer.map(Vec::as_slice);
+                            stored::build(&o.file, r, &typed, &known, answer).map(|b| {
+                                // the next write of the button starts from here
+                                if let Some((q, head)) = read {
+                                    let a = now.entry(q.clone()).or_insert_with(|| {
+                                        let mut a = q;
+                                        a[0] += 0x40;
+                                        a
+                                    });
+                                    if a.len() < b.len() {
+                                        a.resize(b.len(), 0);
+                                    }
+                                    a[head..b.len()].copy_from_slice(&b[head..]);
+                                }
+                                Some(ddt_transport::hex_spaced(&b))
+                            })
+                        }
+                    }
+                    Some(r) => {
+                        let all: Vec<(&str, &str)> = typed
+                            .iter()
+                            .chain(&known)
+                            .map(|(k, v)| (k.as_str(), v.as_str()))
+                            .collect();
+                        o.file
+                            .build_request_stream(r, &all)
+                            .map(|s| Some(s.join(" ")))
+                            .map_err(Into::into)
+                    }
+                }
+            };
+            match made {
+                Ok(stream) => out.push(Ready {
+                    name: name.clone(),
+                    typed,
+                    stream,
+                }),
+                Err(stored::WriteError::Unknown(l)) => {
+                    self.log(
+                        journal::ERROR,
+                        trf(
+                            "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there.",
+                            &[&name, &l.join(", ")],
+                        ),
+                    );
+                    return None;
+                }
+                Err(stored::WriteError::Unnamed) => {
+                    self.log(
+                        journal::ERROR,
+                        trf(
+                            "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there.",
+                            &[&name],
+                        ),
+                    );
+                    return None;
+                }
+                Err(stored::WriteError::Layout) => {
+                    self.log(
+                        journal::ERROR,
+                        trf(
+                            "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten.",
+                            &[&name],
+                        ),
+                    );
+                    return None;
+                }
+                Err(stored::WriteError::Codec(e)) => {
+                    self.log(
+                        journal::ERROR,
+                        trf("  ✗ {}: cannot build request: {}", &[&name, &e]),
+                    );
+                    self.log(journal::ERROR, tr("Nothing was sent."));
+                    return None;
+                }
+            }
+        }
+        Some(out)
+    }
+
+    /// Values of the current screen that belong to a request: as typed, and
+    /// as read from the ECU.
+    fn screen_inputs(&self, request: &str) -> (Vec<Input>, Vec<Input>) {
         let st = self.st.borrow();
-        let Some(o) = st.open.as_ref() else {
-            return Vec::new();
+        st.open
+            .as_ref()
+            .map(|o| Self::inputs_on_screen(o, request))
+            .unwrap_or_default()
+    }
+
+    fn inputs_on_screen(o: &OpenEcu, request: &str) -> (Vec<Input>, Vec<Input>) {
+        let (mut typed, mut read): (Vec<Input>, Vec<Input>) = Default::default();
+        let (Some(si), Some(req)) = (o.screen, o.file.request(request)) else {
+            return (typed, read);
         };
-        let Some(si) = o.screen else {
-            return Vec::new();
-        };
-        o.layout.screens[si]
-            .inputs
-            .iter()
-            .filter(|i| i.request == request)
-            .filter_map(|i| o.inputs.get(&i.text).map(|v| (i.text.clone(), v.clone())))
-            .collect()
+        let screen = &o.layout.screens[si];
+        for i in screen.inputs.iter().filter(|i| i.request == request) {
+            let k = &i.text;
+            if !req.sendbyte_dataitems.contains_key(k)
+                || typed.iter().chain(&read).any(|(n, _)| n == k)
+            {
+                continue;
+            }
+            if let Some(v) = o.inputs.get(k) {
+                typed.push((k.clone(), v.clone()));
+                continue;
+            }
+            let shown = screen
+                .displays
+                .iter()
+                .filter(|d| &d.text == k && !o.failed.contains(&d.request))
+                .map(|d| Self::display_value(o, d))
+                .find(|v| v != "—");
+            read.extend(shown.map(|v| (k.clone(), v)));
+        }
+        (typed, read)
     }
 
     /// Bytes of a request that would be sent now; None when it is blocked.
-    fn stream_to_send(&self, name: &str, inputs: &[(String, String)]) -> Option<String> {
+    fn stream_to_send<'a>(&self, r: &'a Ready) -> Option<&'a str> {
         let st = self.st.borrow();
         if st.backup_view.is_some() {
             return None;
         }
-        let o = st.open.as_ref()?;
-        let req = o.file.request(name)?;
-        let pairs: Vec<(&str, &str)> = inputs
-            .iter()
-            .map(|(k, v)| (k.as_str(), v.as_str()))
-            .collect();
-        let stream = o.file.build_request_stream(req, &pairs).ok()?.join(" ");
-        (st.policy.check(&stream) == SafetyVerdict::Allowed).then_some(stream)
+        let stream = r.stream.as_deref()?;
+        (st.policy.check(stream) == SafetyVerdict::Allowed).then_some(stream)
     }
 
     /// Before anything is sent: offer a backup if a write goes to a module
     /// that has none, then ask about requests that can damage it. True when a
     /// dialog opened; the send goes on from there.
-    fn must_ask(&self, action: Waiting, requests: &[(String, Vec<(String, String)>)]) -> bool {
-        let streams: Vec<(&str, String)> = requests
+    fn must_ask(&self, action: Waiting, requests: &[Ready]) -> bool {
+        let streams: Vec<(&str, &str)> = requests
             .iter()
-            .filter_map(|(n, i)| Some((n.as_str(), self.stream_to_send(n, i)?)))
+            .filter_map(|r| Some((r.name.as_str(), self.stream_to_send(r)?)))
             .collect();
         let ui = self.ui();
         let writes = streams.iter().any(|(_, s)| !SafetyPolicy::is_read_hex(s));
@@ -1505,68 +1888,87 @@ impl App {
             .as_ref()
             .and_then(|o| o.file.requests.get(index).map(|r| r.name.clone()));
         let Some(n) = name else { return };
-        let (inputs, changes) = self.request_inputs(index);
-        if !confirmed {
-            let request = [(n.clone(), inputs.clone())];
-            if self.must_ask(Waiting::Request(index), &request) {
-                return;
-            }
-        }
-        self.begin(trf("Manual request {}", &[&n]));
-        for c in changes {
-            self.log(journal::INFO, format!("  ✎ {c}"));
-        }
-        self.run_request(&n, &inputs, true, confirmed);
-        self.refresh_request_detail();
-        self.render_screen();
-    }
-
-    /// Build a request, check it against the safety policy, then "send" it
-    /// to the simulated ECU (its default reply).
-    fn simulate_request(&self, name: &str, inputs: &[(String, String)]) {
-        self.run_request(name, inputs, false, false)
-    }
-
-    /// Like [`simulate_request`]; `manual` marks a request sent from the
-    /// Requests tab, `confirmed` one the user confirmed in the dialog for
-    /// risky requests. With an adapter the request goes to the ECU.
-    fn run_request(&self, name: &str, inputs: &[(String, String)], manual: bool, confirmed: bool) {
-        let outcome = {
-            let st = self.st.borrow();
-            let Some(o) = st.open.as_ref() else { return };
-            let Some(req) = o.file.request(name) else {
-                drop(st);
-                self.log(3, trf("  request {} not found", &[&name]));
+        self.with_present(std::slice::from_ref(&n.clone()), move |a, now| {
+            let (typed, known, changes) = a.request_inputs(index);
+            let inputs = |_: &str| (typed.clone(), known.clone());
+            let Some(ready) = a.prepare(std::slice::from_ref(&n), now, inputs) else {
                 return;
             };
-            let pairs: Vec<(&str, &str)> = inputs
-                .iter()
-                .map(|(k, v)| (k.as_str(), v.as_str()))
-                .collect();
-            let stream = o
-                .file
-                .build_request_stream(req, &pairs)
-                .map(|s| s.join(" "));
-            (
-                stream,
-                st.policy.check(&req.sentbytes),
-                req.replybytes.clone(),
-            )
+            if !confirmed && a.must_ask(Waiting::Request(index), &ready) {
+                return;
+            }
+            a.begin(trf("Manual request {}", &[&n]));
+            for c in changes {
+                a.log(journal::INFO, format!("  ✎ {c}"));
+            }
+            for r in &ready {
+                a.run_request(r, true, confirmed);
+            }
+            a.read_back(&ready);
+            a.refresh_request_detail();
+            a.render_screen();
+        });
+    }
+
+    /// Send a request the application chose itself, without values, such as
+    /// the reads of a screen.
+    fn simulate_request(&self, name: &str) {
+        let stream = {
+            let st = self.st.borrow();
+            let r = st.open.as_ref().and_then(|o| o.file.request(name));
+            r.map(|r| (r.formatted_sentbytes().join(" "), keeps(r)))
         };
-        match outcome {
-            (Err(e), _, _) => self.log(3, trf("  ✗ {}: cannot build request: {}", &[&name, &e])),
-            (Ok(stream), SafetyVerdict::Blocked { service }, _) => self.log(
+        if stream.as_ref().is_some_and(|(s, keeps)| {
+            *keeps && self.st.borrow().policy.check(s) == SafetyVerdict::Allowed
+        }) {
+            // it would write the defaults of the database
+            self.log(
+                journal::BLOCKED,
+                trf(
+                    "  ⛔ {} not sent: a screen does not write values by itself",
+                    &[&name],
+                ),
+            );
+            return;
+        }
+        let r = Ready {
+            name: name.to_string(),
+            typed: Vec::new(),
+            stream: stream.map(|(s, _)| s),
+        };
+        self.run_request(&r, false, false)
+    }
+
+    /// Check a request against the safety policy, then send it: to the ECU,
+    /// or to the simulated one (its default reply). `manual` marks a request
+    /// sent from the Requests tab, `confirmed` one the user confirmed in the
+    /// dialog for risky requests.
+    fn run_request(&self, r: &Ready, manual: bool, confirmed: bool) {
+        let (name, inputs) = (r.name.as_str(), r.typed.as_slice());
+        let Some(stream) = r.stream.clone() else {
+            self.log(3, trf("  request {} not found", &[&name]));
+            return;
+        };
+        let verdict = {
+            let st = self.st.borrow();
+            let Some(req) = st.open.as_ref().and_then(|o| o.file.request(name)) else {
+                return;
+            };
+            st.policy.check(&req.sentbytes)
+        };
+        match verdict {
+            SafetyVerdict::Blocked { service } => self.log(
                 2,
                 trf(
                     "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)",
                     &[&name, &stream, &format!("{service:02X}")],
                 ),
             ),
-            (Ok(stream), SafetyVerdict::Malformed, _) => self.log(
+            SafetyVerdict::Malformed => self.log(
                 3,
                 trf("  ✗ {} [{}] is not a valid request", &[&name, &stream]),
             ),
-            (Ok(stream), SafetyVerdict::Allowed, _) => {
+            SafetyVerdict::Allowed => {
                 // the policy saw the template; check the final bytes too
                 let verdict = self.st.borrow().policy.check(&stream);
                 if verdict != SafetyVerdict::Allowed {
@@ -1654,46 +2056,98 @@ impl App {
         }
     }
 
+    /// CLIP mode cannot write in this version, so it has no expert mode.
+    fn no_expert(&self) -> bool {
+        let no = self.st.borrow().clip.mode && !clip::CLIP_WRITES;
+        if no {
+            self.log(
+                journal::BLOCKED,
+                tr("CLIP mode is read-only in this version."),
+            );
+        }
+        no
+    }
+
+    /// Back to read-only mode. True when expert mode was on.
+    fn read_only_again(&self) -> bool {
+        self.ui().set_expert_mode(false);
+        let was = std::mem::replace(&mut self.st.borrow_mut().policy.mode, SafetyMode::ReadOnly)
+            == SafetyMode::Expert;
+        self.conn.send(Cmd::Mode(SafetyMode::ReadOnly));
+        if was {
+            if self.st.borrow().job {
+                self.conn.stop_job();
+            }
+            self.log(4, tr("Read-only mode: write requests are blocked."));
+            self.refresh_request_detail();
+        }
+        was
+    }
+
+    /// Run `work` on the connection thread, then `done` with its result here.
+    /// Only one job runs at a time; false when it did not start.
+    fn job<T: Send + 'static>(
+        &self,
+        work: impl FnOnce(Option<&mut ddt_transport::DiagSession>, &conn::JobEnv) -> Result<T, String>
+            + Send
+            + 'static,
+        done: impl FnOnce(&App, Result<T, String>) + Send + 'static,
+    ) -> bool {
+        if std::mem::replace(&mut self.st.borrow_mut().job, true) {
+            return false;
+        }
+        self.conn.job(move |s, env| {
+            let r = work(s, env);
+            post(move |a| {
+                a.st.borrow_mut().job = false;
+                done(a, r);
+            });
+        });
+        true
+    }
+
     // ---------- connection ----------
+
+    /// How the open ECU is reached, or why it cannot be.
+    fn live_target(&self) -> Result<Target, String> {
+        let st = self.st.borrow();
+        let o = st.open.as_ref().ok_or_else(|| tr("Open an ECU first."))?;
+        let e = &st.entries[o.entry];
+        let obd = o.file.obd.clone().unwrap_or_default();
+        let proto = obd.protocol.to_uppercase();
+        if !(proto.is_empty() || proto == "CAN") {
+            return Err(trf(
+                "{} ECUs are not supported by the adapter driver yet (CAN only in this version)",
+                &[&obd.protocol],
+            ));
+        }
+        let (tx, rx) = match (&obd.send_id, &obd.recv_id) {
+            (Some(t), Some(r)) if !t.is_empty() && !r.is_empty() => Some((t.clone(), r.clone())),
+            _ => st.catalog.can_ids(&e.addr),
+        }
+        .ok_or_else(|| tr("No CAN identifiers known for this ECU"))?;
+        Ok(Target {
+            label: e.name.clone(),
+            tx,
+            rx,
+            speed: match obd.baudrate {
+                Some(250000) => CanSpeed::K250,
+                Some(10400) => CanSpeed::Auto,
+                _ => CanSpeed::K500,
+            },
+        })
+    }
 
     /// Select the open ECU on the adapter (`ecu_file.connect_to_hardware`).
     fn select_live_ecu(&self) {
-        let sel = {
-            let st = self.st.borrow();
-            let Some(o) = st.open.as_ref() else { return };
-            let e = &st.entries[o.entry];
-            let obd = o.file.obd.clone().unwrap_or_default();
-            let proto = obd.protocol.to_uppercase();
-            if !(proto.is_empty() || proto == "CAN") {
-                Err(obd.protocol.clone())
-            } else {
-                let ids = match (&obd.send_id, &obd.recv_id) {
-                    (Some(t), Some(r)) if !t.is_empty() && !r.is_empty() => {
-                        Some((t.clone(), r.clone()))
-                    }
-                    _ => st.catalog.can_ids(&e.addr),
-                };
-                let speed = match obd.baudrate {
-                    Some(250000) => CanSpeed::K250,
-                    Some(10400) => CanSpeed::Auto,
-                    _ => CanSpeed::K500,
-                };
-                Ok((e.name.clone(), ids, speed))
-            }
-        };
-        match sel {
-            Err(p) => self.log(
-                journal::ERROR,
-                trf(
-                    "{} ECUs are not supported by the adapter driver yet (CAN only in this version)",
-                    &[&p],
-                ),
-            ),
-            Ok((_, None, _)) => self.log(
-                journal::ERROR,
-                tr("No CAN identifiers known for this ECU"),
-            ),
-            Ok((label, Some((tx, rx)), speed)) => {
+        match self.live_target() {
+            Err(e) => self.log(journal::ERROR, e),
+            Ok(Target {
+                label,
+                tx,
+                rx,
+                speed,
+            }) => {
                 self.conn.send(Cmd::Select {
                     label,
                     tx,
@@ -2074,6 +2528,7 @@ impl App {
             st.connected
                 && !st.demo
                 && !st.scanning
+                && !st.job
                 && (st.pending.is_empty() || st.backup.is_some())
                 // the adapter does not know the command
                 && st.voltage_misses < 3
@@ -2570,6 +3025,11 @@ impl App {
         )));
         self.refresh_ecu_list();
         self.persist_vehicle();
+        // the adapter still points at the last address of the scan: without
+        // this the open ECU's next request would go to another module
+        if self.live() && self.st.borrow().open.is_some() {
+            self.select_live_ecu();
+        }
     }
 
     fn add_to_vehicle(&self, index: usize) {
@@ -2682,6 +3142,8 @@ impl App {
         while let Ok(ev) = self.conn.rx.try_recv() {
             match ev {
                 Evt::Opened(Ok((version, link))) => {
+                    // every connection starts without the right to write
+                    self.read_only_again();
                     let demo = {
                         let mut st = self.st.borrow_mut();
                         st.connected = true;
@@ -2717,6 +3179,7 @@ impl App {
                         st.demo
                     };
                     self.update_connection_text();
+                    self.clip_connection_changed();
                     let ui = self.ui();
                     ui.set_checking(false);
                     ui.set_check_result(ss(""));
@@ -2907,7 +3370,9 @@ impl App {
                     }
                 }
                 Evt::Lost(why) => {
+                    self.read_only_again();
                     self.st.borrow_mut().connected = false;
+                    self.clip_connection_changed();
                     self.update_connection_text();
                     self.drop_waiting();
                     self.log(
@@ -2923,7 +3388,9 @@ impl App {
                     }
                 }
                 Evt::Closed => {
+                    self.read_only_again();
                     self.st.borrow_mut().connected = false;
+                    self.clip_connection_changed();
                     self.update_connection_text();
                     self.log(journal::INFO, tr("Disconnected"));
                 }
@@ -2937,7 +3404,7 @@ impl App {
     /// or a request waiting for its answer.
     fn busy(&self) -> bool {
         let st = self.st.borrow();
-        (st.connected && !st.demo) || st.backup.is_some() || !st.pending.is_empty()
+        (st.connected && !st.demo) || st.backup.is_some() || st.job || !st.pending.is_empty()
     }
 
     /// File > Exit. With a live session, ask first; then close the adapter
@@ -2950,11 +3417,27 @@ impl App {
         self.ui().set_show_quit_confirm(false);
         let live = self.st.borrow().connected;
         if live {
-            self.conn.send(Cmd::Close);
+            self.close_connection();
             self.log(journal::INFO, tr("Disconnecting before quitting…"));
-            later(600, |_| {
-                let _ = slint::quit_event_loop();
-            });
+            later(600, |a| a.quit_when_idle(150));
+        } else {
+            let _ = slint::quit_event_loop();
+        }
+    }
+
+    /// Close the adapter. A running job is asked to stop first: it ends what
+    /// it started and only then is the connection closed.
+    fn close_connection(&self) {
+        if self.st.borrow().job {
+            self.conn.stop_job();
+        }
+        self.conn.send(Cmd::Close);
+    }
+
+    /// Never leave in the middle of a write or with something switched on.
+    fn quit_when_idle(&self, tries: u32) {
+        if tries > 0 && self.st.borrow().job {
+            later(100, move |a| a.quit_when_idle(tries - 1));
         } else {
             let _ = slint::quit_event_loop();
         }
@@ -3089,7 +3572,7 @@ impl App {
         // the backup is shown without the car: close any connection
         let was_connected = self.st.borrow().connected;
         if was_connected {
-            self.conn.send(Cmd::Close);
+            self.close_connection();
         }
         let meta = loaded.meta.clone();
         {
@@ -3245,12 +3728,10 @@ impl App {
         );
         let result = {
             let mut st = self.st.borrow_mut();
-            let href = st
-                .open
-                .as_ref()
-                .map(|o| st.entries[o.entry].href.clone())
-                .unwrap_or_default();
-            st.demo_ecu.write(&href, stream, inputs)
+            let st = &mut *st;
+            let Some(o) = st.open.as_ref() else { return };
+            let href = &st.entries[o.entry].href;
+            st.demo_ecu.write(href, &o.file, stream, inputs)
         };
         match result {
             Ok(reply) => {
@@ -3559,6 +4040,66 @@ impl App {
         }
     }
 
+    /// Facts about the open ECU for a backup.
+    fn backup_meta(
+        st: &State,
+        o: &OpenEcu,
+        started: &chrono::DateTime<chrono::Local>,
+        finished: &chrono::DateTime<chrono::Local>,
+    ) -> backup::Meta {
+        let e = &st.entries[o.entry];
+        let vehicle = st
+            .vehicle
+            .and_then(|i| st.catalog.vehicles.get(i))
+            .map(|v| v.label())
+            .unwrap_or_default();
+        let group = if e.group.is_empty() {
+            st.catalog.group_name(&e.addr).unwrap_or("").to_string()
+        } else {
+            e.group.clone()
+        };
+        // version: what the scan found for this ECU, else its only identification
+        let version = st
+            .vecus
+            .iter()
+            .find(|v| v.href.as_deref() == Some(e.href.as_str()) && !v.detail.is_empty())
+            .map(|v| v.detail.clone())
+            .or_else(|| match e.idents.as_slice() {
+                [one] => Some(one.version.clone()),
+                _ => None,
+            })
+            .unwrap_or_default();
+        backup::Meta {
+            vehicle,
+            group,
+            ecu: e.name.clone(),
+            version,
+            ecu_file: e.href.clone(),
+            address: e.addr.clone(),
+            protocol: proto_name(e.protocol).to_string(),
+            adapter: if st.demo {
+                "demo".into()
+            } else {
+                format!("{} {}", st.profile.kind.label(), st.profile.port)
+            },
+            voltage: if st.demo {
+                Some(demo::VOLTAGE)
+            } else {
+                st.voltage
+            }
+            .map(|v| (f64::from(v) * 10.0).round() / 10.0),
+            source: if st.demo {
+                "demo (database default replies)"
+            } else {
+                "vehicle"
+            }
+            .into(),
+            started: started.format("%Y-%m-%d %H:%M:%S").to_string(),
+            finished: finished.format("%Y-%m-%d %H:%M:%S").to_string(),
+            application: format!("DDT-Next {}", update::VERSION),
+        }
+    }
+
     /// Write the files, draw every screen and show the report.
     fn finish_backup(&self) {
         let Some(run) = self.st.borrow_mut().backup.take() else {
@@ -3572,56 +4113,9 @@ impl App {
             let st = self.st.borrow();
             let o = st.open.as_ref().unwrap();
             let e = &st.entries[o.entry];
-            let vehicle = st
-                .vehicle
-                .and_then(|i| st.catalog.vehicles.get(i))
-                .map(|v| v.label())
-                .unwrap_or_default();
-            let group = if e.group.is_empty() {
-                st.catalog.group_name(&e.addr).unwrap_or("").to_string()
-            } else {
-                e.group.clone()
-            };
-            // version: what the scan found for this ECU, else its only identification
-            let version = st
-                .vecus
-                .iter()
-                .find(|v| v.href.as_deref() == Some(e.href.as_str()) && !v.detail.is_empty())
-                .map(|v| v.detail.clone())
-                .or_else(|| match e.idents.as_slice() {
-                    [one] => Some(one.version.clone()),
-                    _ => None,
-                })
-                .unwrap_or_default();
-            let meta = backup::Meta {
-                vehicle: vehicle.clone(),
-                group: group.clone(),
-                ecu: e.name.clone(),
-                version: version.clone(),
-                ecu_file: e.href.clone(),
-                address: e.addr.clone(),
-                protocol: proto_name(e.protocol).to_string(),
-                adapter: if st.demo {
-                    "demo".into()
-                } else {
-                    format!("{} {}", st.profile.kind.label(), st.profile.port)
-                },
-                voltage: if st.demo {
-                    Some(demo::VOLTAGE)
-                } else {
-                    st.voltage
-                }
-                .map(|v| (f64::from(v) * 10.0).round() / 10.0),
-                source: if st.demo {
-                    "demo (database default replies)"
-                } else {
-                    "vehicle"
-                }
-                .into(),
-                started: run.started.format("%Y-%m-%d %H:%M:%S").to_string(),
-                finished: finished.format("%Y-%m-%d %H:%M:%S").to_string(),
-                application: format!("DDT-Next {}", update::VERSION),
-            };
+            let meta = Self::backup_meta(&st, o, &run.started, &finished);
+            let (vehicle, version) = (meta.vehicle.clone(), meta.version.clone());
+            let group = meta.group.clone();
             let mut parts: Vec<&str> = Vec::new();
             if st.demo {
                 parts.push("DEMO");
@@ -3890,8 +4384,9 @@ impl App {
     /// The value of a parameter as last read from the ECU (any request).
     fn read_value(o: &OpenEcu, data: &str) -> Option<String> {
         o.values
-            .values()
-            .find_map(|m| m.get(data).cloned().flatten())
+            .iter()
+            .filter(|(r, _)| !o.failed.contains(*r))
+            .find_map(|(_, m)| m.get(data).cloned().flatten())
     }
 
     /// What a write request would send for `data` if left alone: the value
@@ -3972,29 +4467,32 @@ impl App {
         }
     }
 
-    /// Inputs for a manual write: every parameter of the request, edited or
-    /// as read, so the parts left alone keep the ECU's current value.
-    fn request_inputs(&self, index: usize) -> (Vec<(String, String)>, Vec<String>) {
+    /// Inputs for a manual request: the edited values, the others as read
+    /// earlier, and what changes.
+    fn request_inputs(&self, index: usize) -> (Vec<Input>, Vec<Input>, Vec<String>) {
+        let (mut typed, mut known, mut changes) = (Vec::new(), Vec::new(), Vec::new());
         let st = self.st.borrow();
         let Some(o) = st.open.as_ref() else {
-            return (Vec::new(), Vec::new());
+            return (typed, known, changes);
         };
         let Some(req) = o.file.requests.get(index) else {
-            return (Vec::new(), Vec::new());
+            return (typed, known, changes);
         };
-        let mut inputs = Vec::new();
-        let mut changes = Vec::new();
         for k in req.sendbyte_dataitems.keys() {
             let read = Self::current_input(o, req, k);
-            let v = o.inputs.get(k).cloned().unwrap_or_else(|| read.clone());
-            if v != read {
-                changes.push(format!("{k}: {read} → {v}"));
-            }
-            if !v.is_empty() {
-                inputs.push((k.clone(), v));
+            match o.inputs.get(k) {
+                Some(v) => {
+                    if v != &read {
+                        changes.push(format!("{k}: {read} → {v}"));
+                    }
+                    if !v.is_empty() {
+                        typed.push((k.clone(), v.clone()));
+                    }
+                }
+                None => known.extend(Self::read_value(o, k).map(|v| (k.clone(), v))),
             }
         }
-        (inputs, changes)
+        (typed, known, changes)
     }
 
     // ---------- data tab ----------
@@ -4194,6 +4692,11 @@ fn with_app(f: impl FnOnce(&App)) {
     }
 }
 
+/// Run `f` on the app, from another thread.
+fn post(f: impl FnOnce(&App) + Send + 'static) {
+    let _ = slint::invoke_from_event_loop(move || with_app(f));
+}
+
 /// Run `f` on the app after `ms` milliseconds.
 fn later(ms: u64, f: impl FnOnce(&App) + 'static) {
     slint::Timer::single_shot(std::time::Duration::from_millis(ms), move || with_app(f));
@@ -4305,6 +4808,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             waiting: None,
             backup_settled: HashSet::new(),
             backup_feed: Default::default(),
+            job: false,
+            dtcs: Vec::new(),
+            restore: Default::default(),
+            clip: Default::default(),
         }),
         journal: RefCell::new(journal),
         conn,
@@ -4408,19 +4915,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
     let a = app.clone();
     ui.on_request_expert(move |on| {
-        let ui = a.ui();
-        ui.set_expert_mode(false);
-        a.st.borrow_mut().policy.mode = SafetyMode::ReadOnly;
-        a.conn.send(Cmd::Mode(SafetyMode::ReadOnly));
+        if on && a.no_expert() {
+            return;
+        }
+        // a job that writes ends too
+        let was = a.read_only_again();
         if on {
-            ui.invoke_ask_expert();
-        } else {
+            a.ui().invoke_ask_expert();
+        } else if !was {
             a.log(4, tr("Read-only mode: write requests are blocked."));
-            a.refresh_request_detail();
         }
     });
     let a = app.clone();
     ui.on_expert_changed(move |on| {
+        let on = on && !a.no_expert();
+        a.ui().set_expert_mode(on);
         let mode = if on {
             SafetyMode::Expert
         } else {
@@ -4686,7 +5195,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     ui.on_start_session(move |with_adapter| a.start_session(with_adapter));
     let a = app.clone();
-    ui.on_disconnect(move || a.conn.send(Cmd::Close));
+    ui.on_disconnect(move || a.close_connection());
     let a = app.clone();
     ui.on_crc_changed(move |vin| {
         a.ui().set_crc_result(ss(if vin.trim().is_empty() {
@@ -4695,6 +5204,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             vin_crc(&vin)
         }));
     });
+    app.wire_module();
+    app.wire_clip();
     // closing the window only puts it in the Dock / taskbar: a running
     // session (or a write) is never cut off by a stray click
     let a = app.clone();
@@ -4737,4 +5248,63 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     ui.run()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod write_tests {
+    use super::*;
+
+    #[test]
+    fn untouched_fields_keep_their_value() {
+        let file = EcuFile::from_json(
+            br#"{"requests":[
+          {"name":"R","sentbytes":"220201","receivebyte_dataitems":{"A":{"firstbyte":4},"B":{"firstbyte":5}}},
+          {"name":"W","sentbytes":"2E02010000","sendbyte_dataitems":{"A":{"firstbyte":4},"B":{"firstbyte":5}}}],
+          "data":{"A":{"bitscount":8,"lists":{"0":"off","1":"on"}},"B":{"bitscount":8,"scaled":true}}}"#,
+        )
+        .unwrap();
+        let field = |t: &str, r: &str| Field {
+            text: t.into(),
+            request: r.into(),
+            ..Default::default()
+        };
+        let screen = Screen {
+            displays: vec![field("A", "R"), field("B", "R")],
+            inputs: vec![field("A", "W"), field("B", "W")],
+            ..Default::default()
+        };
+        let read = file
+            .decode_reply(file.request("R").unwrap(), "62 02 01 01 90")
+            .unwrap();
+        let mut o = OpenEcu {
+            entry: 0,
+            file,
+            layout: Layout {
+                categories: Vec::new(),
+                screens: vec![screen],
+            },
+            values: HashMap::from([("R".to_string(), read)]),
+            screen: Some(0),
+            items: Vec::new(),
+            inputs: HashMap::from([("B".to_string(), "99".to_string())]),
+            request_view: Vec::new(),
+            data_view: Vec::new(),
+            failed: HashSet::new(),
+        };
+        let own = |k: &str, v: &str| (k.to_string(), v.to_string());
+        let (typed, read) = App::inputs_on_screen(&o, "W");
+        assert_eq!(
+            (&typed, &read),
+            (&vec![own("B", "99")], &vec![own("A", "on")])
+        );
+        // A stays "on", also when only the screen knows it
+        let w = o.file.request("W").unwrap();
+        for now in [None, Some(&[0x62, 2, 1, 1, 0x90][..])] {
+            let b = stored::build(&o.file, w, &typed, &read, now).unwrap();
+            assert_eq!(b, [0x2E, 2, 1, 1, 99]);
+        }
+        // an old value is no value
+        o.failed.insert("R".into());
+        assert!(App::inputs_on_screen(&o, "W").1.is_empty());
+    }
 }

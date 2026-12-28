@@ -10,11 +10,13 @@
 
 pub mod codec;
 pub mod database;
+pub mod dtc;
 pub mod ident;
 pub mod layout;
 pub mod model;
 pub mod pyfmt;
 pub mod safety;
+pub mod stored;
 pub mod vehicles;
 
 pub use codec::CodecError;

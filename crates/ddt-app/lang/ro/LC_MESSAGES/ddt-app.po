@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "MOD EXPERT – scriere permisă"
 
+msgid "CLIP mode: read only"
+msgstr "Mod CLIP: doar citire"
+
 msgid "Read only (safe)"
 msgstr "Doar citire (sigur)"
 
@@ -62,6 +65,9 @@ msgstr "Mod expert (permite scrierea)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "Backup ECU (doar citire)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Restaurează o copie în modul…"
 
 msgid "Open backup folder"
 msgstr "Deschide dosarul de backup"
@@ -123,6 +129,9 @@ msgstr "Actualizare: {}"
 msgid "Close backup"
 msgstr "Închide copia"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Mod expert: ce trimiteți acum poate modifica mașina."
+
 msgid "Vehicle"
 msgstr "Vehicul"
 
@@ -177,8 +186,14 @@ msgstr "Deschide dosarul"
 msgid "Backup"
 msgstr "Backup"
 
+msgid "Restore…"
+msgstr "Restaurează…"
+
 msgid "Screens"
 msgstr "Ecrane"
+
+msgid "Fault codes"
+msgstr "Coduri de eroare"
 
 msgid "Requests"
 msgstr "Cereri"
@@ -441,6 +456,420 @@ msgstr "ecu.zip este așteptat în acest dosar, iar copiile de rezervă și jurn
 msgid "Look for a new version at start"
 msgstr "Caută o versiune nouă la pornire"
 
+msgid "Reading the CLIP folder…"
+msgstr "Se citește dosarul CLIP…"
+
+msgid "No CLIP folder found"
+msgstr "Nu s-a găsit dosarul CLIP"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Copiați propriul dosar CLIP în dosarul de date, cu numele CLIP. DDT-Next nu conține nimic din datele lui."
+
+msgid "Look again"
+msgstr "Caută din nou"
+
+msgid "Choose a vehicle"
+msgstr "Alegeți un vehicul"
+
+msgid "Found"
+msgstr "Găsite"
+
+msgid "All of the vehicle"
+msgstr "Toate ale vehiculului"
+
+msgid "Search control units"
+msgstr "Caută unități de comandă"
+
+msgid "Search name, number, address…"
+msgstr "Caută nume, număr, adresă…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Alegeți vehiculul, apoi căutați unitățile de comandă. Se trimit numai citiri."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Conectați un adaptor (sau porniți modul demo) pentru a căuta unitățile de comandă ale mașinii."
+
+msgid "Read fault codes"
+msgstr "Citește codurile de eroare"
+
+msgid "Clear fault codes…"
+msgstr "Șterge codurile de eroare…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Ștergerea modifică modulul: necesită modul expert."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Dezactivat: în această versiune modul CLIP este doar pentru citire."
+
+msgid "All known fault codes"
+msgstr "Toate codurile de eroare cunoscute"
+
+msgid "Search fault…"
+msgstr "Caută defect…"
+
+msgid "Select a fault"
+msgstr "Selectați un defect"
+
+msgid "Values that belong to it"
+msgstr "Valori asociate"
+
+msgid "The data has no values for this fault."
+msgstr "Datele nu au valori pentru acest defect."
+
+msgid "Keep reading"
+msgstr "Citire continuă"
+
+msgid "Search in all values…"
+msgstr "Caută în toate valorile…"
+
+msgid "Search command…"
+msgstr "Caută comandă…"
+
+msgid "Select a command to see what it would send."
+msgstr "Selectați o comandă pentru a vedea ce ar trimite."
+
+msgid "Now in the module"
+msgstr "Acum în modul"
+
+msgid "New value"
+msgstr "Valoare nouă"
+
+msgid "The present settings could not be read yet."
+msgstr "Setările actuale nu au putut fi citite încă."
+
+msgid "New VIN, 17 characters"
+msgstr "VIN nou, 17 caractere"
+
+msgid "The same VIN again"
+msgstr "Același VIN încă o dată"
+
+msgid "hex bytes"
+msgstr "octeți hex"
+
+msgid "number"
+msgstr "număr"
+
+msgid "text"
+msgstr "text"
+
+msgid "What would be sent"
+msgstr "Ce s-ar trimite"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Comenzile se trimit numai unei unități de comandă care s-a identificat ca fiind aceasta."
+
+msgid "Start…"
+msgstr "Pornește…"
+
+msgid "Send…"
+msgstr "Trimite…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Beta. În această versiune modul CLIP este doar pentru citire: vedeți ce s-ar putea modifica și ce s-ar trimite, dar nu se scrie nimic în mașină."
+
+msgid "Choose a control unit on the left"
+msgstr "Alegeți o unitate de comandă din stânga"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Căutați unitățile de comandă ale mașinii sau priviți una din lista vehiculului. În modul doar citire nu se poate modifica nimic aici."
+
+msgid "Identification"
+msgstr "Identificare"
+
+msgid "Values"
+msgstr "Valori"
+
+msgid "Commands"
+msgstr "Comenzi"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Modulul din mașină este de altă versiune decât acesta. Valorile pot fi greșite, iar comenzile sunt dezactivate."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Această unitate de comandă nu răspunde. Comenzile sunt dezactivate."
+
+msgid "Close procedure"
+msgstr "Închide procedura"
+
+msgid "present"
+msgstr "prezent"
+
+msgid "stored"
+msgstr "memorat"
+
+msgid "unknown code"
+msgstr "cod necunoscut"
+
+msgid "not active"
+msgstr "inactiv"
+
+msgid "Reading…"
+msgstr "Se citește…"
+
+msgid "Not active ones too"
+msgstr "Și cele inactive"
+
+msgid "Clear the fault codes?"
+msgstr "Ștergeți codurile de eroare?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Toate codurile de eroare ale acestui modul și datele memorate cu ele se șterg definitiv. Reparați mai întâi cauza: un defect care încă există revine. Codurile afișate acum rămân în jurnal."
+
+msgid "Request: {}"
+msgstr "Cerere: {}"
+
+msgid "Clear fault codes"
+msgstr "Șterge codurile de eroare"
+
+msgid "identity or anti-theft"
+msgstr "identitate sau antifurt"
+
+msgid "First question: write these values?"
+msgstr "Prima întrebare: scrieți aceste valori?"
+
+msgid "Last question: are you really sure?"
+msgstr "Ultima întrebare: sunteți cu adevărat sigur?"
+
+msgid "Restore a backup into the module"
+msgstr "Restaurează o copie în modul"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Aceasta este o operațiune periculoasă: valorile copiei se scriu în modul. Cu o copie greșită, o baterie slabă sau o conexiune pierdută, modulul și mașina pot înceta să funcționeze. Mai întâi veți vedea exact ce s-ar schimba; nu se scrie nimic până nu confirmați de două ori."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Nu întrerupeți contactul și nu deconectați adaptorul."
+
+msgid "Select all"
+msgstr "Selectează tot"
+
+msgid "Select none"
+msgstr "Deselectează tot"
+
+msgid "{} selected"
+msgstr "{} selectate"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} valori se scriu în modul, exact ca în listă. Valorile actuale se salvează mai întâi ca o copie nouă, pentru a putea fi scrise înapoi."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Aceasta modifică mașina. Dacă nu reușește, modulul poate înceta să funcționeze, iar mașina poate să nu pornească. Puneți contactul, opriți motorul și conectați un încărcător dacă bateria este slabă."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Înțeleg riscul și vreau să scriu aceste valori"
+
+msgid "Writing needs expert mode."
+msgstr "Scrierea necesită modul expert."
+
+msgid "Show what would change"
+msgstr "Arată ce s-ar schimba"
+
+msgid "Expert mode…"
+msgstr "Mod expert…"
+
+msgid "Go on…"
+msgstr "Continuă…"
+
+msgid "Yes, go on"
+msgstr "Da, continuă"
+
+msgid "Write into the module"
+msgstr "Scrie în modul"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "În această versiune modul CLIP este doar pentru citire."
+
+msgid "no answer"
+msgstr "niciun răspuns"
+
+msgid "guided procedure, not available yet"
+msgstr "procedură ghidată, încă indisponibilă"
+
+msgid "the data has no request for it"
+msgstr "datele nu au o cerere pentru aceasta"
+
+msgid "Choose or type the new value."
+msgstr "Alegeți sau tastați valoarea nouă."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Valoarea are {} octeți, modulul așteaptă {}."
+
+msgid "The value does not fit."
+msgstr "Valoarea nu se potrivește."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "Valoarea actuală nu a putut fi citită, deci restul s-ar pierde."
+
+msgid "needs a security code or another parameter"
+msgstr "necesită un cod de securitate sau alt parametru"
+
+msgid "Not a valid value: {}"
+msgstr "Valoare nevalidă: {}"
+
+msgid "Actuator tests"
+msgstr "Teste ale actuatoarelor"
+
+msgid "Configuration"
+msgstr "Configurare"
+
+msgid "Vehicle parameters"
+msgstr "Parametrii vehiculului"
+
+msgid "Resets"
+msgstr "Resetări"
+
+msgid "Guided procedures"
+msgstr "Proceduri ghidate"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Dosarul CLIP nu poate fi citit: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "Dosar CLIP citit: {} unități de comandă, {} vehicule, limba {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "{} unități de comandă ale acestui vehicul folosesc vechea linie cu un fir, la care DDT-Next nu poate ajunge."
+
+msgid "Unknown control unit"
+msgstr "Unitate de comandă necunoscută"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: se caută la {} adrese"
+
+msgid "The connection to the adapter was lost."
+msgstr "Conexiunea cu adaptorul s-a pierdut."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Se caută {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "{} unități de comandă găsite, {} necunoscute, {} defecte"
+
+msgid "stopped"
+msgstr "oprit"
+
+msgid "Cannot open {}: {}"
+msgstr "Nu se poate deschide {}: {}"
+
+msgid "Main values"
+msgstr "Valori principale"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: {} deschis"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Nu se cunosc identificatori CAN pentru acest ECU"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: test automat pentru {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Test automat și copie: {} din {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Test automat: se citesc codurile de eroare…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Testul automat a eșuat, nu s-a făcut nicio copie: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Testul automat a fost oprit, nu s-a făcut nicio copie."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Test automat: {} din {} valori citite"
+
+msgid "{} outside of its limits"
+msgstr "{} în afara limitelor"
+
+msgid "backup saved"
+msgstr "copie salvată"
+
+msgid "Backup saved to {}"
+msgstr "Copie salvată în {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "copia nu a putut fi salvată: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: se citește {}"
+
+msgid "The module reports no fault."
+msgstr "Modulul nu raportează niciun defect."
+
+msgid "{} present and {} stored faults"
+msgstr "{} defecte prezente și {} memorate"
+
+msgid "{} codes that are not in the data"
+msgstr "{} coduri care nu sunt în date"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Codurile de eroare nu au putut fi citite: {}"
+
+msgid "This code is not in the data"
+msgstr "Acest cod nu este în date"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Această procedură trimite comenzi, deci nu poate fi pornită în această versiune."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Această procedură doar citește din modul. Se deschide în propria fereastră."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Tastați același VIN în al doilea câmp."
+
+msgid "Nothing is changed yet."
+msgstr "Încă nu s-a modificat nimic."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Tensiune scăzută a bateriei: {} V. Conectează un încărcător înainte să continui."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Unitatea de comandă nu s-a identificat ca fiind aceasta. Nu s-a trimis nimic."
+
+msgid "« Back"
+msgstr "« Înapoi"
+
+msgid "Next »"
+msgstr "Înainte »"
+
+msgid "Confirm"
+msgstr "Confirmă"
+
+msgid "Finish"
+msgstr "Finalizare"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Abort"
+msgstr "Abandonează"
+
+msgid "Try again"
+msgstr "Încearcă din nou"
+
+msgid "Ignore"
+msgstr "Ignoră"
+
+msgid "Guided procedure: {}"
+msgstr "Procedură ghidată: {}"
+
+msgid "The procedure ended."
+msgstr "Procedura s-a încheiat."
+
+msgid "The procedure was closed."
+msgstr "Procedura a fost închisă."
+
+msgid "The procedure cannot go on: {}"
+msgstr "Procedura nu poate continua: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Bază de date încărcată: {} fișiere calculator din {}"
 
@@ -461,9 +890,6 @@ msgstr "Altele"
 
 msgid "All categories"
 msgstr "Toate categoriile"
-
-msgid "Cannot open {}: {}"
-msgstr "Nu se poate deschide {}: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "{} deschis: {} ecrane, {} cereri, {} date"
@@ -537,6 +963,36 @@ msgstr "Butonul „{}”: {} cerere(i)"
 msgid "  wait {} ms"
 msgstr "  așteaptă {} ms"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Anulat, nu s-a trimis nimic."
+
+msgid "Another task is still running."
+msgstr "O altă sarcină este încă în curs."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: nu a putut fi recitit, deci nu se știe ce conține acum modulul"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: recitit, modulul conține exact ce s-a trimis"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: modulul conține altceva decât s-a trimis. Trimis: {}  Acum: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Nu s-a trimis nimic: {} ar suprascrie și {}, iar modulul nu îi spune valoarea actuală. O puteți completa în fila Cereri și trimite de acolo."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Nu s-a trimis nimic: {} ar suprascrie și biți care nu au nume în baza de date, și nu este sigur ce conține modulul acolo."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Nu s-a trimis nimic: baza de date descrie {} diferit pentru citire și pentru scriere, deci nu este sigur ce s-ar suprascrie."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: cererea nu poate fi construită: {}"
+
+msgid "Nothing was sent."
+msgstr "Nu s-a trimis nimic."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "resetare de producător, poate șterge configurația"
 
@@ -552,17 +1008,14 @@ msgstr "scrie memoria sau software-ul modulului"
 msgid "erases the memory of the module"
 msgstr "șterge memoria modulului"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Anulat, nu s-a trimis nimic."
-
 msgid "Manual request {}"
 msgstr "Cerere manuală {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} netrimis: un ecran nu scrie valori de la sine"
+
 msgid "  request {} not found"
 msgstr "  cererea {} nu a fost găsită"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: cererea nu poate fi construită: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] blocată: serviciul {} scrie în calculator (doar citire)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] netrimisă: poate avaria modulul și are nevoie de o confi
 msgid "simulated"
 msgstr "simulat"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Doar citire: cererile de scriere sunt blocate."
+
+msgid "Open an ECU first."
+msgstr "Deschideți mai întâi un ECU."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "ECU-urile {} nu sunt încă suportate de driverul adaptorului (doar CAN în această versiune)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Nu se cunosc identificatori CAN pentru acest ECU"
 
 msgid "Demo (no car)"
 msgstr "Demo (fără mașină)"
@@ -629,9 +1085,6 @@ msgstr "niciun adaptor găsit, conectează-l"
 
 msgid "Backup: {}"
 msgstr "Copie: {}"
-
-msgid "Not connected"
-msgstr "Neconectat"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Mod demo – niciun adaptor conectat"
@@ -782,9 +1235,6 @@ msgstr "Conectare eșuată: {}"
 
 msgid "Connection check: {}"
 msgstr "Verificarea conexiunii: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Tensiune scăzută a bateriei: {} V. Conectează un încărcător înainte să continui."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Scanare {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Descriere"
 msgid "Used by"
 msgstr "Folosit de"
 
-msgid "Values"
-msgstr "Valori"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next a pornit"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Doar citire: cererile de scriere sunt blocate."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Mod expert activ: cererile de scriere sunt permise."
@@ -965,4 +1409,118 @@ msgstr "Fereastra a fost minimizată. Ieșiți cu Fișier > Ieșire."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Nu s-a găsit încă ecu.zip. Copiați-l în {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Codurile de eroare nu au fost citite încă."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip nu are o cerere pentru codurile de eroare ale acestui modul."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Cod fără nume în ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Se citesc codurile de eroare"
+
+msgid "Clearing fault codes"
+msgstr "Se șterg codurile de eroare"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Coduri de eroare șterse, se citesc din nou"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Codurile de eroare nu au fost șterse: {}"
+
+msgid "{} values"
+msgstr "{} valori"
+
+msgid "There is no backup of this module yet."
+msgstr "Încă nu există nicio copie a acestui modul."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} copii se potrivesc acestui modul, {} aparțin altor module sau modului demo și nu sunt propuse."
+
+msgid "Reading the backup…"
+msgstr "Se citește copia…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Copia nu poate fi citită: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Această copie nu aparține modulului deschis."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Restaurare, previzualizare: {} ({} valori pot fi scrise)"
+
+msgid "Stopped. Nothing was written."
+msgstr "Oprit. Nu s-a scris nimic."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "Copia este de la alt vehicul: {} în copie, {} în modul."
+
+msgid "Not offered:"
+msgstr "Nepropuse:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "Modulul are deja valorile copiei ({} comparate). Nu este nimic de scris."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} valori diferă de copie, {} sunt la fel. Alegeți ce să fie scris înapoi. Fiecare rând arată valoarea actuală și pe cea din copie."
+
+msgid "Saving the present values first…"
+msgstr "Se salvează mai întâi valorile actuale…"
+
+msgid "Restore: writing {} values"
+msgstr "Restaurare: se scriu {} valori"
+
+msgid "Nothing was written."
+msgstr "Nu s-a scris nimic."
+
+msgid "the module refused it: {}"
+msgstr "modulul a refuzat: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "niciun răspuns, deci nu se știe dacă s-a scris: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "modulul a acceptat, dar nu are valoarea"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "valoarea s-a schimbat de la previzualizare, nu a fost scrisă"
+
+msgid "{} of {} values written and checked."
+msgstr "{} din {} valori scrise și verificate."
+
+msgid "The restore stopped there."
+msgstr "Restaurarea s-a oprit acolo."
+
+msgid "It was stopped."
+msgstr "A fost oprită."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Unele module folosesc valorile noi numai după întreruperea și repunerea contactului."
+
+msgid "The values from before are saved in {}"
+msgstr "Valorile dinainte sunt salvate în {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Valorile actuale nu au putut fi salvate, deci restaurarea nu a început: {}."
+
+msgid "not in the backup"
+msgstr "nu este în copie"
+
+msgid "cannot be written back safely"
+msgstr "nu poate fi scris înapoi în siguranță"
+
+msgid "the module does not give it now"
+msgstr "modulul nu o dă acum"
+
+msgid "the module gives another length now"
+msgstr "modulul dă acum altă lungime"
+
+msgid "Reading the present value {} of {}"
+msgstr "Se citește valoarea actuală {} din {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Se scrie și se verifică valoarea {} din {}"
 

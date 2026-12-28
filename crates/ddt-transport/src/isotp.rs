@@ -84,7 +84,8 @@ pub fn reassemble(mut frames: Vec<String>, request_sid: u8) -> Result<Vec<u8>, F
             if nib(fr, 1) != Some(seq % 16) {
                 return Err(FrameError::Sequence);
             }
-            data.push_str(fr.get(2..16).unwrap_or(""));
+            // the last frame can be shorter: not every ECU pads it
+            data.push_str(fr.get(2..fr.len().min(16)).unwrap_or(""));
         }
         if data.len() / 2 < nbytes {
             return Err(FrameError::Short);
@@ -135,6 +136,15 @@ pub fn reassemble(mut frames: Vec<String>, request_sid: u8) -> Result<Vec<u8>, F
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_last_frame_without_padding() {
+        let f = ["100B620201019015", "210A0B0C0D0E"].map(String::from);
+        let r = reassemble(f.to_vec(), 0x22).unwrap();
+        assert_eq!(r, [0x62, 2, 1, 1, 0x90, 0x15, 10, 11, 12, 13, 14]);
+        let short = ["100B620201019015", "210A0B0C0D"].map(String::from);
+        assert_eq!(reassemble(short.to_vec(), 0x22), Err(FrameError::Short));
+    }
 
     #[test]
     fn single_and_multi_framing() {

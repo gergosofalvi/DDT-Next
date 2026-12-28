@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "专家模式 – 允许写入"
 
+msgid "CLIP mode: read only"
+msgstr "CLIP 模式：只读"
+
 msgid "Read only (safe)"
 msgstr "只读（安全）"
 
@@ -62,6 +65,9 @@ msgstr "专家模式（允许写入）…"
 
 msgid "ECU backup (read-only)…"
 msgstr "ECU 备份（只读）…"
+
+msgid "Restore a backup into the module…"
+msgstr "将备份恢复到模块…"
 
 msgid "Open backup folder"
 msgstr "打开备份文件夹"
@@ -123,6 +129,9 @@ msgstr "更新：{}"
 msgid "Close backup"
 msgstr "关闭备份"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "专家模式：您现在发送的内容可能会改变车辆。"
+
 msgid "Vehicle"
 msgstr "车辆"
 
@@ -177,8 +186,14 @@ msgstr "打开文件夹"
 msgid "Backup"
 msgstr "备份"
 
+msgid "Restore…"
+msgstr "恢复…"
+
 msgid "Screens"
 msgstr "界面"
+
+msgid "Fault codes"
+msgstr "故障码"
 
 msgid "Requests"
 msgstr "请求"
@@ -441,6 +456,420 @@ msgstr "ecu.zip 应放在此文件夹中，备份和日志也保存在这里（b
 msgid "Look for a new version at start"
 msgstr "启动时检查新版本"
 
+msgid "Reading the CLIP folder…"
+msgstr "正在读取 CLIP 文件夹…"
+
+msgid "No CLIP folder found"
+msgstr "未找到 CLIP 文件夹"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "请将您自己的 CLIP 文件夹以 CLIP 为名复制到数据文件夹中。DDT-Next 不包含其中的任何数据。"
+
+msgid "Look again"
+msgstr "重新查找"
+
+msgid "Choose a vehicle"
+msgstr "选择车辆"
+
+msgid "Found"
+msgstr "已找到"
+
+msgid "All of the vehicle"
+msgstr "该车辆的全部"
+
+msgid "Search control units"
+msgstr "搜索控制单元"
+
+msgid "Search name, number, address…"
+msgstr "搜索名称、编号、地址…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "选择车辆，然后搜索其控制单元。只发送读取请求。"
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "连接适配器（或启动演示模式）以搜索车辆的控制单元。"
+
+msgid "Read fault codes"
+msgstr "读取故障码"
+
+msgid "Clear fault codes…"
+msgstr "清除故障码…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "清除会改变模块：需要专家模式。"
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "已关闭：此版本中 CLIP 模式为只读。"
+
+msgid "All known fault codes"
+msgstr "所有已知故障码"
+
+msgid "Search fault…"
+msgstr "搜索故障…"
+
+msgid "Select a fault"
+msgstr "选择一个故障"
+
+msgid "Values that belong to it"
+msgstr "相关数值"
+
+msgid "The data has no values for this fault."
+msgstr "数据中没有此故障的数值。"
+
+msgid "Keep reading"
+msgstr "持续读取"
+
+msgid "Search in all values…"
+msgstr "搜索所有数值…"
+
+msgid "Search command…"
+msgstr "搜索命令…"
+
+msgid "Select a command to see what it would send."
+msgstr "选择一个命令，查看它会发送什么。"
+
+msgid "Now in the module"
+msgstr "模块中的当前值"
+
+msgid "New value"
+msgstr "新值"
+
+msgid "The present settings could not be read yet."
+msgstr "尚无法读取当前设置。"
+
+msgid "New VIN, 17 characters"
+msgstr "新 VIN,17 个字符"
+
+msgid "The same VIN again"
+msgstr "再次输入相同的 VIN"
+
+msgid "hex bytes"
+msgstr "十六进制字节"
+
+msgid "number"
+msgstr "数字"
+
+msgid "text"
+msgstr "文本"
+
+msgid "What would be sent"
+msgstr "将会发送的内容"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "命令只发送给已确认身份与此相符的控制单元。"
+
+msgid "Start…"
+msgstr "启动…"
+
+msgid "Send…"
+msgstr "发送…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "测试版。此版本中 CLIP 模式为只读：您可以看到哪些内容可以更改以及会发送什么，但不会向车辆写入任何内容。"
+
+msgid "Choose a control unit on the left"
+msgstr "在左侧选择控制单元"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "搜索车辆的控制单元，或从车辆列表中查看一个。在只读模式下，此处无法更改任何内容。"
+
+msgid "Identification"
+msgstr "标识"
+
+msgid "Values"
+msgstr "数值"
+
+msgid "Commands"
+msgstr "命令"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "车上的模块与此版本不同。数值可能有误，命令已关闭。"
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "此控制单元没有应答。命令已关闭。"
+
+msgid "Close procedure"
+msgstr "关闭流程"
+
+msgid "present"
+msgstr "当前存在"
+
+msgid "stored"
+msgstr "已存储"
+
+msgid "unknown code"
+msgstr "未知代码"
+
+msgid "not active"
+msgstr "未激活"
+
+msgid "Reading…"
+msgstr "正在读取…"
+
+msgid "Not active ones too"
+msgstr "包括未激活的"
+
+msgid "Clear the fault codes?"
+msgstr "清除故障码？"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "此模块的所有故障码以及随之保存的数据将被永久删除。请先排除原因：仍然存在的故障会再次出现。当前显示的代码会保留在日志中。"
+
+msgid "Request: {}"
+msgstr "请求：{}"
+
+msgid "Clear fault codes"
+msgstr "清除故障码"
+
+msgid "identity or anti-theft"
+msgstr "身份或防盗"
+
+msgid "First question: write these values?"
+msgstr "第一次确认：写入这些值？"
+
+msgid "Last question: are you really sure?"
+msgstr "最后一次确认：您真的确定吗？"
+
+msgid "Restore a backup into the module"
+msgstr "将备份恢复到模块"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "这是危险操作：备份中的值会写入模块。如果备份错误、电瓶电量不足或连接中断，模块和车辆可能无法工作。您会先看到具体会改变什么；在您确认两次之前，不会写入任何内容。"
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "请勿关闭点火开关，也不要拔下适配器。"
+
+msgid "Select all"
+msgstr "全选"
+
+msgid "Select none"
+msgstr "全不选"
+
+msgid "{} selected"
+msgstr "已选择 {} 项"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "{} 个值将完全按照列表写入模块。当前值会先保存为新的备份，以便可以写回。"
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "这会改变车辆。如果出错，模块可能停止工作，车辆可能无法启动。请打开点火开关，关闭发动机，如果电瓶电量不足，请连接充电器。"
+
+msgid "I understand the risk and I want to write these values"
+msgstr "我了解风险，并希望写入这些值"
+
+msgid "Writing needs expert mode."
+msgstr "写入需要专家模式。"
+
+msgid "Show what would change"
+msgstr "显示会改变什么"
+
+msgid "Expert mode…"
+msgstr "专家模式…"
+
+msgid "Go on…"
+msgstr "继续…"
+
+msgid "Yes, go on"
+msgstr "是，继续"
+
+msgid "Write into the module"
+msgstr "写入模块"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "此版本中 CLIP 模式为只读。"
+
+msgid "no answer"
+msgstr "无应答"
+
+msgid "guided procedure, not available yet"
+msgstr "引导流程，尚不可用"
+
+msgid "the data has no request for it"
+msgstr "数据中没有对应的请求"
+
+msgid "Choose or type the new value."
+msgstr "选择或输入新值。"
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "该值为 {} 字节，模块需要 {} 字节。"
+
+msgid "The value does not fit."
+msgstr "该值不适合。"
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "无法读取当前值，因此其余部分会丢失。"
+
+msgid "needs a security code or another parameter"
+msgstr "需要安全码或其他参数"
+
+msgid "Not a valid value: {}"
+msgstr "无效的值：{}"
+
+msgid "Actuator tests"
+msgstr "执行器测试"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Vehicle parameters"
+msgstr "车辆参数"
+
+msgid "Resets"
+msgstr "复位"
+
+msgid "Guided procedures"
+msgstr "引导流程"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "无法读取 CLIP 文件夹：{}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "CLIP 文件夹已读取：{} 个控制单元，{} 种车辆，语言 {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "此车辆有 {} 个控制单元使用旧的单线线路，DDT-Next 无法访问。"
+
+msgid "Unknown control unit"
+msgstr "未知控制单元"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP:正在搜索 {} 个地址"
+
+msgid "The connection to the adapter was lost."
+msgstr "与适配器的连接已断开。"
+
+msgid "Searching {}/{}: {} {}"
+msgstr "正在搜索 {}/{}：{} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "找到 {} 个控制单元，{} 个未知，{} 个故障"
+
+msgid "stopped"
+msgstr "已停止"
+
+msgid "Cannot open {}: {}"
+msgstr "无法打开 {}：{}"
+
+msgid "Main values"
+msgstr "主要数值"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP:已打开 {}"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "此 ECU 没有已知的 CAN 标识符"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP:{} 的自动测试"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "自动测试和备份：{} / {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "自动测试：正在读取故障码…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "自动测试失败，未创建备份：{}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "自动测试已停止，未创建备份。"
+
+msgid "Automatic test: {} of {} values read"
+msgstr "自动测试：已读取 {} / {} 个值"
+
+msgid "{} outside of its limits"
+msgstr "{} 个超出范围"
+
+msgid "backup saved"
+msgstr "备份已保存"
+
+msgid "Backup saved to {}"
+msgstr "备份已保存到 {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "无法保存备份：{}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP:正在读取 {}"
+
+msgid "The module reports no fault."
+msgstr "模块未报告故障。"
+
+msgid "{} present and {} stored faults"
+msgstr "{} 个当前故障和 {} 个已存储故障"
+
+msgid "{} codes that are not in the data"
+msgstr "{} 个数据中没有的代码"
+
+msgid "The fault codes could not be read: {}"
+msgstr "无法读取故障码：{}"
+
+msgid "This code is not in the data"
+msgstr "数据中没有此代码"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "此流程会发送命令，因此在此版本中无法启动。"
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "此流程只从模块读取。它会在单独的窗口中打开。"
+
+msgid "Type the same VIN again in the second field."
+msgstr "在第二个字段中输入相同的 VIN。"
+
+msgid "Nothing is changed yet."
+msgstr "尚未更改任何内容。"
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "电池电压过低：{} V。继续之前请连接充电器。"
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "该控制单元的身份与此不符。未发送任何内容。"
+
+msgid "« Back"
+msgstr "« 上一步"
+
+msgid "Next »"
+msgstr "下一步 »"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Abort"
+msgstr "中止"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Ignore"
+msgstr "忽略"
+
+msgid "Guided procedure: {}"
+msgstr "引导流程：{}"
+
+msgid "The procedure ended."
+msgstr "流程已结束。"
+
+msgid "The procedure was closed."
+msgstr "流程已关闭。"
+
+msgid "The procedure cannot go on: {}"
+msgstr "流程无法继续：{}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "数据库已加载：{} 个 ECU 文件，来自 {}"
 
@@ -461,9 +890,6 @@ msgstr "其他"
 
 msgid "All categories"
 msgstr "所有类别"
-
-msgid "Cannot open {}: {}"
-msgstr "无法打开 {}：{}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "已打开 {}：{} 个界面，{} 个请求，{} 个数据"
@@ -537,6 +963,36 @@ msgstr "按钮“{}”：{} 个请求"
 msgid "  wait {} ms"
 msgstr "  等待 {} 毫秒"
 
+msgid "Cancelled, nothing was sent."
+msgstr "已取消，未发送任何内容。"
+
+msgid "Another task is still running."
+msgstr "另一项任务仍在运行。"
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}：无法回读，因此不知道模块中现在的内容"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}：已回读，模块中的内容与发送的完全一致"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}：模块中的内容与发送的不同。已发送：{}  现在：{}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "未发送任何内容：{} 还会覆盖 {}，而模块没有给出其当前值。您可以在“请求”选项卡中填写该值并从那里发送。"
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "未发送任何内容：{} 还会覆盖数据库中没有名称的位，而且不确定模块在那里的内容。"
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "未发送任何内容：数据库对 {} 的读取和写入描述不同，因此不确定会覆盖什么。"
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}：无法构建请求：{}"
+
+msgid "Nothing was sent."
+msgstr "未发送任何内容。"
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "制造商复位，可能会清除配置"
 
@@ -552,17 +1008,14 @@ msgstr "写入模块的内存或软件"
 msgid "erases the memory of the module"
 msgstr "擦除模块的内存"
 
-msgid "Cancelled, nothing was sent."
-msgstr "已取消，未发送任何内容。"
-
 msgid "Manual request {}"
 msgstr "手动请求 {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} 未发送：屏幕不会自行写入数值"
+
 msgid "  request {} not found"
 msgstr "  未找到请求 {}"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}：无法构建请求：{}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] 已阻止：服务 {} 会写入 ECU（只读模式）"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] 未发送：可能会损坏模块，需要单独确认"
 msgid "simulated"
 msgstr "模拟"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "只读模式：写入请求被阻止。"
+
+msgid "Open an ECU first."
+msgstr "请先打开一个 ECU。"
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "适配器驱动暂不支持 {} ECU（此版本仅支持 CAN）"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "此 ECU 没有已知的 CAN 标识符"
 
 msgid "Demo (no car)"
 msgstr "演示（无车）"
@@ -629,9 +1085,6 @@ msgstr "未找到适配器，请插入"
 
 msgid "Backup: {}"
 msgstr "备份：{}"
-
-msgid "Not connected"
-msgstr "未连接"
 
 msgid "Demo mode – no adapter connected"
 msgstr "演示模式 – 未连接适配器"
@@ -782,9 +1235,6 @@ msgstr "连接失败：{}"
 
 msgid "Connection check: {}"
 msgstr "连接检查：{}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "电池电压过低：{} V。继续之前请连接充电器。"
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "正在扫描 {}/{}：{} {}"
@@ -939,14 +1389,8 @@ msgstr "描述"
 msgid "Used by"
 msgstr "使用者"
 
-msgid "Values"
-msgstr "数值"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next 已启动"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "只读模式：写入请求被阻止。"
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "专家模式已启用：允许写入请求。"
@@ -965,4 +1409,118 @@ msgstr "窗口已最小化。退出请用 文件 > 退出。"
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "尚未找到 ecu.zip。请将其复制到 {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "尚未读取故障码。"
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip 中没有读取此模块故障码的请求。"
+
+msgid "Code without a name in ecu.zip"
+msgstr "ecu.zip 中没有名称的代码"
+
+msgid "Reading fault codes"
+msgstr "正在读取故障码"
+
+msgid "Clearing fault codes"
+msgstr "正在清除故障码"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "故障码已清除，正在重新读取"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "故障码未清除：{}"
+
+msgid "{} values"
+msgstr "{} 个值"
+
+msgid "There is no backup of this module yet."
+msgstr "尚无此模块的备份。"
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "{} 个备份适用于此模块，{} 个属于其他模块或演示模式，不予提供。"
+
+msgid "Reading the backup…"
+msgstr "正在读取备份…"
+
+msgid "Cannot read the backup: {}"
+msgstr "无法读取备份：{}"
+
+msgid "This backup does not belong to the open module."
+msgstr "此备份不属于已打开的模块。"
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "恢复预览：{}（可写入 {} 个值）"
+
+msgid "Stopped. Nothing was written."
+msgstr "已停止。未写入任何内容。"
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "备份来自另一辆车：备份中为 {}，模块中为 {}。"
+
+msgid "Not offered:"
+msgstr "不提供："
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "模块中已经是备份的值（已比较 {} 个）。没有需要写入的内容。"
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "{} 个值与备份不同，{} 个相同。选择要写回的内容。每行显示当前值和备份中的值。"
+
+msgid "Saving the present values first…"
+msgstr "正在先保存当前值…"
+
+msgid "Restore: writing {} values"
+msgstr "恢复：正在写入 {} 个值"
+
+msgid "Nothing was written."
+msgstr "未写入任何内容。"
+
+msgid "the module refused it: {}"
+msgstr "模块拒绝：{}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "无应答，因此不知道是否已写入：{}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "模块已接受，但没有该值"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "该值自预览后已改变，未写入"
+
+msgid "{} of {} values written and checked."
+msgstr "已写入并检查 {} / {} 个值。"
+
+msgid "The restore stopped there."
+msgstr "恢复在此处停止。"
+
+msgid "It was stopped."
+msgstr "已停止。"
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "有些模块要在关闭并重新打开点火开关后才使用新值。"
+
+msgid "The values from before are saved in {}"
+msgstr "之前的值已保存在 {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "无法保存当前值，因此恢复未开始：{}。"
+
+msgid "not in the backup"
+msgstr "不在备份中"
+
+msgid "cannot be written back safely"
+msgstr "无法安全地写回"
+
+msgid "the module does not give it now"
+msgstr "模块现在不提供"
+
+msgid "the module gives another length now"
+msgstr "模块现在给出的长度不同"
+
+msgid "Reading the present value {} of {}"
+msgstr "正在读取当前值 {} / {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "正在写入并检查值 {} / {}"
 

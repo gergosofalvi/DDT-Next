@@ -43,7 +43,52 @@ pub enum Cmd {
     /// adapter diagnostics, on the open session or on this profile
     Diagnose(Option<AdapterProfile>),
     Mode(SafetyMode),
+    /// several requests that belong together, such as a restore
+    Job(Job),
     Close,
+}
+
+/// Work with the open session on the connection thread. It hands its results
+/// over itself (see `post` in the main module). The session is None when
+/// nothing is connected.
+pub type Job = Box<dyn FnOnce(Option<&mut DiagSession>, &JobEnv) + Send>;
+
+/// What a [`Job`] can use besides the session.
+pub struct JobEnv<'a> {
+    stop: &'a AtomicBool,
+    flush: &'a dyn Fn(&mut DiagSession),
+    mode: SafetyMode,
+}
+
+impl JobEnv<'_> {
+    pub fn stopped(&self) -> bool {
+        self.stop.load(Ordering::SeqCst)
+    }
+
+    /// Show what was sent and received so far in the log.
+    pub fn flush(&self, s: &mut DiagSession) {
+        (self.flush)(s);
+    }
+
+    /// Mode of the open session, for a session a job opens itself (demo).
+    pub fn mode(&self) -> SafetyMode {
+        self.mode
+    }
+
+    /// Wait; false as soon as the user stops the job.
+    pub fn wait(&self, ms: u64) -> bool {
+        let end = std::time::Instant::now() + Duration::from_millis(ms);
+        loop {
+            if self.stopped() {
+                return false;
+            }
+            let left = end.saturating_duration_since(std::time::Instant::now());
+            if left.is_zero() {
+                return true;
+            }
+            std::thread::sleep(left.min(Duration::from_millis(50)));
+        }
+    }
 }
 
 pub enum Evt {
@@ -76,6 +121,7 @@ pub struct Conn {
     tx: Sender<Cmd>,
     pub rx: Receiver<Evt>,
     pub stop_scan: Arc<AtomicBool>,
+    stop_job: Arc<AtomicBool>,
 }
 
 fn open_link(p: &AdapterProfile) -> Result<Box<dyn Link>, String> {
@@ -128,6 +174,8 @@ impl Conn {
         let (etx, rx) = channel::<Evt>();
         let stop_scan = Arc::new(AtomicBool::new(false));
         let stop = stop_scan.clone();
+        let stop_job = Arc::new(AtomicBool::new(false));
+        let job_stop = stop_job.clone();
         std::thread::Builder::new()
             .name("ddt-conn".into())
             .spawn(move || {
@@ -272,6 +320,17 @@ impl Conn {
                             };
                             send(Evt::Diagnosed(r));
                         }
+                        Cmd::Job(job) => {
+                            let env = JobEnv {
+                                stop: &job_stop,
+                                flush: &flush,
+                                mode,
+                            };
+                            job(session.as_mut(), &env);
+                            if let Some(s) = session.as_mut() {
+                                flush(s);
+                            }
+                        }
                         Cmd::Sleep(ms) => std::thread::sleep(Duration::from_millis(ms.min(10_000))),
                         Cmd::Mode(m) => {
                             mode = m;
@@ -294,7 +353,24 @@ impl Conn {
                 }
             })
             .expect("spawn connection thread");
-        Self { tx, rx, stop_scan }
+        Self {
+            tx,
+            rx,
+            stop_scan,
+            stop_job,
+        }
+    }
+
+    /// Start a job. Jobs run one after the other; the application starts one
+    /// only when no other is running.
+    pub fn job(&self, f: impl FnOnce(Option<&mut DiagSession>, &JobEnv) + Send + 'static) {
+        self.stop_job.store(false, Ordering::SeqCst);
+        self.send(Cmd::Job(Box::new(f)));
+    }
+
+    /// Ask the running job to stop.
+    pub fn stop_job(&self) {
+        self.stop_job.store(true, Ordering::SeqCst);
     }
 
     pub fn send(&self, c: Cmd) {

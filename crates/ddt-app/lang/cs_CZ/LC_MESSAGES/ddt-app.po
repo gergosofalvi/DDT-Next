@@ -6,6 +6,9 @@ msgstr ""
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERTNÍ REŽIM – zápis povolen"
 
+msgid "CLIP mode: read only"
+msgstr "Režim CLIP: pouze čtení"
+
 msgid "Read only (safe)"
 msgstr "Pouze čtení (bezpečné)"
 
@@ -62,6 +65,9 @@ msgstr "Expertní režim (povolit zápis)…"
 
 msgid "ECU backup (read-only)…"
 msgstr "Záloha ECU (jen čtení)…"
+
+msgid "Restore a backup into the module…"
+msgstr "Obnovit zálohu do modulu…"
 
 msgid "Open backup folder"
 msgstr "Otevřít složku záloh"
@@ -123,6 +129,9 @@ msgstr "Aktualizace: {}"
 msgid "Close backup"
 msgstr "Zavřít zálohu"
 
+msgid "Expert mode: what you send now can change the car."
+msgstr "Expertní režim: co teď odešlete, může změnit auto."
+
 msgid "Vehicle"
 msgstr "Vozidlo"
 
@@ -177,8 +186,14 @@ msgstr "Otevřít složku"
 msgid "Backup"
 msgstr "Záloha"
 
+msgid "Restore…"
+msgstr "Obnovit ze zálohy…"
+
 msgid "Screens"
 msgstr "Obrazovky"
+
+msgid "Fault codes"
+msgstr "Chybové kódy"
 
 msgid "Requests"
 msgstr "Požadavky"
@@ -441,6 +456,420 @@ msgstr "Soubor ecu.zip se očekává v této složce a ukládají se do ní i z�
 msgid "Look for a new version at start"
 msgstr "Při spuštění hledat novou verzi"
 
+msgid "Reading the CLIP folder…"
+msgstr "Čtení složky CLIP…"
+
+msgid "No CLIP folder found"
+msgstr "Složka CLIP nenalezena"
+
+msgid "Copy your own CLIP folder into the data folder, under the name CLIP. DDT-Next does not contain any of its data."
+msgstr "Zkopírujte vlastní složku CLIP do datové složky pod názvem CLIP. DDT-Next žádná její data neobsahuje."
+
+msgid "Look again"
+msgstr "Hledat znovu"
+
+msgid "Choose a vehicle"
+msgstr "Vyberte vozidlo"
+
+msgid "Found"
+msgstr "Nalezené"
+
+msgid "All of the vehicle"
+msgstr "Všechny ve vozidle"
+
+msgid "Search control units"
+msgstr "Hledat řídicí jednotky"
+
+msgid "Search name, number, address…"
+msgstr "Hledat název, číslo, adresu…"
+
+msgid "Choose the vehicle, then search its control units. Only reads are sent."
+msgstr "Vyberte vozidlo a potom vyhledejte jeho řídicí jednotky. Odesílá se pouze čtení."
+
+msgid "Connect an adapter (or start demo mode) to search the control units of the car."
+msgstr "Připojte adaptér (nebo spusťte demo režim) a vyhledejte řídicí jednotky auta."
+
+msgid "Read fault codes"
+msgstr "Číst chybové kódy"
+
+msgid "Clear fault codes…"
+msgstr "Smazat chybové kódy…"
+
+msgid "Clearing changes the module: it needs expert mode."
+msgstr "Mazání mění modul: vyžaduje expertní režim."
+
+msgid "Switched off: CLIP mode is read-only in this version."
+msgstr "Vypnuto: režim CLIP v této verzi pouze čte."
+
+msgid "All known fault codes"
+msgstr "Všechny známé chybové kódy"
+
+msgid "Search fault…"
+msgstr "Hledat závadu…"
+
+msgid "Select a fault"
+msgstr "Vyberte závadu"
+
+msgid "Values that belong to it"
+msgstr "Související hodnoty"
+
+msgid "The data has no values for this fault."
+msgstr "Data nemají pro tuto závadu žádné hodnoty."
+
+msgid "Keep reading"
+msgstr "Číst průběžně"
+
+msgid "Search in all values…"
+msgstr "Hledat ve všech hodnotách…"
+
+msgid "Search command…"
+msgstr "Hledat příkaz…"
+
+msgid "Select a command to see what it would send."
+msgstr "Vyberte příkaz a uvidíte, co by odeslal."
+
+msgid "Now in the module"
+msgstr "Nyní v modulu"
+
+msgid "New value"
+msgstr "Nová hodnota"
+
+msgid "The present settings could not be read yet."
+msgstr "Současné nastavení se zatím nepodařilo přečíst."
+
+msgid "New VIN, 17 characters"
+msgstr "Nový VIN, 17 znaků"
+
+msgid "The same VIN again"
+msgstr "Stejný VIN ještě jednou"
+
+msgid "hex bytes"
+msgstr "hex bajty"
+
+msgid "number"
+msgstr "číslo"
+
+msgid "text"
+msgstr "text"
+
+msgid "What would be sent"
+msgstr "Co by se odeslalo"
+
+msgid "Commands are only sent to a control unit that identified itself as this one."
+msgstr "Příkazy se odesílají jen řídicí jednotce, která se identifikovala jako tato."
+
+msgid "Start…"
+msgstr "Spustit…"
+
+msgid "Send…"
+msgstr "Odeslat…"
+
+msgid "Beta. CLIP mode is read-only in this version: you can see what could be changed and what would be sent, but nothing is written to the car."
+msgstr "Beta. Režim CLIP v této verzi pouze čte: vidíte, co by šlo změnit a co by se odeslalo, ale do auta se nic nezapisuje."
+
+msgid "Choose a control unit on the left"
+msgstr "Vyberte řídicí jednotku vlevo"
+
+msgid "Search the control units of the car, or look at one from the list of the vehicle. In read-only mode nothing can be changed here."
+msgstr "Vyhledejte řídicí jednotky auta nebo si prohlédněte některou ze seznamu vozidla. V režimu pouze pro čtení zde nelze nic změnit."
+
+msgid "Identification"
+msgstr "Identifikace"
+
+msgid "Values"
+msgstr "Hodnoty"
+
+msgid "Commands"
+msgstr "Příkazy"
+
+msgid "The module in the car is another version than this one. The values can be wrong, and commands are switched off."
+msgstr "Modul v autě má jinou verzi než tento. Hodnoty mohou být chybné a příkazy jsou vypnuté."
+
+msgid "This control unit does not answer. Commands are switched off."
+msgstr "Tato řídicí jednotka neodpovídá. Příkazy jsou vypnuté."
+
+msgid "Close procedure"
+msgstr "Zavřít postup"
+
+msgid "present"
+msgstr "přítomná"
+
+msgid "stored"
+msgstr "uložená"
+
+msgid "unknown code"
+msgstr "neznámý kód"
+
+msgid "not active"
+msgstr "neaktivní"
+
+msgid "Reading…"
+msgstr "Čtení…"
+
+msgid "Not active ones too"
+msgstr "I neaktivní"
+
+msgid "Clear the fault codes?"
+msgstr "Smazat chybové kódy?"
+
+msgid "All fault codes of this module and the data stored with them are deleted for good. Repair the cause first: a fault that is still there comes back. The codes shown now stay in the log."
+msgstr "Všechny chybové kódy tohoto modulu a data uložená s nimi budou trvale smazány. Nejprve odstraňte příčinu: závada, která stále trvá, se vrátí. Kódy zobrazené nyní zůstanou v protokolu."
+
+msgid "Request: {}"
+msgstr "Požadavek: {}"
+
+msgid "Clear fault codes"
+msgstr "Smazat chybové kódy"
+
+msgid "identity or anti-theft"
+msgstr "identita nebo ochrana proti krádeži"
+
+msgid "First question: write these values?"
+msgstr "První otázka: zapsat tyto hodnoty?"
+
+msgid "Last question: are you really sure?"
+msgstr "Poslední otázka: opravdu jste si jisti?"
+
+msgid "Restore a backup into the module"
+msgstr "Obnovit zálohu do modulu"
+
+msgid "This is a dangerous operation: the values of the backup are written into the module. With the wrong backup, a weak battery or a lost connection the module, and the car, can stop working. First you will see exactly what would change; nothing is written before you confirm it twice."
+msgstr "Toto je nebezpečná operace: hodnoty ze zálohy se zapíší do modulu. Se špatnou zálohou, slabou baterií nebo při ztrátě spojení může modul i auto přestat fungovat. Nejprve přesně uvidíte, co by se změnilo; nic se nezapíše, dokud to dvakrát nepotvrdíte."
+
+msgid "Do not switch the ignition off and do not unplug the adapter."
+msgstr "Nevypínejte zapalování a neodpojujte adaptér."
+
+msgid "Select all"
+msgstr "Vybrat vše"
+
+msgid "Select none"
+msgstr "Zrušit výběr"
+
+msgid "{} selected"
+msgstr "Vybráno: {}"
+
+msgid "{} values are written into the module, exactly as listed. The present values are saved first as a new backup, so that they can be written back."
+msgstr "Počet hodnot, které se zapíší do modulu přesně podle seznamu: {}. Současné hodnoty se nejprve uloží jako nová záloha, aby je bylo možné zapsat zpět."
+
+msgid "This changes the car. If it goes wrong the module can stop working, and the car may not start. Switch the ignition on, stop the engine, and connect a charger if the battery is weak."
+msgstr "Toto mění auto. Pokud se to nepodaří, modul může přestat fungovat a auto nemusí nastartovat. Zapněte zapalování, vypněte motor a při slabé baterii připojte nabíječku."
+
+msgid "I understand the risk and I want to write these values"
+msgstr "Rozumím riziku a chci tyto hodnoty zapsat"
+
+msgid "Writing needs expert mode."
+msgstr "Zápis vyžaduje expertní režim."
+
+msgid "Show what would change"
+msgstr "Ukázat, co by se změnilo"
+
+msgid "Expert mode…"
+msgstr "Expertní režim…"
+
+msgid "Go on…"
+msgstr "Pokračovat…"
+
+msgid "Yes, go on"
+msgstr "Ano, pokračovat"
+
+msgid "Write into the module"
+msgstr "Zapsat do modulu"
+
+msgid "CLIP mode is read-only in this version."
+msgstr "Režim CLIP v této verzi pouze čte."
+
+msgid "no answer"
+msgstr "žádná odpověď"
+
+msgid "guided procedure, not available yet"
+msgstr "řízený postup, zatím není k dispozici"
+
+msgid "the data has no request for it"
+msgstr "data pro to nemají požadavek"
+
+msgid "Choose or type the new value."
+msgstr "Vyberte nebo napište novou hodnotu."
+
+msgid "The value has {} bytes, the module wants {}."
+msgstr "Hodnota má {} bajtů, modul očekává {}."
+
+msgid "The value does not fit."
+msgstr "Hodnota se nevejde."
+
+msgid "The present value could not be read, so the rest of it would be lost."
+msgstr "Současnou hodnotu se nepodařilo přečíst, její zbytek by se tedy ztratil."
+
+msgid "needs a security code or another parameter"
+msgstr "vyžaduje bezpečnostní kód nebo jiný parametr"
+
+msgid "Not a valid value: {}"
+msgstr "Neplatná hodnota: {}"
+
+msgid "Actuator tests"
+msgstr "Testy akčních členů"
+
+msgid "Configuration"
+msgstr "Konfigurace"
+
+msgid "Vehicle parameters"
+msgstr "Parametry vozidla"
+
+msgid "Resets"
+msgstr "Resety"
+
+msgid "Guided procedures"
+msgstr "Řízené postupy"
+
+msgid "Cannot read the CLIP folder: {}"
+msgstr "Složku CLIP nelze přečíst: {}"
+
+msgid "CLIP folder read: {} control units, {} vehicles, language {}"
+msgstr "Složka CLIP přečtena: řídicí jednotky: {}, vozidla: {}, jazyk {}"
+
+msgid "{} control units of this vehicle use the old one-wire line, which DDT-Next cannot reach."
+msgstr "Řídicí jednotky tohoto vozidla na staré jednovodičové lince, kam DDT-Next nedosáhne: {}."
+
+msgid "Unknown control unit"
+msgstr "Neznámá řídicí jednotka"
+
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+msgid "CLIP: searching {} addresses"
+msgstr "CLIP: počet prohledávaných adres: {}"
+
+msgid "The connection to the adapter was lost."
+msgstr "Spojení s adaptérem bylo ztraceno."
+
+msgid "Searching {}/{}: {} {}"
+msgstr "Hledání {}/{}: {} {}"
+
+msgid "{} control units found, {} unknown, {} faults"
+msgstr "Nalezené řídicí jednotky: {}, neznámé: {}, závady: {}"
+
+msgid "stopped"
+msgstr "zastaveno"
+
+msgid "Cannot open {}: {}"
+msgstr "Nelze otevřít {}: {}"
+
+msgid "Main values"
+msgstr "Hlavní hodnoty"
+
+msgid "CLIP: opened {}"
+msgstr "CLIP: otevřeno {}"
+
+msgid "No CAN identifiers known for this ECU"
+msgstr "Pro tuto ECU nejsou známé CAN identifikátory"
+
+msgid "CLIP: automatic test of {}"
+msgstr "CLIP: automatický test {}"
+
+msgid "Automatic test and backup: {} of {}"
+msgstr "Automatický test a záloha: {} z {}"
+
+msgid "Automatic test: reading the fault codes…"
+msgstr "Automatický test: čtení chybových kódů…"
+
+msgid "The automatic test failed, no backup was made: {}"
+msgstr "Automatický test selhal, záloha nevznikla: {}"
+
+msgid "The automatic test was stopped, no backup was made."
+msgstr "Automatický test byl zastaven, záloha nevznikla."
+
+msgid "Automatic test: {} of {} values read"
+msgstr "Automatický test: přečteno {} z {} hodnot"
+
+msgid "{} outside of its limits"
+msgstr "mimo meze: {}"
+
+msgid "backup saved"
+msgstr "záloha uložena"
+
+msgid "Backup saved to {}"
+msgstr "Záloha uložena do {}"
+
+msgid "the backup could not be saved: {}"
+msgstr "zálohu se nepodařilo uložit: {}"
+
+msgid "CLIP: reading {}"
+msgstr "CLIP: čtení {}"
+
+msgid "The module reports no fault."
+msgstr "Modul nehlásí žádnou závadu."
+
+msgid "{} present and {} stored faults"
+msgstr "Přítomné závady: {}, uložené: {}"
+
+msgid "{} codes that are not in the data"
+msgstr "kódy, které nejsou v datech: {}"
+
+msgid "The fault codes could not be read: {}"
+msgstr "Chybové kódy se nepodařilo přečíst: {}"
+
+msgid "This code is not in the data"
+msgstr "Tento kód není v datech"
+
+msgid "This procedure sends commands, so it cannot be started in this version."
+msgstr "Tento postup odesílá příkazy, proto ho v této verzi nelze spustit."
+
+msgid "This procedure only reads from the module. It opens in its own window."
+msgstr "Tento postup z modulu pouze čte. Otevře se ve vlastním okně."
+
+msgid "Type the same VIN again in the second field."
+msgstr "Napište stejný VIN do druhého pole."
+
+msgid "Nothing is changed yet."
+msgstr "Zatím se nic nezměnilo."
+
+msgid "Low battery voltage: {} V. Connect a charger before you go on."
+msgstr "Nízké napětí baterie: {} V. Než budete pokračovat, připojte nabíječku."
+
+msgid "The control unit did not identify itself as this one. Nothing was sent."
+msgstr "Řídicí jednotka se neidentifikovala jako tato. Nic nebylo odesláno."
+
+msgid "« Back"
+msgstr "« Zpět"
+
+msgid "Next »"
+msgstr "Další »"
+
+msgid "Confirm"
+msgstr "Potvrdit"
+
+msgid "Finish"
+msgstr "Dokončit"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Abort"
+msgstr "Přerušit"
+
+msgid "Try again"
+msgstr "Zkusit znovu"
+
+msgid "Ignore"
+msgstr "Ignorovat"
+
+msgid "Guided procedure: {}"
+msgstr "Řízený postup: {}"
+
+msgid "The procedure ended."
+msgstr "Postup skončil."
+
+msgid "The procedure was closed."
+msgstr "Postup byl zavřen."
+
+msgid "The procedure cannot go on: {}"
+msgstr "Postup nemůže pokračovat: {}"
+
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Databáze načtena: {} souborů jednotek z {}"
 
@@ -461,9 +890,6 @@ msgstr "Ostatní"
 
 msgid "All categories"
 msgstr "Všechny kategorie"
-
-msgid "Cannot open {}: {}"
-msgstr "Nelze otevřít {}: {}"
 
 msgid "Opened {}: {} screens, {} requests, {} data"
 msgstr "Otevřeno {}: {} obrazovek, {} požadavků, {} dat"
@@ -537,6 +963,36 @@ msgstr "Tlačítko „{}“: {} požadavků"
 msgid "  wait {} ms"
 msgstr "  čekat {} ms"
 
+msgid "Cancelled, nothing was sent."
+msgstr "Zrušeno, nic nebylo odesláno."
+
+msgid "Another task is still running."
+msgstr "Jiná úloha ještě běží."
+
+msgid "  {}: could not be read back, so it is not known what the module holds now"
+msgstr "  {}: nepodařilo se přečíst zpět, takže není známo, co je teď v modulu"
+
+msgid "  ✓ {}: read back, the module holds exactly what was sent"
+msgstr "  ✓ {}: přečteno zpět, v modulu je přesně to, co bylo odesláno"
+
+msgid "  ✗ {}: the module holds something else than was sent. Sent: {}  Now: {}"
+msgstr "  ✗ {}: v modulu je něco jiného, než bylo odesláno. Odesláno: {}  Nyní: {}"
+
+msgid "Nothing was sent: {} would also overwrite {}, and the module does not tell its present value. You can fill it in on the Requests tab and send it from there."
+msgstr "Nic nebylo odesláno: {} by přepsalo také {} a modul neudává současnou hodnotu. Můžete ji vyplnit na kartě Požadavky a odeslat odtud."
+
+msgid "Nothing was sent: {} would also overwrite bits that have no name in the database, and it is not certain what the module holds there."
+msgstr "Nic nebylo odesláno: {} by přepsalo také bity, které v databázi nemají název, a není jisté, co na nich modul má."
+
+msgid "Nothing was sent: the database describes {} differently for reading and for writing, so it is not certain what would be overwritten."
+msgstr "Nic nebylo odesláno: databáze popisuje {} jinak pro čtení a jinak pro zápis, takže není jisté, co by se přepsalo."
+
+msgid "  ✗ {}: cannot build request: {}"
+msgstr "  ✗ {}: požadavek nelze sestavit: {}"
+
+msgid "Nothing was sent."
+msgstr "Nic nebylo odesláno."
+
 msgid "manufacturer reset, can clear the configuration"
 msgstr "reset výrobce, může smazat konfiguraci"
 
@@ -552,17 +1008,14 @@ msgstr "zapisuje do paměti nebo softwaru modulu"
 msgid "erases the memory of the module"
 msgstr "maže paměť modulu"
 
-msgid "Cancelled, nothing was sent."
-msgstr "Zrušeno, nic nebylo odesláno."
-
 msgid "Manual request {}"
 msgstr "Ruční požadavek {}"
 
+msgid "  ⛔ {} not sent: a screen does not write values by itself"
+msgstr "  ⛔ {} neodesláno: obrazovka sama od sebe hodnoty nezapisuje"
+
 msgid "  request {} not found"
 msgstr "  požadavek {} nenalezen"
-
-msgid "  ✗ {}: cannot build request: {}"
-msgstr "  ✗ {}: požadavek nelze sestavit: {}"
 
 msgid "  ⛔ {} [{}] blocked: service {} writes to the ECU (read-only mode)"
 msgstr "  ⛔ {} [{}] zablokováno: služba {} zapisuje do jednotky (pouze čtení)"
@@ -582,11 +1035,14 @@ msgstr "  ⛔ {} [{}] neodesláno: může poškodit modul a vyžaduje samostatn�
 msgid "simulated"
 msgstr "simulace"
 
+msgid "Read-only mode: write requests are blocked."
+msgstr "Pouze čtení: požadavky na zápis jsou blokovány."
+
+msgid "Open an ECU first."
+msgstr "Nejprve otevřete ECU."
+
 msgid "{} ECUs are not supported by the adapter driver yet (CAN only in this version)"
 msgstr "ECU {} zatím ovladač adaptéru nepodporuje (v této verzi jen CAN)"
-
-msgid "No CAN identifiers known for this ECU"
-msgstr "Pro tuto ECU nejsou známé CAN identifikátory"
 
 msgid "Demo (no car)"
 msgstr "Demo (bez auta)"
@@ -629,9 +1085,6 @@ msgstr "adaptér nenalezen, připojte ho"
 
 msgid "Backup: {}"
 msgstr "Záloha: {}"
-
-msgid "Not connected"
-msgstr "Nepřipojeno"
 
 msgid "Demo mode – no adapter connected"
 msgstr "Demo režim – není připojen adaptér"
@@ -782,9 +1235,6 @@ msgstr "Připojení selhalo: {}"
 
 msgid "Connection check: {}"
 msgstr "Kontrola připojení: {}"
-
-msgid "Low battery voltage: {} V. Connect a charger before you go on."
-msgstr "Nízké napětí baterie: {} V. Než budete pokračovat, připojte nabíječku."
 
 msgid "Scanning {}/{}: {} {}"
 msgstr "Hledám {}/{}: {} {}"
@@ -939,14 +1389,8 @@ msgstr "Popis"
 msgid "Used by"
 msgstr "Používá"
 
-msgid "Values"
-msgstr "Hodnoty"
-
 msgid "DDT-Next started"
 msgstr "DDT-Next spuštěn"
-
-msgid "Read-only mode: write requests are blocked."
-msgstr "Pouze čtení: požadavky na zápis jsou blokovány."
 
 msgid "Expert mode enabled: write requests are allowed."
 msgstr "Expertní režim zapnut: požadavky na zápis jsou povoleny."
@@ -965,4 +1409,118 @@ msgstr "Okno bylo minimalizováno. Ukončení: Soubor > Konec."
 
 msgid "No ecu.zip found yet. Copy it to {}"
 msgstr "Soubor ecu.zip zatím nebyl nalezen. Zkopírujte ho do {}"
+
+msgid "The fault codes have not been read yet."
+msgstr "Chybové kódy ještě nebyly přečteny."
+
+msgid "ecu.zip has no request for the fault codes of this module."
+msgstr "ecu.zip nemá požadavek na chybové kódy tohoto modulu."
+
+msgid "Code without a name in ecu.zip"
+msgstr "Kód bez názvu v ecu.zip"
+
+msgid "Reading fault codes"
+msgstr "Čtení chybových kódů"
+
+msgid "Clearing fault codes"
+msgstr "Mazání chybových kódů"
+
+msgid "Fault codes cleared, reading them again"
+msgstr "Chybové kódy smazány, čtou se znovu"
+
+msgid "The fault codes were not cleared: {}"
+msgstr "Chybové kódy nebyly smazány: {}"
+
+msgid "{} values"
+msgstr "Hodnoty: {}"
+
+msgid "There is no backup of this module yet."
+msgstr "Pro tento modul zatím není žádná záloha."
+
+msgid "{} backups fit this module, {} belong to other modules or to the demo mode and are not offered."
+msgstr "Zálohy vhodné pro tento modul: {}. Zálohy jiných modulů nebo z demo režimu, které se nenabízejí: {}."
+
+msgid "Reading the backup…"
+msgstr "Čtení zálohy…"
+
+msgid "Cannot read the backup: {}"
+msgstr "Zálohu nelze přečíst: {}"
+
+msgid "This backup does not belong to the open module."
+msgstr "Tato záloha nepatří k otevřenému modulu."
+
+msgid "Restore, preview: {} ({} values can be written)"
+msgstr "Obnova, náhled: {} (hodnoty, které lze zapsat: {})"
+
+msgid "Stopped. Nothing was written."
+msgstr "Zastaveno. Nic nebylo zapsáno."
+
+msgid "The backup is of another vehicle: {} in the backup, {} in the module."
+msgstr "Záloha je z jiného vozidla: {} v záloze, {} v modulu."
+
+msgid "Not offered:"
+msgstr "Nenabízí se:"
+
+msgid "The module already has the values of the backup ({} compared). There is nothing to write."
+msgstr "Modul už má hodnoty ze zálohy (porovnáno: {}). Není co zapisovat."
+
+msgid "{} values differ from the backup, {} are the same. Choose what to write back. Each line shows the present value and the one of the backup."
+msgstr "Hodnoty odlišné od zálohy: {}, stejné: {}. Vyberte, co zapsat zpět. Každý řádek ukazuje současnou hodnotu a hodnotu ze zálohy."
+
+msgid "Saving the present values first…"
+msgstr "Nejprve se ukládají současné hodnoty…"
+
+msgid "Restore: writing {} values"
+msgstr "Obnova: počet zapisovaných hodnot: {}"
+
+msgid "Nothing was written."
+msgstr "Nic nebylo zapsáno."
+
+msgid "the module refused it: {}"
+msgstr "modul to odmítl: {}"
+
+msgid "no answer, so it is not known whether it was written: {}"
+msgstr "žádná odpověď, takže není známo, zda byla zapsána: {}"
+
+msgid "the module accepted it but does not have the value"
+msgstr "modul to přijal, ale hodnotu nemá"
+
+msgid "the value changed since the preview, it was not written"
+msgstr "hodnota se od náhledu změnila, nebyla zapsána"
+
+msgid "{} of {} values written and checked."
+msgstr "Zapsáno a zkontrolováno {} z {} hodnot."
+
+msgid "The restore stopped there."
+msgstr "Obnova se tam zastavila."
+
+msgid "It was stopped."
+msgstr "Byla zastavena."
+
+msgid "Some modules use new values only after the ignition was switched off and on."
+msgstr "Některé moduly použijí nové hodnoty až po vypnutí a zapnutí zapalování."
+
+msgid "The values from before are saved in {}"
+msgstr "Předchozí hodnoty jsou uloženy v {}"
+
+msgid "The present values could not be saved, so the restore did not start: {}."
+msgstr "Současné hodnoty se nepodařilo uložit, obnova proto nezačala: {}."
+
+msgid "not in the backup"
+msgstr "není v záloze"
+
+msgid "cannot be written back safely"
+msgstr "nelze bezpečně zapsat zpět"
+
+msgid "the module does not give it now"
+msgstr "modul to teď neudává"
+
+msgid "the module gives another length now"
+msgstr "modul teď udává jinou délku"
+
+msgid "Reading the present value {} of {}"
+msgstr "Čtení současné hodnoty {} z {}"
+
+msgid "Writing and checking value {} of {}"
+msgstr "Zápis a kontrola hodnoty {} z {}"
 

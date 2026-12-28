@@ -1,0 +1,12 @@
+[package]
+name = "ddt-clip"
+description = "DDT-Next CLIP mode: reader of a CLIP data folder, its formulas, fault codes and commands (no I/O to vehicles)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ddt-core = { path = "../ddt-core" }
+roxmltree = "0.21"
+thiserror.workspace = true

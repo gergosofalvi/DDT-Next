@@ -416,7 +416,8 @@ pub fn covers(list: &[Saved], ecu_file: &str, source: &str, vehicle: &str) -> bo
     list.iter().any(|b| {
         b.summary.saved > 0
             && b.meta.ecu_file == ecu_file
-            && b.meta.source == source
+            // "demo" has a remark after it
+            && b.meta.source.split(' ').next() == Some(source)
             && (b.meta.vehicle == vehicle || b.meta.vehicle.is_empty() || vehicle.is_empty())
     })
 }
@@ -436,6 +437,8 @@ pub struct Loaded {
     pub meta: Meta,
     pub values: std::collections::HashMap<String, BTreeMap<String, Option<String>>>,
     pub failed: std::collections::HashSet<String>,
+    /// good answers as they came: request name, request, reply
+    pub raw: Vec<(String, String, String)>,
 }
 
 /// Parameters with the voltage of the 12 V battery, best first; compared
@@ -481,6 +484,9 @@ pub fn load(folder: &Path) -> Result<Loaded, String> {
     };
     for r in f.requests {
         if r.ok {
+            if let Some(reply) = r.reply {
+                l.raw.push((r.request.clone(), r.sent, reply));
+            }
             l.values.insert(r.request, r.values);
         } else {
             l.failed.insert(r.request);
