@@ -12,6 +12,7 @@ use ddt_core::SafetyMode;
 use ddt_transport::ble::{scan_devices, BleDevice, BleLink};
 use ddt_transport::diag::{self, Diagnostics};
 use ddt_transport::elm::Elm327;
+use ddt_transport::j2534::J2534;
 use ddt_transport::link::{Link, SerialLink, TcpLink};
 use ddt_transport::scan::{scan_can, RawIdent};
 use ddt_transport::session::{CanSpeed, DiagSession, SessionError};
@@ -107,6 +108,16 @@ fn open_link(p: &AdapterProfile) -> Result<Box<dyn Link>, String> {
     }
 }
 
+/// Connect to the adapter of this profile.
+fn open_session(p: &AdapterProfile) -> Result<DiagSession, String> {
+    if p.kind.uses_j2534() {
+        let j = J2534::open(&p.port).map_err(|e| e.to_string())?;
+        return Ok(DiagSession::new(Box::new(j)));
+    }
+    let elm = Elm327::connect(open_link(p)?).map_err(|e| e.to_string())?;
+    Ok(DiagSession::new(Box::new(elm)))
+}
+
 impl Conn {
     pub fn spawn(
         dnat: BTreeMap<String, String>,
@@ -142,11 +153,7 @@ impl Conn {
                             let opened = if p.kind == AdapterKind::Demo {
                                 Ok(DiagSession::new(Box::new(SimTransport::new(&dnat, &snat))))
                             } else {
-                                open_link(&p).and_then(|l| {
-                                    Elm327::connect(l)
-                                        .map(|e| DiagSession::new(Box::new(e)))
-                                        .map_err(|e| e.to_string())
-                                })
+                                open_session(&p)
                             };
                             match opened {
                                 Ok(mut s) => {
@@ -159,33 +166,28 @@ impl Conn {
                                 Err(e) => send(Evt::Opened(Err(e))),
                             }
                         }
-                        Cmd::Check(p) => {
-                            let r = open_link(&p)
-                                .and_then(|l| Elm327::connect(l).map_err(|e| e.to_string()));
-                            match r {
-                                Ok(elm) => {
-                                    let mut s = DiagSession::new(Box::new(elm));
-                                    let mut parts = vec![s.version(), s.describe()];
-                                    if let Ok(v) = s.adapter_info("AT@1") {
-                                        if !v.is_empty() && !v.contains('?') {
-                                            parts.push(v);
-                                        }
+                        Cmd::Check(p) => match open_session(&p) {
+                            Ok(mut s) => {
+                                let mut parts = vec![s.version(), s.describe()];
+                                if let Ok(v) = s.adapter_info("AT@1") {
+                                    if !v.is_empty() && !v.contains('?') {
+                                        parts.push(v);
                                     }
-                                    if let Ok(v) = s.adapter_info("ATRV") {
-                                        if !v.is_empty() && !v.contains('?') {
-                                            parts.push(v);
-                                        }
-                                    }
-                                    s.close();
-                                    flush(&mut s);
-                                    send(Evt::Checked {
-                                        ok: true,
-                                        text: parts.join(" · "),
-                                    });
                                 }
-                                Err(e) => send(Evt::Checked { ok: false, text: e }),
+                                if let Ok(v) = s.adapter_info("ATRV") {
+                                    if !v.is_empty() && !v.contains('?') {
+                                        parts.push(v);
+                                    }
+                                }
+                                s.close();
+                                flush(&mut s);
+                                send(Evt::Checked {
+                                    ok: true,
+                                    text: parts.join(" · "),
+                                });
                             }
-                        }
+                            Err(e) => send(Evt::Checked { ok: false, text: e }),
+                        },
                         Cmd::Scan(targets) => {
                             stop.store(false, Ordering::SeqCst);
                             let Some(s) = session.as_mut() else {
@@ -260,15 +262,12 @@ impl Conn {
                                     flush(s);
                                     r
                                 }
-                                (_, Some(p)) => open_link(&p)
-                                    .and_then(|l| Elm327::connect(l).map_err(|e| e.to_string()))
-                                    .and_then(|elm| {
-                                        let mut s = DiagSession::new(Box::new(elm));
-                                        let r = diag::run(&mut s).map_err(|e| e.to_string());
-                                        s.close();
-                                        flush(&mut s);
-                                        r
-                                    }),
+                                (_, Some(p)) => open_session(&p).and_then(|mut s| {
+                                    let r = diag::run(&mut s).map_err(|e| e.to_string());
+                                    s.close();
+                                    flush(&mut s);
+                                    r
+                                }),
                                 (None, None) => Err("not connected".into()),
                             };
                             send(Evt::Diagnosed(r));

@@ -4,6 +4,7 @@
 //!   Bluetooth, TCP for WiFi adapters).
 //! * [`elm`]: the ELM327 command set as DDT4All uses it (CAN with manual
 //!   ISO-TP framing, `AT CAF0`), ported from `core/elm/elm.py`.
+//! * [`j2534`]: interfaces with a J2534 PassThru driver (Windows).
 //! * [`diag`]: adapter version, voltage and CAN controller status.
 //! * [`session`]: [`DiagSession`], the only way the application sends a
 //!   diagnostic request. It checks every request with the core
@@ -18,6 +19,7 @@ pub mod ble;
 pub mod diag;
 pub mod elm;
 pub mod isotp;
+pub mod j2534;
 pub mod link;
 pub mod nrc;
 pub mod scan;

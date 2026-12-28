@@ -41,6 +41,9 @@ licenseFile = "../../LICENSE"
 before-packaging-command = "cargo build --release -p ddt-app"
 out-dir = "../../dist"
 binaries = [{ path = "ddt-next", main = true }]
+# Windows only, where it is built before packaging (see README); a pattern
+# without a match adds nothing.
+resources = ["../../target/i686-pc-windows-msvc/release/ddt-next-j2534-x86.exe"]
 icons = ["resources/icon.png", "resources/icon.icns", "resources/icon.ico"]
 formats = ["nsis", "dmg", "app", "appimage", "deb"]
 

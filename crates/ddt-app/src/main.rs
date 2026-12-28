@@ -200,6 +200,8 @@ struct State {
     /// the port list is being read in the background
     listing_ports: bool,
     ble_devices: Vec<ddt_transport::ble::BleDevice>,
+    /// names of the installed J2534 drivers, as shown in the port box
+    j2534_drivers: Vec<String>,
     pending: HashMap<u64, Pending>,
     next_tag: u64,
     scanning: bool,
@@ -1729,6 +1731,11 @@ impl App {
         let st = self.st.borrow();
         let port = if kind.uses_tcp() {
             ui.get_wifi_address().to_string()
+        } else if kind.uses_j2534() {
+            st.j2534_drivers
+                .get(ui.get_port_index().max(0) as usize)
+                .cloned()
+                .unwrap_or_default()
         } else if kind.uses_ble() {
             st.ble_devices
                 .get(ui.get_port_index().max(0) as usize)
@@ -1768,6 +1775,8 @@ impl App {
                     AdapterKind::ElmWifi => tr("TCP, 192.168.0.10:35000"),
                     AdapterKind::VlinkerMc => tr("do not pair it in the system settings"),
                     AdapterKind::ElmBluetooth => tr("pair it first, then pick its port"),
+                    AdapterKind::J2534 if !k.available() => tr("on Windows only"),
+                    AdapterKind::J2534 => tr("install its driver first"),
                     _ => tr("USB serial port"),
                 }),
                 available: k.available(),
@@ -1869,9 +1878,32 @@ impl App {
             }
             return;
         }
+        if kind.uses_j2534() {
+            self.show_j2534();
+            return;
+        }
         let ports = list_serial_ports();
         self.st.borrow_mut().all_ports = ports;
         self.show_ports(None);
+    }
+
+    /// The installed J2534 drivers; the profile's own is selected.
+    fn show_j2534(&self) {
+        let ui = self.ui();
+        let drivers = ddt_transport::j2534::list_drivers();
+        let mut st = self.st.borrow_mut();
+        let index = drivers.iter().position(|d| *d == st.profile.port);
+        let rows: Vec<SharedString> = if !AdapterKind::J2534.available() {
+            vec![ss(tr("on Windows only"))]
+        } else if drivers.is_empty() {
+            vec![ss(tr("no J2534 driver is installed"))]
+        } else {
+            drivers.iter().map(ss).collect()
+        };
+        st.j2534_drivers = drivers;
+        drop(st);
+        ui.set_ports(ModelRc::new(VecModel::from(rows)));
+        ui.set_port_index(index.unwrap_or(0) as i32);
     }
 
     /// While the start dialog is open: list the ports again in the
@@ -1995,6 +2027,8 @@ impl App {
             self.refresh_ports();
         } else if kind.uses_ble() {
             self.show_ble(kind);
+        } else if kind.uses_j2534() {
+            self.show_j2534();
         }
     }
 
@@ -2665,6 +2699,8 @@ impl App {
                                 .iter()
                                 .find(|p| p.path == port)
                                 .map(|p| p.hint.clone())
+                        } else if kind.uses_j2534() {
+                            Some(port)
                         } else {
                             None
                         };
@@ -4168,6 +4204,11 @@ thread_local! {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // started by itself to run the driver of a J2534 interface
+    if let Some(dll) = ddt_transport::j2534::host_requested() {
+        ddt_transport::j2534::run_host(&dll);
+        return Ok(());
+    }
     let ui = AppWindow::new()?;
     let settings = config::Settings::load();
     config::set_folders(settings.folder.clone(), settings.backup_dir.clone());
@@ -4244,6 +4285,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             all_ports: Vec::new(),
             listing_ports: false,
             ble_devices: Vec::new(),
+            j2534_drivers: Vec::new(),
             pending: HashMap::new(),
             next_tag: 0,
             scanning: false,

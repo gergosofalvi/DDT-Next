@@ -16,7 +16,8 @@ DDT-Next is an independent, cross-platform diagnostic application for vehicle EC
 It started from [DDT4All](https://github.com/cedricp/ddt4all) and stays compatible with its ECU
 databases, but it is a new application with its own features and roadmap. It shows ECU parameter
 screens in a modern, multilingual interface and talks to ECUs through common ELM327-compatible
-OBD-II adapters over USB, Wi-Fi or Bluetooth LE. It is **read-only by default**, enforced in the
+OBD-II adapters over USB, Wi-Fi or Bluetooth LE, or on Windows through any interface with a J2534
+driver. It is **read-only by default**, enforced in the
 communication layer. Beyond DDT4All, it adds one-click read-only module backups with
 full-resolution screenshots and reports, a backup browser, detailed session logs and a realistic
 demo mode, with more to come.
@@ -63,6 +64,10 @@ Windows and Linux builds are produced for every release but have had less testin
   Vlinker MC+ (Bluetooth LE), OBDLink SX/EX and FTDI-based USB cables. The last Bluetooth LE
   device is remembered, so it reconnects without a new search. USB speeds up to 2000000 baud are
   found automatically, and an adapter plugged in later shows up by itself.
+- **J2534 (PassThru) interfaces** on Windows: every installed J2534-1 04.04 driver is listed, 32-bit
+  and 64-bit ones. The driver runs in a separate process, so a driver that hangs or crashes does
+  not take the application with it. New and only tested with simulated drivers so far: reports from
+  real interfaces are welcome.
 - **Adapter status**: type, name and battery voltage in the top bar, with a warning below 12 V, and
   a diagnostics window whose result can be exported together with the log.
 - **Updates and problem reports**: the app looks for new releases and can install them, and opens a
@@ -174,8 +179,15 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 ```sh
 cargo install cargo-packager --locked
 cargo packager --release -p ddt-app --formats app,dmg       # macOS
-cargo packager --release -p ddt-app --formats nsis          # Windows
+cargo packager --release -p ddt-app --formats nsis          # Windows, see below
 cargo packager --release -p ddt-app --formats appimage,deb  # Linux
+```
+
+On Windows build the helper for 32-bit J2534 drivers first, the installer picks it up:
+
+```sh
+rustup target add i686-pc-windows-msvc
+cargo build --release -p ddt-j2534 --bins --target i686-pc-windows-msvc
 ```
 
 ## Releases
@@ -188,7 +200,8 @@ release. Tags with a suffix (for example `v0.4.0-beta.1`) are marked as pre-rele
 | Crate | What |
 |---|---|
 | `crates/ddt-core` | ECU database, ECU file model, data codec, safety policy. No hardware I/O. |
-| `crates/ddt-transport` | Adapters (ELM327 family, Bluetooth LE), ISO-TP, ECU scan. Every request passes the safety policy before it reaches the adapter. |
+| `crates/ddt-j2534` | J2534 interfaces: driver list, driver calls, the helper process that runs a driver. |
+| `crates/ddt-transport` | Adapters (ELM327 family, Bluetooth LE, J2534), ISO-TP, ECU scan. Every request passes the safety policy before it reaches the adapter. |
 | `crates/ddt-app` | The desktop application (Slint UI) and installer configuration. |
 | `tools/i18n` | Translation tables; `build_po.py` regenerates the language files. |
 | `tools/make_sample_db.py` | Builds the small made-up sample database used for the screenshots. |

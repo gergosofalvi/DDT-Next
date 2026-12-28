@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/ddt-core", "crates/ddt-transport", "crates/ddt-app"]
+members = ["crates/ddt-core", "crates/ddt-j2534", "crates/ddt-transport", "crates/ddt-app"]
 
 [workspace.package]
 version = "0.5.2"

@@ -327,6 +327,9 @@ msgstr "Przeglądarka kopii"
 msgid "view a saved backup, no car needed"
 msgstr "podgląd zapisanej kopii, bez auta"
 
+msgid "Driver"
+msgstr "Sterownik"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "nie paruj go w ustawieniach systemu"
 msgid "pair it first, then pick its port"
 msgstr "najpierw sparuj, potem wybierz jego port"
 
+msgid "on Windows only"
+msgstr "tylko w systemie Windows"
+
+msgid "install its driver first"
+msgstr "najpierw zainstaluj sterownik"
+
 msgid "USB serial port"
 msgstr "port szeregowy USB"
 
@@ -611,6 +620,9 @@ msgstr "Wyszukiwanie urządzeń Bluetooth LE…"
 
 msgid "{} (last used)"
 msgstr "{} (ostatnio używane)"
+
+msgid "no J2534 driver is installed"
+msgstr "brak zainstalowanego sterownika J2534"
 
 msgid "no adapter found, plug it in"
 msgstr "nie znaleziono adaptera, podłącz go"

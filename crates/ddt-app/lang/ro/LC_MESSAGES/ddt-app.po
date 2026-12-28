@@ -327,6 +327,9 @@ msgstr "Navigator copii"
 msgid "view a saved backup, no car needed"
 msgstr "vezi o copie salvată, fără mașină"
 
+msgid "Driver"
+msgstr "Driver"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "nu-l împerechea în setările sistemului"
 msgid "pair it first, then pick its port"
 msgstr "împerechează-l mai întâi, apoi alege portul"
 
+msgid "on Windows only"
+msgstr "doar pe Windows"
+
+msgid "install its driver first"
+msgstr "instalează mai întâi driverul"
+
 msgid "USB serial port"
 msgstr "port serial USB"
 
@@ -611,6 +620,9 @@ msgstr "Se caută dispozitive Bluetooth LE…"
 
 msgid "{} (last used)"
 msgstr "{} (folosit ultima dată)"
+
+msgid "no J2534 driver is installed"
+msgstr "niciun driver J2534 instalat"
 
 msgid "no adapter found, plug it in"
 msgstr "niciun adaptor găsit, conectează-l"

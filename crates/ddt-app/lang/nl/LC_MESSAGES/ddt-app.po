@@ -327,6 +327,9 @@ msgstr "Back-upbrowser"
 msgid "view a saved backup, no car needed"
 msgstr "bekijk een opgeslagen back-up, zonder auto"
 
+msgid "Driver"
+msgstr "Driver"
+
 msgid "Port"
 msgstr "Poort"
 
@@ -600,6 +603,12 @@ msgstr "niet koppelen in de systeeminstellingen"
 msgid "pair it first, then pick its port"
 msgstr "eerst koppelen, dan de poort kiezen"
 
+msgid "on Windows only"
+msgstr "alleen op Windows"
+
+msgid "install its driver first"
+msgstr "installeer eerst de driver"
+
 msgid "USB serial port"
 msgstr "USB-seriële poort"
 
@@ -611,6 +620,9 @@ msgstr "Zoeken naar Bluetooth LE-apparaten…"
 
 msgid "{} (last used)"
 msgstr "{} (laatst gebruikt)"
+
+msgid "no J2534 driver is installed"
+msgstr "geen J2534-driver geïnstalleerd"
 
 msgid "no adapter found, plug it in"
 msgstr "geen adapter gevonden, sluit hem aan"

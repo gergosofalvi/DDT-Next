@@ -9,8 +9,8 @@ pub const BAUD_RATES: [u32; 5] = [38400, 115200, 500000, 1000000, 2000000];
 /// [`AdapterProfile::baud`] value for "find the speed when connecting".
 pub const BAUD_AUTO: u32 = 0;
 
-/// The adapters the user can pick. All of them speak the ELM327 command set;
-/// they differ in how the bytes travel and in their default speed.
+/// The adapters the user can pick. All but the last speak the ELM327 command
+/// set; they differ in how the bytes travel and in their default speed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum AdapterKind {
     /// No adapter: values come from the database's default replies.
@@ -33,10 +33,12 @@ pub enum AdapterKind {
     UsbCable,
     /// OBDLink SX / EX (USB, STN chip).
     ObdLink,
+    /// Any interface with a J2534 (PassThru) driver for Windows.
+    J2534,
 }
 
 impl AdapterKind {
-    pub const ALL: [AdapterKind; 8] = [
+    pub const ALL: [AdapterKind; 9] = [
         AdapterKind::Demo,
         AdapterKind::ElmUsb,
         AdapterKind::ElmBluetooth,
@@ -45,6 +47,7 @@ impl AdapterKind {
         AdapterKind::VlinkerMc,
         AdapterKind::UsbCable,
         AdapterKind::ObdLink,
+        AdapterKind::J2534,
     ];
 
     pub fn label(self) -> &'static str {
@@ -57,6 +60,7 @@ impl AdapterKind {
             AdapterKind::VlinkerMc => "Vlinker MC+ (Bluetooth LE)",
             AdapterKind::UsbCable => "USB cable (FTDI)",
             AdapterKind::ObdLink => "OBDLink SX/EX",
+            AdapterKind::J2534 => "J2534 PassThru",
         }
     }
 
@@ -75,8 +79,13 @@ impl AdapterKind {
         self == AdapterKind::ElmWifi
     }
 
+    /// Can it be used on this system?
     pub fn available(self) -> bool {
-        true
+        cfg!(windows) || !self.uses_j2534()
+    }
+
+    pub fn uses_j2534(self) -> bool {
+        self == AdapterKind::J2534
     }
 
     pub fn uses_ble(self) -> bool {
@@ -104,7 +113,8 @@ impl AdapterKind {
 pub struct AdapterProfile {
     pub name: String,
     pub kind: AdapterKind,
-    /// Serial port path (USB / Bluetooth) or "host:port" (WiFi).
+    /// Serial port path (USB / Bluetooth), "host:port" (WiFi) or the name of
+    /// the driver (J2534).
     #[serde(default)]
     pub port: String,
     /// Serial speed, or [`BAUD_AUTO`].

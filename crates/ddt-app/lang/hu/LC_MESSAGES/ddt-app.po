@@ -327,6 +327,9 @@ msgstr "Mentés böngésző"
 msgid "view a saved backup, no car needed"
 msgstr "mentett adatok megnézése, autó nélkül"
 
+msgid "Driver"
+msgstr "Meghajtó"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "ne párosítsd a rendszerbeállításokban"
 msgid "pair it first, then pick its port"
 msgstr "előbb párosítsd, aztán válaszd ki a portját"
 
+msgid "on Windows only"
+msgstr "csak Windowson"
+
+msgid "install its driver first"
+msgstr "előbb telepítsd a meghajtóját"
+
 msgid "USB serial port"
 msgstr "USB soros port"
 
@@ -611,6 +620,9 @@ msgstr "Bluetooth LE eszközök keresése…"
 
 msgid "{} (last used)"
 msgstr "{} (legutóbb használt)"
+
+msgid "no J2534 driver is installed"
+msgstr "nincs telepített J2534 meghajtó"
 
 msgid "no adapter found, plug it in"
 msgstr "nincs adapter, dugd be"

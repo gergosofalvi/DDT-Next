@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **J2534 (PassThru) interfaces** on Windows: choose "J2534 PassThru" as the
+  adapter, then the driver of your interface. Every installed J2534-1 04.04
+  driver is listed, 32-bit ones too. Scan, screens, writing, backup, voltage
+  and adapter diagnostics work as with the other adapters. This is new and was
+  only tested with simulated drivers: please report how your interface does.
 - Vehicle names are part of the app (based on the list of DDT4All, tidied up):
   vehicles are grouped by brand without any extra file. Your own
   `vehicles.json` next to `ecu.zip` can replace names; a `projects.json` adds

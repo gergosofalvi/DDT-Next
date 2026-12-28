@@ -58,6 +58,15 @@ jobs:
           esac
       - name: Tests
         run: cargo test --all
+      # Most J2534 drivers are 32-bit: the installer brings a 32-bit helper
+      - name: Helper for 32-bit J2534 drivers
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          rustup target add i686-pc-windows-msvc
+          cargo test -p ddt-j2534 --target i686-pc-windows-msvc
+          cargo build --release -p ddt-j2534 --bins --target i686-pc-windows-msvc
+          test -f target/i686-pc-windows-msvc/release/ddt-next-j2534-x86.exe
       - name: Install cargo-packager
         uses: taiki-e/install-action@v2
         with:

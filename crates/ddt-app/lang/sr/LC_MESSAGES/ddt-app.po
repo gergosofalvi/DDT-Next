@@ -327,6 +327,9 @@ msgstr "Pregled kopija"
 msgid "view a saved backup, no car needed"
 msgstr "pregled sačuvane kopije, bez auta"
 
+msgid "Driver"
+msgstr "Драјвер"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "ne uparuj ga u podešavanjima sistema"
 msgid "pair it first, then pick its port"
 msgstr "prvo ga upari, pa izaberi njegov port"
 
+msgid "on Windows only"
+msgstr "само на Windows-у"
+
+msgid "install its driver first"
+msgstr "прво инсталирајте драјвер"
+
 msgid "USB serial port"
 msgstr "USB serijski port"
 
@@ -611,6 +620,9 @@ msgstr "Traženje Bluetooth LE uređaja…"
 
 msgid "{} (last used)"
 msgstr "{} (poslednji korišćen)"
+
+msgid "no J2534 driver is installed"
+msgstr "ниједан J2534 драјвер није инсталиран"
 
 msgid "no adapter found, plug it in"
 msgstr "адаптер није пронађен, прикључите га"

@@ -327,6 +327,9 @@ msgstr "Обзор резервных копий"
 msgid "view a saved backup, no car needed"
 msgstr "просмотр сохранённой копии без автомобиля"
 
+msgid "Driver"
+msgstr "Драйвер"
+
 msgid "Port"
 msgstr "Порт"
 
@@ -600,6 +603,12 @@ msgstr "не создавайте пару в настройках систем�
 msgid "pair it first, then pick its port"
 msgstr "сначала выполните сопряжение, затем выберите порт"
 
+msgid "on Windows only"
+msgstr "только в Windows"
+
+msgid "install its driver first"
+msgstr "сначала установите драйвер"
+
 msgid "USB serial port"
 msgstr "последовательный порт USB"
 
@@ -611,6 +620,9 @@ msgstr "Поиск устройств Bluetooth LE…"
 
 msgid "{} (last used)"
 msgstr "{} (последнее)"
+
+msgid "no J2534 driver is installed"
+msgstr "драйвер J2534 не установлен"
 
 msgid "no adapter found, plug it in"
 msgstr "адаптер не найден, подключите его"

@@ -1,0 +1,92 @@
+{
+ "hu": {
+  "Driver": "Meghajtó",
+  "on Windows only": "csak Windowson",
+  "install its driver first": "előbb telepítsd a meghajtóját",
+  "no J2534 driver is installed": "nincs telepített J2534 meghajtó"
+ },
+ "de": {
+  "Driver": "Treiber",
+  "on Windows only": "nur unter Windows",
+  "install its driver first": "zuerst den Treiber installieren",
+  "no J2534 driver is installed": "kein J2534-Treiber installiert"
+ },
+ "fr": {
+  "Driver": "Pilote",
+  "on Windows only": "sous Windows uniquement",
+  "install its driver first": "installez d'abord son pilote",
+  "no J2534 driver is installed": "aucun pilote J2534 installé"
+ },
+ "es": {
+  "Driver": "Controlador",
+  "on Windows only": "solo en Windows",
+  "install its driver first": "instale primero su controlador",
+  "no J2534 driver is installed": "no hay ningún controlador J2534 instalado"
+ },
+ "it": {
+  "Driver": "Driver",
+  "on Windows only": "solo su Windows",
+  "install its driver first": "installa prima il suo driver",
+  "no J2534 driver is installed": "nessun driver J2534 installato"
+ },
+ "nl": {
+  "Driver": "Driver",
+  "on Windows only": "alleen op Windows",
+  "install its driver first": "installeer eerst de driver",
+  "no J2534 driver is installed": "geen J2534-driver geïnstalleerd"
+ },
+ "pl": {
+  "Driver": "Sterownik",
+  "on Windows only": "tylko w systemie Windows",
+  "install its driver first": "najpierw zainstaluj sterownik",
+  "no J2534 driver is installed": "brak zainstalowanego sterownika J2534"
+ },
+ "pt": {
+  "Driver": "Controlador",
+  "on Windows only": "apenas no Windows",
+  "install its driver first": "instale primeiro o controlador",
+  "no J2534 driver is installed": "nenhum controlador J2534 instalado"
+ },
+ "ro": {
+  "Driver": "Driver",
+  "on Windows only": "doar pe Windows",
+  "install its driver first": "instalează mai întâi driverul",
+  "no J2534 driver is installed": "niciun driver J2534 instalat"
+ },
+ "ru": {
+  "Driver": "Драйвер",
+  "on Windows only": "только в Windows",
+  "install its driver first": "сначала установите драйвер",
+  "no J2534 driver is installed": "драйвер J2534 не установлен"
+ },
+ "sr": {
+  "Driver": "Драјвер",
+  "on Windows only": "само на Windows-у",
+  "install its driver first": "прво инсталирајте драјвер",
+  "no J2534 driver is installed": "ниједан J2534 драјвер није инсталиран"
+ },
+ "tr": {
+  "Driver": "Sürücü",
+  "on Windows only": "yalnızca Windows'ta",
+  "install its driver first": "önce sürücüsünü yükleyin",
+  "no J2534 driver is installed": "yüklü J2534 sürücüsü yok"
+ },
+ "cs_CZ": {
+  "Driver": "Ovladač",
+  "on Windows only": "pouze ve Windows",
+  "install its driver first": "nejprve nainstalujte ovladač",
+  "no J2534 driver is installed": "není nainstalován žádný ovladač J2534"
+ },
+ "uk_UA": {
+  "Driver": "Драйвер",
+  "on Windows only": "лише у Windows",
+  "install its driver first": "спочатку встановіть драйвер",
+  "no J2534 driver is installed": "драйвер J2534 не встановлено"
+ },
+ "zh_CN": {
+  "Driver": "驱动",
+  "on Windows only": "仅限 Windows",
+  "install its driver first": "请先安装驱动程序",
+  "no J2534 driver is installed": "未安装 J2534 驱动程序"
+ }
+}

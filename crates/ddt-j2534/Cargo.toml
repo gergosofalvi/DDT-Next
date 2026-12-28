@@ -1,0 +1,30 @@
+[package]
+name = "ddt-j2534"
+description = "J2534-1 (04.04) PassThru interfaces for DDT-Next: driver list, driver calls, and the helper process that runs a driver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+doctest = false
+
+# The helper for drivers of the other word size (32-bit drivers next to the
+# 64-bit application). The application itself is the helper for its own size.
+[[bin]]
+name = "ddt-next-j2534-x86"
+path = "src/main.rs"
+
+# A driver with a simulated ECU, for the tests.
+[[example]]
+name = "fake_driver"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libloading = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"

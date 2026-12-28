@@ -326,6 +326,9 @@ msgstr ""
 msgid "view a saved backup, no car needed"
 msgstr ""
 
+msgid "Driver"
+msgstr ""
+
 msgid "Port"
 msgstr ""
 
@@ -599,6 +602,12 @@ msgstr ""
 msgid "pair it first, then pick its port"
 msgstr ""
 
+msgid "on Windows only"
+msgstr ""
+
+msgid "install its driver first"
+msgstr ""
+
 msgid "USB serial port"
 msgstr ""
 
@@ -609,6 +618,9 @@ msgid "Searching for Bluetooth LE devices…"
 msgstr ""
 
 msgid "{} (last used)"
+msgstr ""
+
+msgid "no J2534 driver is installed"
 msgstr ""
 
 msgid "no adapter found, plug it in"

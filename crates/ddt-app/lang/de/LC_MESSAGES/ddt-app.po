@@ -327,6 +327,9 @@ msgstr "Sicherungs-Browser"
 msgid "view a saved backup, no car needed"
 msgstr "gespeicherte Sicherung ansehen, ohne Auto"
 
+msgid "Driver"
+msgstr "Treiber"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "nicht in den Systemeinstellungen koppeln"
 msgid "pair it first, then pick its port"
 msgstr "zuerst koppeln, dann den Port wählen"
 
+msgid "on Windows only"
+msgstr "nur unter Windows"
+
+msgid "install its driver first"
+msgstr "zuerst den Treiber installieren"
+
 msgid "USB serial port"
 msgstr "USB-Seriell-Port"
 
@@ -611,6 +620,9 @@ msgstr "Suche nach Bluetooth-LE-Geräten…"
 
 msgid "{} (last used)"
 msgstr "{} (zuletzt verwendet)"
+
+msgid "no J2534 driver is installed"
+msgstr "kein J2534-Treiber installiert"
 
 msgid "no adapter found, plug it in"
 msgstr "kein Adapter gefunden, bitte anschließen"

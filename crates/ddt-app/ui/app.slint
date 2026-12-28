@@ -1498,13 +1498,16 @@ export component AppWindow inherits Window {
             // adapter kinds
             Text { text: @tr("Adapter"); font-weight: 700; color: Theme.text; }
             property <int> cols: 3;
+            property <int> tile-rows: ceil((root.adapters.length + (root.has-backups ? 1 : 0)) / cols);
+            // a fourth row still has to fit into a low window
+            property <length> tile-pitch: tile-rows > 3 ? 50px : 60px;
             Rectangle {
-                height: 3 * 52px + 2 * 8px;
+                height: tile-rows * tile-pitch - 8px;
                 for a[i] in root.adapters: Rectangle {
                     x: mod(i, cols) * (parent.width + 8px) / cols;
-                    y: floor(i / cols) * 60px;
+                    y: floor(i / cols) * tile-pitch;
                     width: (parent.width - 16px) / cols;
-                    height: 52px;
+                    height: tile-pitch - 8px;
                     border-radius: 8px;
                     border-width: i == root.adapter-index ? 2px : 1px;
                     border-color: i == root.adapter-index ? Theme.accent : Theme.border;
@@ -1521,9 +1524,9 @@ export component AppWindow inherits Window {
                 // the free tile under the adapters: open a saved backup
                 if root.has-backups: Rectangle {
                     x: mod(root.adapters.length, cols) * (parent.width + 8px) / cols;
-                    y: floor(root.adapters.length / cols) * 60px;
+                    y: floor(root.adapters.length / cols) * tile-pitch;
                     width: (parent.width - 16px) / cols;
-                    height: 52px;
+                    height: tile-pitch - 8px;
                     border-radius: 8px;
                     border-width: 1px;
                     border-color: #2f9e6e;
@@ -1541,13 +1544,13 @@ export component AppWindow inherits Window {
             // port / address
             if root.adapter-index > 0 && root.adapter-index != 3: HorizontalLayout {
                 spacing: 8px;
-                Text { text: @tr("Port"); color: Theme.muted; vertical-alignment: center; width: 70px; }
+                Text { text: root.adapter-index == 8 ? @tr("Driver") : @tr("Port"); color: Theme.muted; vertical-alignment: center; width: 70px; }
                 ComboBox { horizontal-stretch: 1; model: root.ports; current-index <=> root.port-index; }
                 Button { text: @tr("Refresh"); clicked => { root.refresh-ports(); } }
-                if root.adapter-index != 5: Text { text: @tr("Speed"); color: Theme.muted; vertical-alignment: center; }
-                if root.adapter-index != 5: ComboBox { width: 110px; model: root.bauds; current-index <=> root.baud-index; }
+                if root.adapter-index != 5 && root.adapter-index != 8: Text { text: @tr("Speed"); color: Theme.muted; vertical-alignment: center; }
+                if root.adapter-index != 5 && root.adapter-index != 8: ComboBox { width: 110px; model: root.bauds; current-index <=> root.baud-index; }
             }
-            if root.adapter-index > 0 && root.adapter-index != 3 && root.adapter-index != 5: HorizontalLayout {
+            if root.adapter-index > 0 && root.adapter-index != 3 && root.adapter-index != 5 && root.adapter-index != 8: HorizontalLayout {
                 spacing: 8px;
                 Rectangle { width: 70px; }
                 CheckBox { text: @tr("Show all serial ports"); checked <=> root.show-all-ports; toggled => { root.show-all-ports-changed(); } }

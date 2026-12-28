@@ -1,0 +1,4 @@
+# The 32-bit driver helper must run on a Windows without the 32-bit
+# Visual C++ runtime, so the runtime is linked into it.
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

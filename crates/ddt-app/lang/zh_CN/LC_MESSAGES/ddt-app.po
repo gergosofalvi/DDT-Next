@@ -327,6 +327,9 @@ msgstr "备份浏览器"
 msgid "view a saved backup, no car needed"
 msgstr "无需车辆即可查看已保存的备份"
 
+msgid "Driver"
+msgstr "驱动"
+
 msgid "Port"
 msgstr "端口"
 
@@ -600,6 +603,12 @@ msgstr "不要在系统设置中配对"
 msgid "pair it first, then pick its port"
 msgstr "先配对，再选择其端口"
 
+msgid "on Windows only"
+msgstr "仅限 Windows"
+
+msgid "install its driver first"
+msgstr "请先安装驱动程序"
+
 msgid "USB serial port"
 msgstr "USB 串口"
 
@@ -611,6 +620,9 @@ msgstr "正在搜索蓝牙 LE 设备…"
 
 msgid "{} (last used)"
 msgstr "{}（上次使用）"
+
+msgid "no J2534 driver is installed"
+msgstr "未安装 J2534 驱动程序"
 
 msgid "no adapter found, plug it in"
 msgstr "未找到适配器，请插入"

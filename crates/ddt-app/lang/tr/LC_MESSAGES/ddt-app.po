@@ -327,6 +327,9 @@ msgstr "Yedek tarayıcı"
 msgid "view a saved backup, no car needed"
 msgstr "kayıtlı yedeği araçsız görüntüle"
 
+msgid "Driver"
+msgstr "Sürücü"
+
 msgid "Port"
 msgstr "Port"
 
@@ -600,6 +603,12 @@ msgstr "sistem ayarlarında eşleştirme"
 msgid "pair it first, then pick its port"
 msgstr "önce eşleştir, sonra portunu seç"
 
+msgid "on Windows only"
+msgstr "yalnızca Windows'ta"
+
+msgid "install its driver first"
+msgstr "önce sürücüsünü yükleyin"
+
 msgid "USB serial port"
 msgstr "USB seri port"
 
@@ -611,6 +620,9 @@ msgstr "Bluetooth LE cihazları aranıyor…"
 
 msgid "{} (last used)"
 msgstr "{} (son kullanılan)"
+
+msgid "no J2534 driver is installed"
+msgstr "yüklü J2534 sürücüsü yok"
 
 msgid "no adapter found, plug it in"
 msgstr "adaptör bulunamadı, takın"
