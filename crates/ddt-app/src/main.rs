@@ -179,6 +179,9 @@ struct State {
     /// the ecu.zip last seen while waiting for one, and whether it was tried
     zip_seen: Option<(PathBuf, (u64, std::time::SystemTime))>,
     zip_tried: bool,
+    /// names lists in use, and as last seen on the disk
+    names_used: Vec<config::NameList>,
+    names_seen: Vec<config::NameList>,
     entries: Vec<EcuEntry>,
     open: Option<OpenEcu>,
     policy: SafetyPolicy,
@@ -319,8 +322,10 @@ impl App {
     /// project code its ECU files name. Nothing about vehicles is built into
     /// the app. Names appear only when the user's own names list (DDT4All's
     /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip or next to
-    /// the app and knows at least one of those codes; otherwise only the codes are shown.
+    /// the app and knows at least one of those codes; otherwise only the codes
+    /// are shown. With several lists the later ones fill the gaps.
     fn apply_vehicle_names(&self, dir: &Path) {
+        let mut unreadable = Vec::new();
         let mut st = self.st.borrow_mut();
         let keep = st
             .vehicle
@@ -339,23 +344,63 @@ impl App {
                 code,
             })
             .collect();
-        let places = std::iter::once(dir.to_path_buf())
-            .chain(config::candidate_dirs())
-            .chain(st.settings.data_dir.clone());
-        'search: for d in places {
-            for f in ["vehicles.json", "projects.json", "vehicles/projects.json"] {
-                if let Ok(b) = std::fs::read(d.join(f)) {
-                    if st.catalog.apply_names(&b) > 0 {
-                        break 'search;
-                    }
-                }
+        let lists = Self::name_lists(&st, dir);
+        let mut named = 0;
+        for (path, ..) in &lists {
+            match std::fs::read(path) {
+                Ok(b) => named += st.catalog.apply_names(&b),
+                Err(e) => unreadable.push(format!("{}: {e}", path.display())),
             }
         }
+        st.names_used = lists.clone();
+        st.names_seen = lists;
         st.catalog.sort_by_name();
         st.vehicle = keep.and_then(|c| {
             let c = c.to_uppercase();
             st.catalog.vehicles.iter().position(|v| v.code == c)
         });
+        // the numbers of the brands may have changed
+        st.picker_brand = None;
+        let all = st.catalog.vehicles.len();
+        drop(st);
+        for e in unreadable {
+            self.log(
+                3,
+                trf("The list of vehicle names cannot be read: {}", &[&e]),
+            );
+        }
+        self.log(4, trf("Vehicles with a name: {} of {}", &[&named, &all]));
+    }
+
+    fn name_lists(st: &State, dir: &Path) -> Vec<config::NameList> {
+        config::name_lists(
+            std::iter::once(dir.to_path_buf())
+                .chain(config::candidate_dirs())
+                .chain(st.settings.data_dir.clone()),
+        )
+    }
+
+    /// A names list was copied next to a database that is already open, or
+    /// changed: use it at once, the app does not have to be started again.
+    fn watch_names(&self) {
+        let dir = {
+            let mut st = self.st.borrow_mut();
+            let Some(dir) = st.data_dir.clone().filter(|_| st.db.is_some()) else {
+                return;
+            };
+            let now = Self::name_lists(&st, &dir);
+            // the same twice in a row: the copy is finished
+            let steady = st.names_seen == now;
+            let new = steady && st.names_used != now;
+            st.names_seen = now;
+            if !new {
+                return;
+            }
+            dir
+        };
+        self.apply_vehicle_names(&dir);
+        self.refresh_vehicles();
+        self.refresh_open_ecu();
     }
 
     fn rebuild_entries(&self) {
@@ -411,15 +456,15 @@ impl App {
         let ui = self.ui();
         let st = self.st.borrow();
         ui.set_vehicle_name(ss(match st.vehicle {
-            Some(i) => st.catalog.vehicles[i].name.clone(),
+            Some(i) => st.catalog.vehicles[i].label(),
             None => tr("All vehicles"),
         }));
     }
 
     /// The rows of the vehicle picker: the brands first, then the models of
-    /// the chosen brand. A search on the first page looks through every vehicle.
+    /// the chosen brand. A search looks through every vehicle, by name and code.
     fn filter_vehicles(&self, q: &str) {
-        let q = q.trim().to_lowercase();
+        let q = q.trim();
         let st = self.st.borrow();
         let cat = &st.catalog;
         let brands = cat.brands();
@@ -439,7 +484,7 @@ impl App {
                         count: *n as i32,
                         index: i as i32,
                     })
-                    .filter(|r| q.is_empty() || r.name.to_lowercase().contains(&q)),
+                    .filter(|r| r.name.to_lowercase().contains(&q.to_lowercase())),
             );
         }
         if !grouped || st.picker_brand.is_some() || !q.is_empty() {
@@ -448,14 +493,13 @@ impl App {
                     .iter()
                     .enumerate()
                     .filter(|(_, v)| match &st.picker_brand {
-                        Some(b) => v.brand().map(str::to_lowercase) == *b,
-                        None => true,
+                        Some(b) if q.is_empty() => v.brand().map(str::to_lowercase) == *b,
+                        _ => v.matches(q),
                     })
-                    .filter(|(_, v)| q.is_empty() || v.name.to_lowercase().contains(&q))
                     .map(|(i, v)| VehicleRow {
                         name: ss(match st.picker_brand {
-                            Some(_) => v.model(),
-                            None => v.name.as_str(),
+                            Some(_) if q.is_empty() => v.model_label(),
+                            _ => v.label(),
                         }),
                         brand: false,
                         count: 0,
@@ -472,6 +516,7 @@ impl App {
         });
         let ui = self.ui();
         ui.set_vehicle_brand(ss(title.unwrap_or_default()));
+        ui.set_vehicle_names_missing(cat.vehicles.iter().all(|v| v.name == v.code));
         ui.set_vehicles(ModelRc::new(VecModel::from(rows)));
     }
 
@@ -903,7 +948,7 @@ impl App {
                     .vehicles
                     .iter()
                     .find(|v| v.code.eq_ignore_ascii_case(code))
-                    .map(|v| v.name.clone())
+                    .map(|v| v.label())
                     .unwrap_or_else(|| code.clone())
             })
             .collect();
@@ -3485,7 +3530,7 @@ impl App {
             let vehicle = st
                 .vehicle
                 .and_then(|i| st.catalog.vehicles.get(i))
-                .map(|v| v.name.clone())
+                .map(|v| v.label())
                 .unwrap_or_default();
             let group = if e.group.is_empty() {
                 st.catalog.group_name(&e.addr).unwrap_or("").to_string()
@@ -4152,6 +4197,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             picker_brand: None,
             zip_seen: None,
             zip_tried: false,
+            names_used: Vec::new(),
+            names_seen: Vec::new(),
             entries: Vec::new(),
             open: None,
             policy: SafetyPolicy::read_only(),
@@ -4472,7 +4519,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     database_timer.start(
         slint::TimerMode::Repeated,
         std::time::Duration::from_secs(2),
-        || with_app(|a| a.watch_database()),
+        || {
+            with_app(|a| {
+                a.watch_database();
+                a.watch_names();
+            })
+        },
     );
     let port_timer = slint::Timer::default();
     port_timer.start(

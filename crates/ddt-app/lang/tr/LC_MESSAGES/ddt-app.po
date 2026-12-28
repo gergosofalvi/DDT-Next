@@ -129,6 +129,9 @@ msgstr "Araç"
 msgid "Search vehicle…"
 msgstr "Araç ara…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "Yalnızca proje kodları biliniyor, bu yüzden model adı sonuç vermez. Ada göre aramak için projects.json dosyasını veri klasörüne kopyalayın."
+
 msgid "Vehicle ECUs"
 msgstr "Aracın ECU'ları"
 
@@ -446,6 +449,12 @@ msgstr "{} içinde ecu.zip yok"
 
 msgid "Database error: {}"
 msgstr "Veritabanı hatası: {}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "Araç adları listesi okunamıyor: {}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "Adı olan araçlar: {} / {}"
 
 msgid "Other"
 msgstr "Diğer"

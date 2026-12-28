@@ -129,6 +129,9 @@ msgstr "Vozidlo"
 msgid "Search vehicle…"
 msgstr "Hledat vozidlo…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "Známé jsou jen kódy projektů, proto název modelu nic nenajde. Pro hledání podle názvu zkopírujte projects.json do složky dat."
+
 msgid "Vehicle ECUs"
 msgstr "ECU vozidla"
 
@@ -446,6 +449,12 @@ msgstr "V {} není ecu.zip"
 
 msgid "Database error: {}"
 msgstr "Chyba databáze: {}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "Seznam názvů vozidel nelze přečíst: {}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "Vozidla s názvem: {} z {}"
 
 msgid "Other"
 msgstr "Ostatní"

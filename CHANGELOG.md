@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Vehicles can be searched by model name and by project code, together and in
+  any order. Upper case, accents and punctuation do not matter, "5" also finds
+  "V", and the type code from the car's papers is found too. A search looks
+  through every vehicle, also when a brand is open.
+- The vehicle list shows the name and the code: "Model / CODE".
+- A names list (`projects.json`) copied next to an open database is used at
+  once. Before, the app had to be started again.
+- `projects.json.txt`, `Projects.json` and files with a byte order mark are
+  accepted, and several names lists complete each other.
+- Without a names list, the vehicle picker says why a model name finds nothing
+  and opens the data folder.
+
 ## 0.5.2
 
 - The left side (vehicle and module lists) can be resized by dragging its edge,

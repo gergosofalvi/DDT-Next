@@ -18,11 +18,11 @@ pub struct Vehicle {
 const NOT_A_BRAND: [&str; 3] = ["contrôle", "controle", "ddt_training"];
 
 impl Vehicle {
-    /// The brand, which is the first word of a name like "Brand Model [X1]".
+    /// The brand, which is the first word of a name like "Brand Model".
     /// None when the vehicle has no name, or a name without a brand.
     pub fn brand(&self) -> Option<&str> {
         let (brand, model) = self.name.split_once(' ')?;
-        let known = !model.starts_with('[')
+        let known = !model.trim().is_empty()
             && brand.chars().any(char::is_alphabetic)
             && !NOT_A_BRAND.contains(&brand.to_lowercase().as_str());
         known.then_some(brand)
@@ -35,6 +35,96 @@ impl Vehicle {
             None => &self.name,
         }
     }
+
+    /// Name and project code as shown to the user: "Brand Model / X1", or only
+    /// the code when the vehicle has no name.
+    pub fn label(&self) -> String {
+        self.with_code(&self.name)
+    }
+
+    /// Like `label`, without the brand: "Model / X1".
+    pub fn model_label(&self) -> String {
+        self.with_code(self.model())
+    }
+
+    fn with_code(&self, name: &str) -> String {
+        if self.name == self.code {
+            self.code.clone()
+        } else {
+            format!("{name} / {}", self.code)
+        }
+    }
+
+    /// Does the vehicle fit a search? Every word has to be found, in the name
+    /// or in the code, in any order. Case, accents and punctuation do not
+    /// matter, "Model 5" finds "Model V" and the other way round.
+    pub fn matches(&self, query: &str) -> bool {
+        let query = fold(query);
+        let wanted: Vec<&str> = words(&query).collect();
+        let name = fold(&self.name);
+        let code = fold(&self.code);
+        // written together: "model5"
+        let joined = |s: &str, numbers: bool| -> String {
+            words(s)
+                .map(|w| if numbers { roman_to_digit(w) } else { w })
+                .collect()
+        };
+        let one_word = joined(&query, false);
+        if joined(&name, false).contains(&one_word) || joined(&name, true).contains(&one_word) {
+            return true;
+        }
+        wanted.iter().all(|w| {
+            let number = roman_to_digit(w);
+            // next to other words a single character is a generation, not any
+            // digit of a code
+            if wanted.len() > 1 && number.chars().count() == 1 {
+                return words(&name).any(|n| n.starts_with(w) || roman_to_digit(n) == number);
+            }
+            name.contains(w)
+                || code.contains(w)
+                || words(&name).any(|n| roman_to_digit(n) == number)
+                || is_body_code(w, &code)
+        })
+    }
+}
+
+/// Lower case without accents, for searching.
+fn fold(s: &str) -> String {
+    use unicode_normalization::{char::is_combining_mark, UnicodeNormalization};
+    s.nfkd()
+        .filter(|c| !is_combining_mark(*c))
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+fn words(s: &str) -> impl Iterator<Item = &str> {
+    s.split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+}
+
+/// Generations are written "V" or "5".
+fn roman_to_digit(word: &str) -> &str {
+    match word {
+        "ii" => "2",
+        "iii" => "3",
+        "iv" => "4",
+        "v" => "5",
+        "vi" => "6",
+        "vii" => "7",
+        "viii" => "8",
+        _ => word,
+    }
+}
+
+/// The type code in the car's papers has the body style as its first letter,
+/// project codes have an X there: "BJA" is project "XJA".
+fn is_body_code(word: &str, code: &str) -> bool {
+    word.len() == 3
+        && word.bytes().all(|b| b.is_ascii_alphabetic())
+        && code
+            .strip_prefix('x')
+            .and_then(|c| c.strip_prefix(&word[1..]))
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with("ph"))
 }
 
 /// Is this a project code? The database also has placeholders like "#TEXT".
@@ -43,6 +133,31 @@ pub fn is_project_code(code: &str) -> bool {
         && code
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+}
+
+/// Names in `projects.json` start with the project code ("[X1] - Model"),
+/// other lists may have it at the end ("Model [X1]"). The code is kept apart.
+/// Empty when there is nothing but the code.
+fn name_without_code<'a>(name: &'a str, code: &str) -> &'a str {
+    let name = name.trim();
+    let is_code = |c: &str| c.trim().eq_ignore_ascii_case(code);
+    let name = name
+        .strip_prefix('[')
+        .and_then(|r| r.split_once(']'))
+        .filter(|(c, _)| is_code(c))
+        .map_or(name, |(_, rest)| {
+            rest.trim_start().trim_start_matches('-').trim_start()
+        });
+    let name = name
+        .strip_suffix(']')
+        .and_then(|r| r.rsplit_once('['))
+        .filter(|(_, c)| is_code(c))
+        .map_or(name, |(rest, _)| rest.trim_end());
+    if is_code(name) {
+        ""
+    } else {
+        name
+    }
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -108,39 +223,34 @@ impl VehicleCatalog {
 
     /// Vehicle names from the user's own data (a `projects.json` from
     /// DDT4All, or a `vehicles.json` like ours), matched by project code.
-    /// The built-in catalogue has codes only.
+    /// The built-in catalogue has codes only. A vehicle that has a name
+    /// already keeps it. Returns the number of vehicles named by this list.
     pub fn apply_names(&mut self, bytes: &[u8]) -> usize {
+        // some editors on Windows put a byte order mark at the start
+        let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
         let other = Self::from_projects_json(bytes)
             .ok()
             .filter(|c| !c.vehicles.is_empty())
             .or_else(|| Self::from_json(bytes).ok());
         let Some(other) = other else { return 0 };
         let mut n = 0;
-        for v in &mut self.vehicles {
-            if let Some(o) = other.vehicles.iter().find(|o| o.code == v.code) {
-                if o.name != v.code {
-                    v.name = o.name.clone();
-                    n += 1;
-                }
+        for v in self.vehicles.iter_mut().filter(|v| v.name == v.code) {
+            let named = other
+                .vehicles
+                .iter()
+                .find(|o| o.code.trim().eq_ignore_ascii_case(&v.code))
+                .map(|o| name_without_code(&o.name, &v.code))
+                .filter(|name| !name.is_empty());
+            if let Some(name) = named {
+                v.name = name.to_string();
+                n += 1;
             }
         }
         n
     }
 
-    /// Sort the vehicles by name. Names from `projects.json` start with the
-    /// project code ("[X1] - Model"), which would sort by code: the code is
-    /// moved behind the name ("Model [X1]").
+    /// Sort the vehicles by name.
     pub fn sort_by_name(&mut self) {
-        for v in &mut self.vehicles {
-            let moved = v
-                .name
-                .strip_prefix('[')
-                .and_then(|r| r.split_once("] - "))
-                .map(|(code, name)| format!("{} [{code}]", name.trim()));
-            if let Some(name) = moved {
-                v.name = name;
-            }
-        }
         self.vehicles
             .sort_by_cached_key(|v| (v.name.to_lowercase(), v.code.clone()));
     }
@@ -195,54 +305,132 @@ impl VehicleCatalog {
 mod name_tests {
     use super::*;
 
+    /// A catalogue as the app makes it: codes from the database, names from a list.
+    fn named(list: &[(&str, &str)]) -> VehicleCatalog {
+        let mut c = VehicleCatalog {
+            vehicles: list
+                .iter()
+                .map(|(code, _)| Vehicle {
+                    name: code.to_string(),
+                    code: code.to_string(),
+                })
+                .collect(),
+            ..Default::default()
+        };
+        let projects: serde_json::Map<String, serde_json::Value> = list
+            .iter()
+            .map(|(code, name)| (name.to_string(), serde_json::json!({ "code": code })))
+            .collect();
+        let json = serde_json::json!({ "projects": projects }).to_string();
+        c.apply_names(json.as_bytes());
+        c.sort_by_name();
+        c
+    }
+
+    fn found(c: &VehicleCatalog, q: &str) -> Vec<String> {
+        c.vehicles
+            .iter()
+            .filter(|v| v.matches(q))
+            .map(Vehicle::label)
+            .collect()
+    }
+
     #[test]
     fn names_come_only_from_a_names_list() {
-        let mut c = VehicleCatalog::from_json(
-            br#"{"vehicles":[{"code":"X1","name":"X1"},{"code":"X2","name":"X2"}],"groups":{}}"#,
-        )
-        .unwrap();
-        assert_eq!(c.vehicles[0].name, "X1");
-        let n = c.apply_names(br#"{"vehicles":[{"code":"X1","name":"[X1] - Model One"}]}"#);
+        let mut c = named(&[("X1", "X1"), ("X2", "X2")]);
+        assert_eq!(c.vehicles[0].label(), "X1");
+        // byte order mark, code in lower case
+        let n = c.apply_names(
+            b"\xEF\xBB\xBF{\"vehicles\":[{\"code\":\"x1\",\"name\":\"[x1] - Acme One\"}]}",
+        );
         assert_eq!(n, 1);
-        assert_eq!(c.vehicles[0].name, "[X1] - Model One");
-        assert_eq!(c.vehicles[1].name, "X2");
+        assert_eq!(c.vehicles[0].label(), "Acme One / X1");
+        assert_eq!(c.vehicles[0].model_label(), "One / X1");
+        assert_eq!(c.vehicles[1].label(), "X2");
+        // a second list only fills the gaps
+        let n = c.apply_names(
+            br#"{"vehicles":[{"code":"X1","name":"Other"},{"code":"X2","name":"Acme Two [X2]"}]}"#,
+        );
+        assert_eq!(n, 1);
+        assert_eq!(c.vehicles[0].name, "Acme One");
+        assert_eq!(c.vehicles[1].name, "Acme Two");
+        assert_eq!(c.apply_names(b"not json"), 0);
+    }
+
+    #[test]
+    fn search_finds_names_and_codes() {
+        let c = named(&[
+            ("XJA", "[XJA] - Acme Cl\u{e9}o V"),
+            ("XJAPH2", "[XJAPH2] - Acme Cl\u{e9}o V Ph2"),
+            ("X85", "[X85] - Acme Cl\u{e9}o III"),
+            ("X1310", "[X1310] - Zeta Dust/Er II"),
+            ("X9", "X9"),
+        ]);
+        let v5 = ["Acme Cléo V / XJA", "Acme Cléo V Ph2 / XJAPH2"];
+        for q in [
+            "cléo 5",
+            "CLEO V",
+            " cleo  5 ",
+            "5 cleo",
+            "cleo5",
+            "cle\u{301}o v",
+            "xja",
+            "bja",
+            "cleo xja",
+            "Cléo V / XJA",
+            "acme cleo 5",
+        ] {
+            let hits = found(&c, q);
+            assert!(hits.contains(&v5[0].to_string()), "{q}: {hits:?}");
+            assert!(!hits.iter().any(|h| h.contains("X85")), "{q}: {hits:?}");
+        }
+        assert_eq!(found(&c, "cleo 5"), v5);
+        assert_eq!(found(&c, "cleo 3"), ["Acme Cléo III / X85"]);
+        assert_eq!(found(&c, "cleo ph2"), [v5[1]]);
+        assert_eq!(found(&c, "1310"), ["Zeta Dust/Er II / X1310"]);
+        assert_eq!(found(&c, "duster 2"), ["Zeta Dust/Er II / X1310"]);
+        assert_eq!(found(&c, "dust er 2"), ["Zeta Dust/Er II / X1310"]);
+        assert_eq!(found(&c, "x9"), ["X9"]);
+        assert_eq!(found(&c, "").len(), 5);
+        assert!(found(&c, "nothing").is_empty());
     }
 
     #[test]
     fn vehicles_are_sorted_by_name() {
-        let mut c = VehicleCatalog::from_json(
-            br#"{"vehicles":[{"code":"A1","name":"[A1] - Zeta"},{"code":"X9","name":"X9"},
-                {"code":"B2","name":"[B2] - alpha"},{"code":"C3","name":"[C3] - Beta 2"}]}"#,
-        )
-        .unwrap();
-        c.sort_by_name();
-        let names: Vec<&str> = c.vehicles.iter().map(|v| v.name.as_str()).collect();
-        assert_eq!(names, ["alpha [B2]", "Beta 2 [C3]", "X9", "Zeta [A1]"]);
+        let c = named(&[
+            ("A1", "[A1] - Zeta"),
+            ("X9", "X9"),
+            ("B2", "[B2] - alpha"),
+            ("C3", "[C3] - Beta 2"),
+        ]);
+        let names: Vec<String> = c.vehicles.iter().map(Vehicle::label).collect();
+        assert_eq!(names, ["alpha / B2", "Beta 2 / C3", "X9", "Zeta / A1"]);
     }
 
     #[test]
     fn vehicles_are_grouped_by_brand() {
-        let mut c = VehicleCatalog::from_json(
-            br#"{"vehicles":[{"code":"A1","name":"[A1] - Zeta One"},{"code":"X9","name":"X9"},
-                {"code":"B2","name":"[B2] - Acme Van / Bus"},{"code":"C3","name":"[C3] - Acme Two"},
-                {"code":"D4","name":"[D4] - Ddt_Training Bench"},{"code":"E5","name":"[E5] - Solo"}]}"#,
-        )
-        .unwrap();
-        c.sort_by_name();
+        let c = named(&[
+            ("A1", "[A1] - Zeta One"),
+            ("X9", "X9"),
+            ("B2", "[B2] - Acme Van / Bus"),
+            ("C3", "[C3] - Acme Two"),
+            ("D4", "[D4] - Ddt_Training Bench"),
+            ("E5", "[E5] - Solo"),
+        ]);
         assert_eq!(
             c.brands(),
             [(Some("Acme"), 2), (Some("Zeta"), 1), (None, 3)]
         );
-        let models: Vec<&str> = c.vehicles.iter().map(Vehicle::model).collect();
+        let models: Vec<String> = c.vehicles.iter().map(Vehicle::model_label).collect();
         assert_eq!(
             models,
             [
-                "Two [C3]",
-                "Van / Bus [B2]",
-                "Ddt_Training Bench [D4]",
-                "Solo [E5]",
+                "Two / C3",
+                "Van / Bus / B2",
+                "Ddt_Training Bench / D4",
+                "Solo / E5",
                 "X9",
-                "One [A1]"
+                "One / A1"
             ]
         );
     }

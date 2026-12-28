@@ -154,7 +154,8 @@ The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Nex
 looks next to itself and in a `resources` folder there.
 DDT-Next has no vehicle list of its own: vehicles are listed by the project codes found in the
 database. To see vehicle names, put your own names list (a DDT4All-style `projects.json`, or
-`vehicles/projects.json`) next to `ecu.zip`.
+`vehicles/projects.json`) next to `ecu.zip`. The search then finds a vehicle by
+model name and by code, and shows both: "Model / CODE".
 
 Backups and logs go to `Documents/DDT-Next` too, unless you choose another folder in **File → Settings…**.
 

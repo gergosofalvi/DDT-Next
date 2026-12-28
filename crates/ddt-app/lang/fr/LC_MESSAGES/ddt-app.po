@@ -129,6 +129,9 @@ msgstr "Véhicule"
 msgid "Search vehicle…"
 msgstr "Rechercher un véhicule…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "Seuls les codes projet sont connus, un nom de modèle ne donne donc aucun résultat. Copiez projects.json dans le dossier de données pour chercher par nom."
+
 msgid "Vehicle ECUs"
 msgstr "ECU du véhicule"
 
@@ -446,6 +449,12 @@ msgstr "Aucun ecu.zip dans {}"
 
 msgid "Database error: {}"
 msgstr "Erreur de base de données : {}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "La liste des noms de véhicules est illisible : {}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "Véhicules avec un nom : {} sur {}"
 
 msgid "Other"
 msgstr "Autres"

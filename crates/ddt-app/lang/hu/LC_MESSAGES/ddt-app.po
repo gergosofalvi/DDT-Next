@@ -129,6 +129,9 @@ msgstr "Jármű"
 msgid "Search vehicle…"
 msgstr "Jármű keresése…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "Csak a projektkódok ismertek, ezért modellnévre nincs találat. A név szerinti kereséshez másold a projects.json fájlt az adatmappába."
+
 msgid "Vehicle ECUs"
 msgstr "Autó moduljai"
 
@@ -446,6 +449,12 @@ msgstr "Nincs ecu.zip itt: {}"
 
 msgid "Database error: {}"
 msgstr "Adatbázis hiba: {}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "A járműnevek listája nem olvasható: {}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "Névvel ismert járművek: {} / {}"
 
 msgid "Other"
 msgstr "Egyéb"

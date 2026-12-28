@@ -129,6 +129,9 @@ msgstr "Vozilo"
 msgid "Search vehicle…"
 msgstr "Pretraži vozilo…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "Poznati su samo kodovi projekata, pa naziv modela ne nalazi ništa. Kopirajte projects.json u fasciklu sa podacima da biste tražili po nazivu."
+
 msgid "Vehicle ECUs"
 msgstr "ECU vozila"
 
@@ -446,6 +449,12 @@ msgstr "Nema ecu.zip u {}"
 
 msgid "Database error: {}"
 msgstr "Greška baze podataka: {}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "Lista naziva vozila ne može da se pročita: {}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "Vozila sa nazivom: {} od {}"
 
 msgid "Other"
 msgstr "Ostalo"

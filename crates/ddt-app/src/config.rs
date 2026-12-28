@@ -221,9 +221,55 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
     v
 }
 
+/// The user's lists of vehicle names in these folders, best first, with size
+/// and time. File systems on Linux tell "Projects.json" from "projects.json",
+/// and Windows hides the second extension of "projects.json.txt".
+pub fn name_lists(dirs: impl IntoIterator<Item = PathBuf>) -> Vec<NameList> {
+    const FILES: [&str; 8] = [
+        "vehicles.json",
+        "Vehicles.json",
+        "vehicles.json.txt",
+        "projects.json",
+        "Projects.json",
+        "projects.json.txt",
+        "vehicles/projects.json",
+        "vehicles/projects.json.txt",
+    ];
+    let mut found: Vec<NameList> = Vec::new();
+    for dir in dirs {
+        for file in FILES {
+            let path = dir.join(file);
+            let Ok(meta) = std::fs::metadata(&path) else {
+                continue;
+            };
+            if meta.is_file() && !found.iter().any(|(p, ..)| *p == path) {
+                found.push((path, meta.len(), meta.modified().ok()));
+            }
+        }
+    }
+    found
+}
+
+/// Path, size and time of a names list.
+pub type NameList = (PathBuf, u64, Option<std::time::SystemTime>);
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn finds_name_lists() {
+        let dir = std::env::temp_dir().join(format!("ddt-next-names-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(name_lists([dir.clone()]).is_empty());
+        std::fs::write(dir.join("projects.json.txt"), "{}").unwrap();
+        std::fs::write(dir.join("vehicles.json"), "{ }").unwrap();
+        let found = name_lists([dir.clone(), dir.clone()]);
+        assert_eq!(found[0].0, dir.join("vehicles.json"));
+        assert_eq!(found[0].1, 3);
+        assert_eq!(found.last().unwrap().0, dir.join("projects.json.txt"));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     #[test]
     fn half_copied_zip_is_not_ready() {

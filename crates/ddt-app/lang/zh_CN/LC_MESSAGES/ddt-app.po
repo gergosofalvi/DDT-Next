@@ -129,6 +129,9 @@ msgstr "车辆"
 msgid "Search vehicle…"
 msgstr "搜索车辆…"
 
+msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
+msgstr "目前只知道项目代码，因此按车型名称搜索不到结果。将 projects.json 复制到数据文件夹即可按名称搜索。"
+
 msgid "Vehicle ECUs"
 msgstr "车辆 ECU"
 
@@ -446,6 +449,12 @@ msgstr "{} 中没有 ecu.zip"
 
 msgid "Database error: {}"
 msgstr "数据库错误：{}"
+
+msgid "The list of vehicle names cannot be read: {}"
+msgstr "无法读取车辆名称列表：{}"
+
+msgid "Vehicles with a name: {} of {}"
+msgstr "有名称的车辆：{} / {}"
 
 msgid "Other"
 msgstr "其他"
