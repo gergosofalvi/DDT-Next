@@ -525,7 +525,6 @@ export component AppWindow inherits Window {
     callback open-backup-folder();
     callback text-scale-changed(float);
 
-    in property <bool> vehicle-names-missing; // no names list: only codes are known
     callback vehicle-brand-selected(int);   // -1: back to the brands
     callback vehicle-selected(int);
     callback vehicle-search(string);
@@ -784,14 +783,6 @@ export component AppWindow inherits Window {
                                             }
                                         }
                                     }
-                                    if root.vehicle-names-missing: Text {
-                                        text: @tr("Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.");
-                                        color: Theme.muted; wrap: word-wrap; font-size: 11.5 * Theme.ts;
-                                    }
-                                    if root.vehicle-names-missing: HorizontalLayout {
-                                        alignment: start;
-                                        Button { text: @tr("Open data folder"); clicked => { root.open-data-folder(); } }
-                                    }
                                     vlist := ListView {
                                         for v in root.vehicles: Rectangle {
                                             height: 28px;
@@ -983,7 +974,7 @@ export component AppWindow inherits Window {
                             dbf := Text { x: 10px; width: parent.width - 20px; text: root.data-folder; horizontal-alignment: center; wrap: word-wrap; font-weight: 600; color: Theme.text; }
                         }
                         if !root.db-loaded: Text {
-                            text: @tr("It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand.");
+                            text: @tr("It is loaded by itself as soon as it is there.");
                             horizontal-alignment: center; color: Theme.muted; wrap: word-wrap;
                         }
                         if root.db-loaded: Text {

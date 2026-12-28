@@ -129,9 +129,6 @@ msgstr "Voertuig"
 msgid "Search vehicle…"
 msgstr "Voertuig zoeken…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Alleen projectcodes zijn bekend, daarom vindt een modelnaam niets. Kopieer projects.json naar de gegevensmap om op naam te zoeken."
-
 msgid "Vehicle ECUs"
 msgstr "ECU's van het voertuig"
 
@@ -168,8 +165,8 @@ msgstr "Kies links een ECU om de schermen te openen"
 msgid "Copy ecu.zip into this folder"
 msgstr "Kopieer ecu.zip naar deze map"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Het wordt vanzelf geladen zodra het er staat. Met een projects.json ernaast worden voertuigen op naam en merk getoond."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Het wordt vanzelf geladen zodra het er staat."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Schermen, verzoeken en datadefinities komen rechtstreeks uit ecu.zip. Zolang er geen adapter is verbonden, worden waarden gesimuleerd uit de standaardantwoorden."

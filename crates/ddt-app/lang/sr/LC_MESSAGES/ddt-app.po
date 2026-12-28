@@ -129,9 +129,6 @@ msgstr "Vozilo"
 msgid "Search vehicle…"
 msgstr "Pretraži vozilo…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Poznati su samo kodovi projekata, pa naziv modela ne nalazi ništa. Kopirajte projects.json u fasciklu sa podacima da biste tražili po nazivu."
-
 msgid "Vehicle ECUs"
 msgstr "ECU vozila"
 
@@ -168,8 +165,8 @@ msgstr "Izaberite računar levo da otvorite njegove ekrane"
 msgid "Copy ecu.zip into this folder"
 msgstr "Kopirajte ecu.zip u ovu fasciklu"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Učitava se automatski čim se nađe tamo. Ako je pored njega projects.json, vozila se prikazuju po nazivu i marki."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Učitava se automatski čim se nađe tamo."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ekrani, zahtevi i definicije podataka dolaze direktno iz ecu.zip. Dok se adapter ne poveže, vrednosti se simuliraju iz podrazumevanih odgovora."

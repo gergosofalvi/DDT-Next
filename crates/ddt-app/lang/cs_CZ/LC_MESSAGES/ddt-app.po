@@ -129,9 +129,6 @@ msgstr "Vozidlo"
 msgid "Search vehicle…"
 msgstr "Hledat vozidlo…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Známé jsou jen kódy projektů, proto název modelu nic nenajde. Pro hledání podle názvu zkopírujte projects.json do složky dat."
-
 msgid "Vehicle ECUs"
 msgstr "ECU vozidla"
 
@@ -168,8 +165,8 @@ msgstr "Vyberte vlevo jednotku a otevřete její obrazovky"
 msgid "Copy ecu.zip into this folder"
 msgstr "Zkopírujte ecu.zip do této složky"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Načte se sám, jakmile tam bude. Pokud je vedle něj projects.json, vozidla se zobrazují podle názvu a značky."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Načte se sám, jakmile tam bude."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Obrazovky, požadavky a definice dat pocházejí přímo z ecu.zip. Dokud není připojen adaptér, hodnoty se simulují z výchozích odpovědí."

@@ -129,9 +129,6 @@ msgstr "Автомобіль"
 msgid "Search vehicle…"
 msgstr "Пошук автомобіля…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Відомі лише коди проєктів, тому за назвою моделі нічого не знаходиться. Скопіюйте projects.json до папки даних, щоб шукати за назвою."
-
 msgid "Vehicle ECUs"
 msgstr "ЕБУ автомобіля"
 
@@ -168,8 +165,8 @@ msgstr "Виберіть блок ліворуч, щоб відкрити йог
 msgid "Copy ecu.zip into this folder"
 msgstr "Скопіюйте ecu.zip у цю папку"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Він завантажиться сам, щойно з’явиться там. Якщо поруч є projects.json, автомобілі показуються за назвою та маркою."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Він завантажиться сам, щойно з’явиться там."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Екрани, запити та описи даних беруться безпосередньо з ecu.zip. Доки адаптер не підключено, значення моделюються за типовими відповідями."

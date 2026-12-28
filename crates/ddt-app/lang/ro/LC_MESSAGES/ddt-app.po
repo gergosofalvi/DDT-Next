@@ -129,9 +129,6 @@ msgstr "Vehicul"
 msgid "Search vehicle…"
 msgstr "Caută vehicul…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Sunt cunoscute doar codurile de proiect, deci un nume de model nu găsește nimic. Copiați projects.json în dosarul de date pentru a căuta după nume."
-
 msgid "Vehicle ECUs"
 msgstr "ECU ale vehiculului"
 
@@ -168,8 +165,8 @@ msgstr "Alege un calculator din stânga pentru a-i deschide ecranele"
 msgid "Copy ecu.zip into this folder"
 msgstr "Copiați ecu.zip în acest dosar"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Se încarcă automat imediat ce este acolo. Cu un projects.json alături, vehiculele sunt afișate după nume și marcă."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Se încarcă automat imediat ce este acolo."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ecranele, cererile și definițiile de date vin direct din ecu.zip. Până la conectarea unui adaptor, valorile sunt simulate din răspunsurile implicite."

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Vehicle names are part of the app (based on the list of DDT4All, tidied up):
+  vehicles are grouped by brand without any extra file. Your own
+  `vehicles.json` next to `ecu.zip` can replace names; a `projects.json` adds
+  names the app does not know.
 - Vehicles can be searched by model name and by project code, together and in
   any order. Upper case, accents and punctuation do not matter, "5" also finds
   "V", and the type code from the car's papers is found too. A search looks
@@ -11,8 +15,6 @@
   once. Before, the app had to be started again.
 - `projects.json.txt`, `Projects.json` and files with a byte order mark are
   accepted, and several names lists complete each other.
-- Without a names list, the vehicle picker says why a model name finds nothing
-  and opens the data folder.
 - `ecu.zip` and the names list are read only from the data folder
   (`Documents/DDT-Next`, or the one chosen in **File → Settings…**). The app no
   longer looks next to itself, in old DDT4All folders or in the folder where

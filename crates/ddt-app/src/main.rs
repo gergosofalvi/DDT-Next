@@ -319,11 +319,10 @@ impl App {
     }
 
     /// The vehicle list comes from the loaded database itself: one entry per
-    /// project code its ECU files name. Nothing about vehicles is built into
-    /// the app. Names appear only when the user's own names list (DDT4All's
-    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip
-    /// and knows at least one of those codes; otherwise only the codes
-    /// are shown. With several lists the later ones fill the gaps.
+    /// project code its ECU files name. The names are built in. The
+    /// user's own `vehicles.json` next to ecu.zip comes before them, DDT4All's
+    /// `projects.json` only names what they do not know. A code in no list is
+    /// shown as it is.
     fn apply_vehicle_names(&self, dir: &Path) {
         let mut unreadable = Vec::new();
         let mut st = self.st.borrow_mut();
@@ -346,11 +345,26 @@ impl App {
             .collect();
         let lists = Self::name_lists(dir);
         let mut named = 0;
-        for (path, ..) in &lists {
-            match std::fs::read(path) {
-                Ok(b) => named += st.catalog.apply_names(&b),
-                Err(e) => unreadable.push(format!("{}: {e}", path.display())),
-            }
+        let (own, stock): (Vec<_>, Vec<_>) = lists.iter().partition(|(p, ..)| {
+            p.file_name()
+                .is_some_and(|n| n.to_string_lossy().to_lowercase().starts_with("vehicles"))
+        });
+        for list in own
+            .into_iter()
+            .map(Some)
+            .chain([None])
+            .chain(stock.into_iter().map(Some))
+        {
+            named += match list {
+                None => st.catalog.apply_names(VEHICLE_NAMES),
+                Some((path, ..)) => match std::fs::read(path) {
+                    Ok(b) => st.catalog.apply_names(&b),
+                    Err(e) => {
+                        unreadable.push(format!("{}: {e}", path.display()));
+                        0
+                    }
+                },
+            };
         }
         st.names_used = lists.clone();
         st.names_seen = lists;
@@ -512,7 +526,6 @@ impl App {
         });
         let ui = self.ui();
         ui.set_vehicle_brand(ss(title.unwrap_or_default()));
-        ui.set_vehicle_names_missing(cat.vehicles.iter().all(|v| v.name == v.code));
         ui.set_vehicles(ModelRc::new(VecModel::from(rows)));
     }
 
@@ -4075,6 +4088,9 @@ fn open_path(dir: &Path) {
     let _ = std::process::Command::new(opener).arg(dir).spawn();
 }
 
+/// Names of the known project codes, based on DDT4All's `projects.json`.
+const VEHICLE_NAMES: &[u8] = include_bytes!("../resources/vehicle_names.json");
+
 /// The project codes of a database entry, without placeholders ("#TEXT").
 fn project_codes(projects: &[String]) -> impl Iterator<Item = &str> {
     projects
@@ -4106,6 +4122,26 @@ fn vin_crc(vin: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    use super::{VehicleCatalog, VEHICLE_NAMES};
+
+    #[test]
+    fn built_in_names_fill_the_gaps() {
+        let vehicle = |code: &str| ddt_core::vehicles::Vehicle {
+            name: code.to_string(),
+            code: code.to_string(),
+        };
+        let mut c = VehicleCatalog {
+            vehicles: ["XJA", "XHN", "X0"].map(vehicle).into(),
+            ..Default::default()
+        };
+        // the user's own list comes first
+        c.apply_names(br#"{"vehicles":[{"code":"XHN","name":"My Car"}]}"#);
+        assert_eq!(c.apply_names(VEHICLE_NAMES), 1);
+        let labels: Vec<String> = c.vehicles.iter().map(|v| v.label()).collect();
+        assert_eq!(labels, ["Renault Clio V / XJA", "My Car / XHN", "X0"]);
+        assert!(c.vehicles[0].matches("clio 5"));
+    }
+
     #[test]
     fn vin_crc_matches_ddt4all() {
         // CRC-16/X-25 check value 0x906E, byte-swapped like the Python plugin

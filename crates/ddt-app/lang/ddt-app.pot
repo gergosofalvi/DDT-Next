@@ -128,9 +128,6 @@ msgstr ""
 msgid "Search vehicle…"
 msgstr ""
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr ""
-
 msgid "Vehicle ECUs"
 msgstr ""
 
@@ -167,7 +164,7 @@ msgstr ""
 msgid "Copy ecu.zip into this folder"
 msgstr ""
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
+msgid "It is loaded by itself as soon as it is there."
 msgstr ""
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."

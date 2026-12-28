@@ -129,9 +129,6 @@ msgstr "Jármű"
 msgid "Search vehicle…"
 msgstr "Jármű keresése…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Csak a projektkódok ismertek, ezért modellnévre nincs találat. A név szerinti kereséshez másold a projects.json fájlt az adatmappába."
-
 msgid "Vehicle ECUs"
 msgstr "Autó moduljai"
 
@@ -168,8 +165,8 @@ msgstr "Válassz egy ECU-t a bal oldalon a képernyői megnyitásához"
 msgid "Copy ecu.zip into this folder"
 msgstr "Másold az ecu.zip fájlt ebbe a mappába"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Amint odakerült, magától betöltődik. Ha mellette van a projects.json is, a járművek névvel és márka szerint jelennek meg."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Amint odakerült, magától betöltődik."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "A képernyők, kérések és adatdefiníciók közvetlenül az ecu.zip-ből jönnek. Amíg nincs adapter csatlakoztatva, az értékek az alapértelmezett válaszokból szimuláltak."

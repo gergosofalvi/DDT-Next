@@ -129,9 +129,6 @@ msgstr "Veículo"
 msgid "Search vehicle…"
 msgstr "Procurar veículo…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Só são conhecidos os códigos de projeto, por isso um nome de modelo não encontra nada. Copie projects.json para a pasta de dados para pesquisar por nome."
-
 msgid "Vehicle ECUs"
 msgstr "ECU do veículo"
 
@@ -168,8 +165,8 @@ msgstr "Escolha uma centralina à esquerda para abrir os seus ecrãs"
 msgid "Copy ecu.zip into this folder"
 msgstr "Copie o ecu.zip para esta pasta"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "É carregado automaticamente assim que lá estiver. Com um projects.json ao lado, os veículos são mostrados por nome e marca."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "É carregado automaticamente assim que lá estiver."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ecrãs, pedidos e definições de dados vêm diretamente do ecu.zip. Até ligar um adaptador, os valores são simulados a partir das respostas predefinidas."

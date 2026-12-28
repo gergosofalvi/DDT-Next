@@ -129,9 +129,6 @@ msgstr "车辆"
 msgid "Search vehicle…"
 msgstr "搜索车辆…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "目前只知道项目代码，因此按车型名称搜索不到结果。将 projects.json 复制到数据文件夹即可按名称搜索。"
-
 msgid "Vehicle ECUs"
 msgstr "车辆 ECU"
 
@@ -168,8 +165,8 @@ msgstr "在左侧选择一个 ECU 以打开其界面"
 msgid "Copy ecu.zip into this folder"
 msgstr "请将 ecu.zip 复制到此文件夹"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "复制完成后会自动加载。如果旁边有 projects.json，车辆将按名称和品牌显示。"
+msgid "It is loaded by itself as soon as it is there."
+msgstr "复制完成后会自动加载。"
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "界面、请求和数据定义直接来自 ecu.zip。在连接适配器之前，数值由默认响应模拟。"

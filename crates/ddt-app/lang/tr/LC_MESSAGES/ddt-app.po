@@ -129,9 +129,6 @@ msgstr "Araç"
 msgid "Search vehicle…"
 msgstr "Araç ara…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Yalnızca proje kodları biliniyor, bu yüzden model adı sonuç vermez. Ada göre aramak için projects.json dosyasını veri klasörüne kopyalayın."
-
 msgid "Vehicle ECUs"
 msgstr "Aracın ECU'ları"
 
@@ -168,8 +165,8 @@ msgstr "Ekranlarını açmak için soldan bir ECU seçin"
 msgid "Copy ecu.zip into this folder"
 msgstr "ecu.zip dosyasını bu klasöre kopyalayın"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Oraya kopyalanır kopyalanmaz kendiliğinden yüklenir. Yanında projects.json varsa araçlar ada ve markaya göre gösterilir."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Oraya kopyalanır kopyalanmaz kendiliğinden yüklenir."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ekranlar, istekler ve veri tanımları doğrudan ecu.zip'ten gelir. Bir adaptör bağlanana kadar değerler varsayılan yanıtlardan simüle edilir."

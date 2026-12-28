@@ -1,77 +1,77 @@
 {
  "hu": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Csak a projektkódok ismertek, ezért modellnévre nincs találat. A név szerinti kereséshez másold a projects.json fájlt az adatmappába.",
   "The list of vehicle names cannot be read: {}": "A járműnevek listája nem olvasható: {}",
-  "Vehicles with a name: {} of {}": "Névvel ismert járművek: {} / {}"
+  "Vehicles with a name: {} of {}": "Névvel ismert járművek: {} / {}",
+  "It is loaded by itself as soon as it is there.": "Amint odakerült, magától betöltődik."
  },
  "de": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Es sind nur Projektcodes bekannt, daher liefert ein Modellname keine Treffer. Für die Suche nach Namen projects.json in den Datenordner kopieren.",
   "The list of vehicle names cannot be read: {}": "Die Liste der Fahrzeugnamen kann nicht gelesen werden: {}",
-  "Vehicles with a name: {} of {}": "Fahrzeuge mit Namen: {} von {}"
+  "Vehicles with a name: {} of {}": "Fahrzeuge mit Namen: {} von {}",
+  "It is loaded by itself as soon as it is there.": "Die Datei wird automatisch geladen, sobald sie dort liegt."
  },
  "fr": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Seuls les codes projet sont connus, un nom de modèle ne donne donc aucun résultat. Copiez projects.json dans le dossier de données pour chercher par nom.",
   "The list of vehicle names cannot be read: {}": "La liste des noms de véhicules est illisible : {}",
-  "Vehicles with a name: {} of {}": "Véhicules avec un nom : {} sur {}"
+  "Vehicles with a name: {} of {}": "Véhicules avec un nom : {} sur {}",
+  "It is loaded by itself as soon as it is there.": "Il est chargé automatiquement dès qu’il s’y trouve."
  },
  "es": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Solo se conocen los códigos de proyecto, por lo que un nombre de modelo no da resultados. Copie projects.json en la carpeta de datos para buscar por nombre.",
   "The list of vehicle names cannot be read: {}": "No se puede leer la lista de nombres de vehículos: {}",
-  "Vehicles with a name: {} of {}": "Vehículos con nombre: {} de {}"
+  "Vehicles with a name: {} of {}": "Vehículos con nombre: {} de {}",
+  "It is loaded by itself as soon as it is there.": "Se carga automáticamente en cuanto esté ahí."
  },
  "it": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Sono noti solo i codici progetto, quindi un nome di modello non trova nulla. Copiare projects.json nella cartella dati per cercare per nome.",
   "The list of vehicle names cannot be read: {}": "Impossibile leggere l'elenco dei nomi dei veicoli: {}",
-  "Vehicles with a name: {} of {}": "Veicoli con un nome: {} di {}"
+  "Vehicles with a name: {} of {}": "Veicoli con un nome: {} di {}",
+  "It is loaded by itself as soon as it is there.": "Viene caricato automaticamente appena è presente."
  },
  "nl": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Alleen projectcodes zijn bekend, daarom vindt een modelnaam niets. Kopieer projects.json naar de gegevensmap om op naam te zoeken.",
   "The list of vehicle names cannot be read: {}": "De lijst met voertuignamen kan niet worden gelezen: {}",
-  "Vehicles with a name: {} of {}": "Voertuigen met een naam: {} van {}"
+  "Vehicles with a name: {} of {}": "Voertuigen met een naam: {} van {}",
+  "It is loaded by itself as soon as it is there.": "Het wordt vanzelf geladen zodra het er staat."
  },
  "pl": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Znane są tylko kody projektów, więc nazwa modelu niczego nie znajdzie. Skopiuj projects.json do folderu danych, aby szukać po nazwie.",
   "The list of vehicle names cannot be read: {}": "Nie można odczytać listy nazw pojazdów: {}",
-  "Vehicles with a name: {} of {}": "Pojazdy z nazwą: {} z {}"
+  "Vehicles with a name: {} of {}": "Pojazdy z nazwą: {} z {}",
+  "It is loaded by itself as soon as it is there.": "Zostanie wczytany automatycznie, gdy tylko się tam znajdzie."
  },
  "pt": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Só são conhecidos os códigos de projeto, por isso um nome de modelo não encontra nada. Copie projects.json para a pasta de dados para pesquisar por nome.",
   "The list of vehicle names cannot be read: {}": "Não é possível ler a lista de nomes de veículos: {}",
-  "Vehicles with a name: {} of {}": "Veículos com nome: {} de {}"
+  "Vehicles with a name: {} of {}": "Veículos com nome: {} de {}",
+  "It is loaded by itself as soon as it is there.": "É carregado automaticamente assim que lá estiver."
  },
  "ro": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Sunt cunoscute doar codurile de proiect, deci un nume de model nu găsește nimic. Copiați projects.json în dosarul de date pentru a căuta după nume.",
   "The list of vehicle names cannot be read: {}": "Lista cu numele vehiculelor nu poate fi citită: {}",
-  "Vehicles with a name: {} of {}": "Vehicule cu nume: {} din {}"
+  "Vehicles with a name: {} of {}": "Vehicule cu nume: {} din {}",
+  "It is loaded by itself as soon as it is there.": "Se încarcă automat imediat ce este acolo."
  },
  "ru": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Известны только коды проектов, поэтому по названию модели ничего не находится. Скопируйте projects.json в папку данных, чтобы искать по названию.",
   "The list of vehicle names cannot be read: {}": "Не удаётся прочитать список названий автомобилей: {}",
-  "Vehicles with a name: {} of {}": "Автомобили с названием: {} из {}"
+  "Vehicles with a name: {} of {}": "Автомобили с названием: {} из {}",
+  "It is loaded by itself as soon as it is there.": "Он загрузится сам, как только появится там."
  },
  "sr": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Poznati su samo kodovi projekata, pa naziv modela ne nalazi ništa. Kopirajte projects.json u fasciklu sa podacima da biste tražili po nazivu.",
   "The list of vehicle names cannot be read: {}": "Lista naziva vozila ne može da se pročita: {}",
-  "Vehicles with a name: {} of {}": "Vozila sa nazivom: {} od {}"
+  "Vehicles with a name: {} of {}": "Vozila sa nazivom: {} od {}",
+  "It is loaded by itself as soon as it is there.": "Učitava se automatski čim se nađe tamo."
  },
  "tr": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Yalnızca proje kodları biliniyor, bu yüzden model adı sonuç vermez. Ada göre aramak için projects.json dosyasını veri klasörüne kopyalayın.",
   "The list of vehicle names cannot be read: {}": "Araç adları listesi okunamıyor: {}",
-  "Vehicles with a name: {} of {}": "Adı olan araçlar: {} / {}"
+  "Vehicles with a name: {} of {}": "Adı olan araçlar: {} / {}",
+  "It is loaded by itself as soon as it is there.": "Oraya kopyalanır kopyalanmaz kendiliğinden yüklenir."
  },
  "cs_CZ": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Známé jsou jen kódy projektů, proto název modelu nic nenajde. Pro hledání podle názvu zkopírujte projects.json do složky dat.",
   "The list of vehicle names cannot be read: {}": "Seznam názvů vozidel nelze přečíst: {}",
-  "Vehicles with a name: {} of {}": "Vozidla s názvem: {} z {}"
+  "Vehicles with a name: {} of {}": "Vozidla s názvem: {} z {}",
+  "It is loaded by itself as soon as it is there.": "Načte se sám, jakmile tam bude."
  },
  "uk_UA": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "Відомі лише коди проєктів, тому за назвою моделі нічого не знаходиться. Скопіюйте projects.json до папки даних, щоб шукати за назвою.",
   "The list of vehicle names cannot be read: {}": "Не вдається прочитати список назв автомобілів: {}",
-  "Vehicles with a name: {} of {}": "Автомобілі з назвою: {} з {}"
+  "Vehicles with a name: {} of {}": "Автомобілі з назвою: {} з {}",
+  "It is loaded by itself as soon as it is there.": "Він завантажиться сам, щойно з’явиться там."
  },
  "zh_CN": {
-  "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name.": "目前只知道项目代码，因此按车型名称搜索不到结果。将 projects.json 复制到数据文件夹即可按名称搜索。",
   "The list of vehicle names cannot be read: {}": "无法读取车辆名称列表：{}",
-  "Vehicles with a name: {} of {}": "有名称的车辆：{} / {}"
+  "Vehicles with a name: {} of {}": "有名称的车辆：{} / {}",
+  "It is loaded by itself as soon as it is there.": "复制完成后会自动加载。"
  }
 }

@@ -86,7 +86,7 @@ Planned: KWP2000 / ISO 9141 ECUs, a DTC dialog, backup restore, plugins and more
 
 Start the app, accept the disclaimer and pick your adapter (or **Demo mode** to try it without a
 car). Connection profiles keep the adapter, port, the vehicle and its modules. Copy your
-`ecu.zip` (and `projects.json` for vehicle names) into `Documents/DDT-Next`: it is loaded by itself.
+`ecu.zip` into `Documents/DDT-Next`: it is loaded by itself.
 The start page shows that folder and opens it with one click.
 
 <p align="center">
@@ -152,10 +152,10 @@ Download the installer for your system from the
 
 The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Next`, or the
 folder chosen in **File → Settings…**: the app looks nowhere else.
-DDT-Next has no vehicle list of its own: vehicles are listed by the project codes found in the
-database. To see vehicle names, put your own names list (a DDT4All-style `projects.json`, or
-`vehicles/projects.json`) next to `ecu.zip`. The search then finds a vehicle by
-model name and by code, and shows both: "Model / CODE".
+Vehicles are listed by the project codes found in the database, with their names: "Model / CODE".
+The search finds both. To use other names, put your own list next to `ecu.zip` as
+`vehicles.json` (`{"vehicles": [{"code": "X1", "name": "Brand Model"}]}`): its names come first. A
+DDT4All-style `projects.json` only adds names the app does not know.
 
 Backups and logs go to `Documents/DDT-Next` too, unless you choose another folder in **File → Settings…**.
 

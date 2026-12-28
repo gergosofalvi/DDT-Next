@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Vehicle {
-    /// shown in the vehicle picker (the code, unless the user supplies names)
+    /// shown in the vehicle picker (the code when no list names it)
     pub name: String,
     /// Project code used in db.json `projects`, e.g. "X61".
     pub code: String,
@@ -15,7 +15,7 @@ pub struct Vehicle {
 
 /// First words in `projects.json` that are not a brand: factory test and
 /// training entries.
-const NOT_A_BRAND: [&str; 3] = ["contrôle", "controle", "ddt_training"];
+const NOT_A_BRAND: [&str; 4] = ["contrôle", "controle", "ddt_training", "partners"];
 
 impl Vehicle {
     /// The brand, which is the first word of a name like "Brand Model".
@@ -48,8 +48,9 @@ impl Vehicle {
     }
 
     fn with_code(&self, name: &str) -> String {
-        if self.name == self.code {
-            self.code.clone()
+        if self.model().eq_ignore_ascii_case(&self.code) {
+            // "Brand X1" says the code already
+            name.to_string()
         } else {
             format!("{name} / {}", self.code)
         }
@@ -223,7 +224,7 @@ impl VehicleCatalog {
 
     /// Vehicle names from the user's own data (a `projects.json` from
     /// DDT4All, or a `vehicles.json` like ours), matched by project code.
-    /// The built-in catalogue has codes only. A vehicle that has a name
+    /// A vehicle that has a name
     /// already keeps it. Returns the number of vehicles named by this list.
     pub fn apply_names(&mut self, bytes: &[u8]) -> usize {
         // some editors on Windows put a byte order mark at the start
@@ -416,10 +417,11 @@ mod name_tests {
             ("C3", "[C3] - Acme Two"),
             ("D4", "[D4] - Ddt_Training Bench"),
             ("E5", "[E5] - Solo"),
+            ("F6", "[F6] - Zeta F6"),
         ]);
         assert_eq!(
             c.brands(),
-            [(Some("Acme"), 2), (Some("Zeta"), 1), (None, 3)]
+            [(Some("Acme"), 2), (Some("Zeta"), 2), (None, 3)]
         );
         let models: Vec<String> = c.vehicles.iter().map(Vehicle::model_label).collect();
         assert_eq!(
@@ -430,6 +432,7 @@ mod name_tests {
                 "Ddt_Training Bench / D4",
                 "Solo / E5",
                 "X9",
+                "F6",
                 "One / A1"
             ]
         );

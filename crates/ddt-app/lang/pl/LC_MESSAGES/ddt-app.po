@@ -129,9 +129,6 @@ msgstr "Pojazd"
 msgid "Search vehicle…"
 msgstr "Szukaj pojazdu…"
 
-msgid "Only project codes are known, so a model name finds nothing. Copy projects.json into the data folder to search by name."
-msgstr "Znane są tylko kody projektów, więc nazwa modelu niczego nie znajdzie. Skopiuj projects.json do folderu danych, aby szukać po nazwie."
-
 msgid "Vehicle ECUs"
 msgstr "ECU pojazdu"
 
@@ -168,8 +165,8 @@ msgstr "Wybierz sterownik po lewej, aby otworzyć jego ekrany"
 msgid "Copy ecu.zip into this folder"
 msgstr "Skopiuj ecu.zip do tego folderu"
 
-msgid "It is loaded by itself as soon as it is there. With a projects.json next to it, vehicles are shown by name and brand."
-msgstr "Zostanie wczytany automatycznie, gdy tylko się tam znajdzie. Jeśli obok jest projects.json, pojazdy są pokazywane według nazwy i marki."
+msgid "It is loaded by itself as soon as it is there."
+msgstr "Zostanie wczytany automatycznie, gdy tylko się tam znajdzie."
 
 msgid "Screens, requests and data definitions come straight from ecu.zip. Values are simulated from the default replies until an adapter is connected."
 msgstr "Ekrany, zapytania i definicje danych pochodzą bezpośrednio z ecu.zip. Dopóki nie podłączysz adaptera, wartości są symulowane na podstawie domyślnych odpowiedzi."
