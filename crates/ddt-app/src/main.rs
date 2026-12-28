@@ -321,8 +321,8 @@ impl App {
     /// The vehicle list comes from the loaded database itself: one entry per
     /// project code its ECU files name. Nothing about vehicles is built into
     /// the app. Names appear only when the user's own names list (DDT4All's
-    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip or next to
-    /// the app and knows at least one of those codes; otherwise only the codes
+    /// `projects.json`, or a `vehicles.json`) sits next to ecu.zip
+    /// and knows at least one of those codes; otherwise only the codes
     /// are shown. With several lists the later ones fill the gaps.
     fn apply_vehicle_names(&self, dir: &Path) {
         let mut unreadable = Vec::new();
@@ -344,7 +344,7 @@ impl App {
                 code,
             })
             .collect();
-        let lists = Self::name_lists(&st, dir);
+        let lists = Self::name_lists(dir);
         let mut named = 0;
         for (path, ..) in &lists {
             match std::fs::read(path) {
@@ -372,12 +372,8 @@ impl App {
         self.log(4, trf("Vehicles with a name: {} of {}", &[&named, &all]));
     }
 
-    fn name_lists(st: &State, dir: &Path) -> Vec<config::NameList> {
-        config::name_lists(
-            std::iter::once(dir.to_path_buf())
-                .chain(config::candidate_dirs())
-                .chain(st.settings.data_dir.clone()),
-        )
+    fn name_lists(dir: &Path) -> Vec<config::NameList> {
+        config::name_lists(std::iter::once(dir.to_path_buf()).chain(config::database_dirs()))
     }
 
     /// A names list was copied next to a database that is already open, or
@@ -388,7 +384,7 @@ impl App {
             let Some(dir) = st.data_dir.clone().filter(|_| st.db.is_some()) else {
                 return;
             };
-            let now = Self::name_lists(&st, &dir);
+            let now = Self::name_lists(&dir);
             // the same twice in a row: the copy is finished
             let steady = st.names_seen == now;
             let new = steady && st.names_used != now;
@@ -533,13 +529,13 @@ impl App {
         self.filter_vehicles("");
     }
 
-    /// While there is no database: load ecu.zip as soon as it is copied to one
-    /// of the places the app looks in.
+    /// While there is no database: load ecu.zip as soon as it is copied to
+    /// the data folder.
     fn watch_database(&self) {
         if self.st.borrow().db.is_some() {
             return;
         }
-        let found = config::candidate_dirs()
+        let found = config::database_dirs()
             .into_iter()
             .find_map(|d| config::zip_stamp(&d).map(|stamp| (d, stamp)));
         // the same size and time twice in a row: the copy is finished
@@ -4645,12 +4641,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a = app.clone();
     slint::Timer::single_shot(std::time::Duration::from_millis(50), move || {
         let arg = std::env::args_os().nth(1).map(PathBuf::from);
-        // the app's own places, then the folder picked in an earlier version
-        let saved = a.st.borrow().settings.data_dir.clone();
         let dir = arg
             .into_iter()
-            .chain(config::candidate_dirs())
-            .chain(saved)
+            .chain(config::database_dirs())
             .find(|d| config::has_database(d));
         match dir {
             Some(d) => a.load_database(&d),

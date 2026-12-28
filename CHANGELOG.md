@@ -13,6 +13,10 @@
   accepted, and several names lists complete each other.
 - Without a names list, the vehicle picker says why a model name finds nothing
   and opens the data folder.
+- `ecu.zip` and the names list are read only from the data folder
+  (`Documents/DDT-Next`, or the one chosen in **File → Settings…**). The app no
+  longer looks next to itself, in old DDT4All folders or in the folder where
+  `ecu.zip` was picked before 0.5.1. If yours is still there, copy it over.
 
 ## 0.5.2
 

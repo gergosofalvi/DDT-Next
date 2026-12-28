@@ -150,8 +150,8 @@ Download the installer for your system from the
 | Windows | `-setup.exe` |
 | Linux | `.AppImage` or `.deb` |
 
-The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Next`; the app also
-looks next to itself and in a `resources` folder there.
+The ECU database is not part of DDT-Next. Copy `ecu.zip` into `Documents/DDT-Next`, or the
+folder chosen in **File → Settings…**: the app looks nowhere else.
 DDT-Next has no vehicle list of its own: vehicles are listed by the project codes found in the
 database. To see vehicle names, put your own names list (a DDT4All-style `projects.json`, or
 `vehicles/projects.json`) next to `ecu.zip`. The search then finds a vehicle by

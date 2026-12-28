@@ -9,9 +9,6 @@ pub struct Settings {
     /// Settings: the folder of ecu.zip, backups and logs (None: Documents/DDT-Next)
     #[serde(default)]
     pub folder: Option<PathBuf>,
-    /// where ecu.zip was picked before 0.5.1, still looked at
-    #[serde(default)]
-    pub data_dir: Option<PathBuf>,
     pub language: Option<String>,
     #[serde(default)]
     pub dark: bool,
@@ -77,8 +74,17 @@ pub fn old_backup_folder() -> Option<PathBuf> {
 }
 
 fn documents() -> PathBuf {
+    // a Linux without XDG user folders has no documents folder set; earlier
+    // versions used the home folder there, which is kept when it is in use
+    let without_xdg = || {
+        let home = dirs::home_dir()?;
+        let in_use = [APP_DIR, OLD_APP_DIR]
+            .iter()
+            .any(|d| home.join(d).join("logs").is_dir());
+        Some(if in_use { home } else { home.join("Documents") })
+    };
     dirs::document_dir()
-        .or_else(dirs::home_dir)
+        .or_else(without_xdg)
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
@@ -173,52 +179,14 @@ pub fn zip_stamp(dir: &Path) -> Option<(u64, std::time::SystemTime)> {
         .then_some((meta.len(), meta.modified().ok()?))
 }
 
-/// Folders that belong to the app: next to the program (on macOS also next
-/// to DDT-Next.app, on Linux next to the AppImage), and `resources` in there.
-fn app_dirs(exe: Option<&Path>, appimage: Option<&Path>) -> Vec<PathBuf> {
-    let mut v = Vec::new();
-    let near = appimage
-        .and_then(Path::parent)
+/// Where ecu.zip and the names lists are looked for: only in the data folder.
+/// DDT_NEXT_DATA names another folder, for development and tests.
+pub fn database_dirs() -> Vec<PathBuf> {
+    std::env::var_os("DDT_NEXT_DATA")
+        .map(PathBuf::from)
         .into_iter()
-        .chain(exe.into_iter().flat_map(|e| e.ancestors().skip(1).take(4)));
-    for dir in near {
-        v.push(dir.to_path_buf());
-        v.push(dir.join("resources"));
-        v.push(dir.join("Resources"));
-        // started from a source checkout (target/release)
-        v.push(dir.join("crates/ddt-app/resources"));
-    }
-    v
-}
-
-/// Where to look for ecu.zip and projects.json when nothing was chosen yet.
-pub fn candidate_dirs() -> Vec<PathBuf> {
-    let mut v = Vec::new();
-    if let Some(d) = std::env::var_os("DDT_NEXT_DATA") {
-        v.push(PathBuf::from(d));
-    }
-    v.push(data_folder());
-    v.extend(app_dirs(
-        std::env::current_exe().ok().as_deref(),
-        std::env::var_os("APPIMAGE").map(PathBuf::from).as_deref(),
-    ));
-    if let Ok(cwd) = std::env::current_dir() {
-        v.push(cwd.join("resources"));
-        v.push(cwd);
-    }
-    if let Some(home) = dirs::home_dir() {
-        for sub in [
-            "DDT-Next",
-            "Documents/DDT-Next",
-            "ddt4all",
-            "DDT4All",
-            "Documents/ddt4all",
-            "Documents/DDT4All",
-        ] {
-            v.push(home.join(sub));
-        }
-    }
-    v
+        .chain([data_folder()])
+        .collect()
 }
 
 /// The user's lists of vehicle names in these folders, best first, with size
@@ -258,6 +226,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn database_only_in_the_data_folder() {
+        let dirs = database_dirs();
+        assert_eq!(dirs.last(), Some(&data_folder()));
+        let more = usize::from(std::env::var_os("DDT_NEXT_DATA").is_some());
+        assert_eq!(dirs.len(), 1 + more);
+    }
+
+    #[test]
+    fn settings_with_an_old_ecu_zip_folder_still_load() {
+        let s: Settings =
+            serde_json::from_str(r#"{"data_dir":"/old/place","language":"hu"}"#).unwrap();
+        assert_eq!(s.language.as_deref(), Some("hu"));
+    }
+
+    #[test]
     fn finds_name_lists() {
         let dir = std::env::temp_dir().join(format!("ddt-next-names-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -284,26 +267,5 @@ mod tests {
         std::fs::write(dir.join("ecu.zip"), &zip).unwrap();
         assert_eq!(zip_stamp(&dir).unwrap().0, zip.len() as u64);
         std::fs::remove_dir_all(&dir).unwrap();
-    }
-
-    #[test]
-    fn looks_next_to_the_app_and_in_resources() {
-        let has = |v: &[PathBuf], p: &str| v.iter().any(|d| d == Path::new(p));
-        let v = app_dirs(Some(Path::new("/src/target/release/ddt-next")), None);
-        assert_eq!(v[0], Path::new("/src/target/release"));
-        assert!(has(&v, "/src/target/release/resources"));
-        assert!(has(&v, "/src/resources"));
-        assert!(has(&v, "/src/crates/ddt-app/resources"));
-
-        let mac = "/Applications/DDT-Next.app/Contents/MacOS/ddt-next";
-        let v = app_dirs(Some(Path::new(mac)), None);
-        assert!(has(&v, "/Applications"));
-        assert!(has(&v, "/Applications/DDT-Next.app/Contents/Resources"));
-
-        let v = app_dirs(
-            Some(Path::new("/tmp/.mount_x/usr/bin/ddt-next")),
-            Some(Path::new("/home/me/apps/DDT-Next.AppImage")),
-        );
-        assert_eq!(v[0], Path::new("/home/me/apps"));
     }
 }
