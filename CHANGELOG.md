@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - **J2534 (PassThru) interfaces** on Windows: choose "J2534 PassThru" as the
   adapter, then the driver of your interface. Every installed J2534-1 04.04
