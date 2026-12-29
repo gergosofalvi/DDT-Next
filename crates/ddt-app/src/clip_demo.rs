@@ -336,7 +336,7 @@ fn plausible(
             let Some(v) = r.number else {
                 return bad;
             };
-            let goal = usual.unwrap_or_else(|| match quantity.limits {
+            let goal = usual.unwrap_or(match quantity.limits {
                 Some((lo, hi)) => lo + (hi - lo) * (0.3 + (h % 400) as f64 / 1000.0),
                 None => (h % 20) as f64,
             });

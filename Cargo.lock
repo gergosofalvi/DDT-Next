@@ -1118,7 +1118,7 @@ dependencies = [
 
 [[package]]
 name = "ddt-app"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "base64",
  "chrono",
@@ -1143,7 +1143,7 @@ dependencies = [
 
 [[package]]
 name = "ddt-clip"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "ddt-core",
  "roxmltree",
@@ -1152,7 +1152,7 @@ dependencies = [
 
 [[package]]
 name = "ddt-core"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1163,7 +1163,7 @@ dependencies = [
 
 [[package]]
 name = "ddt-j2534"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "libloading",
  "serde",
@@ -1174,7 +1174,7 @@ dependencies = [
 
 [[package]]
 name = "ddt-transport"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "btleplug",
  "ddt-core",

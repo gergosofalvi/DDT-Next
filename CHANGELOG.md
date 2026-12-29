@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.7.0
+## 0.7.1
+
+The first published 0.7 version; 0.7.0 has no installers.
 
 **If you write with 0.6.0 or older, please update.** A write there could reset
 other settings of the module to their defaults, see "Fixed".
