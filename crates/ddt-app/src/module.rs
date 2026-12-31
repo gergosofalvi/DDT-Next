@@ -27,7 +27,7 @@ type Replies = HashMap<Vec<u8>, Vec<u8>>;
 
 /// Select a module and open a diagnostic session. Some modules refuse one
 /// of the sessions and work without; no answer at all is an error.
-fn enter(s: &mut DiagSession, t: &Target, write: bool) -> Result<(), String> {
+pub(crate) fn enter(s: &mut DiagSession, t: &Target, write: bool) -> Result<(), String> {
     s.select_can(&t.label, &t.tx, &t.rx, t.speed)
         .map_err(|e| e.to_string())?;
     let sessions: [&[u8]; 2] = if write {
@@ -51,7 +51,7 @@ fn enter(s: &mut DiagSession, t: &Target, write: bool) -> Result<(), String> {
     }
 }
 
-fn not_connected() -> String {
+pub(crate) fn not_connected() -> String {
     tr("Not connected")
 }
 
@@ -162,7 +162,7 @@ impl App {
         self.show_faults();
     }
 
-    fn show_faults(&self) {
+    pub(crate) fn show_faults(&self) {
         let ui = self.ui();
         let f = Faults::get(&ui);
         let st = self.st.borrow();
@@ -180,6 +180,7 @@ impl App {
                     d.device.clone()
                 }),
                 detail: ss(join_parts(&[&d.failure, &d.flags.join(", ")])),
+                also: ss(st.names.fault(d.code).map_or("", |n| &n.label)),
                 state: state_index(d.state),
             })
             .collect();

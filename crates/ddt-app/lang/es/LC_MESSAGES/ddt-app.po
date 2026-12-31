@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
+msgid "In ecu.zip: {}"
+msgstr "En ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Valores esperados (fichas de reparación)"
+
+msgid "When and how it happened"
+msgstr "Cuándo y cómo ocurrió"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "El módulo puede anotar el kilometraje, cuántas veces apareció la avería y los valores en ese momento. Leerlos no cambia nada."
+
+msgid "Reading…"
+msgstr "Leyendo…"
+
+msgid "Read when and how"
+msgstr "Leer cuándo y cómo"
+
+msgid "Close"
+msgstr "Cerrar"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "MODO EXPERTO – escritura permitida"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) del VIN, como lo guardan las ECU de después del VIN."
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Cerrar"
-
 msgid "ECU backup (read-only)"
 msgstr "Copia de seguridad de ECU (solo lectura)"
 
@@ -522,6 +540,9 @@ msgstr "Leer continuamente"
 msgid "Search in all values…"
 msgstr "Buscar en todos los valores…"
 
+msgid "expected: {}"
+msgstr "esperado: {}"
+
 msgid "Search command…"
 msgstr "Buscar orden…"
 
@@ -591,6 +612,105 @@ msgstr "Esta unidad de control no responde. Las órdenes están desactivadas."
 msgid "Close procedure"
 msgstr "Cerrar procedimiento"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation le ayuda a encontrar la causa de una avería y a repararla. Muestra la documentación de reparación de su propia instalación de CLIP. Esos datos no forman parte de DDT-Next: los copia usted mismo, como se describe abajo."
+
+msgid "What you find here"
+msgstr "Qué encuentra aquí"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Guía de reparación por avería: elija un módulo y una avería, y vea cómo confirmarla, qué comprobar paso a paso y qué hacer antes y después de la reparación."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Todas las fichas: descripciones de los códigos de avería, comprobaciones de piezas, síntomas y valores de referencia. Puede filtrar por marca, vehículo y módulo, o buscar cualquier palabra."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "En los modos DDT y CLIP: los valores esperados aparecen junto a los medidos, y el botón Docs de una avería abre su guía."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Cuándo y cómo ocurrió una avería: pulse i en una avería en el modo DDT. Esto viene del módulo del coche, no de estas fichas."
+
+msgid "What goes where"
+msgstr "Qué va dónde"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. En su instalación de CLIP busque la carpeta llamada Documentation. Es la correcta si contiene carpetas llamadas DocDb y un número."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Copie toda la carpeta Documentation dentro de la carpeta CLIP de la carpeta de datos. No cambie nombres ni descomprima nada en ella."
+
+msgid "3. Press Look again."
+msgstr "3. Pulse «Buscar de nuevo»."
+
+msgid "needed"
+msgstr "necesario"
+
+msgid "optional"
+msgstr "opcional"
+
+msgid "Reading the repair sheets…"
+msgstr "Leyendo las fichas de reparación…"
+
+msgid "No repair sheets found"
+msgstr "No se encontraron fichas de reparación"
+
+msgid "All sheets"
+msgstr "Todas las fichas"
+
+msgid "Fault repair guide"
+msgstr "Guía de reparación por avería"
+
+msgid "Brand"
+msgstr "Marca"
+
+msgid "Modules"
+msgstr "Módulos"
+
+msgid "Parts"
+msgstr "Piezas"
+
+msgid "Symptoms"
+msgstr "Síntomas"
+
+msgid "Methods"
+msgstr "Métodos"
+
+msgid "Filter this list…"
+msgstr "Filtrar esta lista…"
+
+msgid "Warning"
+msgstr "Advertencia"
+
+msgid "Caution"
+msgstr "Precaución"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Buscar cualquier cosa: módulo, pieza, síntoma, código de avería (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Buscar también en los textos"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Elija un módulo a la izquierda y luego una avería de la lista, o busque por el nombre o el código de la avería. Verá qué comprobar, paso a paso con sí y no, y qué hacer antes y después de la reparación."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Elija un módulo a la izquierda o busque, y luego elija una línea de la lista."
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Applies to: {}"
+msgstr "Se aplica a: {}"
+
 msgid "present"
 msgstr "presente"
 
@@ -602,9 +722,6 @@ msgstr "código desconocido"
 
 msgid "not active"
 msgstr "no activo"
-
-msgid "Reading…"
-msgstr "Leyendo…"
 
 msgid "Not active ones too"
 msgstr "También los no activos"
@@ -810,6 +927,9 @@ msgstr "No se pudieron leer los códigos de avería: {}"
 msgid "This code is not in the data"
 msgstr "Este código no está en los datos"
 
+msgid "Value"
+msgstr "Valor"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Este procedimiento envía órdenes, por lo que no se puede iniciar en esta versión."
 
@@ -843,12 +963,6 @@ msgstr "Finalizar"
 msgid "OK"
 msgstr "Aceptar"
 
-msgid "Yes"
-msgstr "Sí"
-
-msgid "No"
-msgstr "No"
-
 msgid "Abort"
 msgstr "Abortar"
 
@@ -869,6 +983,105 @@ msgstr "El procedimiento se cerró."
 
 msgid "The procedure cannot go on: {}"
 msgstr "El procedimiento no puede continuar: {}"
+
+msgid "Confirming the fault"
+msgstr "Confirmar la avería"
+
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+msgid "Checking the part"
+msgstr "Comprobar la pieza"
+
+msgid "Reference values"
+msgstr "Valores de referencia"
+
+msgid "Before and after the repair"
+msgstr "Antes y después de la reparación"
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "How the fault is detected"
+msgstr "Cómo se detecta la avería"
+
+msgid "Ways it can fail"
+msgstr "Cómo puede fallar"
+
+msgid "Self-test"
+msgstr "Autotest"
+
+msgid "What it does"
+msgstr "Qué hace"
+
+msgid "Sheet"
+msgstr "Ficha"
+
+msgid "[look at the value: {}]"
+msgstr "[mire el valor: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[orden del módulo: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[mire los códigos de avería: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[borre los códigos de avería: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[esquema eléctrico: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[manual de taller: {}]"
+
+msgid "[end]"
+msgstr "[fin]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Las fichas de reparación, una carpeta DocDb por vehículo. Puede copiar solo las que necesite."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "La carpeta cuyo nombre termina en DocLinks. Une los módulos con sus fichas, y así los códigos de avería reciben su nombre."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "Las tres carpetas del modo CLIP. De ellas vienen las marcas y los nombres de vehículos y averías; sin ellas los vehículos son solo números."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "No se pueden leer las fichas de reparación: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Fichas de reparación leídas: {} fichas para {} vehículos"
+
+msgid "All brands"
+msgstr "Todas las marcas"
+
+msgid "Vehicle {}"
+msgstr "Vehículo {}"
+
+msgid "{} fault codes"
+msgstr "{} códigos de avería"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} códigos de avería, {} fichas"
+
+msgid "{} sheets"
+msgstr "{} fichas"
+
+msgid "Fault"
+msgstr "Avería"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "No se encontró nada. Pruebe con menos palabras, otro vehículo, o busque también en los textos."
+
+msgid "{} found, the first {} are shown"
+msgstr "{} encontrados, se muestran los primeros {}"
+
+msgid "{} found"
+msgstr "{} encontrados"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Base de datos cargada: {} archivos de centralita desde {}"
@@ -1383,9 +1596,6 @@ msgstr "Unidad"
 msgid "Comment"
 msgstr "Comentario"
 
-msgid "Description"
-msgstr "Descripción"
-
 msgid "Used by"
 msgstr "Usado por"
 
@@ -1523,4 +1733,43 @@ msgstr "Leyendo el valor actual {} de {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Escribiendo y comprobando el valor {} de {}"
+
+msgid "Number in CLIP"
+msgstr "Número en CLIP"
+
+msgid "Limits in CLIP"
+msgstr "Límites en CLIP"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Valores esperados leídos de las fichas de reparación: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "La carpeta CLIP no tiene ninguna unidad que sea con seguridad este módulo: no hay nombres de allí."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Nombres de la carpeta CLIP: {} averías, {} valores (unidad {})"
+
+msgid "Fault code"
+msgstr "Código de avería"
+
+msgid "Kind of fault"
+msgstr "Tipo de avería"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Leyendo lo anotado sobre la avería {}"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Se está leyendo otra cosa. Inténtelo de nuevo cuando termine."
+
+msgid "The module did not tell: {}"
+msgstr "El módulo no lo dijo: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "El módulo no ha anotado nada sobre esta avería."
+
+msgid "Not described in ecu.zip"
+msgstr "No descrito en ecu.zip"
 

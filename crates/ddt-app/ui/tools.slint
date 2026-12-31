@@ -1,5 +1,6 @@
 import { Button, ListView, ScrollView, CheckBox, ProgressIndicator } from "std-widgets.slint";
-import { Theme, Chip, Card, Dialog } from "common.slint";
+import { Theme, Chip, Card, Dialog, InfoDot } from "common.slint";
+import { About } from "about.slint";
 
 // ---------- fault codes of the open ECU ----------
 
@@ -8,6 +9,7 @@ export struct FaultRow {
     obd: string,
     title: string,
     detail: string,
+    also: string,       // its name in the CLIP folder
     state: int,         // 0 present, 1 stored, 2 not active, 3 not in the data
 }
 
@@ -25,6 +27,7 @@ export global Faults {
     callback ask-clear();
     callback clear();
     callback filter-changed();
+    callback guide(string);
 
     pure public function tint(state: int) -> color {
         state == 0 ? Theme.danger : (state == 1 ? Theme.approx : (state == 3 ? Theme.info : Theme.muted))
@@ -39,9 +42,14 @@ export component FaultLine inherits Rectangle {
     in property <bool> active;
     in property <bool> pickable;
     callback clicked;
+    in property <bool> explained;   // an "i" tells more
+    callback guide(string);     // its repair sheets
+    callback about(string);
     height: 52px * Theme.text-scale;
     background: active ? Theme.select : (pickable && ta.has-hover ? Theme.hover : transparent);
     Rectangle { x: 0; width: 4px; background: Faults.tint(fault.state); }
+    // below the rest, so that the button on the right gets its own clicks
+    ta := TouchArea { enabled: root.pickable; clicked => { root.clicked(); } mouse-cursor: pointer; }
     HorizontalLayout {
         padding-left: 16px; padding-right: 12px; spacing: 12px;
         VerticalLayout {
@@ -52,12 +60,22 @@ export component FaultLine inherits Rectangle {
         VerticalLayout {
             alignment: center; horizontal-stretch: 1; spacing: 2px;
             Text { text: fault.title; font-weight: 600; font-size: 13 * Theme.ts; color: Theme.text; overflow: elide; }
-            if fault.detail != "": Text { text: fault.detail; font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+            if fault.detail != "" || fault.also != "": Text { text: fault.also + (fault.also != "" && fault.detail != "" ? "  ·  " : "") + fault.detail; font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
         }
+        if root.explained: VerticalLayout { alignment: center; InfoDot { size: 20px; clicked => { root.about(root.fault.number); } } }
         VerticalLayout { alignment: center; Chip { text: Faults.name(fault.state); tint: Faults.tint(fault.state); } }
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                height: 22px; width: gt.preferred-width + 18px; border-radius: 11px;
+                border-width: 1px; border-color: Theme.accent;
+                background: gta.has-hover ? Theme.select : transparent;
+                gt := Text { text: "Docs"; font-size: 11 * Theme.ts; font-weight: 700; color: Theme.text; }
+                gta := TouchArea { clicked => { root.guide(root.fault.number); } mouse-cursor: pointer; }
+            }
+        }
     }
     Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
-    ta := TouchArea { enabled: root.pickable; clicked => { root.clicked(); } mouse-cursor: pointer; }
 }
 
 export component FaultsView inherits VerticalLayout {
@@ -83,7 +101,7 @@ export component FaultsView inherits VerticalLayout {
     Text { text: Faults.status; color: Theme.text; wrap: word-wrap; font-size: 12 * Theme.ts; }
     Card {
         vertical-stretch: 1;
-        ListView { for r in Faults.rows: FaultLine { fault: r; } }
+        ListView { for r in Faults.rows: FaultLine { fault: r; explained: true; about(n) => { About.fault(n); } guide(n) => { Faults.guide(n); } } }
     }
 }
 

@@ -1,8 +1,10 @@
 import { Button, LineEdit, ListView, Switch, ScrollView, Slider, ComboBox, CheckBox, Palette, ProgressIndicator } from "std-widgets.slint";
-import { Theme, KeyValue, Chip, TabButton, Card, MiniDropdown, Segment, Dialog } from "common.slint";
+import { Theme, KeyValue, Chip, TabButton, Card, MiniDropdown, Segment, Dialog, InfoDot } from "common.slint";
+import { About, AboutDialog } from "about.slint";
 import { Faults, Restore, FaultRow, RestoreRow, FaultsView, RestoreDialog, ClearDialog } from "tools.slint";
 import { Clip, ClipSide, ClipView, ClipConfirm, ClipProcedure } from "clip.slint";
-export { Theme, Faults, Restore, Clip }
+import { Library, LibrarySide, LibraryView } from "library.slint";
+export { Theme, Faults, Restore, Clip, Library, About }
 
 // ---------- data passed from Rust ----------
 
@@ -60,6 +62,7 @@ export struct ScreenItem {
     index: int,
     changed: bool,      // input differs from the value read: will be written
     missing: bool,      // the ECU gave no answer for this field: orange
+    info: bool,         // the CLIP folder explains it
 }
 
 export struct RequestRow {
@@ -82,6 +85,7 @@ export struct ItemRow {
     options: [string],
     read: string,       // value read from the ECU (or the database default)
     changed: bool,      // differs from what was read: will be written
+    also: string,       // its name in the CLIP folder
 }
 
 export struct DataRow {
@@ -90,6 +94,7 @@ export struct DataRow {
     detail: string,
     unit: string,
     comment: string,
+    also: string,       // its name in the CLIP folder
     index: int,
 }
 
@@ -252,6 +257,14 @@ component DdtCanvas inherits Rectangle {
                 }
             }
         }
+        // explained by the CLIP folder: at the end of a value, or of the
+        // caption of a field that can be edited
+        if it.info: InfoDot {
+            property <length> edge: it.kind == 2 && it.caption-w > 0 ? it.caption-w * zoom * 1px : parent.width;
+            size: min(16px, parent.height - 2px);
+            x: edge - self.width - 2px; y: (parent.height - self.height) / 2;
+            clicked => { About.item(it.index); }
+        }
         // button
         if it.kind == 3: Rectangle {
             border-radius: 5px;
@@ -346,9 +359,17 @@ export component AppWindow inherits Window {
     in-out property <int> tab: 0;           // 0 screens, 1 requests, 2 data, 3 info, 4 fault codes
     in property <bool> clip-mode: false;    // the CLIP data instead of ecu.zip
     callback clip-mode-changed(bool);
+    in property <bool> docs-mode: false;    // the repair sheets, over either of them
+    callback docs-mode-changed(bool);
     in-out property <float> zoom: 0.8;
     in-out property <bool> fit-width: true;
     in-out property <bool> show-log: true;
+    // nothing is sent while sheets are read: they get the room
+    property <bool> docs-log: false;
+    property <bool> log-shown: docs-mode ? docs-log : show-log;
+    function toggle-log() {
+        if (docs-mode) { docs-log = !docs-log; } else { show-log = !show-log; }
+    }
     in-out property <length> log-height: 190px;
     in-out property <length> side-wanted: 340px; // as dragged
     property <length> side-width: 340px;         // as it fits the window
@@ -507,7 +528,7 @@ export component AppWindow inherits Window {
             MenuItem { title: @tr("Adapter and connection…"); activated => { root.show-start = true; } }
             MenuItem { title: @tr("Disconnect"); enabled: root.connected; activated => { root.disconnect(); } }
             MenuSeparator { }
-            MenuItem { title: @tr("Scan ECUs"); enabled: !root.clip-mode && root.connected && !root.scanning; activated => { root.side-tab = 0; root.scan-ecus(); } }
+            MenuItem { title: @tr("Scan ECUs"); enabled: !root.docs-mode && !root.clip-mode && root.connected && !root.scanning; activated => { root.side-tab = 0; root.scan-ecus(); } }
         }
         Menu {
             title: @tr("Tools");
@@ -519,8 +540,8 @@ export component AppWindow inherits Window {
                 activated => { root.request-expert(!root.expert-mode); }
             }
             MenuSeparator { }
-            MenuItem { title: @tr("ECU backup (read-only)…"); enabled: !root.clip-mode && root.ecu-open && root.connected && !root.backup-running; activated => { root.start-backup(); } }
-            MenuItem { title: @tr("Restore a backup into the module…"); enabled: !root.clip-mode && root.ecu-open && root.connected && !root.backup-running; activated => { Restore.open(); } }
+            MenuItem { title: @tr("ECU backup (read-only)…"); enabled: !root.docs-mode && !root.clip-mode && root.ecu-open && root.connected && !root.backup-running; activated => { root.start-backup(); } }
+            MenuItem { title: @tr("Restore a backup into the module…"); enabled: !root.docs-mode && !root.clip-mode && root.ecu-open && root.connected && !root.backup-running; activated => { Restore.open(); } }
             MenuItem { title: @tr("Open backup folder"); activated => { root.open-backup-folder(); } }
             MenuItem { title: @tr("Backup browser…"); activated => { root.show-backup-browser-clicked(); } }
             MenuSeparator { }
@@ -539,7 +560,7 @@ export component AppWindow inherits Window {
                 MenuItem { title: @tr("Extra large"); activated => { root.text-scale-changed(1.5); } }
             }
             MenuSeparator { }
-            MenuItem { title: root.show-log ? @tr("Hide log") : @tr("Show log"); activated => { root.show-log = !root.show-log; } }
+            MenuItem { title: root.log-shown ? @tr("Hide log") : @tr("Show log"); activated => { root.toggle-log(); } }
         }
         Menu {
             title: @tr("Help");
@@ -569,17 +590,21 @@ export component AppWindow inherits Window {
                 }
                 // which data the application works with
                 Rectangle {
-                    y: 11px; height: 32px; width: 196px; border-radius: 8px; background: #ffffff14;
+                    y: 11px; height: 32px; width: 300px; border-radius: 8px; background: #ffffff14;
                     HorizontalLayout {
                         padding: 3px; spacing: 3px;
-                        for m[i] in ["DDT", "CLIP"]: Rectangle {
-                            property <bool> active: root.clip-mode == (i == 1);
+                        for m[i] in ["DDT", "CLIP", "Documentation"]: Rectangle {
+                            property <bool> active: i == 2 ? root.docs-mode : (!root.docs-mode && root.clip-mode == (i == 1));
                             border-radius: 6px;
                             background: active ? Theme.accent : (mta.has-hover ? #ffffff1c : transparent);
                             Text { text: m; color: active ? #1f2933 : Theme.nav-text; font-weight: 700; font-size: 12 * Theme.ts; }
                             mta := TouchArea {
-                                enabled: !active && !root.scanning && !root.backup-running && !Clip.busy;
-                                clicked => { root.clip-mode-changed(i == 1); }
+                                // the sheets need no car: they open at any time, and lead back to where the work is
+                                enabled: !active && (i == 2 || root.clip-mode == (i == 1) || (!root.scanning && !root.backup-running && !Clip.busy));
+                                clicked => {
+                                    root.docs-mode-changed(i == 2);
+                                    if (i != 2) { root.clip-mode-changed(i == 1); }
+                                }
                                 mouse-cursor: pointer;
                             }
                         }
@@ -651,8 +676,9 @@ export component AppWindow inherits Window {
             Rectangle {
                 width: root.side-width;
                 background: Theme.panel;
-                if root.clip-mode: ClipSide { connected: root.connected; data-folder: root.data-folder; open-data-folder => { root.open-data-folder(); } }
-                if !root.clip-mode: VerticalLayout {
+                if root.docs-mode: LibrarySide { data-folder: root.data-folder; open-data-folder => { root.open-data-folder(); } }
+                if !root.docs-mode && root.clip-mode: ClipSide { connected: root.connected; data-folder: root.data-folder; open-data-folder => { root.open-data-folder(); } }
+                if !root.docs-mode && !root.clip-mode: VerticalLayout {
                     padding: 12px;
                     spacing: 10px;
 
@@ -867,7 +893,7 @@ export component AppWindow inherits Window {
                 padding-bottom: 0px;
                 spacing: 10px;
 
-                if !root.clip-mode && !root.ecu-open: Card {
+                if !root.docs-mode && !root.clip-mode && !root.ecu-open: Card {
                     vertical-stretch: 1;
                     VerticalLayout {
                         alignment: center;
@@ -895,9 +921,11 @@ export component AppWindow inherits Window {
                     }
                 }
 
-                if root.clip-mode: ClipView { vertical-stretch: 1; expert: root.expert-mode; connected: root.connected; }
+                if root.docs-mode: LibraryView { vertical-stretch: 1; data-folder: root.data-folder; open-data-folder => { root.open-data-folder(); } }
 
-                if !root.clip-mode && root.ecu-open: HorizontalLayout {
+                if !root.docs-mode && root.clip-mode: ClipView { vertical-stretch: 1; expert: root.expert-mode; connected: root.connected; }
+
+                if !root.docs-mode && !root.clip-mode && root.ecu-open: HorizontalLayout {
                     spacing: 12px;
                     height: 44px;
                     VerticalLayout {
@@ -929,7 +957,7 @@ export component AppWindow inherits Window {
                 }
 
                 // ----- Screens tab -----
-                if !root.clip-mode && root.ecu-open && root.tab == 0: HorizontalLayout {
+                if !root.docs-mode && !root.clip-mode && root.ecu-open && root.tab == 0: HorizontalLayout {
                     vertical-stretch: 1;
                     spacing: 12px;
                     Card {
@@ -994,7 +1022,7 @@ export component AppWindow inherits Window {
                 }
 
                 // ----- Requests tab -----
-                if !root.clip-mode && root.ecu-open && root.tab == 1: HorizontalLayout {
+                if !root.docs-mode && !root.clip-mode && root.ecu-open && root.tab == 1: HorizontalLayout {
                     vertical-stretch: 1;
                     spacing: 12px;
                     VerticalLayout {
@@ -1056,10 +1084,11 @@ export component AppWindow inherits Window {
                                             horizontal-stretch: 1;
                                             Text { text: item.name; font-size: 12 * Theme.ts; font-weight: 600; overflow: elide; color: item.changed ? #e53e3e : Theme.text; }
                                             Text {
-                                                text: item.editable ? item.detail + "   ·   " + @tr("read: {}", item.read) : item.detail;
+                                                text: (item.also != "" ? item.also + "   ·   " : "") + (item.editable ? item.detail + "   ·   " + @tr("read: {}", item.read) : item.detail);
                                                 font-size: 10 * Theme.ts; color: Theme.muted; overflow: elide;
                                             }
                                         }
+                                        if item.also != "": VerticalLayout { alignment: center; InfoDot { clicked => { About.data(item.name); } } }
                                         if !item.editable: Text { text: item.value; font-size: 12 * Theme.ts; color: Theme.value; font-weight: 700; vertical-alignment: center; horizontal-alignment: right; width: 34%; overflow: elide; }
                                         if item.editable && item.options.length > 0: MiniDropdown {
                                             width: 38%; height: 28 * Theme.ts; y: (parent.height - self.height) / 2;
@@ -1089,7 +1118,7 @@ export component AppWindow inherits Window {
                 }
 
                 // ----- Data tab -----
-                if !root.clip-mode && root.ecu-open && root.tab == 2: HorizontalLayout {
+                if !root.docs-mode && !root.clip-mode && root.ecu-open && root.tab == 2: HorizontalLayout {
                     vertical-stretch: 1;
                     spacing: 12px;
                     VerticalLayout {
@@ -1102,17 +1131,19 @@ export component AppWindow inherits Window {
                                 for d in root.data-rows: Rectangle {
                                     height: 46px;
                                     background: d.index == root.selected-data ? Theme.select : (dta2.has-hover ? Theme.hover : transparent);
+                                    // below the "i"
+                                    dta2 := TouchArea { clicked => { root.data-selected(d.index); } mouse-cursor: pointer; }
                                     VerticalLayout {
                                         padding-left: 12px; padding-right: 12px; padding-top: 5px; padding-bottom: 5px;
                                         HorizontalLayout {
                                             spacing: 6px;
                                             Text { text: d.name; font-weight: 600; font-size: 12 * Theme.ts; overflow: elide; horizontal-stretch: 1; }
+                                            if d.also != "": InfoDot { clicked => { About.data(d.name); } }
                                             Chip { text: d.kind; tint: Theme.muted; }
                                         }
-                                        Text { text: d.detail + (d.unit != "" ? "  [" + d.unit + "]" : ""); font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+                                        Text { text: (d.also != "" ? d.also + "  ·  " : "") + d.detail + (d.unit != "" ? "  [" + d.unit + "]" : ""); font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
                                     }
                                     Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
-                                    dta2 := TouchArea { clicked => { root.data-selected(d.index); } mouse-cursor: pointer; }
                                 }
                             }
                         }
@@ -1137,7 +1168,7 @@ export component AppWindow inherits Window {
                 }
 
                 // ----- ECU info tab -----
-                if !root.clip-mode && root.ecu-open && root.tab == 3: Card {
+                if !root.docs-mode && !root.clip-mode && root.ecu-open && root.tab == 3: Card {
                     vertical-stretch: 1;
                     ListView {
                         for kv in root.ecu-info: Rectangle {
@@ -1153,7 +1184,7 @@ export component AppWindow inherits Window {
                 }
 
                 // ----- fault codes tab -----
-                if !root.clip-mode && root.ecu-open && root.tab == 4: FaultsView {
+                if !root.docs-mode && !root.clip-mode && root.ecu-open && root.tab == 4: FaultsView {
                     vertical-stretch: 1;
                     connected: root.connected; expert: root.expert-mode;
                 }
@@ -1170,7 +1201,7 @@ export component AppWindow inherits Window {
                         dragta := TouchArea {
                             mouse-cursor: ns-resize;
                             moved => {
-                                if (root.show-log) {
+                                if (root.log-shown) {
                                     root.log-height = max(80px, min(root.height - 260px, root.log-height - (self.mouse-y - self.pressed-y)));
                                 }
                             }
@@ -1182,16 +1213,16 @@ export component AppWindow inherits Window {
                     HorizontalLayout {
                         y: 6px; height: 24px;
                         spacing: 10px;
-                        Text { text: root.show-log ? "▾" : "▸"; color: Theme.muted; vertical-alignment: center; TouchArea { clicked => { root.show-log = !root.show-log; } mouse-cursor: pointer; } }
-                        Text { text: @tr("Log"); font-weight: 700; color: Theme.text; vertical-alignment: center; TouchArea { clicked => { root.show-log = !root.show-log; } mouse-cursor: pointer; } }
+                        Text { text: root.log-shown ? "▾" : "▸"; color: Theme.muted; vertical-alignment: center; TouchArea { clicked => { root.toggle-log(); } mouse-cursor: pointer; } }
+                        Text { text: @tr("Log"); font-weight: 700; color: Theme.text; vertical-alignment: center; TouchArea { clicked => { root.toggle-log(); } mouse-cursor: pointer; } }
                         Text { text: root.log-file; color: Theme.muted; font-size: 10 * Theme.ts; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
                         Text { text: @tr("Open folder"); color: Theme.info; vertical-alignment: center; font-size: 12 * Theme.ts; TouchArea { clicked => { root.open-log-folder(); } mouse-cursor: pointer; } }
                         Text { text: @tr("Clear"); color: Theme.info; vertical-alignment: center; font-size: 12 * Theme.ts; TouchArea { clicked => { root.clear-log(); } mouse-cursor: pointer; } }
                     }
                 }
                 Rectangle {
-                    visible: root.show-log;
-                    height: root.show-log ? root.log-height : 0px;
+                    visible: root.log-shown;
+                    height: root.log-shown ? root.log-height : 0px;
                     background: #0f1419;
                     border-radius: 8px;
                     border-width: 1px;
@@ -1300,6 +1331,7 @@ export component AppWindow inherits Window {
     }
 
     if Faults.show-clear: ClearDialog { ecu: root.ecu-title; }
+    if About.show: AboutDialog { }
     if Restore.step > 0: RestoreDialog { ecu: root.ecu-title; expert: root.expert-mode; ask-expert => { root.request-expert(true); } }
     if Clip.procedure: ClipProcedure { }
     if Clip.show-confirm: ClipConfirm { }

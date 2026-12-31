@@ -26,6 +26,7 @@ class Ecu:
         self.data, self.requests = {}, []
         self.screens, self.categories = {}, {}
         self.did = did_base
+        self.devices = []
 
     # ---- data and requests ----
     def read(self, label, items):
@@ -60,6 +61,26 @@ class Ecu:
                               "minbytes": len(reply) // 2, "manualsend": True, "deny_sds": []})
         return name
 
+    def faults(self, devices):
+        """Fault codes, and what the module notes about each of them."""
+        self.devices = [{"name": n, "dtc": c, "dtctype": 2} for c, n in devices]
+        self.data["DTCFailureType"] = {"bitscount": 8, "lists": {
+            "17": "short circuit to ground", "19": "open circuit", "0": "no detail"}}
+        self.data["StatusOfDTC"] = {"bitscount": 8}
+        self.requests.append({
+            "name": "ReadDTCInformation.ReportDTC", "sentbytes": "1902FF", "replybytes": "5902FF",
+            "minbytes": 3, "shiftbytescount": 4, "deny_sds": [], "receivebyte_dataitems": {
+                "DTCFailureType": {"firstbyte": 6}, "StatusOfDTC": {"firstbyte": 7}}})
+        self.fixed("ClearDiagnosticInformation.All", "14FFFFFF", "54")
+        for rec, name, d in (("80", "Mileage at the fault", num(24, 1, 0, "km")),
+                             ("82", "Times it happened", num(8, 1, 0, ""))):
+            self.data[name] = d
+            self.requests.append({
+                "name": f"ReadDTCInformation.Extended.{name}", "sentbytes": "1906000000" + rec,
+                "replybytes": "5906", "minbytes": 6, "deny_sds": [],
+                "receivebyte_dataitems": {name: {"firstbyte": 8}}})
+        self.fixed("ReadDTCInformation.Snapshot", "1904000000FF", "5904")
+
     # ---- screens ----
     def screen(self, category, title, rows, buttons=()):
         """rows: (kind, data name, request) with kind 'display' or 'input'."""
@@ -92,7 +113,7 @@ class Ecu:
 
     def files(self):
         ecu = {
-            "ecuname": self.name, "autoidents": [], "endian": "Big", "devices": [],
+            "ecuname": self.name, "autoidents": [], "endian": "Big", "devices": self.devices,
             "obd": {"protocol": "CAN", "send_id": self.tx, "recv_id": self.rx,
                     "funcaddr": self.addr, "funcname": self.group},
             "data": self.data, "requests": self.requests,
@@ -189,6 +210,9 @@ def body():
         ("display", "Automatic door lock", r4), ("input", "Automatic door lock", w4),
         ("display", "Lock speed", r5), ("input", "Lock speed", w5),
     ], buttons=[("Write doors", [w4, w5])])
+    e.faults([(0x9595, "Daytime running light, left"), (0x9596, "Daytime running light, right"),
+              (0x9510, "Driver door lock"), (0x9511, "Passenger door lock"),
+              (0x9520, "Wiper motor"), (0x9560, "Light switch")])
     identification(e)
     sessions(e)
     return e

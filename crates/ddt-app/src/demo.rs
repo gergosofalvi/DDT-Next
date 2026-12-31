@@ -116,6 +116,7 @@ impl DemoEcu {
     pub fn exchange(&mut self, ecu: &str, file: &EcuFile, q: &[u8]) -> Result<Vec<u8>, String> {
         let hex = |b: &[u8]| ddt_transport::hex_spaced(b);
         let head = match q {
+            [0x19, 0x04 | 0x06, ..] if q.len() == 6 => return Ok(self.noted(ecu, file, q)),
             [0x17..=0x19, ..] => return Ok(self.faults(ecu, file, q)),
             [0x14, ..] => {
                 self.cleared.insert(ecu.into());
@@ -170,6 +171,52 @@ impl DemoEcu {
         let mut out = vec![q[0] + 0x40, l.len() as u8];
         for (c, _) in l {
             out.extend([(c >> 8) as u8, c as u8, 0xC0]);
+        }
+        out
+    }
+
+    /// Counters of a fault, or two of the values the module has as if they
+    /// had been noted with it.
+    fn noted(&self, ecu: &str, file: &EcuFile, q: &[u8]) -> Vec<u8> {
+        let mut out = vec![0x59];
+        out.extend(&q[1..5]);
+        out.push(0x09);
+        if q[1] == 0x06 {
+            let h = hash(&[ecu, &format!("{q:?}")]);
+            out.push(q[5]);
+            // as long as the counter is
+            let r = file.requests.iter().find(|r| {
+                let b = compact(&r.sentbytes);
+                b.starts_with("1906000000") && b.ends_with(&format!("{:02X}", q[5]))
+            });
+            let of = |r: &EcuRequest| {
+                let l = r.dataitems.iter().filter(|(_, i)| i.firstbyte >= 8);
+                l.filter_map(|(n, _)| Some(file.data.get(n)?.bitscount))
+                    .max()
+            };
+            let bytes = (r.and_then(of).unwrap_or(8).max(1) + 7) / 8;
+            // a small number in the last two bytes
+            for left in (0..bytes).rev() {
+                out.push(match left {
+                    0 => 1 + (h % 40) as u8,
+                    1 if bytes > 2 => (h >> 8) as u8,
+                    _ => 0,
+                });
+            }
+            return out;
+        }
+        let reads = file.requests.iter().filter(|r| {
+            let b = compact(&r.sentbytes);
+            b.len() == 6 && b.starts_with("22") && !b.starts_with("22F1") && !r.dataitems.is_empty()
+        });
+        let values: Vec<Vec<u8>> = reads
+            .take(3)
+            .filter_map(|r| ddt_transport::parse_hex(&self.reply(ecu, file, r)))
+            .filter(|b| b.len() > 3)
+            .collect();
+        if !values.is_empty() {
+            out.extend([0x01, values.len() as u8]);
+            values.iter().for_each(|v| out.extend(&v[1..]));
         }
         out
     }

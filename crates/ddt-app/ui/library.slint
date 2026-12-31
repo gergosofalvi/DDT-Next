@@ -1,0 +1,349 @@
+import { Button, LineEdit, ListView, ScrollView, ComboBox, ProgressIndicator } from "std-widgets.slint";
+import { Theme, Chip, Card, Segment } from "common.slint";
+
+// ---------- Documentation mode: the repair sheets of the CLIP folder ----------
+
+export struct LibraryVehicle { name: string, code: string, index: int, }
+
+export struct LibraryModule { name: string, detail: string, index: int, }
+
+export struct LibraryEntry {
+    number: string,     // "5050-04", or empty
+    obd: string,        // "C1050"
+    title: string,
+    detail: string,
+    index: int,
+}
+
+// a line of a sheet
+export struct LibraryRow {
+    // 0 title, 1 step, 2 text, 3 item, 4 note, 5 caution, 6 warning, 7 question,
+    // 8 yes, 9 no, 10 table head, 11 table row, 12 link
+    kind: int,
+    indent: int,
+    text: string,
+    cells: [string],
+    link: int,
+}
+
+// what the folder needs
+export struct LibraryNeed { path: string, what: string, there: bool, needed: bool, }
+
+export global Library {
+    in property <bool> ready;
+    in property <bool> loading;
+    in property <string> problem;
+    in property <[LibraryNeed]> needs;
+    in-out property <bool> show-needs: false;
+    // what to look at
+    in property <[string]> brands;
+    in-out property <int> brand: 0;
+    in property <[LibraryVehicle]> vehicles;
+    in property <string> vehicle;           // empty: all of the brand
+    in-out property <bool> guide: false;    // only faults, with all it takes to repair them
+    in-out property <int> group: 0;         // 0 modules, 1 parts, 2 symptoms, 3 methods
+    in property <[int]> counts: [0, 0, 0, 0];
+    in-out property <string> module-filter;
+    in property <[LibraryModule]> modules;
+    in property <int> module: -1;
+    // search and its result
+    in-out property <string> query;
+    in property <bool> searching;
+    in property <float> progress;
+    in property <[LibraryEntry]> entries;
+    in property <int> entry: -1;
+    in property <string> status;
+    // the open sheet
+    in property <bool> open;
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> applies;
+    in property <[string]> sheets;
+    in-out property <int> sheet: 0;
+    in property <[LibraryRow]> rows;
+    in-out property <int> goto: -1;         // the step a link leads to
+    in property <bool> can-go-back;
+    in-out property <int> shown;            // counts the sheets opened
+
+    callback reload();
+    callback brand-changed(int);
+    callback vehicle-search(string);
+    callback vehicle-picked(int);
+    callback modules-changed();
+    callback guide-changed();
+    callback module-picked(int);
+    callback query-changed();
+    callback search-texts();
+    callback stop();
+    callback entry-picked(int);
+    callback sheet-picked(int);
+    callback link(int);
+    callback back();
+}
+
+component Needs inherits VerticalLayout {
+    in property <string> data-folder;
+    spacing: 10px;
+    Text { text: "Documentation"; font-size: 16 * Theme.ts; font-weight: 800; color: Theme.text; }
+    Text { text: @tr("Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: @tr("What you find here"); font-size: 14 * Theme.ts; font-weight: 800; color: Theme.text; }
+    Text { text: "•  " + @tr("Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: "•  " + @tr("All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: "•  " + @tr("In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: "•  " + @tr("When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: @tr("What goes where"); font-size: 14 * Theme.ts; font-weight: 800; color: Theme.text; }
+    Text { text: @tr("1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: @tr("2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: @tr("3. Press Look again."); color: Theme.text; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    Text { text: @tr("Data folder") + ": " + root.data-folder; color: Theme.text; font-weight: 700; wrap: word-wrap; font-size: 12.5 * Theme.ts; }
+    for n in Library.needs: Rectangle {
+        height: nl.preferred-height + 14px;
+        border-radius: 8px; border-width: 1px; border-color: Theme.border; background: Theme.field;
+        nl := HorizontalLayout {
+            x: 0; y: 7px; width: parent.width; height: parent.height - 14px;
+            padding-left: 12px; padding-right: 12px; spacing: 12px;
+            Text { width: 18px; text: n.there ? "✓" : (n.needed ? "✗" : "–"); color: n.there ? Theme.exact : (n.needed ? Theme.danger : Theme.muted); font-weight: 800; font-size: 14 * Theme.ts; vertical-alignment: center; }
+            VerticalLayout {
+                horizontal-stretch: 1; spacing: 2px;
+                Text { text: n.path; font-family: "Menlo"; font-weight: 700; color: Theme.text; font-size: 12 * Theme.ts; wrap: word-wrap; }
+                Text { text: n.what; color: Theme.muted; font-size: 11.5 * Theme.ts; wrap: word-wrap; }
+            }
+            VerticalLayout { alignment: center; Chip { text: n.needed ? @tr("needed") : @tr("optional"); tint: n.needed ? Theme.info : Theme.muted; } }
+        }
+    }
+}
+
+export component LibrarySide inherits VerticalLayout {
+    in property <string> data-folder;
+    callback open-data-folder();
+    padding: 12px; spacing: 10px;
+
+    if !Library.ready: VerticalLayout {
+        spacing: 10px; alignment: start;
+        Text { text: Library.loading ? @tr("Reading the repair sheets…") : @tr("No repair sheets found"); font-weight: 700; color: Theme.text; wrap: word-wrap; }
+        if Library.problem != "": Text { text: Library.problem; color: Theme.danger; wrap: word-wrap; font-size: 12 * Theme.ts; }
+        if !Library.loading: HorizontalLayout {
+            spacing: 8px; alignment: start;
+            Button { text: @tr("Open folder"); clicked => { root.open-data-folder(); } }
+            Button { text: @tr("Look again"); primary: true; clicked => { Library.reload(); } }
+        }
+    }
+
+    if Library.ready: HorizontalLayout {
+        spacing: 4px;
+        Segment { horizontal-stretch: 1; text: @tr("All sheets"); active: !Library.guide; clicked => { Library.guide = false; Library.show-needs = false; Library.guide-changed(); } }
+        Segment { horizontal-stretch: 1; text: @tr("Fault repair guide"); active: Library.guide; clicked => { Library.guide = true; Library.show-needs = false; Library.guide-changed(); } }
+    }
+    if Library.ready: Text { text: @tr("Brand"); font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; }
+    if Library.ready: ComboBox { model: Library.brands; current-index <=> Library.brand; selected => { Library.brand-changed(self.current-index); } }
+    if Library.ready: Text { text: @tr("Vehicle"); font-weight: 700; color: Theme.muted; font-size: 11 * Theme.ts; }
+    if Library.ready: Rectangle {
+        height: 36px; border-radius: 8px; border-width: 1px; border-color: Theme.border;
+        background: vta.has-hover ? Theme.bg : Theme.field;
+        HorizontalLayout {
+            padding-left: 10px; padding-right: 10px;
+            Text { text: Library.vehicle == "" ? @tr("All vehicles") : Library.vehicle; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-weight: 600; color: Theme.text; }
+            Text { text: "▾"; vertical-alignment: center; color: Theme.muted; }
+        }
+        vta := TouchArea { clicked => { Library.vehicle-search(""); vpop.show(); } mouse-cursor: pointer; }
+        vpop := PopupWindow {
+            y: parent.height + 4px; width: max(360px, parent.width); height: 460px;
+            close-policy: close-on-click-outside;
+            Rectangle {
+                background: Theme.panel; border-radius: 10px; border-width: 1px; border-color: Theme.border;
+                drop-shadow-blur: 16px; drop-shadow-color: #0004;
+                VerticalLayout {
+                    padding: 10px; spacing: 8px;
+                    LineEdit { placeholder-text: @tr("Search vehicle…"); edited(t) => { Library.vehicle-search(t); } }
+                    ListView {
+                        for v in Library.vehicles: Rectangle {
+                            height: 30px; border-radius: 6px;
+                            background: vvta.has-hover ? Theme.select : transparent;
+                            HorizontalLayout {
+                                padding-left: 8px; padding-right: 14px; spacing: 8px;
+                                Text { text: v.index < 0 ? @tr("All vehicles") : v.name; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; font-size: 12 * Theme.ts; font-weight: 600; color: Theme.text; }
+                                Text { text: v.code; vertical-alignment: center; font-size: 11 * Theme.ts; color: Theme.muted; }
+                            }
+                            vvta := TouchArea { clicked => { vpop.close(); Library.vehicle-picked(v.index); } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if Library.ready && !Library.guide: VerticalLayout {
+        spacing: 4px;
+        HorizontalLayout {
+            spacing: 4px;
+            Segment { horizontal-stretch: 1; text: @tr("Modules") + " (" + Library.counts[0] + ")"; active: Library.group == 0; clicked => { Library.group = 0; Library.modules-changed(); } }
+            Segment { horizontal-stretch: 1; text: @tr("Parts") + " (" + Library.counts[1] + ")"; active: Library.group == 1; clicked => { Library.group = 1; Library.modules-changed(); } }
+        }
+        HorizontalLayout {
+            spacing: 4px;
+            Segment { horizontal-stretch: 1; text: @tr("Symptoms") + " (" + Library.counts[2] + ")"; active: Library.group == 2; clicked => { Library.group = 2; Library.modules-changed(); } }
+            Segment { horizontal-stretch: 1; text: @tr("Methods") + " (" + Library.counts[3] + ")"; active: Library.group == 3; clicked => { Library.group = 3; Library.modules-changed(); } }
+        }
+    }
+    if Library.ready: LineEdit { placeholder-text: @tr("Filter this list…"); text <=> Library.module-filter; edited => { Library.modules-changed(); } }
+    if Library.ready: Rectangle {
+        vertical-stretch: 1; clip: true;
+        border-radius: 8px; border-width: 1px; border-color: Theme.border; background: Theme.field;
+        ListView {
+            for m in Library.modules: Rectangle {
+                height: 46px * Theme.text-scale;
+                background: m.index == Library.module ? Theme.select : (mta.has-hover ? Theme.hover : transparent);
+                VerticalLayout {
+                    alignment: center; padding-left: 12px; padding-right: 8px;
+                    Text { text: m.name; color: Theme.text; font-weight: 700; font-size: 12 * Theme.ts; overflow: elide; }
+                    Text { text: m.detail; font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+                }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                mta := TouchArea { clicked => { Library.show-needs = false; Library.module-picked(m.index); } mouse-cursor: pointer; }
+            }
+        }
+    }
+}
+
+component SheetRow inherits Rectangle {
+    in property <LibraryRow> line;
+    in property <bool> marked;
+    property <bool> boxed: line.kind >= 4 && line.kind <= 6;
+    property <color> tint: line.kind == 6 ? Theme.danger : (line.kind == 5 ? Theme.approx : Theme.info);
+    property <length> left: 14px + line.indent * 18px;
+    height: body.preferred-height;
+    background: marked ? Theme.select : transparent;
+    body := VerticalLayout {
+        padding-left: root.left; padding-right: 14px;
+        padding-top: line.kind <= 1 ? 12px : 3px; padding-bottom: 3px;
+        if line.kind < 8 && !root.boxed: Text {
+            text: line.text; wrap: word-wrap; color: Theme.text;
+            font-size: (line.kind == 0 ? 15 : (line.kind == 1 ? 13.5 : 12.5)) * Theme.ts;
+            font-weight: line.kind <= 1 ? 800 : (line.kind == 7 ? 700 : 400);
+        }
+        if root.boxed: Rectangle {
+            border-radius: 6px; background: root.tint.with-alpha(0.12);
+            Rectangle { x: 0; width: 4px; background: root.tint; }
+            VerticalLayout {
+                padding: 8px; padding-left: 14px;
+                Text { text: (line.kind == 6 ? "⚠ " + @tr("Warning") : (line.kind == 5 ? "⚠ " + @tr("Caution") : @tr("Note"))) + ": " + line.text; wrap: word-wrap; color: Theme.text; font-size: 12.5 * Theme.ts; }
+            }
+        }
+        if line.kind == 8 || line.kind == 9: HorizontalLayout {
+            alignment: start;
+            Chip { text: line.kind == 8 ? @tr("Yes") : @tr("No"); tint: line.kind == 8 ? Theme.exact : Theme.danger; }
+        }
+        if line.kind == 10 || line.kind == 11: Rectangle {
+            background: line.kind == 10 ? Theme.subtle : transparent;
+            border-width: 1px; border-color: Theme.border;
+            HorizontalLayout {
+                for c in line.cells: VerticalLayout {
+                    padding: 6px; horizontal-stretch: 1; preferred-width: 0px; min-width: 40px;
+                    Text { text: c; wrap: word-wrap; color: Theme.text; font-size: 12 * Theme.ts; font-weight: line.kind == 10 ? 700 : 400; }
+                }
+            }
+        }
+        if line.kind == 12: HorizontalLayout {
+            lt := Text { text: "→ " + line.text; wrap: word-wrap; color: Theme.info; font-weight: 700; font-size: 12 * Theme.ts; }
+        }
+    }
+    if line.kind == 12: TouchArea { clicked => { Library.link(root.line.link); } mouse-cursor: pointer; }
+}
+
+export component LibraryView inherits VerticalLayout {
+    in property <string> data-folder;
+    callback open-data-folder();
+    spacing: 10px;
+
+    if !Library.ready || Library.show-needs: Card {
+        vertical-stretch: 1;
+        ScrollView {
+            VerticalLayout {
+                padding: 20px; spacing: 14px; alignment: start;
+                Needs { data-folder: root.data-folder; }
+                HorizontalLayout {
+                    alignment: start; spacing: 8px;
+                    Button { text: @tr("Open folder"); clicked => { root.open-data-folder(); } }
+                    Button { text: @tr("Look again"); primary: true; enabled: !Library.loading; clicked => { Library.reload(); } }
+                    if Library.ready: Button { text: @tr("Close"); clicked => { Library.show-needs = false; } }
+                }
+            }
+        }
+    }
+
+    if Library.ready && !Library.show-needs: HorizontalLayout {
+        spacing: 10px;
+        LineEdit { horizontal-stretch: 1; placeholder-text: @tr("Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"); text <=> Library.query; edited => { Library.query-changed(); } accepted => { Library.query-changed(); } }
+        Button { text: Library.searching ? @tr("Stop") : @tr("Search in the texts too"); enabled: Library.searching || Library.query != ""; clicked => { if (Library.searching) { Library.stop(); } else { Library.search-texts(); } } }
+        Button { text: @tr("What goes where"); clicked => { Library.show-needs = true; } }
+    }
+    if Library.ready && !Library.show-needs && Library.searching: ProgressIndicator { height: 6px; progress: Library.progress; }
+    if Library.ready && !Library.show-needs: Text { text: Library.status; color: Theme.muted; font-size: 12 * Theme.ts; overflow: elide; }
+    if Library.ready && !Library.show-needs: HorizontalLayout {
+        vertical-stretch: 1; spacing: 12px;
+        Card {
+            width: 38%;
+            ListView {
+                for e in Library.entries: Rectangle {
+                    height: 50px * Theme.text-scale;
+                    background: e.index == Library.entry ? Theme.select : (eta.has-hover ? Theme.hover : transparent);
+                    HorizontalLayout {
+                        padding-left: 12px; padding-right: 10px; spacing: 10px;
+                        if e.number != "": VerticalLayout {
+                            width: 74px * Theme.text-scale; alignment: center;
+                            Text { text: e.number; font-family: "Menlo"; font-weight: 700; font-size: 12.5 * Theme.ts; color: Theme.text; overflow: elide; }
+                            Text { text: e.obd; font-family: "Menlo"; font-size: 10.5 * Theme.ts; color: Theme.muted; overflow: elide; }
+                        }
+                        VerticalLayout {
+                            alignment: center; horizontal-stretch: 1; spacing: 2px;
+                            Text { text: e.title; font-weight: 600; font-size: 12.5 * Theme.ts; color: Theme.text; overflow: elide; }
+                            Text { text: e.detail; font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+                        }
+                    }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                    eta := TouchArea { clicked => { Library.entry-picked(e.index); } mouse-cursor: pointer; }
+                }
+            }
+        }
+        Card {
+            horizontal-stretch: 1;
+            if !Library.open: Text { width: parent.width - 40px; text: Library.guide ? @tr("Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair.") : @tr("Choose a module on the left or search, then pick a line of the list."); color: Theme.muted; wrap: word-wrap; horizontal-alignment: center; font-size: 12.5 * Theme.ts; }
+            if Library.open: VerticalLayout {
+                padding: 12px; spacing: 8px;
+                HorizontalLayout {
+                    spacing: 10px;
+                    if Library.can-go-back: VerticalLayout { alignment: center; Button { text: "← " + @tr("Back"); clicked => { Library.back(); } } }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        Text { text: Library.title; font-size: 15 * Theme.ts; font-weight: 800; color: Theme.text; overflow: elide; }
+                        if Library.subtitle != "": Text { text: Library.subtitle; font-size: 12 * Theme.ts; color: Theme.muted; wrap: word-wrap; }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    ComboBox { horizontal-stretch: 1; model: Library.sheets; current-index <=> Library.sheet; selected => { Library.sheet-picked(self.current-index); } }
+                    if Library.sheets.length > 1: Button { text: "←"; enabled: Library.sheet > 0; clicked => { Library.sheet-picked(Library.sheet - 1); } }
+                    if Library.sheets.length > 1: Text { text: (Library.sheet + 1) + " / " + Library.sheets.length; color: Theme.muted; vertical-alignment: center; font-size: 12 * Theme.ts; }
+                    if Library.sheets.length > 1: Button { text: "→"; enabled: Library.sheet + 1 < Library.sheets.length; clicked => { Library.sheet-picked(Library.sheet + 1); } }
+                }
+                if Library.applies != "": Text { text: @tr("Applies to: {}", Library.applies); font-size: 11 * Theme.ts; color: Theme.muted; overflow: elide; }
+                Rectangle { height: 1px; background: Theme.line; }
+                sv := ScrollView {
+                    vertical-stretch: 1;
+                    // a new sheet starts at its top
+                    property <int> shown: Library.shown;
+                    changed shown => { self.content-y = 0px; }
+                    lines := VerticalLayout {
+                        width: sv.visible-width; alignment: start;
+                        for r[i] in Library.rows: SheetRow {
+                            line: r;
+                            property <bool> wanted: Library.goto == i;
+                            marked: self.wanted;
+                            changed wanted => { if (self.wanted) { sv.content-y = max(min(0px, sv.visible-height - lines.preferred-height), -self.y); } }
+                        }
+                        Rectangle { height: 14px; }
+                    }
+                }
+            }
+        }
+    }
+}

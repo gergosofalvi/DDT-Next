@@ -17,7 +17,9 @@ mod conn;
 mod demo;
 mod i18n;
 mod journal;
+mod library;
 mod module;
+mod names;
 mod report;
 mod restore;
 mod shot;
@@ -297,6 +299,10 @@ struct State {
     restore: module::RestoreRun,
     /// CLIP mode
     clip: clip::ClipState,
+    /// Documentation mode: the repair sheets
+    library: library::LibraryState,
+    /// names of the CLIP folder for the open ECU
+    names: names::NamesState,
 }
 
 struct App {
@@ -843,6 +849,7 @@ impl App {
         });
         self.refresh_open_ecu();
         self.reset_faults();
+        self.find_names();
         self.refresh_ecu_list();
         if live {
             self.select_live_ecu();
@@ -1106,6 +1113,7 @@ impl App {
     fn render_screen(&self) {
         let ui = self.ui();
         let mut st = self.st.borrow_mut();
+        let st = &mut *st;
         let db = st.db.clone();
         let Some(o) = st.open.as_mut() else { return };
         let Some(si) = o.screen else {
@@ -1116,7 +1124,7 @@ impl App {
             ui.set_screen_h(0.0);
             return;
         };
-        let (items, refs, w, h, bg) = Self::screen_items(o, db.as_ref(), si, &o.inputs);
+        let (items, refs, w, h, bg) = Self::screen_items(o, db.as_ref(), si, &o.inputs, &st.names);
         ui.set_screen_w(w);
         ui.set_screen_h(h);
         ui.set_screen_bg(bg);
@@ -1132,6 +1140,7 @@ impl App {
         db: Option<&Rc<EcuDatabase>>,
         si: usize,
         inputs: &HashMap<String, String>,
+        names: &names::NamesState,
     ) -> (Vec<ScreenItem>, Vec<ItemRef>, f32, f32, Color) {
         let screen: &Screen = &o.layout.screens[si];
         let mut items: Vec<ScreenItem> = Vec::new();
@@ -1209,6 +1218,7 @@ impl App {
                 bold: d.font.bold,
                 index: refs.len() as i32,
                 missing: missing.contains(&d.text),
+                info: names.value(&d.text).is_some(),
                 ..Default::default()
             });
             refs.push(ItemRef::Display {
@@ -1248,6 +1258,7 @@ impl App {
                 index: refs.len() as i32,
                 changed,
                 missing: !changed && missing.contains(&inp.text),
+                info: names.value(&inp.text).is_some(),
                 ..Default::default()
             });
             refs.push(ItemRef::Input {
@@ -4158,7 +4169,8 @@ impl App {
                 v
             };
             for (n, si) in order.into_iter().enumerate() {
-                let (items, _, w, h, bg) = Self::screen_items(o, st.db.as_ref(), si, &empty);
+                let (items, _, w, h, bg) =
+                    Self::screen_items(o, st.db.as_ref(), si, &empty, &st.names);
                 let name = &o.layout.screens[si].name;
                 let title = format!("{title_base} · {name} · {when}");
                 let svg = shot::screen_svg(&items, w, h, bg, &title);
@@ -4340,16 +4352,16 @@ impl App {
             info.push(kv(tr("Denied sessions"), req.deny_sds.join(", ")));
         }
         let items: Vec<ItemRow> = if req.sendbyte_dataitems.is_empty() {
-            Self::reply_rows(o, req)
+            Self::reply_rows(o, req, &st.names)
         } else {
-            Self::input_rows(o, req)
+            Self::input_rows(o, req, &st.names)
         };
         ui.set_request_info(ModelRc::new(VecModel::from(info)));
         ui.set_request_items(ModelRc::new(VecModel::from(items)));
     }
 
     /// Data items of a read request's reply.
-    fn reply_rows(o: &OpenEcu, req: &EcuRequest) -> Vec<ItemRow> {
+    fn reply_rows(o: &OpenEcu, req: &EcuRequest, names: &names::NamesState) -> Vec<ItemRow> {
         let vals = o.values.get(&req.name);
         req.dataitems
             .iter()
@@ -4375,6 +4387,7 @@ impl App {
                         "byte {}, bit {}, {} bits",
                         &[&di.firstbyte, &di.bitoffset, &bits],
                     )),
+                    also: ss(names.also(k)),
                     ..Default::default()
                 }
             })
@@ -4402,7 +4415,7 @@ impl App {
     }
 
     /// Editable rows for the inputs of a write request.
-    fn input_rows(o: &OpenEcu, req: &EcuRequest) -> Vec<ItemRow> {
+    fn input_rows(o: &OpenEcu, req: &EcuRequest, names: &names::NamesState) -> Vec<ItemRow> {
         req.sendbyte_dataitems
             .iter()
             .map(|(k, di)| {
@@ -4431,6 +4444,7 @@ impl App {
                     value: ss(value),
                     detail: ss(detail),
                     editable: true,
+                    also: ss(names.also(k)),
                     options: ModelRc::new(VecModel::from(options)),
                     read: ss(if read.is_empty() { "—".into() } else { read }),
                 }
@@ -4501,13 +4515,16 @@ impl App {
         let ui = self.ui();
         let q = ui.get_data_filter().to_lowercase();
         let mut st = self.st.borrow_mut();
+        let st = &mut *st;
         let Some(o) = st.open.as_mut() else { return };
         let mut rows = Vec::new();
         let mut view = Vec::new();
         for (name, d) in &o.file.data {
+            let also = st.names.value(name).map_or("", |n| n.label.as_str());
             if !q.is_empty()
                 && !name.to_lowercase().contains(&q)
                 && !d.comment.to_lowercase().contains(&q)
+                && !also.to_lowercase().contains(&q)
             {
                 continue;
             }
@@ -4536,6 +4553,7 @@ impl App {
                 detail: ss(detail),
                 unit: ss(&d.unit),
                 comment: ss(&d.comment),
+                also: ss(also),
                 index: view.len() as i32,
             });
             view.push(name.clone());
@@ -4812,6 +4830,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             dtcs: Vec::new(),
             restore: Default::default(),
             clip: Default::default(),
+            library: Default::default(),
+            names: Default::default(),
         }),
         journal: RefCell::new(journal),
         conn,
@@ -5206,6 +5226,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
     app.wire_module();
     app.wire_clip();
+    app.wire_library();
+    app.wire_names();
     // closing the window only puts it in the Dock / taskbar: a running
     // session (or a write) is never cut off by a stray click
     let a = app.clone();

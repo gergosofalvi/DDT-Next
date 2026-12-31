@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nl\n"
 
+msgid "In ecu.zip: {}"
+msgstr "In ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Verwachte waarden (reparatiebladen)"
+
+msgid "When and how it happened"
+msgstr "Wanneer en hoe het gebeurde"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "De module kan de kilometerstand, het aantal keren dat de storing optrad en de waarden op dat moment vastleggen. Lezen verandert niets."
+
+msgid "Reading…"
+msgstr "Bezig met lezen…"
+
+msgid "Read when and how"
+msgstr "Wanneer en hoe lezen"
+
+msgid "Close"
+msgstr "Sluiten"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERTMODUS – schrijven toegestaan"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) van het VIN, zoals -ECU's het na het VIN opslaan."
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Sluiten"
-
 msgid "ECU backup (read-only)"
 msgstr "ECU-back-up (alleen lezen)"
 
@@ -522,6 +540,9 @@ msgstr "Blijven lezen"
 msgid "Search in all values…"
 msgstr "In alle waarden zoeken…"
 
+msgid "expected: {}"
+msgstr "verwacht: {}"
+
 msgid "Search command…"
 msgstr "Opdracht zoeken…"
 
@@ -591,6 +612,105 @@ msgstr "Deze regeleenheid antwoordt niet. Opdrachten zijn uitgeschakeld."
 msgid "Close procedure"
 msgstr "Procedure sluiten"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation helpt u de oorzaak van een storing te vinden en die te repareren. Het toont de reparatiedocumentatie van uw eigen CLIP-installatie. Die gegevens maken geen deel uit van DDT-Next: u kopieert ze zelf, zoals hieronder beschreven."
+
+msgid "What you find here"
+msgstr "Wat u hier vindt"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Reparatiegids per storing: kies een module en een storing en zie hoe u die bevestigt, wat u stap voor stap controleert en wat u voor en na de reparatie doet."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Alle bladen: beschrijvingen van de foutcodes, controles van losse onderdelen, symptomen en referentiewaarden. U kunt filteren op merk, voertuig en module, of op elk woord zoeken."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "In DDT- en CLIP-modus: de verwachte waarden staan naast de gemeten waarden, en de knop Docs bij een storing opent de gids."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Wanneer en hoe een storing gebeurde: druk in DDT-modus op i bij een storing. Dit komt uit de module van de auto, niet uit deze bladen."
+
+msgid "What goes where"
+msgstr "Wat hoort waar"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. Zoek in uw CLIP-installatie de map Documentation. Het is de juiste als er mappen in staan met de naam DocDb en een nummer."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Kopieer de hele map Documentation naar de map CLIP van de gegevensmap. Hernoem er niets in en pak niets uit."
+
+msgid "3. Press Look again."
+msgstr "3. Druk op Opnieuw zoeken."
+
+msgid "needed"
+msgstr "nodig"
+
+msgid "optional"
+msgstr "optioneel"
+
+msgid "Reading the repair sheets…"
+msgstr "Reparatiebladen lezen…"
+
+msgid "No repair sheets found"
+msgstr "Geen reparatiebladen gevonden"
+
+msgid "All sheets"
+msgstr "Alle bladen"
+
+msgid "Fault repair guide"
+msgstr "Reparatiegids per storing"
+
+msgid "Brand"
+msgstr "Merk"
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid "Parts"
+msgstr "Onderdelen"
+
+msgid "Symptoms"
+msgstr "Symptomen"
+
+msgid "Methods"
+msgstr "Methoden"
+
+msgid "Filter this list…"
+msgstr "Deze lijst filteren…"
+
+msgid "Warning"
+msgstr "Waarschuwing"
+
+msgid "Caution"
+msgstr "Voorzichtig"
+
+msgid "Note"
+msgstr "Opmerking"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Zoek alles: module, onderdeel, symptoom, foutcode (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Ook in de teksten zoeken"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Kies links een module en dan een storing uit de lijst, of zoek op de naam of de code van de storing. U ziet wat u moet controleren, stap voor stap met ja en nee, en wat u voor en na de reparatie doet."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Kies links een module of zoek, en kies dan een regel van de lijst."
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Applies to: {}"
+msgstr "Geldt voor: {}"
+
 msgid "present"
 msgstr "aanwezig"
 
@@ -602,9 +722,6 @@ msgstr "onbekende code"
 
 msgid "not active"
 msgstr "niet actief"
-
-msgid "Reading…"
-msgstr "Bezig met lezen…"
 
 msgid "Not active ones too"
 msgstr "Ook niet-actieve"
@@ -810,6 +927,9 @@ msgstr "De foutcodes konden niet worden gelezen: {}"
 msgid "This code is not in the data"
 msgstr "Deze code staat niet in de gegevens"
 
+msgid "Value"
+msgstr "Waarde"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Deze procedure verzendt opdrachten en kan daarom in deze versie niet worden gestart."
 
@@ -843,12 +963,6 @@ msgstr "Voltooien"
 msgid "OK"
 msgstr "OK"
 
-msgid "Yes"
-msgstr "Ja"
-
-msgid "No"
-msgstr "Nee"
-
 msgid "Abort"
 msgstr "Afbreken"
 
@@ -869,6 +983,105 @@ msgstr "De procedure is gesloten."
 
 msgid "The procedure cannot go on: {}"
 msgstr "De procedure kan niet verder: {}"
+
+msgid "Confirming the fault"
+msgstr "De storing bevestigen"
+
+msgid "Diagnosis"
+msgstr "Diagnose"
+
+msgid "Checking the part"
+msgstr "Het onderdeel controleren"
+
+msgid "Reference values"
+msgstr "Referentiewaarden"
+
+msgid "Before and after the repair"
+msgstr "Voor en na de reparatie"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Description"
+msgstr "Beschrijving"
+
+msgid "How the fault is detected"
+msgstr "Hoe de storing wordt herkend"
+
+msgid "Ways it can fail"
+msgstr "Hoe het kan uitvallen"
+
+msgid "Self-test"
+msgstr "Zelftest"
+
+msgid "What it does"
+msgstr "Wat het doet"
+
+msgid "Sheet"
+msgstr "Blad"
+
+msgid "[look at the value: {}]"
+msgstr "[bekijk de waarde: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[opdracht van de module: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[bekijk de foutcodes: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[wis de foutcodes: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[elektrisch schema: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[werkplaatshandboek: {}]"
+
+msgid "[end]"
+msgstr "[einde]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "De reparatiebladen, één map DocDb per voertuig. U kunt ook alleen de mappen kopiëren die u nodig hebt."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "De map waarvan de naam eindigt op DocLinks. Die verbindt de modules met hun bladen, zodat foutcodes een naam krijgen."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "De drie mappen van de CLIP-modus. Merken en namen van voertuigen en storingen komen daaruit; zonder die mappen zijn voertuigen alleen nummers."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Kan de reparatiebladen niet lezen: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Reparatiebladen gelezen: {} bladen voor {} voertuigen"
+
+msgid "All brands"
+msgstr "Alle merken"
+
+msgid "Vehicle {}"
+msgstr "Voertuig {}"
+
+msgid "{} fault codes"
+msgstr "{} foutcodes"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} foutcodes, {} bladen"
+
+msgid "{} sheets"
+msgstr "{} bladen"
+
+msgid "Fault"
+msgstr "Storing"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Niets gevonden. Probeer minder woorden, een ander voertuig, of zoek ook in de teksten."
+
+msgid "{} found, the first {} are shown"
+msgstr "{} gevonden, de eerste {} worden getoond"
+
+msgid "{} found"
+msgstr "{} gevonden"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Database geladen: {} ECU-bestanden uit {}"
@@ -1383,9 +1596,6 @@ msgstr "Eenheid"
 msgid "Comment"
 msgstr "Opmerking"
 
-msgid "Description"
-msgstr "Beschrijving"
-
 msgid "Used by"
 msgstr "Gebruikt door"
 
@@ -1523,4 +1733,43 @@ msgstr "Huidige waarde {} van {} wordt gelezen"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Waarde {} van {} wordt geschreven en gecontroleerd"
+
+msgid "Number in CLIP"
+msgstr "Nummer in CLIP"
+
+msgid "Limits in CLIP"
+msgstr "Grenzen in CLIP"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Verwachte waarden uit de reparatiebladen gelezen: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "De CLIP-map heeft geen regeleenheid die zeker deze module is: geen namen daaruit."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Namen uit de CLIP-map: {} storingen, {} waarden (regeleenheid {})"
+
+msgid "Fault code"
+msgstr "Foutcode"
+
+msgid "Kind of fault"
+msgstr "Soort storing"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Lezen wat over storing {} is vastgelegd"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Er wordt iets anders gelezen. Probeer het opnieuw als dat klaar is."
+
+msgid "The module did not tell: {}"
+msgstr "De module gaf geen antwoord: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "De module heeft niets over deze storing vastgelegd."
+
+msgid "Not described in ecu.zip"
+msgstr "Niet beschreven in ecu.zip"
 

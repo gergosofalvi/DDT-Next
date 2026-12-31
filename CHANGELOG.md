@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.8.0
+
+This version helps you to understand a fault, not only to read it. Everything new
+is in beta and only reads: nothing is written to the car.
+
+New:
+
+- **Documentation** (beta): a third mode beside DDT and CLIP, with repair guides,
+  descriptions of fault codes, checks of parts and reference values. Choose a
+  module and a fault, and follow the guide step by step: how to confirm the
+  fault, what to check, and what to do before and after the repair.
+- **Search and browse** the guides by brand, vehicle, module, part, symptom or
+  fault code, or look for any word in their texts. No car is needed for this.
+- **Clear names in DDT mode**: press the new **i** button beside a value or a
+  fault to see its workshop name, help text and limits. The name from the
+  database always stays visible, and a workshop name appears only when the
+  control unit is surely the same one.
+- **Expected values** beside the measured ones in DDT and CLIP mode, together
+  with the condition they are valid for.
+- **When and how a fault happened**: reads the mileage, the counters and the
+  values the module saved with a fault, where the module supports it.
+- One click leads from a fault to its repair guide.
+
+Good to know:
+
+- This documentation is not part of DDT-Next. You need the folder named
+  `Documentation` of your own CLIP installation: copy it into
+  `Documents/DDT-Next/CLIP/`. The README and the **What goes where** page in the
+  app show the details. Without it everything else works as before.
+- The guides stay in the language of your copy. Not every vehicle and not every
+  fault has one.
+- Tested with real data files and in demo mode, not yet on a car. Reports are
+  welcome.
+
 ## 0.7.1
 
 The first published 0.7 version; 0.7.0 has no installers.

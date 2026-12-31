@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: cs_CZ\n"
 
+msgid "In ecu.zip: {}"
+msgstr "V ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Očekávané hodnoty (listy oprav)"
+
+msgid "When and how it happened"
+msgstr "Kdy a jak se to stalo"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "Modul si může zaznamenat stav kilometrů, počet výskytů závady a hodnoty v tu chvíli. Čtení nic nemění."
+
+msgid "Reading…"
+msgstr "Čtení…"
+
+msgid "Read when and how"
+msgstr "Přečíst kdy a jak"
+
+msgid "Close"
+msgstr "Zavřít"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERTNÍ REŽIM – zápis povolen"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) čísla VIN, jak ho jednotky ukládají za VIN."
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Zavřít"
-
 msgid "ECU backup (read-only)"
 msgstr "Záloha ECU (jen čtení)"
 
@@ -522,6 +540,9 @@ msgstr "Číst průběžně"
 msgid "Search in all values…"
 msgstr "Hledat ve všech hodnotách…"
 
+msgid "expected: {}"
+msgstr "očekáváno: {}"
+
 msgid "Search command…"
 msgstr "Hledat příkaz…"
 
@@ -591,6 +612,105 @@ msgstr "Tato řídicí jednotka neodpovídá. Příkazy jsou vypnuté."
 msgid "Close procedure"
 msgstr "Zavřít postup"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation vám pomůže najít příčinu závady a opravit ji. Zobrazuje dokumentaci oprav z vaší vlastní instalace CLIP. Tato data nejsou součástí DDT-Next: kopírujete je sami, jak je popsáno níže."
+
+msgid "What you find here"
+msgstr "Co zde najdete"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Průvodce opravou závad: vyberte modul a závadu a uvidíte, jak ji potvrdit, co krok za krokem zkontrolovat a co dělat před opravou a po ní."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Všechny listy: popisy kódů závad, kontroly jednotlivých dílů, příznaky a referenční hodnoty. Můžete filtrovat podle značky, vozidla a modulu nebo hledat libovolné slovo."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "V režimu DDT a CLIP: očekávané hodnoty jsou vedle naměřených a tlačítko Docs u závady otevře jejího průvodce."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Kdy a jak se závada stala: v režimu DDT stiskněte i u závady. Tyto údaje pocházejí z modulu vozu, ne z těchto listů."
+
+msgid "What goes where"
+msgstr "Co kam patří"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. Ve své instalaci CLIP najděte složku Documentation. Je to ta správná, pokud obsahuje složky s názvem DocDb a číslem."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Zkopírujte celou složku Documentation do složky CLIP v datové složce. Nic v ní nepřejmenovávejte ani nerozbalujte."
+
+msgid "3. Press Look again."
+msgstr "3. Stiskněte „Hledat znovu“."
+
+msgid "needed"
+msgstr "nutné"
+
+msgid "optional"
+msgstr "volitelné"
+
+msgid "Reading the repair sheets…"
+msgstr "Čtení listů oprav…"
+
+msgid "No repair sheets found"
+msgstr "Nenalezeny žádné listy oprav"
+
+msgid "All sheets"
+msgstr "Všechny listy"
+
+msgid "Fault repair guide"
+msgstr "Průvodce opravou závad"
+
+msgid "Brand"
+msgstr "Značka"
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Parts"
+msgstr "Díly"
+
+msgid "Symptoms"
+msgstr "Příznaky"
+
+msgid "Methods"
+msgstr "Metody"
+
+msgid "Filter this list…"
+msgstr "Filtrovat tento seznam…"
+
+msgid "Warning"
+msgstr "Varování"
+
+msgid "Caution"
+msgstr "Pozor"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Hledat cokoli: modul, díl, příznak, kód závady (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Hledat i v textech"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Vyberte vlevo modul a potom závadu ze seznamu, nebo hledejte podle názvu či kódu závady. Uvidíte, co zkontrolovat, krok za krokem s ano a ne, a co dělat před opravou a po ní."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Vyberte vlevo modul nebo hledejte, potom vyberte řádek seznamu."
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Applies to: {}"
+msgstr "Platí pro: {}"
+
 msgid "present"
 msgstr "přítomná"
 
@@ -602,9 +722,6 @@ msgstr "neznámý kód"
 
 msgid "not active"
 msgstr "neaktivní"
-
-msgid "Reading…"
-msgstr "Čtení…"
 
 msgid "Not active ones too"
 msgstr "I neaktivní"
@@ -810,6 +927,9 @@ msgstr "Chybové kódy se nepodařilo přečíst: {}"
 msgid "This code is not in the data"
 msgstr "Tento kód není v datech"
 
+msgid "Value"
+msgstr "Hodnota"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Tento postup odesílá příkazy, proto ho v této verzi nelze spustit."
 
@@ -843,12 +963,6 @@ msgstr "Dokončit"
 msgid "OK"
 msgstr "OK"
 
-msgid "Yes"
-msgstr "Ano"
-
-msgid "No"
-msgstr "Ne"
-
 msgid "Abort"
 msgstr "Přerušit"
 
@@ -869,6 +983,105 @@ msgstr "Postup byl zavřen."
 
 msgid "The procedure cannot go on: {}"
 msgstr "Postup nemůže pokračovat: {}"
+
+msgid "Confirming the fault"
+msgstr "Potvrzení závady"
+
+msgid "Diagnosis"
+msgstr "Diagnostika"
+
+msgid "Checking the part"
+msgstr "Kontrola dílu"
+
+msgid "Reference values"
+msgstr "Referenční hodnoty"
+
+msgid "Before and after the repair"
+msgstr "Před opravou a po ní"
+
+msgid "Method"
+msgstr "Metoda"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "How the fault is detected"
+msgstr "Jak se závada zjišťuje"
+
+msgid "Ways it can fail"
+msgstr "Jak může selhat"
+
+msgid "Self-test"
+msgstr "Vlastní test"
+
+msgid "What it does"
+msgstr "Co dělá"
+
+msgid "Sheet"
+msgstr "List"
+
+msgid "[look at the value: {}]"
+msgstr "[podívejte se na hodnotu: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[příkaz modulu: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[podívejte se na kódy závad: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[smažte kódy závad: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[schéma zapojení: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[dílenská příručka: {}]"
+
+msgid "[end]"
+msgstr "[konec]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Listy oprav, jedna složka DocDb pro každé vozidlo. Stačí zkopírovat jen ty, které potřebujete."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "Složka, jejíž název končí na DocLinks. Spojuje moduly s jejich listy, a kódy závad tak dostanou názvy."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "Tři složky režimu CLIP. Z nich pocházejí značky a názvy vozidel a závad; bez nich jsou vozidla jen čísla."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Listy oprav nelze přečíst: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Listy oprav přečteny: listů {}, vozidel {}"
+
+msgid "All brands"
+msgstr "Všechny značky"
+
+msgid "Vehicle {}"
+msgstr "Vozidlo {}"
+
+msgid "{} fault codes"
+msgstr "Kódů závad: {}"
+
+msgid "{} fault codes, {} sheets"
+msgstr "Kódů závad: {}, listů: {}"
+
+msgid "{} sheets"
+msgstr "Listů: {}"
+
+msgid "Fault"
+msgstr "Závada"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Nic nenalezeno. Zkuste méně slov, jiné vozidlo, nebo hledejte i v textech."
+
+msgid "{} found, the first {} are shown"
+msgstr "Nalezeno {}, zobrazeno prvních {}"
+
+msgid "{} found"
+msgstr "Nalezeno: {}"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Databáze načtena: {} souborů jednotek z {}"
@@ -1383,9 +1596,6 @@ msgstr "Jednotka"
 msgid "Comment"
 msgstr "Komentář"
 
-msgid "Description"
-msgstr "Popis"
-
 msgid "Used by"
 msgstr "Používá"
 
@@ -1523,4 +1733,43 @@ msgstr "Čtení současné hodnoty {} z {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Zápis a kontrola hodnoty {} z {}"
+
+msgid "Number in CLIP"
+msgstr "Číslo v CLIP"
+
+msgid "Limits in CLIP"
+msgstr "Meze v CLIP"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Očekávané hodnoty přečtené z listů oprav: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "Složka CLIP nemá jednotku, která je jistě tímto modulem: žádné názvy odtud."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Názvy ze složky CLIP: závad {}, hodnot {} (jednotka {})"
+
+msgid "Fault code"
+msgstr "Kód závady"
+
+msgid "Kind of fault"
+msgstr "Druh závady"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Čtení záznamů o závadě {}"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Právě se čte něco jiného. Zkuste to znovu, až to skončí."
+
+msgid "The module did not tell: {}"
+msgstr "Modul neodpověděl: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "Modul o této závadě nic nezaznamenal."
+
+msgid "Not described in ecu.zip"
+msgstr "Není popsáno v ecu.zip"
 

@@ -50,6 +50,16 @@ export component Chip inherits Rectangle {
     t := Text { text: root.text; color: tint; font-size: 11 * Theme.ts; font-weight: 600; }
 }
 
+// The "i" that explains a name.
+export component InfoDot inherits Rectangle {
+    in property <length> size: 18px;
+    callback clicked;
+    width: size; height: size; border-radius: size / 2;
+    background: ta.has-hover ? #1a4f86 : #2b6cb0;
+    Text { text: "i"; color: white; font-size: root.size * 0.7; font-weight: 800; }
+    ta := TouchArea { clicked => { root.clicked(); } mouse-cursor: pointer; }
+}
+
 export component TabButton inherits Rectangle {
     in property <string> text;
     in property <bool> active;

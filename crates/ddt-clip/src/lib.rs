@@ -7,21 +7,26 @@
 //!
 //! * [`container`]: the packed text files (`SG*.xml`, `*.bqm`)
 //! * [`db`]: the folder: vehicles, control units, languages
+//! * [`docs`]: the repair sheets of the folder, their index and search
 //! * [`ecu`]: one control unit: screens, values, faults, commands
 //! * [`formula`]: the expressions values and faults are computed with
 //! * [`eval`]: replies to values
 //! * [`faults`]: fault codes
 //! * [`command`]: what a command would send
+//! * [`names`]: names of the folder for the codes of an ecu.zip file
 //! * [`vin`], [`form`], [`script`]: the guided procedures
 
 pub mod command;
 pub mod container;
 pub mod db;
+pub mod docs;
 pub mod ecu;
 pub mod eval;
+pub mod expected;
 pub mod faults;
 pub mod form;
 pub mod formula;
+pub mod names;
 pub mod script;
 pub mod vin;
 

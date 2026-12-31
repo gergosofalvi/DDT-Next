@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: tr\n"
 
+msgid "In ecu.zip: {}"
+msgstr "ecu.zip içinde: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Beklenen değerler (onarım sayfaları)"
+
+msgid "When and how it happened"
+msgstr "Ne zaman ve nasıl oldu"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "Modül kilometreyi, arızanın kaç kez oluştuğunu ve o andaki değerleri kaydedebilir. Okumak hiçbir şeyi değiştirmez."
+
+msgid "Reading…"
+msgstr "Okunuyor…"
+
+msgid "Read when and how"
+msgstr "Ne zaman ve nasıl: oku"
+
+msgid "Close"
+msgstr "Kapat"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "UZMAN MODU – yazmaya izin var"
 
@@ -291,9 +312,6 @@ msgstr "VIN'in CRC-16 (X-25) değeri, ECU'larının VIN'den sonra sakladığı b
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Kapat"
-
 msgid "ECU backup (read-only)"
 msgstr "ECU yedeği (salt okunur)"
 
@@ -522,6 +540,9 @@ msgstr "Sürekli oku"
 msgid "Search in all values…"
 msgstr "Tüm değerlerde ara…"
 
+msgid "expected: {}"
+msgstr "beklenen: {}"
+
 msgid "Search command…"
 msgstr "Komut ara…"
 
@@ -591,6 +612,105 @@ msgstr "Bu kontrol ünitesi yanıt vermiyor. Komutlar kapalıdır."
 msgid "Close procedure"
 msgstr "İşlemi kapat"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation bir arızanın nedenini bulmanıza ve onu onarmanıza yardım eder. Kendi CLIP kurulumunuzun onarım belgelerini gösterir. Bu veriler DDT-Next'in parçası değildir: aşağıda anlatıldığı gibi kendiniz kopyalarsınız."
+
+msgid "What you find here"
+msgstr "Burada neler var"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Arıza onarım kılavuzu: bir modül ve bir arıza seçin; nasıl doğrulanacağını, adım adım neyin kontrol edileceğini ve onarımdan önce ve sonra yapılacakları görün."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Tüm sayfalar: arıza kodlarının açıklamaları, tek tek parçaların kontrolleri, belirtiler ve referans değerler. Marka, araç ve modüle göre süzebilir veya herhangi bir sözcüğü arayabilirsiniz."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "DDT ve CLIP modunda: beklenen değerler ölçülenlerin yanında görünür, arızanın yanındaki Docs düğmesi de kılavuzunu açar."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Bir arıza ne zaman ve nasıl oldu: DDT modunda arızanın yanındaki i düğmesine basın. Bu bilgi bu sayfalardan değil, aracın modülünden gelir."
+
+msgid "What goes where"
+msgstr "Ne nereye konur"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. CLIP kurulumunuzda Documentation adlı klasörü bulun. İçinde DocDb ve bir numara adlı klasörler varsa doğru klasördür."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Documentation klasörünün tamamını veri klasöründeki CLIP klasörüne kopyalayın. İçinde hiçbir şeyi yeniden adlandırmayın ve açmayın."
+
+msgid "3. Press Look again."
+msgstr "3. Yeniden ara düğmesine basın."
+
+msgid "needed"
+msgstr "gerekli"
+
+msgid "optional"
+msgstr "isteğe bağlı"
+
+msgid "Reading the repair sheets…"
+msgstr "Onarım sayfaları okunuyor…"
+
+msgid "No repair sheets found"
+msgstr "Onarım sayfası bulunamadı"
+
+msgid "All sheets"
+msgstr "Tüm sayfalar"
+
+msgid "Fault repair guide"
+msgstr "Arıza onarım kılavuzu"
+
+msgid "Brand"
+msgstr "Marka"
+
+msgid "Modules"
+msgstr "Modüller"
+
+msgid "Parts"
+msgstr "Parçalar"
+
+msgid "Symptoms"
+msgstr "Belirtiler"
+
+msgid "Methods"
+msgstr "Yöntemler"
+
+msgid "Filter this list…"
+msgstr "Bu listeyi süz…"
+
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Caution"
+msgstr "Dikkat"
+
+msgid "Note"
+msgstr "Not"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Her şeyi arayın: modül, parça, belirti, arıza kodu (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Metinlerde de ara"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Soldan bir modül, sonra listeden bir arıza seçin veya arızanın adına ya da koduna göre arayın. Neyin kontrol edileceğini evet ve hayır ile adım adım, onarımdan önce ve sonra yapılacakları görürsünüz."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Soldan bir modül seçin veya arayın, sonra listeden bir satır seçin."
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Applies to: {}"
+msgstr "Şunlar için geçerli: {}"
+
 msgid "present"
 msgstr "mevcut"
 
@@ -602,9 +722,6 @@ msgstr "bilinmeyen kod"
 
 msgid "not active"
 msgstr "etkin değil"
-
-msgid "Reading…"
-msgstr "Okunuyor…"
 
 msgid "Not active ones too"
 msgstr "Etkin olmayanlar da"
@@ -810,6 +927,9 @@ msgstr "Arıza kodları okunamadı: {}"
 msgid "This code is not in the data"
 msgstr "Bu kod verilerde yok"
 
+msgid "Value"
+msgstr "Değer"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Bu işlem komut gönderdiği için bu sürümde başlatılamaz."
 
@@ -843,12 +963,6 @@ msgstr "Bitir"
 msgid "OK"
 msgstr "Tamam"
 
-msgid "Yes"
-msgstr "Evet"
-
-msgid "No"
-msgstr "Hayır"
-
 msgid "Abort"
 msgstr "İptal et"
 
@@ -869,6 +983,105 @@ msgstr "İşlem kapatıldı."
 
 msgid "The procedure cannot go on: {}"
 msgstr "İşlem devam edemiyor: {}"
+
+msgid "Confirming the fault"
+msgstr "Arızanın doğrulanması"
+
+msgid "Diagnosis"
+msgstr "Teşhis"
+
+msgid "Checking the part"
+msgstr "Parçanın kontrolü"
+
+msgid "Reference values"
+msgstr "Referans değerler"
+
+msgid "Before and after the repair"
+msgstr "Onarımdan önce ve sonra"
+
+msgid "Method"
+msgstr "Yöntem"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "How the fault is detected"
+msgstr "Arıza nasıl algılanır"
+
+msgid "Ways it can fail"
+msgstr "Nasıl arızalanabilir"
+
+msgid "Self-test"
+msgstr "Kendi kendine test"
+
+msgid "What it does"
+msgstr "Ne yapar"
+
+msgid "Sheet"
+msgstr "Sayfa"
+
+msgid "[look at the value: {}]"
+msgstr "[değere bakın: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[modülün komutu: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[arıza kodlarına bakın: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[arıza kodlarını silin: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[elektrik şeması: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[atölye el kitabı: {}]"
+
+msgid "[end]"
+msgstr "[son]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Onarım sayfaları, her araç için bir DocDb klasörü. İsterseniz yalnızca gerekenleri kopyalayın."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "Adı DocLinks ile biten klasör. Modülleri sayfalarına bağlar, böylece arıza kodları adlarını alır."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "CLIP modunun üç klasörü. Markalar, araç ve arıza adları buradan gelir; bunlar olmadan araçlar yalnızca numaradır."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Onarım sayfaları okunamıyor: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Onarım sayfaları okundu: {} sayfa, {} araç"
+
+msgid "All brands"
+msgstr "Tüm markalar"
+
+msgid "Vehicle {}"
+msgstr "Araç {}"
+
+msgid "{} fault codes"
+msgstr "{} arıza kodu"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} arıza kodu, {} sayfa"
+
+msgid "{} sheets"
+msgstr "{} sayfa"
+
+msgid "Fault"
+msgstr "Arıza"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Hiçbir şey bulunamadı. Daha az kelime, başka bir araç deneyin veya metinlerde de arayın."
+
+msgid "{} found, the first {} are shown"
+msgstr "{} bulundu, ilk {} gösteriliyor"
+
+msgid "{} found"
+msgstr "{} bulundu"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Veritabanı yüklendi: {} ECU dosyası, kaynak: {}"
@@ -1383,9 +1596,6 @@ msgstr "Birim"
 msgid "Comment"
 msgstr "Yorum"
 
-msgid "Description"
-msgstr "Açıklama"
-
 msgid "Used by"
 msgstr "Kullanan"
 
@@ -1523,4 +1733,43 @@ msgstr "Şimdiki değer okunuyor {} / {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Değer yazılıyor ve denetleniyor {} / {}"
+
+msgid "Number in CLIP"
+msgstr "CLIP'teki numarası"
+
+msgid "Limits in CLIP"
+msgstr "CLIP'teki sınırlar"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Onarım sayfalarından okunan beklenen değerler: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "CLIP klasöründe kesin olarak bu modül olan bir ünite yok: oradan ad gelmiyor."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "CLIP klasöründen adlar: {} arıza, {} değer (ünite {})"
+
+msgid "Fault code"
+msgstr "Arıza kodu"
+
+msgid "Kind of fault"
+msgstr "Arızanın türü"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Reading what was noted about fault {}"
+msgstr "{} arızası için kaydedilenler okunuyor"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Şu anda başka bir şey okunuyor. Bitince yeniden deneyin."
+
+msgid "The module did not tell: {}"
+msgstr "Modül yanıt vermedi: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "Modül bu arıza hakkında hiçbir şey kaydetmemiş."
+
+msgid "Not described in ecu.zip"
+msgstr "ecu.zip içinde açıklanmamış"
 

@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "In ecu.zip: {}"
+msgstr "ecu.zip 中：{}"
+
+msgid "Expected values (repair sheets)"
+msgstr "期望值（维修资料）"
+
+msgid "When and how it happened"
+msgstr "何时以及如何发生"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "模块可能记录了里程、故障出现次数以及当时的数值。读取不会改变任何内容。"
+
+msgid "Reading…"
+msgstr "正在读取…"
+
+msgid "Read when and how"
+msgstr "读取发生情况"
+
+msgid "Close"
+msgstr "关闭"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "专家模式 – 允许写入"
 
@@ -291,9 +312,6 @@ msgstr "VIN 的 CRC-16 (X-25)，即雷诺 ECU 存储在 VIN 之后的值。"
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "关闭"
-
 msgid "ECU backup (read-only)"
 msgstr "ECU 备份（只读）"
 
@@ -522,6 +540,9 @@ msgstr "持续读取"
 msgid "Search in all values…"
 msgstr "搜索所有数值…"
 
+msgid "expected: {}"
+msgstr "期望：{}"
+
 msgid "Search command…"
 msgstr "搜索命令…"
 
@@ -591,6 +612,105 @@ msgstr "此控制单元没有应答。命令已关闭。"
 msgid "Close procedure"
 msgstr "关闭流程"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation 帮助您找到故障原因并进行维修。它显示您自己的 CLIP 安装中的维修资料。这些数据不属于 DDT-Next：请按下面的说明自行复制。"
+
+msgid "What you find here"
+msgstr "这里有什么"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "故障维修指南：选择模块和故障，即可看到如何确认、逐步检查什么，以及维修前后要做什么。"
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "全部资料：故障码说明、单个零件的检查、症状和参考值。可按品牌、车辆和模块筛选，或搜索任意词语。"
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "在 DDT 和 CLIP 模式中：期望值显示在测量值旁边，故障旁的 Docs 按钮可打开其指南。"
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "故障何时以及如何发生：在 DDT 模式中按故障旁的 i。这些信息来自车辆模块，而不是这些资料。"
+
+msgid "What goes where"
+msgstr "什么放在哪里"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. 在您的 CLIP 安装中找到名为 Documentation 的文件夹。如果其中有名为 DocDb 加编号的文件夹，就是它。"
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. 将整个 Documentation 文件夹复制到数据文件夹的 CLIP 文件夹中。不要重命名或解压其中的任何内容。"
+
+msgid "3. Press Look again."
+msgstr "3. 按“重新查找”。"
+
+msgid "needed"
+msgstr "必需"
+
+msgid "optional"
+msgstr "可选"
+
+msgid "Reading the repair sheets…"
+msgstr "正在读取维修资料…"
+
+msgid "No repair sheets found"
+msgstr "未找到维修资料"
+
+msgid "All sheets"
+msgstr "全部资料"
+
+msgid "Fault repair guide"
+msgstr "故障维修指南"
+
+msgid "Brand"
+msgstr "品牌"
+
+msgid "Modules"
+msgstr "模块"
+
+msgid "Parts"
+msgstr "零件"
+
+msgid "Symptoms"
+msgstr "症状"
+
+msgid "Methods"
+msgstr "方法"
+
+msgid "Filter this list…"
+msgstr "筛选此列表…"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Caution"
+msgstr "小心"
+
+msgid "Note"
+msgstr "注意"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "搜索任何内容：模块、零件、症状、故障码（5050、5050-04、C1050）…"
+
+msgid "Search in the texts too"
+msgstr "也在正文中搜索"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "在左侧选择模块，然后从列表中选择故障，或按故障名称或代码搜索。您会看到要检查什么（逐步用是和否引导），以及维修前后要做什么。"
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "在左侧选择模块或进行搜索，然后选择列表中的一行。"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Applies to: {}"
+msgstr "适用于：{}"
+
 msgid "present"
 msgstr "当前存在"
 
@@ -602,9 +722,6 @@ msgstr "未知代码"
 
 msgid "not active"
 msgstr "未激活"
-
-msgid "Reading…"
-msgstr "正在读取…"
 
 msgid "Not active ones too"
 msgstr "包括未激活的"
@@ -810,6 +927,9 @@ msgstr "无法读取故障码：{}"
 msgid "This code is not in the data"
 msgstr "数据中没有此代码"
 
+msgid "Value"
+msgstr "数值"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "此流程会发送命令，因此在此版本中无法启动。"
 
@@ -843,12 +963,6 @@ msgstr "完成"
 msgid "OK"
 msgstr "确定"
 
-msgid "Yes"
-msgstr "是"
-
-msgid "No"
-msgstr "否"
-
 msgid "Abort"
 msgstr "中止"
 
@@ -869,6 +983,105 @@ msgstr "流程已关闭。"
 
 msgid "The procedure cannot go on: {}"
 msgstr "流程无法继续：{}"
+
+msgid "Confirming the fault"
+msgstr "确认故障"
+
+msgid "Diagnosis"
+msgstr "诊断"
+
+msgid "Checking the part"
+msgstr "检查零件"
+
+msgid "Reference values"
+msgstr "参考值"
+
+msgid "Before and after the repair"
+msgstr "维修前后"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "How the fault is detected"
+msgstr "故障如何被检测"
+
+msgid "Ways it can fail"
+msgstr "可能的失效方式"
+
+msgid "Self-test"
+msgstr "自检"
+
+msgid "What it does"
+msgstr "作用"
+
+msgid "Sheet"
+msgstr "资料"
+
+msgid "[look at the value: {}]"
+msgstr "[查看数值：{}]"
+
+msgid "[command of the module: {}]"
+msgstr "[模块命令：{}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[查看故障码：{}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[清除故障码：{}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[电路图：{}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[维修手册：{}]"
+
+msgid "[end]"
+msgstr "[结束]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "维修资料，每辆车一个 DocDb 文件夹。也可以只复制需要的。"
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "名称以 DocLinks 结尾的文件夹。它把模块与其资料联系起来，故障码因此有了名称。"
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "CLIP 模式的三个文件夹。品牌、车辆名称和故障名称来自其中；没有它们，车辆只是编号。"
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "无法读取维修资料：{}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "已读取维修资料：{} 份，{} 辆车"
+
+msgid "All brands"
+msgstr "全部品牌"
+
+msgid "Vehicle {}"
+msgstr "车辆 {}"
+
+msgid "{} fault codes"
+msgstr "{} 个故障码"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} 个故障码，{} 份资料"
+
+msgid "{} sheets"
+msgstr "{} 份资料"
+
+msgid "Fault"
+msgstr "故障"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "未找到任何内容。请减少词语、换一辆车，或也在正文中搜索。"
+
+msgid "{} found, the first {} are shown"
+msgstr "找到 {} 个，显示前 {} 个"
+
+msgid "{} found"
+msgstr "找到 {} 个"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "数据库已加载：{} 个 ECU 文件，来自 {}"
@@ -1383,9 +1596,6 @@ msgstr "单位"
 msgid "Comment"
 msgstr "注释"
 
-msgid "Description"
-msgstr "描述"
-
 msgid "Used by"
 msgstr "使用者"
 
@@ -1523,4 +1733,43 @@ msgstr "正在读取当前值 {} / {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "正在写入并检查值 {} / {}"
+
+msgid "Number in CLIP"
+msgstr "CLIP 中的编号"
+
+msgid "Limits in CLIP"
+msgstr "CLIP 中的限值"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "从维修资料中读取的期望值：{}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "CLIP 文件夹中没有能确定是此模块的控制单元：没有来自那里的名称。"
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "来自 CLIP 文件夹的名称：{} 个故障，{} 个数值（控制单元 {}）"
+
+msgid "Fault code"
+msgstr "故障码"
+
+msgid "Kind of fault"
+msgstr "故障类型"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Reading what was noted about fault {}"
+msgstr "正在读取故障 {} 的记录"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "正在读取其他内容。完成后请重试。"
+
+msgid "The module did not tell: {}"
+msgstr "模块没有回答：{}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "模块没有记录此故障的任何信息。"
+
+msgid "Not described in ecu.zip"
+msgstr "ecu.zip 中没有说明"
 

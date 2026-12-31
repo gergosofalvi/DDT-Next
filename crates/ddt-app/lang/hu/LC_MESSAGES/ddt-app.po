@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hu\n"
 
+msgid "In ecu.zip: {}"
+msgstr "Az ecu.zip-ben: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Elvárt értékek (javítási lapok)"
+
+msgid "When and how it happened"
+msgstr "Mikor és hogyan történt"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "A modul feljegyezheti a futásteljesítményt, a hiba előfordulásainak számát és az akkori értékeket. A kiolvasás semmit sem változtat meg."
+
+msgid "Reading…"
+msgstr "Olvasás…"
+
+msgid "Read when and how"
+msgstr "Mikor és hogyan: kiolvasás"
+
+msgid "Close"
+msgstr "Bezárás"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "EXPERT MÓD – írás engedélyezve"
 
@@ -291,9 +312,6 @@ msgstr "A VIN CRC-16 (X-25) ellenőrzőösszege, ahogy a ECU-k a VIN után táro
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Bezárás"
-
 msgid "ECU backup (read-only)"
 msgstr "ECU mentés (csak olvasás)"
 
@@ -522,6 +540,9 @@ msgstr "Folyamatos olvasás"
 msgid "Search in all values…"
 msgstr "Keresés az összes értékben…"
 
+msgid "expected: {}"
+msgstr "elvárt: {}"
+
 msgid "Search command…"
 msgstr "Parancs keresése…"
 
@@ -612,6 +633,105 @@ msgstr "Értem a kockázatot, és el szeretném indítani"
 msgid "Start"
 msgstr "Indítás"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "A Documentation segít megtalálni egy hiba okát és kijavítani azt. A saját CLIP telepítésed javítási dokumentációját mutatja. Ez az adat nem része a DDT-Nextnek: te másolod be, ahogy lejjebb olvasható."
+
+msgid "What you find here"
+msgstr "Mit találsz itt"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Hibajavítási útmutató: válassz modult és hibát, és megkapod, hogyan kell megerősíteni, mit kell lépésről lépésre ellenőrizni, és mi a teendő a javítás előtt és után."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Minden lap: a hibakódok leírása, alkatrészek ellenőrzése, tünetek és referenciaértékek. Szűrhetsz márkára, járműre és modulra, vagy kereshetsz bármilyen szóra."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "DDT és CLIP módban: az elvárt értékek a mért értékek mellett jelennek meg, a hibáknál lévő Docs gomb pedig megnyitja az útmutatót."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Mikor és hogyan történt egy hiba: DDT módban nyomd meg az i gombot a hibánál. Ez az autó moduljából jön, nem ezekből a lapokból."
+
+msgid "What goes where"
+msgstr "Mi hova megy"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. A CLIP telepítésedben keresd meg a Documentation nevű mappát. Akkor ez az, ha DocDb és egy szám nevű mappák vannak benne."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Másold az egész Documentation mappát az adatmappa CLIP mappájába. Ne nevezz át és ne csomagolj ki benne semmit."
+
+msgid "3. Press Look again."
+msgstr "3. Nyomd meg a „Keresés újra” gombot."
+
+msgid "needed"
+msgstr "szükséges"
+
+msgid "optional"
+msgstr "nem kötelező"
+
+msgid "Reading the repair sheets…"
+msgstr "Javítási lapok beolvasása…"
+
+msgid "No repair sheets found"
+msgstr "Nincsenek javítási lapok"
+
+msgid "All sheets"
+msgstr "Minden lap"
+
+msgid "Fault repair guide"
+msgstr "Hibajavítási útmutató"
+
+msgid "Brand"
+msgstr "Márka"
+
+msgid "Modules"
+msgstr "Modulok"
+
+msgid "Parts"
+msgstr "Alkatrészek"
+
+msgid "Symptoms"
+msgstr "Tünetek"
+
+msgid "Methods"
+msgstr "Eljárások"
+
+msgid "Filter this list…"
+msgstr "Szűrés ebben a listában…"
+
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
+msgid "Caution"
+msgstr "Vigyázat"
+
+msgid "Note"
+msgstr "Megjegyzés"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Keresés bármire: modul, alkatrész, tünet, hibakód (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Keresés a szövegekben is"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Válassz bal oldalt egy modult, majd a listából egy hibát, vagy keress a hiba nevére vagy kódjára. Megkapod, mit kell ellenőrizni, lépésről lépésre igen és nem válaszokkal, és mi a teendő a javítás előtt és után."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Válassz bal oldalt egy modult vagy keress, majd válassz egy sort a listából."
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Applies to: {}"
+msgstr "Erre vonatkozik: {}"
+
 msgid "present"
 msgstr "jelen van"
 
@@ -623,9 +743,6 @@ msgstr "ismeretlen kód"
 
 msgid "not active"
 msgstr "nem aktív"
-
-msgid "Reading…"
-msgstr "Olvasás…"
 
 msgid "Not active ones too"
 msgstr "A nem aktívak is"
@@ -831,6 +948,9 @@ msgstr "A hibakódokat nem sikerült kiolvasni: {}"
 msgid "This code is not in the data"
 msgstr "Ez a kód nincs az adatokban"
 
+msgid "Value"
+msgstr "Érték"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Ez az eljárás parancsokat küld, ezért ebben a verzióban nem indítható el."
 
@@ -951,12 +1071,6 @@ msgstr "Befejezés"
 msgid "OK"
 msgstr "OK"
 
-msgid "Yes"
-msgstr "Igen"
-
-msgid "No"
-msgstr "Nem"
-
 msgid "Abort"
 msgstr "Megszakítás"
 
@@ -977,6 +1091,105 @@ msgstr "Az eljárás bezárva."
 
 msgid "The procedure cannot go on: {}"
 msgstr "Az eljárás nem folytatható: {}"
+
+msgid "Confirming the fault"
+msgstr "A hiba megerősítése"
+
+msgid "Diagnosis"
+msgstr "Hibakeresés"
+
+msgid "Checking the part"
+msgstr "Az alkatrész ellenőrzése"
+
+msgid "Reference values"
+msgstr "Referenciaértékek"
+
+msgid "Before and after the repair"
+msgstr "Javítás előtt és után"
+
+msgid "Method"
+msgstr "Eljárás"
+
+msgid "Description"
+msgstr "Leírás"
+
+msgid "How the fault is detected"
+msgstr "Hogyan észleli a hibát"
+
+msgid "Ways it can fail"
+msgstr "Hogyan hibásodhat meg"
+
+msgid "Self-test"
+msgstr "Önteszt"
+
+msgid "What it does"
+msgstr "Mit csinál"
+
+msgid "Sheet"
+msgstr "Lap"
+
+msgid "[look at the value: {}]"
+msgstr "[nézd meg az értéket: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[a modul parancsa: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[nézd meg a hibakódokat: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[töröld a hibakódokat: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[kapcsolási rajz: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[javítási kézikönyv: {}]"
+
+msgid "[end]"
+msgstr "[vége]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "A javítási lapok, járművenként egy DocDb mappa. Elég azokat átmásolni, amelyekre szükséged van."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "A mappa, amelynek neve DocLinks-re végződik. Ez köti össze a modulokat a lapjaikkal, így lesz nevük a hibakódoknak."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "A CLIP mód három mappája. Ezekből jönnek a márkák, a járművek és a hibák nevei; nélkülük a járművek csak számok."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "A javítási lapok nem olvashatók: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Javítási lapok beolvasva: {} lap, {} jármű"
+
+msgid "All brands"
+msgstr "Minden márka"
+
+msgid "Vehicle {}"
+msgstr "{}. jármű"
+
+msgid "{} fault codes"
+msgstr "{} hibakód"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} hibakód, {} lap"
+
+msgid "{} sheets"
+msgstr "{} lap"
+
+msgid "Fault"
+msgstr "Hiba"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Nincs találat. Próbáld kevesebb szóval, másik járművel, vagy keress a szövegekben is."
+
+msgid "{} found, the first {} are shown"
+msgstr "{} találat, az első {} látható"
+
+msgid "{} found"
+msgstr "{} találat"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Adatbázis betöltve: {} ECU fájl innen: {}"
@@ -1491,9 +1704,6 @@ msgstr "Mértékegység"
 msgid "Comment"
 msgstr "Megjegyzés"
 
-msgid "Description"
-msgstr "Leírás"
-
 msgid "Used by"
 msgstr "Használja"
 
@@ -1631,4 +1841,43 @@ msgstr "Mostani értékek olvasása: {} / {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Írás és ellenőrzés: {} / {}"
+
+msgid "Number in CLIP"
+msgstr "Szám a CLIP-ben"
+
+msgid "Limits in CLIP"
+msgstr "Határértékek a CLIP-ben"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Elvárt értékek beolvasva a javítási lapokból: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "A CLIP mappában nincs olyan vezérlő, amely biztosan ez a modul: onnan nem jönnek nevek."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Nevek a CLIP mappából: {} hiba, {} érték (vezérlő: {})"
+
+msgid "Fault code"
+msgstr "Hibakód"
+
+msgid "Kind of fault"
+msgstr "A hiba fajtája"
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Reading what was noted about fault {}"
+msgstr "A(z) {} hibához feljegyzett adatok kiolvasása"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Éppen más olvasás folyik. Próbáld újra, ha befejeződött."
+
+msgid "The module did not tell: {}"
+msgstr "A modul nem válaszolta meg: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "A modul semmit sem jegyzett fel erről a hibáról."
+
+msgid "Not described in ecu.zip"
+msgstr "Az ecu.zip nem írja le"
 

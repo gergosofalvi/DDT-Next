@@ -1,0 +1,67 @@
+import { Button, ListView, ScrollView } from "std-widgets.slint";
+import { Theme, KeyValue, Dialog } from "common.slint";
+
+// ---------- what the "i" opens: a fault or a value explained ----------
+
+export global About {
+    in-out property <bool> show: false;
+    in-out property <string> name;          // as in ecu.zip
+    in property <string> label;             // as in the CLIP folder
+    in property <string> help;
+    in property <[KeyValue]> rows;
+    in property <[KeyValue]> expected;      // condition and value, from the repair sheets
+    in-out property <string> number;        // of a fault, "" for a value
+    in property <[KeyValue]> noted;         // what the module noted about the fault
+    in property <bool> can-read;
+    in property <bool> busy;
+    in property <string> status;
+    callback fault(string);
+    callback data(string);
+    callback item(int);                     // of the open screen
+    callback read();
+    callback guide();
+}
+
+component Lines inherits VerticalLayout {
+    in property <[KeyValue]> rows;
+    for kv in root.rows: HorizontalLayout {
+        padding-top: 4px; padding-bottom: 4px; spacing: 12px;
+        Text { text: kv.key; width: 42%; color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+        Text { text: kv.value; horizontal-stretch: 1; color: Theme.text; font-weight: 600; font-size: 12 * Theme.ts; wrap: word-wrap; }
+    }
+}
+
+export component AboutDialog inherits Dialog {
+    card-width: 640px; card-height: 560px;
+    VerticalLayout {
+        padding: 20px; spacing: 10px;
+        Text { text: About.label != "" ? About.label : About.name; font-size: 18 * Theme.ts; font-weight: 800; color: Theme.text; wrap: word-wrap; }
+        if About.label != "": Text { text: @tr("In ecu.zip: {}", About.name != "" ? About.name : "—"); color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+        sv := ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width;
+            content-height: inner.preferred-height;
+            inner := VerticalLayout {
+                width: sv.visible-width; padding-right: 12px; spacing: 10px; alignment: start;
+                Lines { rows: About.rows; }
+                if About.help != "": Text { text: About.help; color: Theme.text; wrap: word-wrap; }
+                if About.expected.length > 0: Text { text: @tr("Expected values (repair sheets)"); font-weight: 700; color: Theme.text; }
+                Lines { rows: About.expected; }
+                if About.can-read || About.noted.length > 0: Text { text: @tr("When and how it happened"); font-weight: 700; color: Theme.text; }
+                if About.can-read && About.noted.length == 0 && About.status == "": Text {
+                    text: @tr("The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing.");
+                    color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap;
+                }
+                Lines { rows: About.noted; }
+                if About.status != "": Text { text: About.status; color: Theme.muted; font-size: 12 * Theme.ts; wrap: word-wrap; }
+            }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            if About.can-read: Button { text: About.busy ? @tr("Reading…") : @tr("Read when and how"); enabled: !About.busy; clicked => { About.read(); } }
+            if About.number != "": Button { text: "Docs"; clicked => { About.guide(); } }
+            Rectangle { horizontal-stretch: 1; }
+            Button { text: @tr("Close"); primary: true; clicked => { About.show = false; } }
+        }
+    }
+}

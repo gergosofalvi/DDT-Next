@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uk_UA\n"
 
+msgid "In ecu.zip: {}"
+msgstr "В ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Очікувані значення (карти ремонту)"
+
+msgid "When and how it happened"
+msgstr "Коли і як це сталося"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "Модуль може записати пробіг, кількість появ несправності та значення в ту мить. Читання нічого не змінює."
+
+msgid "Reading…"
+msgstr "Читання…"
+
+msgid "Read when and how"
+msgstr "Прочитати коли і як"
+
+msgid "Close"
+msgstr "Закрити"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "РЕЖИМ ЕКСПЕРТА – запис дозволено"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) VIN, як блоки зберігають його піс�
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Закрити"
-
 msgid "ECU backup (read-only)"
 msgstr "Резервна копія ЕБК (лише читання)"
 
@@ -522,6 +540,9 @@ msgstr "Читати безперервно"
 msgid "Search in all values…"
 msgstr "Пошук серед усіх значень…"
 
+msgid "expected: {}"
+msgstr "очікується: {}"
+
 msgid "Search command…"
 msgstr "Пошук команди…"
 
@@ -591,6 +612,105 @@ msgstr "Цей блок керування не відповідає. Коман
 msgid "Close procedure"
 msgstr "Закрити процедуру"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation допомагає знайти причину несправності та усунути її. Тут показано документацію з ремонту з вашої власної інсталяції CLIP. Ці дані не входять до DDT-Next: ви копіюєте їх самі, як описано нижче."
+
+msgid "What you find here"
+msgstr "Що тут є"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Посібник за несправностями: виберіть модуль і несправність та дізнайтеся, як її підтвердити, що перевірити крок за кроком і що робити до і після ремонту."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Усі карти: описи кодів несправностей, перевірки окремих деталей, симптоми та еталонні значення. Можна фільтрувати за маркою, автомобілем і модулем або шукати будь-яке слово."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "У режимах DDT і CLIP: очікувані значення показано поруч із виміряними, а кнопка Docs біля несправності відкриває її посібник."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Коли і як сталася несправність: натисніть i біля несправності в режимі DDT. Ці дані надходять із модуля автомобіля, а не з цих карт."
+
+msgid "What goes where"
+msgstr "Що куди копіювати"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. У своїй інсталяції CLIP знайдіть папку Documentation. Це саме вона, якщо в ній є папки з назвою DocDb і номером."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Скопіюйте всю папку Documentation до папки CLIP у папці даних. Нічого в ній не перейменовуйте і не розпаковуйте."
+
+msgid "3. Press Look again."
+msgstr "3. Натисніть «Шукати знову»."
+
+msgid "needed"
+msgstr "потрібно"
+
+msgid "optional"
+msgstr "необов'язково"
+
+msgid "Reading the repair sheets…"
+msgstr "Читання карт ремонту…"
+
+msgid "No repair sheets found"
+msgstr "Карти ремонту не знайдено"
+
+msgid "All sheets"
+msgstr "Усі карти"
+
+msgid "Fault repair guide"
+msgstr "Посібник за несправностями"
+
+msgid "Brand"
+msgstr "Марка"
+
+msgid "Modules"
+msgstr "Модулі"
+
+msgid "Parts"
+msgstr "Деталі"
+
+msgid "Symptoms"
+msgstr "Симптоми"
+
+msgid "Methods"
+msgstr "Методи"
+
+msgid "Filter this list…"
+msgstr "Фільтр списку…"
+
+msgid "Warning"
+msgstr "Попередження"
+
+msgid "Caution"
+msgstr "Обережно"
+
+msgid "Note"
+msgstr "Примітка"
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "No"
+msgstr "Ні"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Шукати будь-що: модуль, деталь, симптом, код несправності (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Шукати і в текстах"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Виберіть модуль ліворуч, потім несправність зі списку, або шукайте за назвою чи кодом несправності. Ви побачите, що перевірити, крок за кроком з відповідями так і ні, та що робити до і після ремонту."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Виберіть модуль ліворуч або скористайтеся пошуком, потім виберіть рядок списку."
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Applies to: {}"
+msgstr "Стосується: {}"
+
 msgid "present"
 msgstr "присутня"
 
@@ -602,9 +722,6 @@ msgstr "невідомий код"
 
 msgid "not active"
 msgstr "не активна"
-
-msgid "Reading…"
-msgstr "Читання…"
 
 msgid "Not active ones too"
 msgstr "Також неактивні"
@@ -810,6 +927,9 @@ msgstr "Не вдалося прочитати коди несправносте
 msgid "This code is not in the data"
 msgstr "Цього коду немає в даних"
 
+msgid "Value"
+msgstr "Значення"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Ця процедура надсилає команди, тому в цій версії її не можна запустити."
 
@@ -843,12 +963,6 @@ msgstr "Готово"
 msgid "OK"
 msgstr "OK"
 
-msgid "Yes"
-msgstr "Так"
-
-msgid "No"
-msgstr "Ні"
-
 msgid "Abort"
 msgstr "Перервати"
 
@@ -869,6 +983,105 @@ msgstr "Процедуру закрито."
 
 msgid "The procedure cannot go on: {}"
 msgstr "Процедура не може продовжуватися: {}"
+
+msgid "Confirming the fault"
+msgstr "Підтвердження несправності"
+
+msgid "Diagnosis"
+msgstr "Діагностика"
+
+msgid "Checking the part"
+msgstr "Перевірка деталі"
+
+msgid "Reference values"
+msgstr "Еталонні значення"
+
+msgid "Before and after the repair"
+msgstr "До і після ремонту"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "How the fault is detected"
+msgstr "Як виявляється несправність"
+
+msgid "Ways it can fail"
+msgstr "Можливі відмови"
+
+msgid "Self-test"
+msgstr "Самоперевірка"
+
+msgid "What it does"
+msgstr "Що робить"
+
+msgid "Sheet"
+msgstr "Карта"
+
+msgid "[look at the value: {}]"
+msgstr "[подивіться значення: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[команда модуля: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[подивіться коди несправностей: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[зітріть коди несправностей: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[електросхема: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[посібник з ремонту: {}]"
+
+msgid "[end]"
+msgstr "[кінець]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Карти ремонту, по одній папці DocDb на автомобіль. Можна скопіювати лише потрібні."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "Папка, назва якої закінчується на DocLinks. Вона пов'язує модулі з їхніми картами, тож коди несправностей отримують назви."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "Три папки режиму CLIP. З них беруться марки, назви автомобілів і несправностей; без них автомобілі це лише номери."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Не вдалося прочитати карти ремонту: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Карти ремонту прочитано: карт {}, автомобілів {}"
+
+msgid "All brands"
+msgstr "Усі марки"
+
+msgid "Vehicle {}"
+msgstr "Автомобіль {}"
+
+msgid "{} fault codes"
+msgstr "Кодів несправностей: {}"
+
+msgid "{} fault codes, {} sheets"
+msgstr "Кодів несправностей: {}, карт: {}"
+
+msgid "{} sheets"
+msgstr "Карт: {}"
+
+msgid "Fault"
+msgstr "Несправність"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Нічого не знайдено. Спробуйте менше слів, інший автомобіль або пошук у текстах."
+
+msgid "{} found, the first {} are shown"
+msgstr "Знайдено {}, показано перші {}"
+
+msgid "{} found"
+msgstr "Знайдено: {}"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Базу завантажено: {} файлів блоків з {}"
@@ -1383,9 +1596,6 @@ msgstr "Одиниця"
 msgid "Comment"
 msgstr "Коментар"
 
-msgid "Description"
-msgstr "Опис"
-
 msgid "Used by"
 msgstr "Використовується в"
 
@@ -1523,4 +1733,43 @@ msgstr "Читання поточного значення {} з {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Запис і перевірка значення {} з {}"
+
+msgid "Number in CLIP"
+msgstr "Номер у CLIP"
+
+msgid "Limits in CLIP"
+msgstr "Межі в CLIP"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Очікувані значення прочитано з карт ремонту: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "У папці CLIP немає блока, який точно є цим модулем: назв звідти не буде."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Назви з папки CLIP: несправностей {}, значень {} (блок {})"
+
+msgid "Fault code"
+msgstr "Код несправності"
+
+msgid "Kind of fault"
+msgstr "Вид несправності"
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Читання записів про несправність {}"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Зараз читається інше. Повторіть, коли закінчиться."
+
+msgid "The module did not tell: {}"
+msgstr "Модуль не відповів: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "Модуль нічого не записав про цю несправність."
+
+msgid "Not described in ecu.zip"
+msgstr "Не описано в ecu.zip"
 

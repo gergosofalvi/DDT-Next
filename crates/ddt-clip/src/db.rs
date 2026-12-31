@@ -98,6 +98,14 @@ pub struct VehicleRef {
     file: PathBuf,
 }
 
+impl VehicleRef {
+    /// Number of the vehicle in the folder: "159" of `TCOM_159.Xml`.
+    pub fn number(&self) -> String {
+        let stem = self.file.file_stem().unwrap_or_default().to_string_lossy();
+        stem.rsplit('_').next().unwrap_or("").to_string()
+    }
+}
+
 /// The CAN network of a vehicle on the diagnostic socket.
 #[derive(Debug, Clone, Default)]
 pub struct Vehicle {
@@ -424,15 +432,53 @@ impl ClipDb {
 
     /// Read everything about a control unit.
     pub fn load(&self, u: &Unit) -> Result<Ecu, ClipError> {
-        let model = self.path(&format!("EcuRenault/Sessions/{}", u.model))?;
-        let services = self.packed(&format!("EcuRenault/Sessions/{}", u.services))?;
-        let text = read_text(model)?;
-        let doc = parse(model, &text)?;
-        let mut e = Ecu::read(u, doc.root_element(), &services, &self.texts);
+        let mut e = self.data(u)?;
         crate::vin::resolve(self, &mut e);
         crate::form::resolve(self, &self.texts, &mut e);
         crate::script::resolve(self, &self.texts, &mut e);
         Ok(e)
+    }
+
+    /// Faults and values of a control unit, without its guided procedures.
+    pub fn data(&self, u: &Unit) -> Result<Ecu, ClipError> {
+        let model = self.path(&format!("EcuRenault/Sessions/{}", u.model))?;
+        let services = self.packed(&format!("EcuRenault/Sessions/{}", u.services))?;
+        let text = read_text(model)?;
+        let doc = parse(model, &text)?;
+        Ok(Ecu::read(u, doc.root_element(), &services, &self.texts))
+    }
+
+    /// Fault numbers of a control unit with their names.
+    pub fn fault_names(&self, u: &Unit) -> Result<Vec<(u16, String)>, ClipError> {
+        let named = self
+            .data(u)?
+            .faults
+            .into_values()
+            .filter(|f| !f.label.is_empty());
+        Ok(named.filter_map(|f| Some((f.dtc?, f.label))).collect())
+    }
+
+    /// Vehicle numbers by brand, from the lists of the folder
+    /// (`TCOMList<brand>.Xml`).
+    pub fn brands(&self) -> BTreeMap<String, Vec<String>> {
+        let mut out = BTreeMap::new();
+        for (k, p) in &self.files {
+            let name = p.file_stem().unwrap_or_default().to_string_lossy();
+            // the "EZ" list repeats vehicles of the others
+            if !k.starts_with("vehicles/tcomlist") || name.len() <= 8 || k.ends_with("ez.xml") {
+                continue;
+            }
+            let Ok(text) = read_text(p) else { continue };
+            let Ok(doc) = parse(p, &text) else { continue };
+            let numbers: Vec<String> = all(doc.root_element(), "VehicleModel")
+                .filter_map(|n| {
+                    let f = n.attribute("fileName")?.to_lowercase();
+                    Some(f.strip_prefix("tcom_")?.strip_suffix(".xml")?.to_string())
+                })
+                .collect();
+            out.insert(name[8..].to_string(), numbers);
+        }
+        out
     }
 
     /// A text file of the folder, for example a scenario; packed files are

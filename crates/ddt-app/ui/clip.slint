@@ -1,5 +1,5 @@
 import { Button, LineEdit, ListView, ScrollView, ComboBox, CheckBox, ProgressIndicator } from "std-widgets.slint";
-import { Theme, KeyValue, Chip, Card, TabButton, Segment, Dialog } from "common.slint";
+import { Theme, KeyValue, Chip, Card, TabButton, Segment, Dialog, InfoDot } from "common.slint";
 import { Faults, FaultRow, FaultLine } from "tools.slint";
 
 // ---------- CLIP mode: vehicles, control units, faults, values, commands ----------
@@ -19,6 +19,8 @@ export struct ClipValueRow {
     label: string,
     value: string,
     alert: bool,        // outside of its limits
+    expected: string,   // of the repair sheets, when it is one short text
+    more: bool,         // an "i" tells more
 }
 
 export struct ClipCommandRow {
@@ -157,9 +159,11 @@ export global Clip {
     callback tab-changed();
     callback fault-picked(int);
     callback faults-changed();
+    callback guide(string);
     callback ask-clear();
     callback group-picked(int);
     callback values-changed();
+    callback value-about(int);
     callback live-changed();
     callback commands-changed();
     callback command-picked(int);
@@ -306,7 +310,7 @@ component FaultsTab inherits VerticalLayout {
         vertical-stretch: 1; spacing: 12px;
         Card {
             width: 56%;
-            ListView { for f[i] in Clip.faults: FaultLine { fault: f; pickable: !Clip.busy; active: i == Clip.fault; clicked => { Clip.fault-picked(i); } } }
+            ListView { for f[i] in Clip.faults: FaultLine { fault: f; pickable: !Clip.busy; active: i == Clip.fault; clicked => { Clip.fault-picked(i); } guide(n) => { Clip.guide(n); } } }
         }
         Card {
             horizontal-stretch: 1;
@@ -349,13 +353,15 @@ component ValuesTab inherits HorizontalLayout {
         Card {
             vertical-stretch: 1;
             ListView {
-                for v in Clip.values: Rectangle {
+                for v[vi] in Clip.values: Rectangle {
                     height: 34px * Theme.text-scale;
                     background: v.alert ? Theme.danger.with-alpha(0.12) : transparent;
                     HorizontalLayout {
                         padding-left: 12px; padding-right: 12px; spacing: 10px;
                         Text { text: v.code; width: 64px * Theme.text-scale; color: Theme.muted; font-size: 11 * Theme.ts; vertical-alignment: center; overflow: elide; }
                         Text { text: v.label; horizontal-stretch: 1; color: Theme.text; font-size: 12.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
+                        if v.expected != "": Text { text: @tr("expected: {}", v.expected); color: Theme.muted; font-size: 11 * Theme.ts; vertical-alignment: center; overflow: elide; max-width: 220px; }
+                        if v.more: VerticalLayout { alignment: center; InfoDot { clicked => { Clip.value-about(vi); } } }
                         Text { text: (v.alert ? "⚠ " : "") + v.value; width: 38%; horizontal-alignment: right; color: v.alert ? Theme.danger : Theme.value; font-weight: 700; font-size: 12.5 * Theme.ts; vertical-alignment: center; overflow: elide; }
                     }
                     Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }

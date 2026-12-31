@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sr\n"
 
+msgid "In ecu.zip: {}"
+msgstr "U ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Očekivane vrednosti (listovi za popravku)"
+
+msgid "When and how it happened"
+msgstr "Kada i kako se desilo"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "Modul može da zabeleži kilometražu, koliko puta se kvar javio i vrednosti u tom trenutku. Čitanje ništa ne menja."
+
+msgid "Reading…"
+msgstr "Čitanje…"
+
+msgid "Read when and how"
+msgstr "Pročitaj kada i kako"
+
+msgid "Close"
+msgstr "Zatvori"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "EKSPERTSKI REŽIM – upis dozvoljen"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) VIN-a, kako ga ECU čuvaju posle VIN-a."
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Zatvori"
-
 msgid "ECU backup (read-only)"
 msgstr "Rezervna kopija ECU (samo čitanje)"
 
@@ -522,6 +540,9 @@ msgstr "Čitaj neprekidno"
 msgid "Search in all values…"
 msgstr "Traži u svim vrednostima…"
 
+msgid "expected: {}"
+msgstr "očekivano: {}"
+
 msgid "Search command…"
 msgstr "Traži komandu…"
 
@@ -591,6 +612,105 @@ msgstr "Ova upravljačka jedinica ne odgovara. Komande su isključene."
 msgid "Close procedure"
 msgstr "Zatvori postupak"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation vam pomaže da nađete uzrok kvara i da ga popravite. Prikazuje dokumentaciju za popravke iz vaše sopstvene CLIP instalacije. Ti podaci nisu deo programa DDT-Next: kopirate ih sami, kako je opisano ispod."
+
+msgid "What you find here"
+msgstr "Šta se ovde nalazi"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Vodič za popravku kvarova: izaberite modul i kvar, pa pogledajte kako se potvrđuje, šta treba proveriti korak po korak i šta uraditi pre i posle popravke."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Svi listovi: opisi kodova kvarova, provere pojedinih delova, simptomi i referentne vrednosti. Možete filtrirati po marki, vozilu i modulu ili tražiti bilo koju reč."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "U DDT i CLIP režimu: očekivane vrednosti stoje pored izmerenih, a dugme Docs kod kvara otvara njegov vodič."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Kada i kako se kvar desio: pritisnite i kod kvara u DDT režimu. To dolazi iz modula automobila, a ne iz ovih listova."
+
+msgid "What goes where"
+msgstr "Šta ide gde"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. U svojoj CLIP instalaciji potražite fasciklu Documentation. To je prava ako sadrži fascikle sa imenom DocDb i brojem."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Kopirajte celu fasciklu Documentation u fasciklu CLIP u fascikli sa podacima. Ništa u njoj ne preimenujte i ne raspakujte."
+
+msgid "3. Press Look again."
+msgstr "3. Pritisnite „Traži ponovo“."
+
+msgid "needed"
+msgstr "potrebno"
+
+msgid "optional"
+msgstr "opciono"
+
+msgid "Reading the repair sheets…"
+msgstr "Čitanje listova za popravku…"
+
+msgid "No repair sheets found"
+msgstr "Listovi za popravku nisu nađeni"
+
+msgid "All sheets"
+msgstr "Svi listovi"
+
+msgid "Fault repair guide"
+msgstr "Vodič za popravku kvarova"
+
+msgid "Brand"
+msgstr "Marka"
+
+msgid "Modules"
+msgstr "Moduli"
+
+msgid "Parts"
+msgstr "Delovi"
+
+msgid "Symptoms"
+msgstr "Simptomi"
+
+msgid "Methods"
+msgstr "Metode"
+
+msgid "Filter this list…"
+msgstr "Filtriraj ovu listu…"
+
+msgid "Warning"
+msgstr "Upozorenje"
+
+msgid "Caution"
+msgstr "Oprez"
+
+msgid "Note"
+msgstr "Napomena"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Traži bilo šta: modul, deo, simptom, kod kvara (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Traži i u tekstovima"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Izaberite modul levo, zatim kvar sa liste, ili tražite po imenu ili kodu kvara. Videćete šta treba proveriti, korak po korak sa da i ne, i šta uraditi pre i posle popravke."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Izaberite modul levo ili tražite, zatim izaberite red sa liste."
+
+msgid "Back"
+msgstr "Nazad"
+
+msgid "Applies to: {}"
+msgstr "Odnosi se na: {}"
+
 msgid "present"
 msgstr "prisutna"
 
@@ -602,9 +722,6 @@ msgstr "nepoznat kod"
 
 msgid "not active"
 msgstr "nije aktivna"
-
-msgid "Reading…"
-msgstr "Čitanje…"
 
 msgid "Not active ones too"
 msgstr "I neaktivne"
@@ -810,6 +927,9 @@ msgstr "Kodovi grešaka nisu mogli da se pročitaju: {}"
 msgid "This code is not in the data"
 msgstr "Ovog koda nema u podacima"
 
+msgid "Value"
+msgstr "Vrednost"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Ovaj postupak šalje komande, pa u ovoj verziji ne može da se pokrene."
 
@@ -843,12 +963,6 @@ msgstr "Završi"
 msgid "OK"
 msgstr "U redu"
 
-msgid "Yes"
-msgstr "Da"
-
-msgid "No"
-msgstr "Ne"
-
 msgid "Abort"
 msgstr "Prekini"
 
@@ -869,6 +983,105 @@ msgstr "Postupak je zatvoren."
 
 msgid "The procedure cannot go on: {}"
 msgstr "Postupak ne može da se nastavi: {}"
+
+msgid "Confirming the fault"
+msgstr "Potvrda kvara"
+
+msgid "Diagnosis"
+msgstr "Dijagnostika"
+
+msgid "Checking the part"
+msgstr "Provera dela"
+
+msgid "Reference values"
+msgstr "Referentne vrednosti"
+
+msgid "Before and after the repair"
+msgstr "Pre i posle popravke"
+
+msgid "Method"
+msgstr "Metoda"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "How the fault is detected"
+msgstr "Kako se kvar otkriva"
+
+msgid "Ways it can fail"
+msgstr "Kako može da otkaže"
+
+msgid "Self-test"
+msgstr "Samotest"
+
+msgid "What it does"
+msgstr "Šta radi"
+
+msgid "Sheet"
+msgstr "List"
+
+msgid "[look at the value: {}]"
+msgstr "[pogledajte vrednost: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[komanda modula: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[pogledajte kodove kvarova: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[obrišite kodove kvarova: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[električna šema: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[radionički priručnik: {}]"
+
+msgid "[end]"
+msgstr "[kraj]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Listovi za popravku, po jedna fascikla DocDb za svako vozilo. Možete kopirati samo one koje su vam potrebne."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "Fascikla čije se ime završava sa DocLinks. Povezuje module sa njihovim listovima, pa kodovi kvarova dobijaju imena."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "Tri fascikle CLIP režima. Iz njih dolaze marke i imena vozila i kvarova; bez njih su vozila samo brojevi."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Listovi za popravku ne mogu da se pročitaju: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Pročitani listovi za popravku: listova {}, vozila {}"
+
+msgid "All brands"
+msgstr "Sve marke"
+
+msgid "Vehicle {}"
+msgstr "Vozilo {}"
+
+msgid "{} fault codes"
+msgstr "Kodova kvarova: {}"
+
+msgid "{} fault codes, {} sheets"
+msgstr "Kodova kvarova: {}, listova: {}"
+
+msgid "{} sheets"
+msgstr "Listova: {}"
+
+msgid "Fault"
+msgstr "Kvar"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Ništa nije nađeno. Probajte sa manje reči, drugim vozilom, ili tražite i u tekstovima."
+
+msgid "{} found, the first {} are shown"
+msgstr "Nađeno {}, prikazano prvih {}"
+
+msgid "{} found"
+msgstr "Nađeno: {}"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Baza učitana: {} datoteka računara iz {}"
@@ -1383,9 +1596,6 @@ msgstr "Jedinica"
 msgid "Comment"
 msgstr "Komentar"
 
-msgid "Description"
-msgstr "Opis"
-
 msgid "Used by"
 msgstr "Koristi"
 
@@ -1523,4 +1733,43 @@ msgstr "Čitanje sadašnje vrednosti {} od {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Upis i provera vrednosti {} od {}"
+
+msgid "Number in CLIP"
+msgstr "Broj u CLIP-u"
+
+msgid "Limits in CLIP"
+msgstr "Granice u CLIP-u"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Očekivane vrednosti pročitane iz listova za popravku: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "CLIP fascikla nema jedinicu koja je sigurno ovaj modul: nema imena odatle."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Imena iz CLIP fascikle: kvarova {}, vrednosti {} (jedinica {})"
+
+msgid "Fault code"
+msgstr "Kod kvara"
+
+msgid "Kind of fault"
+msgstr "Vrsta kvara"
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Čitanje zabeleženog o kvaru {}"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Upravo se čita nešto drugo. Pokušajte ponovo kada se završi."
+
+msgid "The module did not tell: {}"
+msgstr "Modul nije odgovorio: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "Modul nije ništa zabeležio o ovom kvaru."
+
+msgid "Not described in ecu.zip"
+msgstr "Nije opisano u ecu.zip"
 

@@ -65,6 +65,8 @@ pub struct Quantity {
     /// the number used in workshop manuals, such as "PR013"
     pub code: String,
     pub label: String,
+    /// name in the file itself, mostly English, whatever the language
+    pub original: String,
     pub unit: String,
     /// decimals to show
     pub digits: Option<usize>,
@@ -537,6 +539,9 @@ impl Ecu {
                 name: name.clone(),
                 code,
                 label: label(n, texts),
+                original: child(n, "Label")
+                    .map(|l| attr(l, "defaultText"))
+                    .unwrap_or_default(),
                 unit: child(n, "Unit").map(|u| texts.of(u)).unwrap_or_default(),
                 digits: child(n, "Format")
                     .and_then(|f| f.text())

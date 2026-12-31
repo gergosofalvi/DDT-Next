@@ -11,6 +11,7 @@
 pub mod codec;
 pub mod database;
 pub mod dtc;
+pub mod freeze;
 pub mod ident;
 pub mod layout;
 pub mod model;

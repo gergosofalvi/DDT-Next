@@ -2,6 +2,27 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "In ecu.zip: {}"
+msgstr ""
+
+msgid "Expected values (repair sheets)"
+msgstr ""
+
+msgid "When and how it happened"
+msgstr ""
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr ""
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Read when and how"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
 msgid "EXPERT MODE – writing allowed"
 msgstr ""
 
@@ -290,9 +311,6 @@ msgstr ""
 msgid "CRC"
 msgstr ""
 
-msgid "Close"
-msgstr ""
-
 msgid "ECU backup (read-only)"
 msgstr ""
 
@@ -521,6 +539,9 @@ msgstr ""
 msgid "Search in all values…"
 msgstr ""
 
+msgid "expected: {}"
+msgstr ""
+
 msgid "Search command…"
 msgstr ""
 
@@ -611,6 +632,105 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr ""
+
+msgid "What you find here"
+msgstr ""
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr ""
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr ""
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr ""
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr ""
+
+msgid "What goes where"
+msgstr ""
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr ""
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr ""
+
+msgid "3. Press Look again."
+msgstr ""
+
+msgid "needed"
+msgstr ""
+
+msgid "optional"
+msgstr ""
+
+msgid "Reading the repair sheets…"
+msgstr ""
+
+msgid "No repair sheets found"
+msgstr ""
+
+msgid "All sheets"
+msgstr ""
+
+msgid "Fault repair guide"
+msgstr ""
+
+msgid "Brand"
+msgstr ""
+
+msgid "Modules"
+msgstr ""
+
+msgid "Parts"
+msgstr ""
+
+msgid "Symptoms"
+msgstr ""
+
+msgid "Methods"
+msgstr ""
+
+msgid "Filter this list…"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Caution"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr ""
+
+msgid "Search in the texts too"
+msgstr ""
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr ""
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Applies to: {}"
+msgstr ""
+
 msgid "present"
 msgstr ""
 
@@ -621,9 +741,6 @@ msgid "unknown code"
 msgstr ""
 
 msgid "not active"
-msgstr ""
-
-msgid "Reading…"
 msgstr ""
 
 msgid "Not active ones too"
@@ -830,6 +947,9 @@ msgstr ""
 msgid "This code is not in the data"
 msgstr ""
 
+msgid "Value"
+msgstr ""
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr ""
 
@@ -950,12 +1070,6 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-msgid "Yes"
-msgstr ""
-
-msgid "No"
-msgstr ""
-
 msgid "Abort"
 msgstr ""
 
@@ -975,6 +1089,105 @@ msgid "The procedure was closed."
 msgstr ""
 
 msgid "The procedure cannot go on: {}"
+msgstr ""
+
+msgid "Confirming the fault"
+msgstr ""
+
+msgid "Diagnosis"
+msgstr ""
+
+msgid "Checking the part"
+msgstr ""
+
+msgid "Reference values"
+msgstr ""
+
+msgid "Before and after the repair"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "How the fault is detected"
+msgstr ""
+
+msgid "Ways it can fail"
+msgstr ""
+
+msgid "Self-test"
+msgstr ""
+
+msgid "What it does"
+msgstr ""
+
+msgid "Sheet"
+msgstr ""
+
+msgid "[look at the value: {}]"
+msgstr ""
+
+msgid "[command of the module: {}]"
+msgstr ""
+
+msgid "[look at the fault codes: {}]"
+msgstr ""
+
+msgid "[clear the fault codes: {}]"
+msgstr ""
+
+msgid "[wiring diagram: {}]"
+msgstr ""
+
+msgid "[workshop manual: {}]"
+msgstr ""
+
+msgid "[end]"
+msgstr ""
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr ""
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr ""
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr ""
+
+msgid "Cannot read the repair sheets: {}"
+msgstr ""
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr ""
+
+msgid "All brands"
+msgstr ""
+
+msgid "Vehicle {}"
+msgstr ""
+
+msgid "{} fault codes"
+msgstr ""
+
+msgid "{} fault codes, {} sheets"
+msgstr ""
+
+msgid "{} sheets"
+msgstr ""
+
+msgid "Fault"
+msgstr ""
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr ""
+
+msgid "{} found, the first {} are shown"
+msgstr ""
+
+msgid "{} found"
 msgstr ""
 
 msgid "Database loaded: {} ECU files from {}"
@@ -1490,9 +1703,6 @@ msgstr ""
 msgid "Comment"
 msgstr ""
 
-msgid "Description"
-msgstr ""
-
 msgid "Used by"
 msgstr ""
 
@@ -1629,5 +1839,44 @@ msgid "Reading the present value {} of {}"
 msgstr ""
 
 msgid "Writing and checking value {} of {}"
+msgstr ""
+
+msgid "Number in CLIP"
+msgstr ""
+
+msgid "Limits in CLIP"
+msgstr ""
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr ""
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr ""
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr ""
+
+msgid "Fault code"
+msgstr ""
+
+msgid "Kind of fault"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Reading what was noted about fault {}"
+msgstr ""
+
+msgid "Something else is being read. Try again when it is done."
+msgstr ""
+
+msgid "The module did not tell: {}"
+msgstr ""
+
+msgid "The module has noted nothing about this fault."
+msgstr ""
+
+msgid "Not described in ecu.zip"
 msgstr ""
 

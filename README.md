@@ -30,7 +30,10 @@ Tested on macOS (Apple Silicon) on a real vehicle: ECU scan, reading parameters 
 writing parameters in expert mode, and read-only module backups all worked as with DDT4All.
 Bluetooth LE adapters (Vlinker MC+) were tested on macOS as well.
 **CLIP mode, clearing fault codes and restoring a backup are new and in beta**: so far they were
-only tried in demo mode and with a simulated adapter. **CLIP mode is read-only for now**: it shows
+only tried in demo mode and with a simulated adapter. **Documentation mode, the workshop names in
+DDT mode and the circumstances of a fault** are newer still, and also untested on a car; they only
+read.
+**CLIP mode is read-only for now**: it shows
 what could be changed, but writes nothing to the car. Tests on real cars, including writing a VIN
 and sending other commands, are under way, and the results will be published here.
 Windows and Linux builds are produced for every release but have had less testing so far.
@@ -72,6 +75,16 @@ Windows and Linux builds are produced for every release but have had less testin
 - **CLIP mode**: a second, workshop-style way to look at the car: faults with help, identification,
   values, and an automatic test with a backup. Read-only in this version. See
   [CLIP mode](#7-clip-mode-beta). *Beta.*
+- **Documentation**: repair guides, fault descriptions and reference values from your own CLIP
+  installation. Choose a fault and follow its guide step by step, or search and browse by brand,
+  vehicle, module, part or fault code. See [Documentation](#8-documentation-beta). *Beta.*
+- **"i" buttons in DDT mode**: with a `CLIP` folder in place, the technical names of the database get
+  their workshop names. Press **i** beside a value or a fault to see that name, its help text and its
+  limits. Names are shown only if the control unit surely is the same one; the DDT name always stays.
+- **Expected values** in both modes, taken from the repair guides and shown with their condition,
+  such as "ignition on, engine stopped". *Beta.*
+- **When and how a fault happened**: many modules note the mileage, the number of times and the
+  values at that moment. DDT mode can read these notes for each fault. *Beta.*
 - **Backup browser**: open a saved backup without a car; its module opens and the screens show the
   saved values.
 - **Requests tab**: every request of the ECU, with editable input values.
@@ -187,9 +200,51 @@ The **DDT / CLIP** switch in the top bar changes between the two ways of working
 > on in a later version; test results will follow. As with everything in DDT-Next, you use it at
 > your own risk.
 
+If the repair guides are in the folder too, a value that has a reference shows it as
+**expected**, and a fault opens its guide with one click.
+
 Not there yet: writing, guided procedures without a description of their steps in the folder
 (learning keys, injector codes and more), restoring a backup made in CLIP mode, and control units on
 the old one-wire line.
+
+### 8. Documentation (beta)
+
+The third choice of the switch in the top bar helps you to find the cause of a fault and to repair
+it. It needs no car and sends nothing.
+
+> **Not part of DDT-Next.** You need the folder named `Documentation` of your own **CLIP**
+> installation, copied to `Documents/DDT-Next/CLIP/Documentation`. See
+> [What to copy where](#what-to-copy-where). The **What goes where** page in the app shows which
+> folders were found and which are missing.
+
+What you find there:
+
+| | |
+|---|---|
+| **Fault repair guide** | How to confirm a fault, what to check, step by step with yes and no, and what to do before and after the repair. |
+| **Fault descriptions** | What a fault code means and how the fault is detected. |
+| **Reference values** | What a value should be, and under which condition. They also appear as **expected** beside the measured values in DDT and CLIP mode. |
+| **Checks and symptoms** | Checks of single parts, and symptoms without a fault code. |
+
+How to use it:
+
+1. Choose the brand and the vehicle on the left, or leave them on "all".
+2. In **Fault repair guide** choose a module, then a fault. Every fault has its code in brackets,
+   such as "Passenger door lock circuit (9511-11, B1511)". The arrows lead through its sheets.
+3. **All sheets** shows everything else too: filter by module, part, symptom or method.
+4. Or just search: `5050`, `5050-04`, `C1050` and names all work. **Search in the texts too** looks
+   inside every sheet, which takes longer the first time.
+5. When you read faults in DDT or CLIP mode, the **Docs** button beside a fault opens its guide.
+
+<p align="center"><img src="docs/media/documentation-guide.png" width="80%" alt="The fault repair guide with made-up sample data"></p>
+
+**When and how a fault happened** (mileage, counters, the values at that moment) belongs here too,
+but comes from the car itself: press **i** at a fault in DDT mode, then **Read when and how**. This
+needs no extra folder, only a module that keeps such notes.
+
+Not every vehicle and not every fault has a guide. The guides stay in the language of your copy,
+often English. A guide for another vehicle can give other values, so look at the line that says
+what it applies to.
 
 ## Install
 
@@ -211,14 +266,17 @@ start page shows the folder and opens it with one click.
 ```text
 Documents/DDT-Next/
 ├── ecu.zip                     for DDT mode: copy it as it is, do not unpack it
-├── CLIP/                       for CLIP mode: the folder, unpacked
+├── CLIP/                       for CLIP mode and Documentation: the folder, unpacked
 │   ├── Ecu…/                   the folder whose name starts with "Ecu"
 │   │   ├── Uces.Xml            list of the control units
 │   │   ├── StaticData.Xml
 │   │   ├── Sessions/           FG….xml and SG….xml, two files for each control unit
 │   │   └── Scenarios/          needed to show the VIN command
 │   ├── Vehicles/               TCOM_….Xml, one for each vehicle
-│   └── Location/               DiagOnCAN_XX.bqm, the texts of each language
+│   ├── Location/               DiagOnCAN_XX.bqm, the texts of each language
+│   └── Documentation/          for Documentation mode and the expected values
+│       ├── DocDb…/SIE/         ….xml, the repair guides; one DocDb folder for each vehicle
+│       └── …DocLinks/ECUs/     Doc_….xml, which sheets belong to which control unit
 ├── backups/                    made by the app
 └── logs/                       made by the app
 ```
@@ -229,7 +287,22 @@ Documents/DDT-Next/
    same kind of data in one file.
 3. **CLIP mode:** make a folder named `CLIP` and copy your own three folders shown above into it.
    Keep the names of the files and folders. Nothing else is needed.
-4. Switch to CLIP mode, or press **Look again** there.
+4. **Documentation:** copy the whole folder named `Documentation` into the same `CLIP` folder.
+   - You have the right one if it holds folders named `DocDb` and a number, and one whose name ends
+     with `DocLinks`. It is not always beside the three folders above: it can be under `Data` in
+     another part of the same installation. Search for the name `DocDb`.
+   - `DocDb…` is needed. Copy all of them, or only those of your vehicles.
+   - `…DocLinks` gives the fault codes their names. Without it there are only codes.
+   - The three folders of step 3 give the names of brands and vehicles. Without them the vehicles
+     are only numbers.
+   - It is a few hundred thousand small files, so copying can take a while. Do not rename anything.
+5. Switch to CLIP mode or Documentation, or press **Look again** there.
+
+| You want | You need |
+|---|---|
+| DDT mode | `ecu.zip` |
+| CLIP mode, "i" names in DDT mode | `Ecu…`, `Vehicles`, `Location` |
+| Documentation, expected values | `Documentation`, best together with the three above |
 
 You need only the data of the mode you want to use. Which cars is it for? If there is a diamond on
 the grille, or a sister make from the same family, you are in the right place. We do not provide
@@ -280,7 +353,7 @@ release. Tags with a suffix (for example `v0.4.0-beta.1`) are marked as pre-rele
 | `crates/ddt-core` | ECU database, ECU file model, data codec, safety policy. No hardware I/O. |
 | `crates/ddt-j2534` | J2534 interfaces: driver list, driver calls, the helper process that runs a driver. |
 | `crates/ddt-transport` | Adapters (ELM327 family, Bluetooth LE, J2534), ISO-TP, ECU scan. Every request passes the safety policy before it reaches the adapter. |
-| `crates/ddt-clip` | Reader for the data of CLIP mode: vehicles, control units, faults, values, commands. |
+| `crates/ddt-clip` | Reader for the data of CLIP mode: vehicles, control units, faults, values, commands; the repair guides; matching names with the ECU database. |
 | `crates/ddt-app` | The desktop application (Slint UI) and installer configuration. |
 | `tools/i18n` | Translation tables; `build_po.py` regenerates the language files. |
 | `tools/make_sample_db.py` | Builds the small made-up sample database used for the screenshots. |
@@ -290,7 +363,9 @@ release. Tags with a suffix (for example `v0.4.0-beta.1`) are marked as pre-rele
 DDT-Next talks to the control units of a vehicle. Wrong use, faulty adapters or software bugs can
 damage a vehicle or make it unsafe. You use this software entirely at your own risk; it comes
 without any warranty. This is true above all for expert mode, clearing fault codes and restoring
-backups. CLIP mode is in beta and read-only: its values can be wrong or missing. Keep the battery
+backups. CLIP mode is in beta and read-only: its values can be wrong or missing. Names, expected
+values and repair guides come from the data you copied and may be for another version of your
+vehicle: they help you look, they do not replace the workshop manual. Keep the battery
 charged, do not use it while driving, and back up a module before you change anything.
 
 DDT-Next is not affiliated with, endorsed by or sponsored by any vehicle or adapter manufacturer.

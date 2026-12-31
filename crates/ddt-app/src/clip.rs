@@ -83,6 +83,8 @@ pub struct ClipState {
     pub mode: bool,
     db: Option<Arc<ClipDb>>,
     vehicle: Option<Arc<Vehicle>>,
+    /// number of the vehicle in the folder
+    number: Option<String>,
     found: Vec<FoundUnit>,
     open: Option<OpenUnit>,
     demo: Option<Arc<Mutex<Memory>>>,
@@ -363,6 +365,27 @@ fn group_name(g: &str) -> String {
     }
 }
 
+/// The CLIP folder in the first of these languages it has.
+pub fn open_folder(wanted: &[String]) -> Option<Result<ClipDb, ddt_clip::ClipError>> {
+    ClipDb::find(&config::data_folder()).map(|root| {
+        let mut db = ClipDb::open(&root, &wanted[0])?;
+        let pick = wanted
+            .iter()
+            .find(|w| db.languages.iter().any(|l| l.eq_ignore_ascii_case(w)));
+        if let Some(l) = pick {
+            db.set_language(l)?;
+        }
+        Ok::<_, ddt_clip::ClipError>(db)
+    })
+}
+
+impl ClipState {
+    /// The folder, when it is read already.
+    pub fn db(&self) -> Option<Arc<ClipDb>> {
+        self.db.clone()
+    }
+}
+
 impl App {
     pub(crate) fn wire_clip(self: &Rc<Self>) {
         let ui = self.ui();
@@ -401,6 +424,7 @@ impl App {
             a.clip_read()
         });
         on!(on_values_changed, |a| a.clip_values());
+        on!(on_value_about, |a, i| a.clip_about(i as usize));
         on!(on_live_changed, |a| if Clip::get(&a.ui()).get_live() {
             a.clip_read()
         });
@@ -503,16 +527,7 @@ impl App {
                 .collect(),
         };
         std::thread::spawn(move || {
-            let r = ClipDb::find(&config::data_folder()).map(|root| {
-                let mut db = ClipDb::open(&root, &wanted[0])?;
-                let pick = wanted
-                    .iter()
-                    .find(|w| db.languages.iter().any(|l| l.eq_ignore_ascii_case(w)));
-                if let Some(l) = pick {
-                    db.set_language(l)?;
-                }
-                Ok::<_, ddt_clip::ClipError>(db)
-            });
+            let r = open_folder(&wanted);
             post(move |a| a.clip_loaded(r));
         });
     }
@@ -554,6 +569,7 @@ impl App {
                 ..Default::default()
             };
         }
+        self.read_expected(true);
         c.set_vehicle(ss(""));
         c.set_vehicle_note(ss(""));
         c.set_status(ss(""));
@@ -570,6 +586,25 @@ impl App {
         if let Some(i) = again {
             self.clip_vehicle(i);
         }
+    }
+
+    /// The CLIP folder, when it is read already.
+    pub(crate) fn clip_db(&self) -> Option<Arc<ClipDb>> {
+        self.st.borrow().clip.db.clone()
+    }
+
+    /// Text languages of the folder for the language of the application.
+    pub(crate) fn clip_language(&self) -> Vec<String> {
+        let st = self.st.borrow();
+        let l = languages_for(st.settings.language.as_deref().unwrap_or("en"));
+        l.iter().map(|l| l.to_string()).collect()
+    }
+
+    /// Number of the chosen vehicle and of the open control unit.
+    pub(crate) fn clip_place(&self) -> (Option<String>, Option<String>) {
+        let st = self.st.borrow();
+        let c = &st.clip;
+        (c.number.clone(), c.open.as_ref().map(|o| o.ecu.id.clone()))
     }
 
     fn clip_vehicles(&self, filter: &str) {
@@ -615,6 +650,7 @@ impl App {
                 }));
                 let mut st = self.st.borrow_mut();
                 st.clip.vehicle = Some(Arc::new(x));
+                st.clip.number = Some(v.number());
                 st.clip.found.clear();
                 st.clip.demo = None;
             }
@@ -1324,6 +1360,7 @@ impl App {
                     obd: ss(if number.is_empty() { "" } else { &f.code }),
                     title: ss(&f.label),
                     detail: ss(""),
+                    also: ss(""),
                     state: at.map_or(2, |i| presence_index(o.found[i].presence)),
                 };
                 if has(&format!("{number} {} {}", f.code, f.label), &filter) {
@@ -1341,6 +1378,7 @@ impl App {
                         d.map_or_else(|| tr("This code is not in the data"), |d| d.label.clone())
                     ),
                     detail: ss(&f.character),
+                    also: ss(""),
                     obd: ss(if number.is_empty() { "" } else { &code }),
                     number: ss(if number.is_empty() { &code } else { &number }),
                     state: presence_index(f.presence),
@@ -1510,7 +1548,7 @@ impl App {
             .collect()
     }
 
-    fn clip_values(&self) {
+    pub(crate) fn clip_values(&self) {
         let ui = self.ui();
         let c = Clip::get(&ui);
         let st = self.st.borrow();
@@ -1521,11 +1559,15 @@ impl App {
             .filter_map(|i| {
                 let q = o.ecu.values.get(i)?;
                 let r = o.ecu.reading(i, &o.replies, None);
+                let number = st.clip.number.as_deref();
+                let expected = st.names.expected_of(&q.code, &q.original, number);
                 Some(ClipValueRow {
                     code: ss(&q.code),
                     label: ss(&q.label),
                     value: ss(r.text.unwrap_or_else(|| "–".into())),
                     alert: r.off_limits,
+                    expected: ss(crate::names::short(&expected).unwrap_or_default()),
+                    more: !expected.is_empty() || !q.help.is_empty() || !q.meanings.is_empty(),
                 })
             })
             .collect();
@@ -1543,6 +1585,45 @@ impl App {
         } else {
             c.set_values(model(rows));
         }
+    }
+
+    /// The "i" of a value.
+    fn clip_about(&self, row: usize) {
+        let st = self.st.borrow();
+        let Some(o) = &st.clip.open else { return };
+        let Some(i) = self.shown_values(o).get(row).cloned() else {
+            return;
+        };
+        let Some(q) = o.ecu.values.get(&i) else {
+            return;
+        };
+        let value = o.ecu.reading(&i, &o.replies, None).text;
+        let mut l = vec![crate::names::kv(
+            tr("Value"),
+            value.unwrap_or_else(|| "–".into()),
+        )];
+        l.extend(crate::names::note_rows(&ddt_clip::names::Note {
+            code: q.code.clone(),
+            unit: q.unit.clone(),
+            limits: q.limits,
+            meanings: q.meanings.clone(),
+            ..Default::default()
+        }));
+        let e = st
+            .names
+            .expected_of(&q.code, &q.original, st.clip.number.as_deref());
+        let ui = self.ui();
+        let g = crate::About::get(&ui);
+        g.set_name(ss(&q.label));
+        g.set_label(ss(""));
+        g.set_help(ss(q.help.join("\n")));
+        g.set_rows(model(l));
+        g.set_expected(model(crate::names::expected_rows(&e)));
+        g.set_number(ss(""));
+        g.set_noted(model(Vec::new()));
+        g.set_can_read(false);
+        g.set_status(ss(""));
+        g.set_show(true);
     }
 
     // ---------- commands ----------

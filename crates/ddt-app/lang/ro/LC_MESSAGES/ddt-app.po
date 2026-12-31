@@ -3,6 +3,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ro\n"
 
+msgid "In ecu.zip: {}"
+msgstr "În ecu.zip: {}"
+
+msgid "Expected values (repair sheets)"
+msgstr "Valori așteptate (fișe de reparație)"
+
+msgid "When and how it happened"
+msgstr "Când și cum s-a întâmplat"
+
+msgid "The module can note the mileage, how often the fault came and the values at that moment. Reading them changes nothing."
+msgstr "Modulul poate nota kilometrajul, de câte ori a apărut defectul și valorile din acel moment. Citirea nu schimbă nimic."
+
+msgid "Reading…"
+msgstr "Se citește…"
+
+msgid "Read when and how"
+msgstr "Citește când și cum"
+
+msgid "Close"
+msgstr "Închide"
+
 msgid "EXPERT MODE – writing allowed"
 msgstr "MOD EXPERT – scriere permisă"
 
@@ -291,9 +312,6 @@ msgstr "CRC-16 (X-25) al VIN-ului, așa cum îl stochează ECU-urile după VIN."
 msgid "CRC"
 msgstr "CRC"
 
-msgid "Close"
-msgstr "Închide"
-
 msgid "ECU backup (read-only)"
 msgstr "Backup ECU (doar citire)"
 
@@ -522,6 +540,9 @@ msgstr "Citire continuă"
 msgid "Search in all values…"
 msgstr "Caută în toate valorile…"
 
+msgid "expected: {}"
+msgstr "așteptat: {}"
+
 msgid "Search command…"
 msgstr "Caută comandă…"
 
@@ -591,6 +612,105 @@ msgstr "Această unitate de comandă nu răspunde. Comenzile sunt dezactivate."
 msgid "Close procedure"
 msgstr "Închide procedura"
 
+msgid "Documentation helps you to find the cause of a fault and to repair it. It shows the repair documentation of your own CLIP installation. That data is not part of DDT-Next: you copy it yourself, as described below."
+msgstr "Documentation vă ajută să găsiți cauza unui defect și să îl reparați. Arată documentația de reparație din propria instalare CLIP. Aceste date nu fac parte din DDT-Next: le copiați dumneavoastră, după cum se descrie mai jos."
+
+msgid "What you find here"
+msgstr "Ce găsiți aici"
+
+msgid "Fault repair guide: choose a module and a fault, then see how to confirm it, what to check step by step, and what to do before and after the repair."
+msgstr "Ghid de reparație pe defecte: alegeți un modul și un defect, apoi vedeți cum se confirmă, ce trebuie verificat pas cu pas și ce e de făcut înainte și după reparație."
+
+msgid "All sheets: descriptions of the fault codes, checks of single parts, symptoms and reference values. You can filter them by brand, vehicle and module, or search any word."
+msgstr "Toate fișele: descrierile codurilor de defect, verificări ale pieselor, simptome și valori de referință. Le puteți filtra după marcă, vehicul și modul sau puteți căuta orice cuvânt."
+
+msgid "In DDT and CLIP mode: the expected values appear beside the measured ones, and the Docs button at a fault opens its guide."
+msgstr "În modurile DDT și CLIP: valorile așteptate apar lângă cele măsurate, iar butonul Docs de la un defect îi deschide ghidul."
+
+msgid "When and how a fault happened: press i at a fault in DDT mode. This comes from the module of the car, not from these sheets."
+msgstr "Când și cum s-a întâmplat un defect: apăsați i la un defect în modul DDT. Acestea vin din modulul mașinii, nu din aceste fișe."
+
+msgid "What goes where"
+msgstr "Ce se pune unde"
+
+msgid "1. In your CLIP installation look for the folder named Documentation. It is the right one if it holds folders named DocDb and a number."
+msgstr "1. În instalarea CLIP căutați dosarul numit Documentation. Este cel bun dacă are dosare numite DocDb și un număr."
+
+msgid "2. Copy the whole Documentation folder into the CLIP folder of the data folder. Do not rename or unpack anything in it."
+msgstr "2. Copiați tot dosarul Documentation în dosarul CLIP din dosarul de date. Nu redenumiți și nu dezarhivați nimic în el."
+
+msgid "3. Press Look again."
+msgstr "3. Apăsați „Caută din nou”."
+
+msgid "needed"
+msgstr "necesar"
+
+msgid "optional"
+msgstr "opțional"
+
+msgid "Reading the repair sheets…"
+msgstr "Se citesc fișele de reparație…"
+
+msgid "No repair sheets found"
+msgstr "Nu s-au găsit fișe de reparație"
+
+msgid "All sheets"
+msgstr "Toate fișele"
+
+msgid "Fault repair guide"
+msgstr "Ghid de reparație pe defecte"
+
+msgid "Brand"
+msgstr "Marcă"
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Parts"
+msgstr "Piese"
+
+msgid "Symptoms"
+msgstr "Simptome"
+
+msgid "Methods"
+msgstr "Metode"
+
+msgid "Filter this list…"
+msgstr "Filtrează această listă…"
+
+msgid "Warning"
+msgstr "Avertisment"
+
+msgid "Caution"
+msgstr "Atenție"
+
+msgid "Note"
+msgstr "Notă"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Search anything: module, part, symptom, fault code (5050, 5050-04, C1050)…"
+msgstr "Căutați orice: modul, piesă, simptom, cod de defect (5050, 5050-04, C1050)…"
+
+msgid "Search in the texts too"
+msgstr "Caută și în texte"
+
+msgid "Choose a module on the left, then a fault from the list, or search by the name or the code of the fault. You get what to check, step by step with yes and no, and what to do before and after the repair."
+msgstr "Alegeți un modul din stânga, apoi un defect din listă, sau căutați după numele ori codul defectului. Vedeți ce trebuie verificat, pas cu pas, cu da și nu, și ce e de făcut înainte și după reparație."
+
+msgid "Choose a module on the left or search, then pick a line of the list."
+msgstr "Alegeți un modul din stânga sau căutați, apoi alegeți un rând din listă."
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Applies to: {}"
+msgstr "Se aplică la: {}"
+
 msgid "present"
 msgstr "prezent"
 
@@ -602,9 +722,6 @@ msgstr "cod necunoscut"
 
 msgid "not active"
 msgstr "inactiv"
-
-msgid "Reading…"
-msgstr "Se citește…"
 
 msgid "Not active ones too"
 msgstr "Și cele inactive"
@@ -810,6 +927,9 @@ msgstr "Codurile de eroare nu au putut fi citite: {}"
 msgid "This code is not in the data"
 msgstr "Acest cod nu este în date"
 
+msgid "Value"
+msgstr "Valoare"
+
 msgid "This procedure sends commands, so it cannot be started in this version."
 msgstr "Această procedură trimite comenzi, deci nu poate fi pornită în această versiune."
 
@@ -843,12 +963,6 @@ msgstr "Finalizare"
 msgid "OK"
 msgstr "OK"
 
-msgid "Yes"
-msgstr "Da"
-
-msgid "No"
-msgstr "Nu"
-
 msgid "Abort"
 msgstr "Abandonează"
 
@@ -869,6 +983,105 @@ msgstr "Procedura a fost închisă."
 
 msgid "The procedure cannot go on: {}"
 msgstr "Procedura nu poate continua: {}"
+
+msgid "Confirming the fault"
+msgstr "Confirmarea defectului"
+
+msgid "Diagnosis"
+msgstr "Diagnostic"
+
+msgid "Checking the part"
+msgstr "Verificarea piesei"
+
+msgid "Reference values"
+msgstr "Valori de referință"
+
+msgid "Before and after the repair"
+msgstr "Înainte și după reparație"
+
+msgid "Method"
+msgstr "Metodă"
+
+msgid "Description"
+msgstr "Descriere"
+
+msgid "How the fault is detected"
+msgstr "Cum este detectat defectul"
+
+msgid "Ways it can fail"
+msgstr "Cum se poate defecta"
+
+msgid "Self-test"
+msgstr "Autotest"
+
+msgid "What it does"
+msgstr "Ce face"
+
+msgid "Sheet"
+msgstr "Fișă"
+
+msgid "[look at the value: {}]"
+msgstr "[priviți valoarea: {}]"
+
+msgid "[command of the module: {}]"
+msgstr "[comandă a modulului: {}]"
+
+msgid "[look at the fault codes: {}]"
+msgstr "[priviți codurile de defect: {}]"
+
+msgid "[clear the fault codes: {}]"
+msgstr "[ștergeți codurile de defect: {}]"
+
+msgid "[wiring diagram: {}]"
+msgstr "[schemă electrică: {}]"
+
+msgid "[workshop manual: {}]"
+msgstr "[manual de atelier: {}]"
+
+msgid "[end]"
+msgstr "[sfârșit]"
+
+msgid "The repair sheets, one DocDb folder for each vehicle. Copy only the ones you need if you like."
+msgstr "Fișele de reparație, un dosar DocDb pentru fiecare vehicul. Le puteți copia doar pe cele necesare."
+
+msgid "The folder whose name ends with DocLinks. It links the modules to their sheets, so fault codes get their names."
+msgstr "Dosarul al cărui nume se termină cu DocLinks. Leagă modulele de fișele lor, astfel codurile de defect primesc nume."
+
+msgid "The three folders of CLIP mode. Brands, vehicle names and fault names come from them; without them vehicles are only numbers."
+msgstr "Cele trei dosare ale modului CLIP. De acolo vin mărcile și numele vehiculelor și ale defectelor; fără ele vehiculele sunt doar numere."
+
+msgid "Cannot read the repair sheets: {}"
+msgstr "Fișele de reparație nu pot fi citite: {}"
+
+msgid "Repair sheets read: {} sheets for {} vehicles"
+msgstr "Fișe de reparație citite: {} fișe pentru {} vehicule"
+
+msgid "All brands"
+msgstr "Toate mărcile"
+
+msgid "Vehicle {}"
+msgstr "Vehicul {}"
+
+msgid "{} fault codes"
+msgstr "{} coduri de defect"
+
+msgid "{} fault codes, {} sheets"
+msgstr "{} coduri de defect, {} fișe"
+
+msgid "{} sheets"
+msgstr "{} fișe"
+
+msgid "Fault"
+msgstr "Defect"
+
+msgid "Nothing found. Try fewer words, another vehicle, or search in the texts too."
+msgstr "Nimic găsit. Încercați cu mai puține cuvinte, alt vehicul, sau căutați și în texte."
+
+msgid "{} found, the first {} are shown"
+msgstr "{} găsite, sunt arătate primele {}"
+
+msgid "{} found"
+msgstr "{} găsite"
 
 msgid "Database loaded: {} ECU files from {}"
 msgstr "Bază de date încărcată: {} fișiere calculator din {}"
@@ -1383,9 +1596,6 @@ msgstr "Unitate"
 msgid "Comment"
 msgstr "Comentariu"
 
-msgid "Description"
-msgstr "Descriere"
-
 msgid "Used by"
 msgstr "Folosit de"
 
@@ -1523,4 +1733,43 @@ msgstr "Se citește valoarea actuală {} din {}"
 
 msgid "Writing and checking value {} of {}"
 msgstr "Se scrie și se verifică valoarea {} din {}"
+
+msgid "Number in CLIP"
+msgstr "Număr în CLIP"
+
+msgid "Limits in CLIP"
+msgstr "Limite în CLIP"
+
+msgid "Expected values read from the repair sheets: {}"
+msgstr "Valori așteptate citite din fișele de reparație: {}"
+
+msgid "The CLIP folder has no control unit that surely is this module: no names from there."
+msgstr "Dosarul CLIP nu are nicio unitate care să fie sigur acest modul: niciun nume de acolo."
+
+msgid "Names from the CLIP folder: {} faults, {} values (control unit {})"
+msgstr "Nume din dosarul CLIP: {} defecte, {} valori (unitatea {})"
+
+msgid "Fault code"
+msgstr "Cod de defect"
+
+msgid "Kind of fault"
+msgstr "Felul defectului"
+
+msgid "Status"
+msgstr "Stare"
+
+msgid "Reading what was noted about fault {}"
+msgstr "Se citește ce s-a notat despre defectul {}"
+
+msgid "Something else is being read. Try again when it is done."
+msgstr "Se citește altceva. Încercați din nou după ce se termină."
+
+msgid "The module did not tell: {}"
+msgstr "Modulul nu a răspuns: {}"
+
+msgid "The module has noted nothing about this fault."
+msgstr "Modulul nu a notat nimic despre acest defect."
+
+msgid "Not described in ecu.zip"
+msgstr "Nedescris în ecu.zip"
 
